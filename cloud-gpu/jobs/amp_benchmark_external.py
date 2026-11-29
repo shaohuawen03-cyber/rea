@@ -253,14 +253,23 @@ def main() -> int:
                             "source": "BioGenies/NegativeDatasets data/dbaasp.csv"}
 
         # ---- score everything -------------------------------------------- #
-        from dualamp_lite.config import FeatureConfig, Paths, TrainConfig  # noqa: PLC0415
-        from dualamp_lite.features import build_encoder  # noqa: PLC0415
-        import dualamp_lite.train as dl_train  # noqa: PLC0415
+        # The v4 weights were trained on the v4 feature module. The two encoders agree on
+        # model/layer (esm2_t12_35M_UR50D, layer 12) but differ in default config
+        # (max_residues 64 vs 512) AND in the order of the encode() return tuple, so
+        # scoring v4 weights with the lite encoder is an unforced train/serve skew.
+        # Use v4's encoder and unpack (residue, mean, mask).
+        from dualamp_lite.v4.config import FeatureConfig  # noqa: PLC0415
+        from dualamp_lite.v4.features import build_encoder  # noqa: PLC0415
 
-        from dualamp_lite.utils import device_of  # noqa: PLC0415
-        encoder = build_encoder(FeatureConfig(backend="fair-esm"), device=device_of("auto"))
+        import torch as _torch  # noqa: PLC0415
+        device = "cuda" if _torch.cuda.is_available() else "cpu"
+        encoder = build_encoder(FeatureConfig(backend="fair-esm"), device=device)
         report["encoder"] = {"name": encoder.name,
-                             "embed_dim": int(getattr(encoder, "embed_dim", 0)),
+                             "module": "dualamp_lite.v4.features",
+                             "return_order": "residue, mean, mask",
+                             "esm_model": getattr(encoder.cfg, "esm_model", None),
+                             "repr_layer": getattr(encoder.cfg, "repr_layer", None),
+                             "max_residues": getattr(encoder.cfg, "max_residues", None),
                              "is_mock": bool(getattr(encoder, "is_mock", False))}
 
         # The biophys scaler must be the one fitted on the *training* split. Kaggle's
@@ -413,17 +422,15 @@ def _score_models(pkg: Path, encoder, checkpoints: list[Path], seqs: list[str],
     """Run every checkpoint of every model over `seqs` and average per model."""
     import numpy as np
     import torch  # noqa: PLC0415
-    from dualamp_lite.config import FeatureConfig  # noqa: PLC0415
-    from dualamp_lite.models import build_model  # noqa: PLC0415
+    from dualamp_lite.v4.config import STANDARD_AA  # noqa: PLC0415
+    from dualamp_lite.v4.models import build_model  # noqa: PLC0415
 
-    # encode() returns (residue, mask, mean) - the mask is SECOND, and reading the mean
-    # into that slot is what produced a (N, 480) tensor where a boolean (N, 50) mask
-    # belonged. The mean is recomputed inside _predict anyway, so it is not unpacked.
-    feat = encoder.encode(seqs)
-    residue, mask = feat[0], feat[1]
+    # v4's encode() returns (residue, mean, mask) - the mask is THIRD. The lite module
+    # returns (residue, mask, mean), and mixing the two is what produced a (N, 480)
+    # tensor where a boolean (N, L) mask belonged.
+    residue, _mean, mask = encoder.encode(seqs)
     max_len = max(len(s) for s in seqs)
     tokens = np.zeros((len(seqs), max_len), dtype=np.int64)
-    from dualamp_lite.config import STANDARD_AA  # noqa: PLC0415
     aa_idx = {a: i + 1 for i, a in enumerate(STANDARD_AA)}
     for i, s in enumerate(seqs):
         tokens[i, : len(s)] = [aa_idx.get(a, 0) for a in s]
@@ -445,8 +452,11 @@ def _score_models(pkg: Path, encoder, checkpoints: list[Path], seqs: list[str],
         blob = torch.load(ckpt, map_location=device, weights_only=False)
         name = str(blob.get("model_name") or blob.get("model")
                    or ckpt.name.split("_")[0]).upper()
+        # v4's build_model keyword is n_phys, not n_physio (the lite module's), and it
+        # defaults to 32 - while the released checkpoints carry n_physio = 35, so the
+        # checkpoint value must be passed through explicitly.
         net = build_model(name, embed_dim=blob["embed_dim"],
-                          n_physio=blob["n_physio"]).to(device).eval()
+                          n_phys=blob["n_physio"]).to(device).eval()
         net.load_state_dict(blob["state_dict"])
         p = _predict(net, residue, mask, physio, tokens, device)
         out.setdefault(name, []).append(p)
@@ -457,35 +467,30 @@ def _score_models(pkg: Path, encoder, checkpoints: list[Path], seqs: list[str],
 
 
 def _predict(net, residue, mask, physio, tokens, device) -> "object":
+    """Score a batch of peptides with the v4 model contract.
+
+    v4's models take keyword tensors - forward(mean=, phys=, residue=, mask=) - and are
+    compiled with n_phys = 35, so the physicochemical block must always be supplied; a
+    zero-width physio tensor crashes in the first Linear layer rather than being ignored.
+    """
     import numpy as np
     import torch  # noqa: PLC0415
-    from dualamp_lite.train import PeptideDataset, Bundle, _tokens_from_seqs  # noqa: PLC0415
 
     n = len(tokens)
-    empty_physio = (np.zeros((n, 0), dtype=np.float32) if physio is None
-                    else physio)
-    # The encoder returns residue as float16/float32; mask must be boolean because the
-    # models use ~mask for the attention/masking path (invert is not defined on floats).
-    # `mean` is recomputed here with masked pooling over real residues only, exactly the
-    # V3 P0 fix, rather than trusting the encoder's own pooling.
-    residue = np.asarray(residue, dtype=np.float32)
-    mask = np.asarray(mask).astype(bool)
+    if physio is None:
+        raise RuntimeError("M3 needs the standardised physio block; no scaler available")
+    residue = torch.from_numpy(np.asarray(residue, dtype=np.float32))
+    mask = torch.from_numpy(np.asarray(mask).astype(bool))
     mean = (residue * mask[..., None]).sum(1) / np.maximum(
-        mask.sum(1, keepdims=True), 1)
-    bundle = Bundle(
-        residue=residue, mask=mask, mean=mean.astype(np.float32),
-        physio=empty_physio, tokens=tokens,
-        labels=np.zeros(n, dtype=np.int64), clusters=np.zeros(n, dtype=np.int64),
-        seq_ids=np.array([str(i) for i in range(n)]), seqs=np.array(["" for _ in range(n)]),
-    )
-    loader = torch.utils.data.DataLoader(PeptideDataset(bundle), batch_size=256,
-                                         shuffle=False, num_workers=0)
+        mask.sum(1, keepdim=True), 1.0)
+    phys = torch.from_numpy(np.asarray(physio, dtype=np.float32))
     outs = []
     with torch.no_grad():
-        for batch in loader:
-            from dualamp_lite.train import forward_batch  # noqa: PLC0415
-            logits = forward_batch(net, batch, device)
-            outs.append(torch.sigmoid(logits.float()).cpu().numpy())
+        for start in range(0, n, 256):
+            sl = slice(start, min(start + 256, n))
+            logits = net(mean=mean[sl].to(device), phys=phys[sl].to(device),
+                         residue=residue[sl].to(device), mask=mask[sl].to(device))
+            outs.append(torch.sigmoid(logits.float().reshape(-1)).cpu().numpy())
     return np.concatenate(outs)
 
 
