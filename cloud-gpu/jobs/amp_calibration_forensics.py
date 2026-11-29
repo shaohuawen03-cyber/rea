@@ -62,6 +62,38 @@ def _repo(tmp: Path) -> Path:
     return d
 
 
+RELEASE_TAG = "dualamp-v4-weights-15-files-20261126"
+RELEASE_BASE = "https://github.com/shaohuawen03-cyber/rea/releases/download/" + RELEASE_TAG
+CKPTS = tuple(f"M{m}_seed{s}.pt" for m in (1, 2, 3) for s in range(1, 6))
+
+
+def _fetch_checkpoints(tmp: Path) -> Path:
+    """Download the published weights straight from the release.
+
+    The mount is unreliable and the bundle keeps its weights where the mount makes them
+    invisible, but the weights are public and SHA256SUMS.txt is published beside them -
+    so use that as the source and verify every file against it.
+    """
+    import urllib.request  # noqa: PLC0415
+    d = tmp / "ckpt"
+    d.mkdir(exist_ok=True)
+    sums_path = d / "SHA256SUMS.txt"
+    urllib.request.urlretrieve(f"{RELEASE_BASE}/SHA256SUMS.txt", sums_path)
+    sums = {}
+    for line in sums_path.read_text().splitlines():
+        parts = line.split()
+        if len(parts) == 2:
+            sums[parts[1].lstrip("*")] = parts[0]
+    for name in CKPTS:
+        target = d / name
+        if not target.exists():
+            urllib.request.urlretrieve(f"{RELEASE_BASE}/{name}", target)
+        got, want = sha(target), sums.get(name)
+        if want and got != want:
+            raise RuntimeError(f"{name}: sha256 {got[:12]} != published {want[:12]}")
+    return d
+
+
 def _bundle(tmp: Path, repo_dir: Path) -> Path:
     """Fetch the private bundle, preferring a mount and falling back to Drive.
 
@@ -269,18 +301,13 @@ def main() -> int:
         # --------------------------------------------------------- score v4 once
         # Only v4's checkpoints are needed: the question is whether v4's own threshold
         # was contaminated, and v4 is the arm whose weights are published.
-        ckpts = []
-        d = tmp / "ckpt"
-        d.mkdir(exist_ok=True)
-        with zipfile.ZipFile(zip_path) as zz:
-            names = [n for n in zz.namelist()
-                     if n.startswith("model/") and n.endswith(".pt")]
-            for n in names:
-                (d / Path(n).name).write_bytes(zz.read(n))
+        d = _fetch_checkpoints(tmp)
         ckpts = sorted(d.glob("*_seed*.pt"))
-        if not ckpts:
-            raise RuntimeError("no v4 checkpoints inside the bundle")
-        report["checkpoint_source"] = f"{zip_path.name}:model/"
+        if len(ckpts) != 15:
+            raise RuntimeError(f"expected 15 published checkpoints, got {len(ckpts)}")
+        report["checkpoint_source"] = {"release": RELEASE_TAG,
+                                      "verified_against": "SHA256SUMS.txt",
+                                      "n": len(ckpts)}
         report["checkpoints"] = [c.name for c in ckpts]
 
         scaler = None
