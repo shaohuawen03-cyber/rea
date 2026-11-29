@@ -201,73 +201,115 @@ def rates(y, s, thr):
 
 
 def main() -> int:
-    report: dict = {"stage": "amp_calibration_forensics", "arms": {}}
+    """Score the published v4 weights on positives, decoys and rebuilt negatives."""
+    report: dict = {"stage": "amp_calibration_forensics",
+                    "question": "is the 1%-FPR sensitivity a threshold artefact"}
     tmp = Path(tempfile.mkdtemp(prefix="forensics-", dir="/tmp"))
     try:
-        # ---------------------------------------------------------------- inputs
-        # Only the v4 bundle is needed. The v5 control's *aggregate* numbers are already
-        # in the repo (results/dualamp-v5-no-trainhn-.../v2_1_training_report.json) and
-        # are quoted from there; mounting that kernel merely to read its JSON would add
-        # a dependency for no measurement.
-
-        # --------------------------------------------------- positives + decoys
-        positives = None
         repo_dir = _repo(tmp)
         zip_path = _bundle(tmp, repo_dir)
+
         with zipfile.ZipFile(zip_path) as z:
-            pf = tmp / "pos.fasta"
+            pf, df = tmp / "pos.fasta", tmp / "decoy.fasta"
             pf.write_bytes(z.read("frozen/positive_core_v2_1.fasta"))
-            df = tmp / "decoy.fasta"
             df.write_bytes(z.read("frozen/composition_decoys_v2_1.fasta"))
-        positives = [x for x in read_fasta(pf) if 5 <= len(x) <= 50]
-        decoys = [x for x in read_fasta(df) if 5 <= len(x) <= 50]
-        report["cohort_source"] = f"{zip_path.name}:frozen/*"
         if sha(pf) != POSITIVE_SHA:
             raise RuntimeError("positive FASTA hash mismatch")
+        positives = [x for x in read_fasta(pf) if 5 <= len(x) <= 50]
+        decoys = [x for x in read_fasta(df) if 5 <= len(x) <= 50]
         report["cohort"] = {"positives": len(positives), "decoys": len(decoys),
-                            "positive_sha256": POSITIVE_SHA}
+                            "positive_sha256": POSITIVE_SHA,
+                            "source": f"{zip_path.name}:frozen/*"}
 
-        # ----------------------------------------------------------------- code
-        # No pip here: the relay already installs extra_pip before the payload runs, and
-        # a second silent `pip -q` only hid which environment the encoder came from.
-
-        subprocess.run(["git", "clone", "--depth", "1", "-b", "main", LEANREA,
-                        str(tmp / "leanrea")], check=True,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        subprocess.run(["git", "-C", str(tmp / "leanrea"), "fetch", "--depth", "1",
-                        "origin", LEANREA_REV], check=False,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        subprocess.run(["git", "-C", str(tmp / "leanrea"), "checkout", "--detach",
-                        LEANREA_REV], check=True,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        pkg = tmp / "leanrea" / "dualamp-lite"
-        sys.path.insert(0, str(pkg))
+        # ------------------------------------------------------------- code + ckpts
+        lean = tmp / "leanrea"
+        subprocess.run(["git", "clone", "--depth", "1", "-b", "main", LEANREA, str(lean)],
+                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.run(["git", "-C", str(lean), "fetch", "--depth", "1", "origin",
+                        LEANREA_REV], check=False, stdout=subprocess.DEVNULL,
+                       stderr=subprocess.DEVNULL)
+        subprocess.run(["git", "-C", str(lean), "checkout", "--detach", LEANREA_REV],
+                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        sys.path.insert(0, str(lean / "dualamp-lite"))
 
         import numpy as np  # noqa: PLC0415
         import torch  # noqa: PLC0415
         from dualamp_lite.v4.config import FeatureConfig  # noqa: PLC0415
         from dualamp_lite.v4.features import build_encoder  # noqa: PLC0415
-        from dualamp_lite.models import build_model  # noqa: PLC0415
-        from dualamp_lite.train import (  # noqa: PLC0415
-            Bundle, PeptideDataset, _tokens_from_seqs, forward_batch)
-        from dualamp_lite.config import STANDARD_AA  # noqa: PLC0415
 
         device = "cuda" if torch.cuda.is_available() else "cpu"
         encoder = build_encoder(FeatureConfig(backend="fair-esm"), device=device)
         report["encoder"] = {"name": getattr(encoder, "name", "?"),
                              "is_mock": bool(getattr(encoder, "is_mock", False))}
 
-        # Fixed, seeded subsample per arm so both arms score the SAME sequences.
+        ckpt_dir = _fetch_checkpoints(tmp)
+        ckpts = sorted(ckpt_dir.glob("*_seed*.pt"))
+        if len(ckpts) != 15:
+            raise RuntimeError(f"expected 15 published checkpoints, got {len(ckpts)}")
+        report["checkpoint_source"] = {"release": RELEASE_TAG,
+                                      "verified_against": "SHA256SUMS.txt",
+                                      "n": len(ckpts)}
+
+        import joblib  # noqa: PLC0415
+        scaler = None
+        with zipfile.ZipFile(zip_path) as z:
+            hits = [n for n in z.namelist() if n.endswith("biophys_scaler.joblib")]
+            if hits:
+                scaler = joblib.load(io.BytesIO(z.read(hits[0])))
+                report["scaler_source"] = f"{zip_path.name}:{hits[0]}"
+        if scaler is None:
+            report["scaler_source"] = "MISSING - M3 dropped, never refitted"
+
+        # ---------------------------------------------------------------- sampling
         import random  # noqa: PLC0415
         rng = random.Random(11)
         pos_sample = rng.sample(list(dict.fromkeys(positives)), N_EACH)
         decoy_sample = rng.sample(list(dict.fromkeys(decoys)), N_EACH)
 
-        # The weak-negative background is regenerated by the same documented recipe
-        # (UniProt cytoplasm fragments, 4-mer filtered) so the real-negative score
-        # distribution is available without the private run tree.
-        report["background_source"] = "repo clone (cloud-gpu/cache/*.gz)"
+        # ------------------------------------- real negatives by the identical recipe
+        sys.path.insert(0, str(repo_dir / "cloud-gpu" / "jobs"))
 
+        def _bg(name):
+            for cand in (repo_dir / "cloud-gpu" / "cache" / name, repo_dir / name):
+                if cand.exists():
+                    return cand
+            return None
+
+        fa_src = _bg("uniprot_bacteria_cytoplasm_reviewed.fasta.gz")
+        tsv_src = _bg("uniprot_bacteria_cytoplasm_reviewed.tsv.gz")
+        if fa_src is None or tsv_src is None:
+            raise RuntimeError("UniProt background missing from the repo; threshold (b) "
+                               "cannot be computed without it")
+        fa_local, tsv_local = tmp / "bg.fasta.gz", tmp / "bg.tsv.gz"
+        fa_local.write_bytes(fa_src.read_bytes())
+        tsv_local.write_bytes(tsv_src.read_bytes())
+        import dualamp_pilot as pilot  # noqa: PLC0415
+        neg_out = tmp / "neg.fasta"
+        pilot.build_negatives(fa_local, tsv_local, neg_out, positives,
+                              cap=N_EACH, seed=11, neg_mode="standard")
+        negs = [x for x in read_fasta(neg_out) if 5 <= len(x) <= 50][:N_EACH]
+        report["real_negatives"] = {"n": len(negs),
+                                    "recipe": "dualamp_pilot.build_negatives seed=11 "
+                                              "neg_mode=standard (identical to v4)"}
+
+        # --------------------------------------------------------------- featurise
+        from dualamp_lite.config import STANDARD_AA  # noqa: PLC0415
+        from dualamp_lite.models import build_model  # noqa: PLC0415
+        from dualamp_lite.train import (  # noqa: PLC0415
+            Bundle, PeptideDataset, forward_batch)
+
+        def encode_all(seqs):
+            # encode() returns (residue, mask, mean); here the mask is the second element
+            # and the mean is recomputed from it during scoring.
+            res, mask, _mean = encoder.encode(seqs)
+            res = np.asarray(res, dtype=np.float32)
+            mask = np.asarray(mask).astype(bool)
+            max_len = res.shape[1]
+            tokens = np.zeros((len(seqs), max_len), dtype=np.int64)
+            aa_idx = {a: i + 1 for i, a in enumerate(STANDARD_AA)}
+            for i, sq in enumerate(seqs):
+                tokens[i, :len(sq)] = [aa_idx.get(a, 0) for a in sq[:max_len]]
+            return res, mask, tokens
 
         def score(net, feats, physio=None):
             res, mask, tokens = feats
@@ -290,55 +332,19 @@ def main() -> int:
                                               .float()).cpu().numpy())
             return np.concatenate(outs)
 
-        # ----------------------------------------- real negatives by the same recipe
-        # The UniProt background is not mounted for this job; it is committed to this
-        # repo (27.7 MB gz) and v5 reads it from there too, so clone the repo and use
-        # the identical files rather than silently substituting a different background.
-        sys.path.insert(0, str(repo_dir / "cloud-gpu" / "jobs"))
-
-        def _bg(name):
-            for cand in (repo_dir / "cloud-gpu" / "cache" / name, repo_dir / name):
-                if cand.exists():
-                    return cand
-            return None
-
-        fa_src = _bg("uniprot_bacteria_cytoplasm_reviewed.fasta.gz")
-        tsv_src = _bg("uniprot_bacteria_cytoplasm_reviewed.tsv.gz")
-        if fa_src is None or tsv_src is None:
-            raise RuntimeError("UniProt background missing from the repo; cannot rebuild "
-                               "real negatives, so threshold (b) cannot be computed")
-        fa_local = tmp / "bg.fasta.gz"
-        fa_local.write_bytes(fa_src.read_bytes())
-        tsv_local = tmp / "bg.tsv.gz"
-        tsv_local.write_bytes(tsv_src.read_bytes())
-
-        import dualamp_pilot as pilot  # noqa: PLC0415
-        neg_out = tmp / "neg.fasta"
-        pilot.build_negatives(fa_local, tsv_local, neg_out, positives,
-                              cap=N_EACH, seed=11, neg_mode="standard")
-        negs = [s for s in read_fasta(neg_out) if 5 <= len(s) <= 50][:N_EACH]
-        report["real_negatives"] = {"n": len(negs),
-                                    "recipe": "dualamp_pilot.build_negatives seed=11 "
-                                              "neg_mode=standard (same as v4)"}
-
-        feat_pos = encode_all(pos_sample)
-        feat_dec = encode_all(decoy_sample)
-        feat_neg = encode_all(negs)
-        report["n_scored"] = {"positives": len(pos_sample), "decoys": len(decoy_sample),
-                              "real_negatives": len(negs)}
-
-        # ------------------------------------------------------------- analysis
-        # One model set (v4). Score all three pools, then compare thresholds.
-        scaler_physio = {}
+        feat_pos, feat_dec, feat_neg = (encode_all(pos_sample), encode_all(decoy_sample),
+                                        encode_all(negs))
+        phys = {}
         if scaler is not None:
             from dualamp_lite import biophys  # noqa: PLC0415
             for key, seqs_ in (("pos", pos_sample), ("dec", decoy_sample),
                                ("neg", negs)):
-                scaler_physio[key] = scaler.transform(
+                phys[key] = scaler.transform(
                     biophys.compute_features(seqs_)).astype(np.float32)
-        else:
-            report["m3_note"] = "no scaler: M3 skipped (never refit)"
+        report["n_scored"] = {"positives": len(pos_sample), "decoys": len(decoy_sample),
+                              "real_negatives": len(negs)}
 
+        # ------------------------------------------------------------ per-model run
         per_model: dict = {}
         for ck in ckpts:
             blob = torch.load(ck, map_location=device, weights_only=False)
@@ -348,11 +354,10 @@ def main() -> int:
             net = build_model(name, embed_dim=blob["embed_dim"],
                               n_physio=blob["n_physio"]).to(device).eval()
             net.load_state_dict(blob["state_dict"])
-            ph = scaler_physio if scaler_physio else {}
             per_model.setdefault(name, []).append({
-                "pos": score(net, feat_pos, ph.get("pos")),
-                "dec": score(net, feat_dec, ph.get("dec")),
-                "neg": score(net, feat_neg, ph.get("neg")),
+                "pos": score(net, feat_pos, phys.get("pos")),
+                "dec": score(net, feat_dec, phys.get("dec")),
+                "neg": score(net, feat_neg, phys.get("neg")),
                 "ckpt_threshold": float(blob.get("threshold") or float("nan")),
             })
 
@@ -364,15 +369,17 @@ def main() -> int:
             y_pd = np.r_[np.ones(len(ps)), np.zeros(len(ds))]
             s_pd = np.r_[ps, ds]
 
-            # (a) v4's dev negative mixture: 5,981 real + 3,090 decoy in the v4 split.
-            # Rebuild that mixture at 1% and read the quantile - this reproduces the
-            # published operating point without the private run tree.
+            # (a) rebuild v4's dev negative mixture (5,981 real + 3,090 decoy) and take
+            # its 1% quantile - this reproduces the published operating point without
+            # needing the private run tree.
+            n_neg_dev, n_dec_dev = 5981, 3090
             mix = np.r_[ns, ds]
-            thr_a = thr_at_fpr(mix, 0.01)
-            # (b) 1% FPR on REAL negatives only
-            thr_b = thr_at_fpr(ns, 0.01)
-            # (c) 1% FPR on decoys only (bound: the strictest possible reading)
-            thr_c = thr_at_fpr(ds, 0.01)
+            w = np.r_[np.full(len(ns), n_neg_dev), np.full(len(ds), n_dec_dev)]
+            order = np.argsort(mix)
+            cw = np.cumsum(w[order]) / w.sum()
+            thr_a = float(mix[order][np.searchsorted(cw, 0.01)])
+            thr_b = thr_at_fpr(ns, 0.01)          # 1% FPR on REAL negatives only
+            thr_c = thr_at_fpr(ds, 0.01)           # 1% FPR on decoys (strictest bound)
             ck_thr = float(np.mean([r["ckpt_threshold"] for r in runs]))
 
             rep_model = {
@@ -384,39 +391,37 @@ def main() -> int:
                 "mean_scores": {"positives": float(ps.mean()),
                                 "decoys": float(ds.mean()),
                                 "real_negatives": float(ns.mean())},
-                "thresholds": {"a_dev_mixture_1pct": thr_a,
-                               "b_real_negatives_1pct": thr_b,
-                               "c_decoys_1pct": thr_c,
-                               "v4_checkpoint_threshold": ck_thr},
+                "dev_mixture_weights": {"real_negatives": n_neg_dev,
+                                        "decoys": n_dec_dev},
             }
             for tag, thr in (("a_dev_mixture_1pct", thr_a),
                              ("b_real_negatives_1pct", thr_b),
                              ("c_decoys_1pct", thr_c),
                              ("v4_checkpoint_threshold", ck_thr)):
                 rep_model[tag] = {
+                    "threshold": thr,
                     "sensitivity_on_test_positives": float((ps >= thr).mean()),
                     "decoy_acceptance": float((ds >= thr).mean()),
                     "fpr_on_real_negatives": float((ns >= thr).mean()),
                 }
             report["models"][name] = rep_model
 
+        report["status"] = "COMPLETED_CALIBRATION_FORENSICS"
         report["verdict"] = _verdict(report)
-        (OUT / "amp_calibration_forensics.json").write_text(
-            json.dumps(report, indent=2, ensure_ascii=False, default=_json_default))
-        print(json.dumps(report, indent=2, ensure_ascii=False, default=_json_default)[:8000],
-              flush=True)
-        return 0
     except Exception as exc:  # noqa: BLE001
         import traceback  # noqa: PLC0415
         report["status"] = "FAILED"
         report["error"] = f"{type(exc).__name__}: {exc}"
         report["traceback"] = traceback.format_exc(limit=8)
+        print(json.dumps(report, indent=2)[:4000], file=sys.stderr, flush=True)
+    finally:
         (OUT / "amp_calibration_forensics.json").write_text(
             json.dumps(report, indent=2, ensure_ascii=False, default=_json_default))
-        print(json.dumps(report, indent=2)[:4000], file=sys.stderr, flush=True)
-        raise
-    finally:
+        print(json.dumps({k: v for k, v in report.items() if k != "traceback"},
+                         indent=2, ensure_ascii=False, default=_json_default)[:8000],
+              flush=True)
         shutil.rmtree(tmp, ignore_errors=True)
+    return 0 if report.get("status", "").startswith("COMPLETED") else 1
 
 
 def _json_default(o):
