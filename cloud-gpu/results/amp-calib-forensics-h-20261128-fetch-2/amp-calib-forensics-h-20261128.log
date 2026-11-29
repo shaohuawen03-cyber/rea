@@ -1,0 +1,80 @@
+[{"stream_name":"stdout","time":4.513460962,"data":"[pip] gdown: rc=0\n"}
+,{"stream_name":"stdout","time":6.074130617,"data":"[pip] requests: rc=0\n"}
+,{"stream_name":"stdout","time":8.059544512,"data":"[pip] fair-esm: rc=0\n"}
+,{"stream_name":"stdout","time":9.589126986,"data":"[pip] pyyaml: rc=0\n"}
+,{"stream_name":"stdout","time":12.865161343,"data":"[pip] biopython: rc=0\n"}
+,{"stream_name":"stdout","time":14.406545608,"data":"[pip] pandas: rc=0\n"}
+,{"stream_name":"stdout","time":15.933546995,"data":"[pip] scikit-learn: rc=0\n"}
+,{"stream_name":"stdout","time":17.450870811,"data":"[pip] joblib: rc=0\n"}
+,{"stream_name":"stdout","time":44.437263707,"data":"Downloading: \"https://dl.fbaipublicfiles.com/fair-esm/models/esm2_t12_35M_UR50D.pt\" to /root/.cache/torch/hub/checkpoints/esm2_t12_35M_UR50D.pt\n"}
+,{"stream_name":"stdout","time":45.027184353,"data":"Downloading: \"https://dl.fbaipublicfiles.com/fair-esm/regression/esm2_t12_35M_UR50D-contact-regression.pt\" to /root/.cache/torch/hub/checkpoints/esm2_t12_35M_UR50D-contact-regression.pt\n"}
+,{"stream_name":"stderr","time":74.038783445,"data":"{\n"}
+,{"stream_name":"stderr","time":74.038837768,"data":"  \"stage\": \"amp_calibration_forensics\",\n"}
+,{"stream_name":"stderr","time":74.038845655,"data":"  \"arms\": {},\n"}
+,{"stream_name":"stderr","time":74.038850122,"data":"  \"cohort_source\": \"bundle.zip:frozen/*\",\n"}
+,{"stream_name":"stderr","time":74.03885461,"data":"  \"cohort\": {\n"}
+,{"stream_name":"stderr","time":74.038858901,"data":"    \"positives\": 14577,\n"}
+,{"stream_name":"stderr","time":74.038863326,"data":"    \"decoys\": 14572,\n"}
+,{"stream_name":"stderr","time":74.038873281,"data":"    \"positive_sha256\": \"9ca0d4076f6d61c16ad31b920afc9029ae463d3df3510049c9b6ac4366a8e40c\"\n"}
+,{"stream_name":"stderr","time":74.038876706,"data":"  },\n"}
+,{"stream_name":"stderr","time":74.03887953,"data":"  \"encoder\": {\n"}
+,{"stream_name":"stderr","time":74.03888238,"data":"    \"name\": \"fair-esm\",\n"}
+,{"stream_name":"stderr","time":74.038885407,"data":"    \"is_mock\": false\n"}
+,{"stream_name":"stderr","time":74.038888317,"data":"  },\n"}
+,{"stream_name":"stderr","time":74.038891301,"data":"  \"background_source\": \"repo clone (cloud-gpu/cache/*.gz)\",\n"}
+,{"stream_name":"stderr","time":74.038894383,"data":"  \"checkpoint_source\": \"bundle.zip:model/\",\n"}
+,{"stream_name":"stderr","time":74.038897291,"data":"  \"checkpoints\": [\n"}
+,{"stream_name":"stderr","time":74.038900109,"data":"    \"M1_seed1.pt\",\n"}
+,{"stream_name":"stderr","time":74.038903038,"data":"    \"M1_seed2.pt\",\n"}
+,{"stream_name":"stderr","time":74.038905875,"data":"    \"M1_seed3.pt\",\n"}
+,{"stream_name":"stderr","time":74.038908721,"data":"    \"M1_seed4.pt\",\n"}
+,{"stream_name":"stderr","time":74.038911603,"data":"    \"M1_seed5.pt\",\n"}
+,{"stream_name":"stderr","time":74.038914548,"data":"    \"M2_seed1.pt\",\n"}
+,{"stream_name":"stderr","time":74.038917363,"data":"    \"M2_seed2.pt\",\n"}
+,{"stream_name":"stderr","time":74.038920154,"data":"    \"M2_seed3.pt\",\n"}
+,{"stream_name":"stderr","time":74.03892305,"data":"    \"M2_seed4.pt\",\n"}
+,{"stream_name":"stderr","time":74.038926211,"data":"    \"M2_seed5.pt\",\n"}
+,{"stream_name":"stderr","time":74.038929025,"data":"    \"M3_seed1.pt\",\n"}
+,{"stream_name":"stderr","time":74.038931802,"data":"    \"M3_seed2.pt\",\n"}
+,{"stream_name":"stderr","time":74.038934586,"data":"    \"M3_seed3.pt\",\n"}
+,{"stream_name":"stderr","time":74.038937356,"data":"    \"M3_seed4.pt\",\n"}
+,{"stream_name":"stderr","time":74.038940243,"data":"    \"M3_seed5.pt\"\n"}
+,{"stream_name":"stderr","time":74.03895284,"data":"  ],\n"}
+,{"stream_name":"stderr","time":74.038955246,"data":"  \"real_negatives\": {\n"}
+,{"stream_name":"stderr","time":74.038957535,"data":"    \"n\": 2500,\n"}
+,{"stream_name":"stderr","time":74.038959839,"data":"    \"recipe\": \"dualamp_pilot.build_negatives seed=11 neg_mode=standard (same as v4)\"\n"}
+,{"stream_name":"stderr","time":74.038962284,"data":"  },\n"}
+,{"stream_name":"stderr","time":74.038964452,"data":"  \"n_scored\": {\n"}
+,{"stream_name":"stderr","time":74.038966713,"data":"    \"positives\": 2500,\n"}
+,{"stream_name":"stderr","time":74.038968974,"data":"    \"decoys\": 2500,\n"}
+,{"stream_name":"stderr","time":74.038971238,"data":"    \"real_negatives\": 2500\n"}
+,{"stream_name":"stderr","time":74.038973515,"data":"  },\n"}
+,{"stream_name":"stderr","time":74.038975683,"data":"  \"m3_note\": \"no scaler: M3 skipped (never refit)\",\n"}
+,{"stream_name":"stderr","time":74.038978041,"data":"  \"status\": \"FAILED\",\n"}
+,{"stream_name":"stderr","time":74.038980394,"data":"  \"error\": \"ValueError: operands could not be broadcast together with shapes (2500,50,480) (2500,480,1) \",\n"}
+,{"stream_name":"stderr","time":74.038983877,"data":"  \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/tmp/_payload.py\\\", line 468, in main\\n    \\\"pos\\\": score(net, feat_pos, ph.get(\\\"pos\\\")),\\n           ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/tmp/_payload.py\\\", line 390, in score\\n    mean = (res * mask[..., None]).sum(1) / np.maximum(\\n            ~~~~^~~~~~~~~~~~~~~~~\\nValueError: operands could not be broadcast together with shapes (2500,50,480) (2500,480,1) \\n\"\n"}
+,{"stream_name":"stderr","time":74.03898977,"data":"}\n"}
+,{"stream_name":"stderr","time":74.306644214,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":74.307334287,"data":"  File \"/kaggle/src/script.py\", line 15, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":74.307349858,"data":"    runpy.run_path('/tmp/_payload.py', run_name='__main__')\n"}
+,{"stream_name":"stderr","time":74.30735422,"data":"    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":74.307358109,"data":"  File \"\u003cfrozen runpy\u003e\", line 294, in run_path\n"}
+,{"stream_name":"stderr","time":74.30736265,"data":"  File \"\u003cfrozen runpy\u003e\", line 98, in _run_module_code\n"}
+,{"stream_name":"stderr","time":74.30736683,"data":"  File \"\u003cfrozen runpy\u003e\", line 88, in _run_code\n"}
+,{"stream_name":"stderr","time":74.30737054,"data":"  File \"/tmp/_payload.py\", line 577, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":74.307374498,"data":"    raise SystemExit(main())\n"}
+,{"stream_name":"stderr","time":74.307378465,"data":"                     ~~~~^^\n"}
+,{"stream_name":"stderr","time":74.30738214,"data":"  File \"/tmp/_payload.py\", line 468, in main\n"}
+,{"stream_name":"stderr","time":74.307390066,"data":"    \"pos\": score(net, feat_pos, ph.get(\"pos\")),\n"}
+,{"stream_name":"stderr","time":74.307393863,"data":"           ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":74.30739777,"data":"  File \"/tmp/_payload.py\", line 390, in score\n"}
+,{"stream_name":"stderr","time":74.3074018,"data":"    mean = (res * mask[..., None]).sum(1) / np.maximum(\n"}
+,{"stream_name":"stderr","time":74.307405295,"data":"            ~~~~^~~~~~~~~~~~~~~~~\n"}
+,{"stream_name":"stderr","time":74.307411367,"data":"ValueError: operands could not be broadcast together with shapes (2500,50,480) (2500,480,1) \n"}
+,{"stream_name":"stderr","time":78.762010119,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":78.762041824,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":79.060146242,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":79.060180223,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":80.28465861,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":81.240541217,"data":"[NbConvertApp] Writing 331192 bytes to __results__.html\n"}
+]

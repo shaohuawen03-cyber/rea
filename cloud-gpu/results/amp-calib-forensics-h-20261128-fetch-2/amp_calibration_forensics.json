@@ -1,0 +1,46 @@
+{
+  "stage": "amp_calibration_forensics",
+  "arms": {},
+  "cohort_source": "bundle.zip:frozen/*",
+  "cohort": {
+    "positives": 14577,
+    "decoys": 14572,
+    "positive_sha256": "9ca0d4076f6d61c16ad31b920afc9029ae463d3df3510049c9b6ac4366a8e40c"
+  },
+  "encoder": {
+    "name": "fair-esm",
+    "is_mock": false
+  },
+  "background_source": "repo clone (cloud-gpu/cache/*.gz)",
+  "checkpoint_source": "bundle.zip:model/",
+  "checkpoints": [
+    "M1_seed1.pt",
+    "M1_seed2.pt",
+    "M1_seed3.pt",
+    "M1_seed4.pt",
+    "M1_seed5.pt",
+    "M2_seed1.pt",
+    "M2_seed2.pt",
+    "M2_seed3.pt",
+    "M2_seed4.pt",
+    "M2_seed5.pt",
+    "M3_seed1.pt",
+    "M3_seed2.pt",
+    "M3_seed3.pt",
+    "M3_seed4.pt",
+    "M3_seed5.pt"
+  ],
+  "real_negatives": {
+    "n": 2500,
+    "recipe": "dualamp_pilot.build_negatives seed=11 neg_mode=standard (same as v4)"
+  },
+  "n_scored": {
+    "positives": 2500,
+    "decoys": 2500,
+    "real_negatives": 2500
+  },
+  "m3_note": "no scaler: M3 skipped (never refit)",
+  "status": "FAILED",
+  "error": "ValueError: operands could not be broadcast together with shapes (2500,50,480) (2500,480,1) ",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 468, in main\n    \"pos\": score(net, feat_pos, ph.get(\"pos\")),\n           ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/_payload.py\", line 390, in score\n    mean = (res * mask[..., None]).sum(1) / np.maximum(\n            ~~~~^~~~~~~~~~~~~~~~~\nValueError: operands could not be broadcast together with shapes (2500,50,480) (2500,480,1) \n"
+}

@@ -1,0 +1,12 @@
+{
+  "job_id": "amp-calib-forensics-h-20261128-fetch-2",
+  "provider": "kaggle",
+  "mode": "output",
+  "kernel_ref": "shaohuawen/amp-calib-forensics-h-20261128",
+  "copied_files": [
+    "amp-calib-forensics-h-20261128.log",
+    "amp_calibration_forensics.json"
+  ],
+  "cli_output": "Downloading amp_calibration_forensics.json to /tmp/kag_out__4094kh_\n\nOutput file downloaded to /tmp/kag_out__4094kh_/amp_calibration_forensics.json\nKernel log downloaded to /tmp/kag_out__4094kh_/amp-calib-forensics-h-20261128.log",
+  "fetched_at_utc": "2026-11-29T02:46:57Z"
+}
