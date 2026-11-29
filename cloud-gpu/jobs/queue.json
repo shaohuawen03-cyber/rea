@@ -4603,11 +4603,12 @@
       "timeout_sec": 12600,
       "created_at_utc": "2026-11-29T03:15:00Z",
       "kernel_slug": "amp-calib-forensics-i-20261128",
-      "status": "pending",
+      "status": "pushed_async",
       "kernel_sources": [
         "shaohuawen/dualamp-v4-full-20261126"
       ],
-      "note": "Threshold forensics retry: the job carried two stale encode_all/score definitions; the surviving pair is the (residue, mask, mean) version with tuple-taking score()."
+      "note": "Threshold forensics retry: the job carried two stale encode_all/score definitions; the surviving pair is the (residue, mask, mean) version with tuple-taking score().",
+      "finished_at_utc": "2026-11-29T03:15:32Z"
     },
     {
       "id": "amp-calib-forensics-i-20261128-status",
@@ -4615,10 +4616,11 @@
       "mode": "status",
       "script_path": "cloud-gpu/jobs/amp_calibration_forensics.py",
       "kernel_slug": "amp-calib-forensics-i-20261128",
-      "status": "pending",
+      "status": "completed",
       "wait": false,
       "created_at_utc": "2026-11-29T03:15:00Z",
-      "note": "forensics i poll."
+      "note": "forensics i poll.",
+      "finished_at_utc": "2026-11-29T03:15:33Z"
     },
     {
       "id": "amp-calib-forensics-i-20261128-fetch",
@@ -4626,10 +4628,11 @@
       "mode": "output",
       "script_path": "cloud-gpu/jobs/amp_calibration_forensics.py",
       "kernel_slug": "amp-calib-forensics-i-20261128",
-      "status": "pending",
+      "status": "completed",
       "wait": false,
       "created_at_utc": "2026-11-29T03:15:00Z",
-      "note": "forensics i poll."
+      "note": "forensics i poll.",
+      "finished_at_utc": "2026-11-29T03:15:34Z"
     }
   ],
   "updated_at_ts_utc": "2026-11-24T13:05:42Z"

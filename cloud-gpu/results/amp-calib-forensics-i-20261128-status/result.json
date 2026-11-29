@@ -1,0 +1,8 @@
+{
+  "job_id": "amp-calib-forensics-i-20261128-status",
+  "provider": "kaggle",
+  "mode": "status",
+  "kernel_ref": "shaohuawen/amp-calib-forensics-i-20261128",
+  "status_output": "shaohuawen/amp-calib-forensics-i-20261128 has status \"KernelWorkerStatus.RUNNING\"",
+  "checked_at_utc": "2026-11-29T03:15:33Z"
+}
