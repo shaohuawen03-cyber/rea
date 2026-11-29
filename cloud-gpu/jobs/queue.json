@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-11-29T02:01:51Z",
+  "updated_at_utc": "2026-11-29T02:31:13Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -4503,6 +4503,56 @@
       "created_at_utc": "2026-11-29T02:01:51Z",
       "note": "forensics g poll 2.",
       "finished_at_utc": "2026-11-29T02:02:25Z"
+    },
+    {
+      "id": "amp-calib-forensics-h-20261128",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "NvidiaTeslaT4",
+      "script_path": "cloud-gpu/jobs/amp_calibration_forensics.py",
+      "script_args": [],
+      "extra_pip": [
+        "gdown",
+        "requests",
+        "fair-esm",
+        "pyyaml",
+        "biopython",
+        "pandas",
+        "scikit-learn",
+        "joblib"
+      ],
+      "serve_minutes": 15.0,
+      "wait": false,
+      "timeout_sec": 12600,
+      "created_at_utc": "2026-11-29T02:31:13Z",
+      "kernel_slug": "amp-calib-forensics-h-20261128",
+      "status": "pending",
+      "kernel_sources": [
+        "shaohuawen/dualamp-v4-full-20261126"
+      ],
+      "note": "Threshold forensics, correct script: the previous two attempts inherited amp_benchmark_external.py from the job they were cloned from and failed on 'no private bundle id'."
+    },
+    {
+      "id": "amp-calib-forensics-h-20261128-status",
+      "provider": "kaggle",
+      "mode": "status",
+      "script_path": "cloud-gpu/jobs/amp_calibration_forensics.py",
+      "kernel_slug": "amp-calib-forensics-h-20261128",
+      "status": "pending",
+      "wait": false,
+      "created_at_utc": "2026-11-29T02:31:13Z",
+      "note": "forensics h poll."
+    },
+    {
+      "id": "amp-calib-forensics-h-20261128-fetch",
+      "provider": "kaggle",
+      "mode": "output",
+      "script_path": "cloud-gpu/jobs/amp_calibration_forensics.py",
+      "kernel_slug": "amp-calib-forensics-h-20261128",
+      "status": "pending",
+      "wait": false,
+      "created_at_utc": "2026-11-29T02:31:13Z",
+      "note": "forensics h poll."
     }
   ],
   "updated_at_ts_utc": "2026-11-24T13:05:42Z"
