@@ -1,0 +1,8 @@
+{
+  "job_id": "dualamp-v5-matched-a-20261129-status",
+  "provider": "kaggle",
+  "mode": "status",
+  "kernel_ref": "shaohuawen/dualamp-v5-matched-a-20261129",
+  "status_output": "shaohuawen/dualamp-v5-matched-a-20261129 has status \"KernelWorkerStatus.QUEUED\"",
+  "checked_at_utc": "2026-11-29T08:25:38Z"
+}

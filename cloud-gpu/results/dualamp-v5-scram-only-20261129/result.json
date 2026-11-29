@@ -1,0 +1,13 @@
+{
+  "job_id": "dualamp-v5-scram-only-20261129",
+  "provider": "kaggle",
+  "mode": "run",
+  "accelerator": "NvidiaTeslaT4",
+  "kernel_ref": "shaohuawen/dualamp-v5-scram-a-20261129",
+  "kernel_url": "https://www.kaggle.com/code/shaohuawen/dualamp-v5-scram-a-20261129",
+  "status": "pushed_async",
+  "copied_files": [],
+  "private_outputs_withheld": 0,
+  "push_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/shaohuawen/dualamp-v5-scram-a-20261129",
+  "updated_at_utc": "2026-11-29T08:25:33Z"
+}
