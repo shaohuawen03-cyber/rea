@@ -1,0 +1,22 @@
+[{"stream_name":"stdout","time":5.433053326,"data":"[pip] gdown: rc=0\n"}
+,{"stream_name":"stdout","time":7.008070594,"data":"[pip] requests: rc=0\n"}
+,{"stream_name":"stdout","time":9.173524049,"data":"[pip] fair-esm: rc=0\n"}
+,{"stream_name":"stdout","time":10.734302065,"data":"[pip] pyyaml: rc=0\n"}
+,{"stream_name":"stdout","time":14.253083804,"data":"[pip] biopython: rc=0\n"}
+,{"stream_name":"stdout","time":15.83199154,"data":"[pip] pandas: rc=0\n"}
+,{"stream_name":"stdout","time":17.394398592,"data":"[pip] scikit-learn: rc=0\n"}
+,{"stream_name":"stdout","time":18.937134323,"data":"[pip] joblib: rc=0\n"}
+,{"stream_name":"stdout","time":19.188748319,"data":"{\n"}
+,{"stream_name":"stdout","time":19.18943684,"data":"  \"stage\": \"amp_benchmark_external\",\n"}
+,{"stream_name":"stdout","time":19.18944921,"data":"  \"status\": \"FAILED\",\n"}
+,{"stream_name":"stdout","time":19.18945394,"data":"  \"leanrea_commit\": \"f610dc00b1aec3ab948a5b77574af0e644259a13\",\n"}
+,{"stream_name":"stdout","time":19.189469449,"data":"  \"max_per_class\": 4000,\n"}
+,{"stream_name":"stdout","time":19.189473474,"data":"  \"error\": \"RuntimeError: no private bundle id\"\n"}
+,{"stream_name":"stdout","time":19.189477724,"data":"}\n"}
+,{"stream_name":"stderr","time":21.468436818,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":21.468468090000002,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":21.762636062,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":21.762660018,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":22.728107485,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":23.792213629,"data":"[NbConvertApp] Writing 326781 bytes to __results__.html\n"}
+]

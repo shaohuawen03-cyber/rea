@@ -1,0 +1,7 @@
+{
+  "stage": "amp_benchmark_external",
+  "status": "FAILED",
+  "leanrea_commit": "f610dc00b1aec3ab948a5b77574af0e644259a13",
+  "max_per_class": 4000,
+  "error": "RuntimeError: no private bundle id"
+}
