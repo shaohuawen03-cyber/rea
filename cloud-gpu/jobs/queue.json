@@ -4794,10 +4794,11 @@
       "mode": "status",
       "script_path": "cloud-gpu/jobs/amp_calibration_forensics.py",
       "kernel_slug": "amp-calib-forensics-k-20261128",
-      "status": "pending",
+      "status": "completed",
       "wait": false,
       "created_at_utc": "2026-11-29T05:01:41Z",
-      "note": "forensics k poll 2."
+      "note": "forensics k poll 2.",
+      "finished_at_utc": "2026-11-29T05:02:18Z"
     },
     {
       "id": "amp-calib-forensics-k-20261128-fetch-2",
@@ -4805,10 +4806,11 @@
       "mode": "output",
       "script_path": "cloud-gpu/jobs/amp_calibration_forensics.py",
       "kernel_slug": "amp-calib-forensics-k-20261128",
-      "status": "pending",
+      "status": "completed",
       "wait": false,
       "created_at_utc": "2026-11-29T05:01:41Z",
-      "note": "forensics k poll 2."
+      "note": "forensics k poll 2.",
+      "finished_at_utc": "2026-11-29T05:02:19Z"
     }
   ],
   "updated_at_ts_utc": "2026-11-24T13:05:42Z"

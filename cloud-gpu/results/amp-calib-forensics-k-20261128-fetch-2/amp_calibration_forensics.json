@@ -1,0 +1,166 @@
+{
+  "stage": "amp_calibration_forensics",
+  "question": "is the 1%-FPR sensitivity a threshold artefact",
+  "cohort": {
+    "positives": 14577,
+    "decoys": 14572,
+    "positive_sha256": "9ca0d4076f6d61c16ad31b920afc9029ae463d3df3510049c9b6ac4366a8e40c",
+    "source": "bundle.zip:frozen/*"
+  },
+  "encoder": {
+    "name": "fair-esm",
+    "is_mock": false,
+    "module": "dualamp_lite.v4.features",
+    "return_order": "residue, mean, mask",
+    "esm_model": "esm2_t12_35M_UR50D",
+    "repr_layer": 12,
+    "embed_dim": 480,
+    "max_residues": 64
+  },
+  "checkpoint_source": {
+    "release": "dualamp-v4-weights-15-files-20261126",
+    "verified_against": "SHA256SUMS.txt",
+    "n": 15
+  },
+  "scaler_source": "MISSING - M3 dropped, never refitted",
+  "real_negatives": {
+    "n": 2500,
+    "recipe": "dualamp_pilot.build_negatives seed=11 neg_mode=standard (identical to v4)"
+  },
+  "n_scored": {
+    "positives": 2500,
+    "decoys": 2500,
+    "real_negatives": 2500
+  },
+  "challenge_pool": {
+    "pool": 14572,
+    "hard_negatives": 7286,
+    "challenge": 7286,
+    "published_challenge_n": 9071
+  },
+  "self_check": {
+    "published": {
+      "M1": 0.4617,
+      "M2": 0.1713,
+      "M3": 0.1678
+    },
+    "per_model": {
+      "M1": {
+        "reproduced": 0.46335437825967607,
+        "published": 0.4617,
+        "delta": 0.0016543782596760703,
+        "within_0.02": true
+      },
+      "M2": {
+        "reproduced": 0.1681306615426846,
+        "published": 0.1713,
+        "delta": -0.0031693384573154015,
+        "within_0.02": true
+      }
+    },
+    "status": "PIPELINE_VERIFIED",
+    "reading": "PIPELINE_VERIFIED means the published decoy-acceptance numbers can be recomputed from the release weights, so the threshold comparison below is measured on the same features the models were trained on. PIPELINE_MISMATCH means every number in this report is suspect and must not be quoted."
+  },
+  "models": {
+    "M1": {
+      "n_seeds": 5,
+      "checkpoint_threshold_mean": 0.8081721999999999,
+      "auroc_pos_vs_decoy": 0.669744,
+      "auroc_pos_vs_realneg": 0.9597648,
+      "mean_scores": {
+        "positives": 0.7908527255058289,
+        "decoys": 0.6437376737594604,
+        "real_negatives": 0.10290758311748505
+      },
+      "dev_mixture_weights": {
+        "real_negatives": 5981,
+        "decoys": 3090
+      },
+      "a_dev_mixture_1pct": {
+        "threshold": 7.592317615490174e-06,
+        "sensitivity_on_test_positives": 0.9996,
+        "decoy_acceptance": 0.9996,
+        "fpr_on_real_negatives": 0.9852
+      },
+      "b_real_negatives_1pct": {
+        "threshold": 0.8939551657438267,
+        "sensitivity_on_test_positives": 0.5056,
+        "decoy_acceptance": 0.278,
+        "fpr_on_real_negatives": 0.01
+      },
+      "c_decoys_1pct": {
+        "threshold": 0.988392351269722,
+        "sensitivity_on_test_positives": 0.1668,
+        "decoy_acceptance": 0.01,
+        "fpr_on_real_negatives": 0.0
+      },
+      "v4_checkpoint_threshold": {
+        "threshold": 0.8081721999999999,
+        "sensitivity_on_test_positives": 0.674,
+        "decoy_acceptance": 0.4684,
+        "fpr_on_real_negatives": 0.0212
+      }
+    },
+    "M2": {
+      "n_seeds": 5,
+      "checkpoint_threshold_mean": 0.7973692,
+      "auroc_pos_vs_decoy": 0.69792888,
+      "auroc_pos_vs_realneg": 0.96627328,
+      "mean_scores": {
+        "positives": 0.5846018195152283,
+        "decoys": 0.3313290476799011,
+        "real_negatives": 0.014454716816544533
+      },
+      "dev_mixture_weights": {
+        "real_negatives": 5981,
+        "decoys": 3090
+      },
+      "a_dev_mixture_1pct": {
+        "threshold": 1.2659205239629046e-08,
+        "sensitivity_on_test_positives": 1.0,
+        "decoy_acceptance": 0.9996,
+        "fpr_on_real_negatives": 0.9852
+      },
+      "b_real_negatives_1pct": {
+        "threshold": 0.47068046182394013,
+        "sensitivity_on_test_positives": 0.6072,
+        "decoy_acceptance": 0.334,
+        "fpr_on_real_negatives": 0.01
+      },
+      "c_decoys_1pct": {
+        "threshold": 0.9952056187391279,
+        "sensitivity_on_test_positives": 0.1844,
+        "decoy_acceptance": 0.01,
+        "fpr_on_real_negatives": 0.0
+      },
+      "v4_checkpoint_threshold": {
+        "threshold": 0.7973692,
+        "sensitivity_on_test_positives": 0.442,
+        "decoy_acceptance": 0.1572,
+        "fpr_on_real_negatives": 0.002
+      }
+    }
+  },
+  "status": "COMPLETED_CALIBRATION_FORENSICS",
+  "verdict": {
+    "status": "ok",
+    "per_model": {
+      "M1": {
+        "sens_at_dev_mixture_threshold": 0.9996,
+        "sens_at_real_negative_threshold": 0.5056,
+        "recovery": -0.494,
+        "decoy_acceptance_at_dev_threshold": 0.9996,
+        "decoy_acceptance_at_real_negative_threshold": 0.278
+      },
+      "M2": {
+        "sens_at_dev_mixture_threshold": 1.0,
+        "sens_at_real_negative_threshold": 0.6072,
+        "recovery": -0.39280000000000004,
+        "decoy_acceptance_at_dev_threshold": 0.9996,
+        "decoy_acceptance_at_real_negative_threshold": 0.334
+      }
+    },
+    "reading": "If recovery is large and positive, the v4 sensitivity headline was a threshold artefact caused by decoys inflating the dev negative pool, not a capability limit. If recovery is near zero, the sensitivity loss is real.",
+    "mean_recovery": -0.4434
+  }
+}

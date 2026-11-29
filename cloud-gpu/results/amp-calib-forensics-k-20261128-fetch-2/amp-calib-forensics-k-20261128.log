@@ -1,0 +1,183 @@
+[{"stream_name":"stdout","time":5.363074227,"data":"[pip] gdown: rc=0\n"}
+,{"stream_name":"stdout","time":6.955928854,"data":"[pip] requests: rc=0\n"}
+,{"stream_name":"stdout","time":9.071562417,"data":"[pip] fair-esm: rc=0\n"}
+,{"stream_name":"stdout","time":10.66720141,"data":"[pip] pyyaml: rc=0\n"}
+,{"stream_name":"stdout","time":14.171117395,"data":"[pip] biopython: rc=0\n"}
+,{"stream_name":"stdout","time":15.785832669,"data":"[pip] pandas: rc=0\n"}
+,{"stream_name":"stdout","time":17.392480733,"data":"[pip] scikit-learn: rc=0\n"}
+,{"stream_name":"stdout","time":18.992304782,"data":"[pip] joblib: rc=0\n"}
+,{"stream_name":"stdout","time":45.506851738,"data":"Downloading: \"https://dl.fbaipublicfiles.com/fair-esm/models/esm2_t12_35M_UR50D.pt\" to /root/.cache/torch/hub/checkpoints/esm2_t12_35M_UR50D.pt\n"}
+,{"stream_name":"stdout","time":46.201856304,"data":"Downloading: \"https://dl.fbaipublicfiles.com/fair-esm/regression/esm2_t12_35M_UR50D-contact-regression.pt\" to /root/.cache/torch/hub/checkpoints/esm2_t12_35M_UR50D-contact-regression.pt\n"}
+,{"stream_name":"stdout","time":114.964135615,"data":"{\n"}
+,{"stream_name":"stdout","time":114.96417626,"data":"  \"stage\": \"amp_calibration_forensics\",\n"}
+,{"stream_name":"stdout","time":114.964180657,"data":"  \"question\": \"is the 1%-FPR sensitivity a threshold artefact\",\n"}
+,{"stream_name":"stdout","time":114.964183866,"data":"  \"cohort\": {\n"}
+,{"stream_name":"stdout","time":114.964186859,"data":"    \"positives\": 14577,\n"}
+,{"stream_name":"stdout","time":114.964189907,"data":"    \"decoys\": 14572,\n"}
+,{"stream_name":"stdout","time":114.964192896,"data":"    \"positive_sha256\": \"9ca0d4076f6d61c16ad31b920afc9029ae463d3df3510049c9b6ac4366a8e40c\",\n"}
+,{"stream_name":"stdout","time":114.964195931,"data":"    \"source\": \"bundle.zip:frozen/*\"\n"}
+,{"stream_name":"stdout","time":114.964198964,"data":"  },\n"}
+,{"stream_name":"stdout","time":114.964201702,"data":"  \"encoder\": {\n"}
+,{"stream_name":"stdout","time":114.964204604,"data":"    \"name\": \"fair-esm\",\n"}
+,{"stream_name":"stdout","time":114.964207801,"data":"    \"is_mock\": false,\n"}
+,{"stream_name":"stdout","time":114.964210717,"data":"    \"module\": \"dualamp_lite.v4.features\",\n"}
+,{"stream_name":"stdout","time":114.96421396,"data":"    \"return_order\": \"residue, mean, mask\",\n"}
+,{"stream_name":"stdout","time":114.964217017,"data":"    \"esm_model\": \"esm2_t12_35M_UR50D\",\n"}
+,{"stream_name":"stdout","time":114.964219869,"data":"    \"repr_layer\": 12,\n"}
+,{"stream_name":"stdout","time":114.964222717,"data":"    \"embed_dim\": 480,\n"}
+,{"stream_name":"stdout","time":114.964225537,"data":"    \"max_residues\": 64\n"}
+,{"stream_name":"stdout","time":114.964228384,"data":"  },\n"}
+,{"stream_name":"stdout","time":114.964231093,"data":"  \"checkpoint_source\": {\n"}
+,{"stream_name":"stdout","time":114.964234224,"data":"    \"release\": \"dualamp-v4-weights-15-files-20261126\",\n"}
+,{"stream_name":"stdout","time":114.964237652,"data":"    \"verified_against\": \"SHA256SUMS.txt\",\n"}
+,{"stream_name":"stdout","time":114.964240612,"data":"    \"n\": 15\n"}
+,{"stream_name":"stdout","time":114.964243559,"data":"  },\n"}
+,{"stream_name":"stdout","time":114.964246481,"data":"  \"scaler_source\": \"MISSING - M3 dropped, never refitted\",\n"}
+,{"stream_name":"stdout","time":114.964249442,"data":"  \"real_negatives\": {\n"}
+,{"stream_name":"stdout","time":114.964252422,"data":"    \"n\": 2500,\n"}
+,{"stream_name":"stdout","time":114.964255292,"data":"    \"recipe\": \"dualamp_pilot.build_negatives seed=11 neg_mode=standard (identical to v4)\"\n"}
+,{"stream_name":"stdout","time":114.964268708,"data":"  },\n"}
+,{"stream_name":"stdout","time":114.964271034,"data":"  \"n_scored\": {\n"}
+,{"stream_name":"stdout","time":114.964273203,"data":"    \"positives\": 2500,\n"}
+,{"stream_name":"stdout","time":114.964275383,"data":"    \"decoys\": 2500,\n"}
+,{"stream_name":"stdout","time":114.964277574,"data":"    \"real_negatives\": 2500\n"}
+,{"stream_name":"stdout","time":114.964279761,"data":"  },\n"}
+,{"stream_name":"stdout","time":114.964281816,"data":"  \"challenge_pool\": {\n"}
+,{"stream_name":"stdout","time":114.964283964,"data":"    \"pool\": 14572,\n"}
+,{"stream_name":"stdout","time":114.964286141,"data":"    \"hard_negatives\": 7286,\n"}
+,{"stream_name":"stdout","time":114.964288315,"data":"    \"challenge\": 7286,\n"}
+,{"stream_name":"stdout","time":114.964290482,"data":"    \"published_challenge_n\": 9071\n"}
+,{"stream_name":"stdout","time":114.964292695,"data":"  },\n"}
+,{"stream_name":"stdout","time":114.964294838,"data":"  \"self_check\": {\n"}
+,{"stream_name":"stdout","time":114.964296982,"data":"    \"published\": {\n"}
+,{"stream_name":"stdout","time":114.964299131,"data":"      \"M1\": 0.4617,\n"}
+,{"stream_name":"stdout","time":114.964301359,"data":"      \"M2\": 0.1713,\n"}
+,{"stream_name":"stdout","time":114.964303562,"data":"      \"M3\": 0.1678\n"}
+,{"stream_name":"stdout","time":114.964305721,"data":"    },\n"}
+,{"stream_name":"stdout","time":114.964307816,"data":"    \"per_model\": {\n"}
+,{"stream_name":"stdout","time":114.964309964,"data":"      \"M1\": {\n"}
+,{"stream_name":"stdout","time":114.964312204,"data":"        \"reproduced\": 0.46335437825967607,\n"}
+,{"stream_name":"stdout","time":114.964314475,"data":"        \"published\": 0.4617,\n"}
+,{"stream_name":"stdout","time":114.964316798,"data":"        \"delta\": 0.0016543782596760703,\n"}
+,{"stream_name":"stdout","time":114.96431906,"data":"        \"within_0.02\": true\n"}
+,{"stream_name":"stdout","time":114.964321242,"data":"      },\n"}
+,{"stream_name":"stdout","time":114.964323361,"data":"      \"M2\": {\n"}
+,{"stream_name":"stdout","time":114.964325532,"data":"        \"reproduced\": 0.1681306615426846,\n"}
+,{"stream_name":"stdout","time":114.964327741,"data":"        \"published\": 0.1713,\n"}
+,{"stream_name":"stdout","time":114.964329944,"data":"        \"delta\": -0.0031693384573154015,\n"}
+,{"stream_name":"stdout","time":114.964332141,"data":"        \"within_0.02\": true\n"}
+,{"stream_name":"stdout","time":114.964334306,"data":"      }\n"}
+,{"stream_name":"stdout","time":114.964336419,"data":"    },\n"}
+,{"stream_name":"stdout","time":114.964338514,"data":"    \"status\": \"PIPELINE_VERIFIED\",\n"}
+,{"stream_name":"stdout","time":114.964341435,"data":"    \"reading\": \"PIPELINE_VERIFIED means the published decoy-acceptance numbers can be recomputed from the release weights, so the threshold comparison below is measured on the same features the models were trained on. PIPELINE_MISMATCH means every number in this report is suspect and must not be quoted.\"\n"}
+,{"stream_name":"stdout","time":114.964345039,"data":"  },\n"}
+,{"stream_name":"stdout","time":114.964347116,"data":"  \"models\": {\n"}
+,{"stream_name":"stdout","time":114.964349278,"data":"    \"M1\": {\n"}
+,{"stream_name":"stdout","time":114.964351407,"data":"      \"n_seeds\": 5,\n"}
+,{"stream_name":"stdout","time":114.964353584,"data":"      \"checkpoint_threshold_mean\": 0.8081721999999999,\n"}
+,{"stream_name":"stdout","time":114.964355861,"data":"      \"auroc_pos_vs_decoy\": 0.669744,\n"}
+,{"stream_name":"stdout","time":114.964359067,"data":"      \"auroc_pos_vs_realneg\": 0.9597648,\n"}
+,{"stream_name":"stdout","time":114.964364208,"data":"      \"mean_scores\": {\n"}
+,{"stream_name":"stdout","time":114.964366643,"data":"        \"positives\": 0.7908527255058289,\n"}
+,{"stream_name":"stdout","time":114.964368899,"data":"        \"decoys\": 0.6437376737594604,\n"}
+,{"stream_name":"stdout","time":114.964371087,"data":"        \"real_negatives\": 0.10290758311748505\n"}
+,{"stream_name":"stdout","time":114.96437331,"data":"      },\n"}
+,{"stream_name":"stdout","time":114.964375364,"data":"      \"dev_mixture_weights\": {\n"}
+,{"stream_name":"stdout","time":114.964377968,"data":"        \"real_negatives\": 5981,\n"}
+,{"stream_name":"stdout","time":114.964381409,"data":"        \"decoys\": 3090\n"}
+,{"stream_name":"stdout","time":114.964385005,"data":"      },\n"}
+,{"stream_name":"stdout","time":114.964387276,"data":"      \"a_dev_mixture_1pct\": {\n"}
+,{"stream_name":"stdout","time":114.964389484,"data":"        \"threshold\": 7.592317615490174e-06,\n"}
+,{"stream_name":"stdout","time":114.964391709,"data":"        \"sensitivity_on_test_positives\": 0.9996,\n"}
+,{"stream_name":"stdout","time":114.964393965,"data":"        \"decoy_acceptance\": 0.9996,\n"}
+,{"stream_name":"stdout","time":114.964396175,"data":"        \"fpr_on_real_negatives\": 0.9852\n"}
+,{"stream_name":"stdout","time":114.964398413,"data":"      },\n"}
+,{"stream_name":"stdout","time":114.964400502,"data":"      \"b_real_negatives_1pct\": {\n"}
+,{"stream_name":"stdout","time":114.964402706,"data":"        \"threshold\": 0.8939551657438267,\n"}
+,{"stream_name":"stdout","time":114.964404921,"data":"        \"sensitivity_on_test_positives\": 0.5056,\n"}
+,{"stream_name":"stdout","time":114.964407145,"data":"        \"decoy_acceptance\": 0.278,\n"}
+,{"stream_name":"stdout","time":114.964409333,"data":"        \"fpr_on_real_negatives\": 0.01\n"}
+,{"stream_name":"stdout","time":114.964411555,"data":"      },\n"}
+,{"stream_name":"stdout","time":114.964413635,"data":"      \"c_decoys_1pct\": {\n"}
+,{"stream_name":"stdout","time":114.964415921,"data":"        \"threshold\": 0.988392351269722,\n"}
+,{"stream_name":"stdout","time":114.964418111,"data":"        \"sensitivity_on_test_positives\": 0.1668,\n"}
+,{"stream_name":"stdout","time":114.964420305,"data":"        \"decoy_acceptance\": 0.01,\n"}
+,{"stream_name":"stdout","time":114.964422484,"data":"        \"fpr_on_real_negatives\": 0.0\n"}
+,{"stream_name":"stdout","time":114.964424697,"data":"      },\n"}
+,{"stream_name":"stdout","time":114.964426756,"data":"      \"v4_checkpoint_threshold\": {\n"}
+,{"stream_name":"stdout","time":114.964429062,"data":"        \"threshold\": 0.8081721999999999,\n"}
+,{"stream_name":"stdout","time":114.964431265,"data":"        \"sensitivity_on_test_positives\": 0.674,\n"}
+,{"stream_name":"stdout","time":114.964433478,"data":"        \"decoy_acceptance\": 0.4684,\n"}
+,{"stream_name":"stdout","time":114.964435672,"data":"        \"fpr_on_real_negatives\": 0.0212\n"}
+,{"stream_name":"stdout","time":114.964437912,"data":"      }\n"}
+,{"stream_name":"stdout","time":114.964440001,"data":"    },\n"}
+,{"stream_name":"stdout","time":114.964442095,"data":"    \"M2\": {\n"}
+,{"stream_name":"stdout","time":114.964444205,"data":"      \"n_seeds\": 5,\n"}
+,{"stream_name":"stdout","time":114.964446356,"data":"      \"checkpoint_threshold_mean\": 0.7973692,\n"}
+,{"stream_name":"stdout","time":114.964448607,"data":"      \"auroc_pos_vs_decoy\": 0.69792888,\n"}
+,{"stream_name":"stdout","time":114.964450809,"data":"      \"auroc_pos_vs_realneg\": 0.96627328,\n"}
+,{"stream_name":"stdout","time":114.964453055,"data":"      \"mean_scores\": {\n"}
+,{"stream_name":"stdout","time":114.96445736,"data":"        \"positives\": 0.5846018195152283,\n"}
+,{"stream_name":"stdout","time":114.964459674,"data":"        \"decoys\": 0.3313290476799011,\n"}
+,{"stream_name":"stdout","time":114.964461888,"data":"        \"real_negatives\": 0.014454716816544533\n"}
+,{"stream_name":"stdout","time":114.964464137,"data":"      },\n"}
+,{"stream_name":"stdout","time":114.964466216,"data":"      \"dev_mixture_weights\": {\n"}
+,{"stream_name":"stdout","time":114.964468399,"data":"        \"real_negatives\": 5981,\n"}
+,{"stream_name":"stdout","time":114.964470577,"data":"        \"decoys\": 3090\n"}
+,{"stream_name":"stdout","time":114.964472714,"data":"      },\n"}
+,{"stream_name":"stdout","time":114.964474777,"data":"      \"a_dev_mixture_1pct\": {\n"}
+,{"stream_name":"stdout","time":114.964476974,"data":"        \"threshold\": 1.2659205239629046e-08,\n"}
+,{"stream_name":"stdout","time":114.96447919,"data":"        \"sensitivity_on_test_positives\": 1.0,\n"}
+,{"stream_name":"stdout","time":114.964481401,"data":"        \"decoy_acceptance\": 0.9996,\n"}
+,{"stream_name":"stdout","time":114.964483587,"data":"        \"fpr_on_real_negatives\": 0.9852\n"}
+,{"stream_name":"stdout","time":114.964485791,"data":"      },\n"}
+,{"stream_name":"stdout","time":114.964487857,"data":"      \"b_real_negatives_1pct\": {\n"}
+,{"stream_name":"stdout","time":114.964490021,"data":"        \"threshold\": 0.47068046182394013,\n"}
+,{"stream_name":"stdout","time":114.964492212,"data":"        \"sensitivity_on_test_positives\": 0.6072,\n"}
+,{"stream_name":"stdout","time":114.964494444,"data":"        \"decoy_acceptance\": 0.334,\n"}
+,{"stream_name":"stdout","time":114.964496624,"data":"        \"fpr_on_real_negatives\": 0.01\n"}
+,{"stream_name":"stdout","time":114.964502252,"data":"      },\n"}
+,{"stream_name":"stdout","time":114.96450448,"data":"      \"c_decoys_1pct\": {\n"}
+,{"stream_name":"stdout","time":114.964506613,"data":"        \"threshold\": 0.9952056187391279,\n"}
+,{"stream_name":"stdout","time":114.964509106,"data":"        \"sensitivity_on_test_positives\": 0.1844,\n"}
+,{"stream_name":"stdout","time":114.964511332,"data":"        \"decoy_acceptance\": 0.01,\n"}
+,{"stream_name":"stdout","time":114.964513639,"data":"        \"fpr_on_real_negatives\": 0.0\n"}
+,{"stream_name":"stdout","time":114.964515832,"data":"      },\n"}
+,{"stream_name":"stdout","time":114.964517901,"data":"      \"v4_checkpoint_threshold\": {\n"}
+,{"stream_name":"stdout","time":114.964520126,"data":"        \"threshold\": 0.7973692,\n"}
+,{"stream_name":"stdout","time":114.964522297,"data":"        \"sensitivity_on_test_positives\": 0.442,\n"}
+,{"stream_name":"stdout","time":114.964524517,"data":"        \"decoy_acceptance\": 0.1572,\n"}
+,{"stream_name":"stdout","time":114.964526686,"data":"        \"fpr_on_real_negatives\": 0.002\n"}
+,{"stream_name":"stdout","time":114.964528909,"data":"      }\n"}
+,{"stream_name":"stdout","time":114.964530994,"data":"    }\n"}
+,{"stream_name":"stdout","time":114.964533093,"data":"  },\n"}
+,{"stream_name":"stdout","time":114.964535155,"data":"  \"status\": \"COMPLETED_CALIBRATION_FORENSICS\",\n"}
+,{"stream_name":"stdout","time":114.964537403,"data":"  \"verdict\": {\n"}
+,{"stream_name":"stdout","time":114.964539542,"data":"    \"status\": \"ok\",\n"}
+,{"stream_name":"stdout","time":114.964541818,"data":"    \"per_model\": {\n"}
+,{"stream_name":"stdout","time":114.964543968,"data":"      \"M1\": {\n"}
+,{"stream_name":"stdout","time":114.964546111,"data":"        \"sens_at_dev_mixture_threshold\": 0.9996,\n"}
+,{"stream_name":"stdout","time":114.964550388,"data":"        \"sens_at_real_negative_threshold\": 0.5056,\n"}
+,{"stream_name":"stdout","time":114.964552763,"data":"        \"recovery\": -0.494,\n"}
+,{"stream_name":"stdout","time":114.964554957,"data":"        \"decoy_acceptance_at_dev_threshold\": 0.9996,\n"}
+,{"stream_name":"stdout","time":114.964557232,"data":"        \"decoy_acceptance_at_real_negative_threshold\": 0.278\n"}
+,{"stream_name":"stdout","time":114.964559525,"data":"      },\n"}
+,{"stream_name":"stdout","time":114.964561594,"data":"      \"M2\": {\n"}
+,{"stream_name":"stdout","time":114.96456372,"data":"        \"sens_at_dev_mixture_threshold\": 1.0,\n"}
+,{"stream_name":"stdout","time":114.964565919,"data":"        \"sens_at_real_negative_threshold\": 0.6072,\n"}
+,{"stream_name":"stdout","time":114.964568144,"data":"        \"recovery\": -0.39280000000000004,\n"}
+,{"stream_name":"stdout","time":114.964570337,"data":"        \"decoy_acceptance_at_dev_threshold\": 0.9996,\n"}
+,{"stream_name":"stdout","time":114.964572567,"data":"        \"decoy_acceptance_at_real_negative_threshold\": 0.334\n"}
+,{"stream_name":"stdout","time":114.964574846,"data":"      }\n"}
+,{"stream_name":"stdout","time":114.964576985,"data":"    },\n"}
+,{"stream_name":"stdout","time":114.964579122,"data":"    \"reading\": \"If recovery is large and positive, the v4 sensitivity headline was a threshold artefact caused by decoys inflating the dev negative pool, not a capability limit. If recovery is near zero, the sensitivity loss is real.\",\n"}
+,{"stream_name":"stdout","time":114.964581728,"data":"    \"mean_recovery\": -0.4434\n"}
+,{"stream_name":"stdout","time":114.964583935,"data":"  }\n"}
+,{"stream_name":"stdout","time":114.964586028,"data":"}\n"}
+,{"stream_name":"stderr","time":121.543210244,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":121.543253372,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":121.775826078,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":121.775853808,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":122.538006377,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":123.471788015,"data":"[NbConvertApp] Writing 329789 bytes to __results__.html\n"}
+]
