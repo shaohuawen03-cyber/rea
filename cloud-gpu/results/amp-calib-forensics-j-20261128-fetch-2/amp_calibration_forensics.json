@@ -1,0 +1,32 @@
+{
+  "stage": "amp_calibration_forensics",
+  "question": "is the 1%-FPR sensitivity a threshold artefact",
+  "cohort": {
+    "positives": 14577,
+    "decoys": 14572,
+    "positive_sha256": "9ca0d4076f6d61c16ad31b920afc9029ae463d3df3510049c9b6ac4366a8e40c",
+    "source": "bundle.zip:frozen/*"
+  },
+  "encoder": {
+    "name": "fair-esm",
+    "is_mock": false
+  },
+  "checkpoint_source": {
+    "release": "dualamp-v4-weights-15-files-20261126",
+    "verified_against": "SHA256SUMS.txt",
+    "n": 15
+  },
+  "scaler_source": "MISSING - M3 dropped, never refitted",
+  "real_negatives": {
+    "n": 2500,
+    "recipe": "dualamp_pilot.build_negatives seed=11 neg_mode=standard (identical to v4)"
+  },
+  "n_scored": {
+    "positives": 2500,
+    "decoys": 2500,
+    "real_negatives": 2500
+  },
+  "status": "FAILED",
+  "error": "ValueError: operands could not be broadcast together with shapes (2500,50,480) (2500,480,1) ",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 358, in main\n    \"pos\": score(net, feat_pos, phys.get(\"pos\")),\n           ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/_payload.py\", line 317, in score\n    mean = (res * mask[..., None]).sum(1) / np.maximum(\n            ~~~~^~~~~~~~~~~~~~~~~\nValueError: operands could not be broadcast together with shapes (2500,50,480) (2500,480,1) \n"
+}

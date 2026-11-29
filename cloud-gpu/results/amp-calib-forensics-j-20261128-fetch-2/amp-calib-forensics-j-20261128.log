@@ -1,0 +1,80 @@
+[{"stream_name":"stdout","time":5.456986893,"data":"[pip] gdown: rc=0\n"}
+,{"stream_name":"stdout","time":7.011448995,"data":"[pip] requests: rc=0\n"}
+,{"stream_name":"stdout","time":9.171801644,"data":"[pip] fair-esm: rc=0\n"}
+,{"stream_name":"stdout","time":10.725881969,"data":"[pip] pyyaml: rc=0\n"}
+,{"stream_name":"stdout","time":14.066185579,"data":"[pip] biopython: rc=0\n"}
+,{"stream_name":"stdout","time":15.639097761,"data":"[pip] pandas: rc=0\n"}
+,{"stream_name":"stdout","time":17.198284258,"data":"[pip] scikit-learn: rc=0\n"}
+,{"stream_name":"stdout","time":18.739466731,"data":"[pip] joblib: rc=0\n"}
+,{"stream_name":"stdout","time":49.949545833,"data":"Downloading: \"https://dl.fbaipublicfiles.com/fair-esm/models/esm2_t12_35M_UR50D.pt\" to /root/.cache/torch/hub/checkpoints/esm2_t12_35M_UR50D.pt\n"}
+,{"stream_name":"stdout","time":52.848263888,"data":"Downloading: \"https://dl.fbaipublicfiles.com/fair-esm/regression/esm2_t12_35M_UR50D-contact-regression.pt\" to /root/.cache/torch/hub/checkpoints/esm2_t12_35M_UR50D-contact-regression.pt\n"}
+,{"stream_name":"stderr","time":86.088462474,"data":"{\n"}
+,{"stream_name":"stderr","time":86.088509796,"data":"  \"stage\": \"amp_calibration_forensics\",\n"}
+,{"stream_name":"stderr","time":86.088518278,"data":"  \"question\": \"is the 1%-FPR sensitivity a threshold artefact\",\n"}
+,{"stream_name":"stderr","time":86.088523613,"data":"  \"cohort\": {\n"}
+,{"stream_name":"stderr","time":86.08852846,"data":"    \"positives\": 14577,\n"}
+,{"stream_name":"stderr","time":86.088533433,"data":"    \"decoys\": 14572,\n"}
+,{"stream_name":"stderr","time":86.088538048,"data":"    \"positive_sha256\": \"9ca0d4076f6d61c16ad31b920afc9029ae463d3df3510049c9b6ac4366a8e40c\",\n"}
+,{"stream_name":"stderr","time":86.088542777,"data":"    \"source\": \"bundle.zip:frozen/*\"\n"}
+,{"stream_name":"stderr","time":86.088547337,"data":"  },\n"}
+,{"stream_name":"stderr","time":86.088553567,"data":"  \"encoder\": {\n"}
+,{"stream_name":"stderr","time":86.088578532,"data":"    \"name\": \"fair-esm\",\n"}
+,{"stream_name":"stderr","time":86.088584869,"data":"    \"is_mock\": false\n"}
+,{"stream_name":"stderr","time":86.088589515,"data":"  },\n"}
+,{"stream_name":"stderr","time":86.088593639,"data":"  \"checkpoint_source\": {\n"}
+,{"stream_name":"stderr","time":86.088598054,"data":"    \"release\": \"dualamp-v4-weights-15-files-20261126\",\n"}
+,{"stream_name":"stderr","time":86.088602591,"data":"    \"verified_against\": \"SHA256SUMS.txt\",\n"}
+,{"stream_name":"stderr","time":86.088607077,"data":"    \"n\": 15\n"}
+,{"stream_name":"stderr","time":86.088611348,"data":"  },\n"}
+,{"stream_name":"stderr","time":86.088615625,"data":"  \"scaler_source\": \"MISSING - M3 dropped, never refitted\",\n"}
+,{"stream_name":"stderr","time":86.088620266,"data":"  \"real_negatives\": {\n"}
+,{"stream_name":"stderr","time":86.088625163,"data":"    \"n\": 2500,\n"}
+,{"stream_name":"stderr","time":86.088631693,"data":"    \"recipe\": \"dualamp_pilot.build_negatives seed=11 neg_mode=standard (identical to v4)\"\n"}
+,{"stream_name":"stderr","time":86.088639816,"data":"  },\n"}
+,{"stream_name":"stderr","time":86.088642753,"data":"  \"n_scored\": {\n"}
+,{"stream_name":"stderr","time":86.088645842,"data":"    \"positives\": 2500,\n"}
+,{"stream_name":"stderr","time":86.088648829,"data":"    \"decoys\": 2500,\n"}
+,{"stream_name":"stderr","time":86.088652723,"data":"    \"real_negatives\": 2500\n"}
+,{"stream_name":"stderr","time":86.088669769,"data":"  },\n"}
+,{"stream_name":"stderr","time":86.088674869,"data":"  \"status\": \"FAILED\",\n"}
+,{"stream_name":"stderr","time":86.088680327,"data":"  \"error\": \"ValueError: operands could not be broadcast together with shapes (2500,50,480) (2500,480,1) \",\n"}
+,{"stream_name":"stderr","time":86.08869811,"data":"  \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/tmp/_payload.py\\\", line 358, in main\\n    \\\"pos\\\": score(net, feat_pos, phys.get(\\\"pos\\\")),\\n           ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/tmp/_payload.py\\\", line 317, in score\\n    mean = (res * mask[..., None]).sum(1) / np.maximum(\\n            ~~~~^~~~~~~~~~~~~~~~~\\nValueError: operands could not be broadcast together with shapes (2500,50,480) (2500,480,1) \\n\"\n"}
+,{"stream_name":"stderr","time":86.088712881,"data":"}\n"}
+,{"stream_name":"stdout","time":86.088747705,"data":"{\n"}
+,{"stream_name":"stdout","time":86.088764832,"data":"  \"stage\": \"amp_calibration_forensics\",\n"}
+,{"stream_name":"stdout","time":86.088769695,"data":"  \"question\": \"is the 1%-FPR sensitivity a threshold artefact\",\n"}
+,{"stream_name":"stdout","time":86.088774123,"data":"  \"cohort\": {\n"}
+,{"stream_name":"stdout","time":86.088778165,"data":"    \"positives\": 14577,\n"}
+,{"stream_name":"stdout","time":86.088782384,"data":"    \"decoys\": 14572,\n"}
+,{"stream_name":"stdout","time":86.088786377,"data":"    \"positive_sha256\": \"9ca0d4076f6d61c16ad31b920afc9029ae463d3df3510049c9b6ac4366a8e40c\",\n"}
+,{"stream_name":"stdout","time":86.088790723,"data":"    \"source\": \"bundle.zip:frozen/*\"\n"}
+,{"stream_name":"stdout","time":86.088794736,"data":"  },\n"}
+,{"stream_name":"stdout","time":86.088798144,"data":"  \"encoder\": {\n"}
+,{"stream_name":"stdout","time":86.088801989,"data":"    \"name\": \"fair-esm\",\n"}
+,{"stream_name":"stdout","time":86.088805775,"data":"    \"is_mock\": false\n"}
+,{"stream_name":"stdout","time":86.088809955,"data":"  },\n"}
+,{"stream_name":"stdout","time":86.088813261,"data":"  \"checkpoint_source\": {\n"}
+,{"stream_name":"stdout","time":86.088816821,"data":"    \"release\": \"dualamp-v4-weights-15-files-20261126\",\n"}
+,{"stream_name":"stdout","time":86.088820528,"data":"    \"verified_against\": \"SHA256SUMS.txt\",\n"}
+,{"stream_name":"stdout","time":86.088824234,"data":"    \"n\": 15\n"}
+,{"stream_name":"stdout","time":86.088827985,"data":"  },\n"}
+,{"stream_name":"stdout","time":86.088831434,"data":"  \"scaler_source\": \"MISSING - M3 dropped, never refitted\",\n"}
+,{"stream_name":"stdout","time":86.088835086,"data":"  \"real_negatives\": {\n"}
+,{"stream_name":"stdout","time":86.088839411,"data":"    \"n\": 2500,\n"}
+,{"stream_name":"stdout","time":86.08884329,"data":"    \"recipe\": \"dualamp_pilot.build_negatives seed=11 neg_mode=standard (identical to v4)\"\n"}
+,{"stream_name":"stdout","time":86.088847496,"data":"  },\n"}
+,{"stream_name":"stdout","time":86.088851318,"data":"  \"n_scored\": {\n"}
+,{"stream_name":"stdout","time":86.088855166,"data":"    \"positives\": 2500,\n"}
+,{"stream_name":"stdout","time":86.088859022,"data":"    \"decoys\": 2500,\n"}
+,{"stream_name":"stdout","time":86.088862902,"data":"    \"real_negatives\": 2500\n"}
+,{"stream_name":"stdout","time":86.088866438,"data":"  },\n"}
+,{"stream_name":"stdout","time":86.088869716,"data":"  \"status\": \"FAILED\",\n"}
+,{"stream_name":"stdout","time":86.08887417,"data":"  \"error\": \"ValueError: operands could not be broadcast together with shapes (2500,50,480) (2500,480,1) \"\n"}
+,{"stream_name":"stdout","time":86.088878892,"data":"}\n"}
+,{"stream_name":"stderr","time":91.146810953,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":91.146869477,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":91.402414179,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":91.402442365,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":92.162273965,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":93.162720875,"data":"[NbConvertApp] Writing 320456 bytes to __results__.html\n"}
+]
