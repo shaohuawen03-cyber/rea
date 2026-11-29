@@ -1,0 +1,13 @@
+{
+  "job_id": "amp-calib-forensics-f-20261127",
+  "provider": "kaggle",
+  "mode": "run",
+  "accelerator": "NvidiaTeslaT4",
+  "kernel_ref": "shaohuawen/amp-calib-forensics-f-20261127",
+  "kernel_url": "https://www.kaggle.com/code/shaohuawen/amp-calib-forensics-f-20261127",
+  "status": "pushed_async",
+  "copied_files": [],
+  "private_outputs_withheld": 0,
+  "push_output": "Kernel push error: Maximum batch GPU session count of 2 reached.",
+  "updated_at_utc": "2026-11-29T01:17:19Z"
+}

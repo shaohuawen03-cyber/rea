@@ -4180,12 +4180,12 @@
       "timeout_sec": 12600,
       "created_at_utc": "2026-11-27T12:22:30Z",
       "kernel_slug": "amp-calib-forensics-e-20261126",
-      "status": "pending",
+      "status": "pushed_async",
       "kernel_sources": [
         "shaohuawen/dualamp-v4-full-20261126"
       ],
       "note": "Threshold forensics retry 4: weights come straight from the published v4 release and are verified against its SHA256SUMS.txt, so the answer no longer depends on any Kaggle mount.",
-      "finished_at_utc": "2026-11-27T08:32:38Z"
+      "finished_at_utc": "2026-11-29T01:17:11Z"
     },
     {
       "id": "amp-calib-forensics-e-20261126-status",
@@ -4193,10 +4193,11 @@
       "mode": "status",
       "script_path": "cloud-gpu/jobs/amp_calibration_forensics.py",
       "kernel_slug": "amp-calib-forensics-e-20261126",
-      "status": "pending",
+      "status": "completed",
       "wait": false,
       "created_at_utc": "2026-11-27T12:22:30Z",
-      "note": "forensics e poll."
+      "note": "forensics e poll.",
+      "finished_at_utc": "2026-11-29T01:17:12Z"
     },
     {
       "id": "amp-calib-forensics-e-20261126-fetch",
@@ -4204,10 +4205,11 @@
       "mode": "output",
       "script_path": "cloud-gpu/jobs/amp_calibration_forensics.py",
       "kernel_slug": "amp-calib-forensics-e-20261126",
-      "status": "pending",
+      "status": "completed",
       "wait": false,
       "created_at_utc": "2026-11-27T12:22:30Z",
-      "note": "forensics e poll."
+      "note": "forensics e poll.",
+      "finished_at_utc": "2026-11-29T01:17:13Z"
     },
     {
       "id": "amp-calib-forensics-e-20261126",
@@ -4231,12 +4233,12 @@
       "timeout_sec": 12600,
       "created_at_utc": "2026-11-27T12:22:44Z",
       "kernel_slug": "amp-calib-forensics-e-20261126",
-      "status": "pending",
+      "status": "pushed_async",
       "kernel_sources": [
         "shaohuawen/dualamp-v4-full-20261126"
       ],
       "note": "Threshold forensics retry 4: weights come straight from the published v4 release and are verified against its SHA256SUMS.txt, so the answer no longer depends on any Kaggle mount.",
-      "finished_at_utc": "2026-11-27T08:32:38Z"
+      "finished_at_utc": "2026-11-29T01:17:15Z"
     },
     {
       "id": "amp-calib-forensics-e-20261126-status",
@@ -4244,10 +4246,11 @@
       "mode": "status",
       "script_path": "cloud-gpu/jobs/amp_calibration_forensics.py",
       "kernel_slug": "amp-calib-forensics-e-20261126",
-      "status": "pending",
+      "status": "completed",
       "wait": false,
       "created_at_utc": "2026-11-27T12:22:44Z",
-      "note": "forensics e poll."
+      "note": "forensics e poll.",
+      "finished_at_utc": "2026-11-29T01:17:16Z"
     },
     {
       "id": "amp-calib-forensics-e-20261126-fetch",
@@ -4255,10 +4258,11 @@
       "mode": "output",
       "script_path": "cloud-gpu/jobs/amp_calibration_forensics.py",
       "kernel_slug": "amp-calib-forensics-e-20261126",
-      "status": "pending",
+      "status": "completed",
       "wait": false,
       "created_at_utc": "2026-11-27T12:22:44Z",
-      "note": "forensics e poll."
+      "note": "forensics e poll.",
+      "finished_at_utc": "2026-11-29T01:17:18Z"
     },
     {
       "id": "amp-calib-forensics-f-20261127",
@@ -4282,9 +4286,10 @@
       "timeout_sec": 12600,
       "created_at_utc": "2026-11-29T01:16:39Z",
       "kernel_slug": "amp-calib-forensics-f-20261127",
-      "status": "pending",
+      "status": "pushed_async",
       "note": "Threshold forensics final attempt: weights straight from the published v4 release verified against SHA256SUMS, so no Kaggle mount is needed at all.",
-      "kernel_sources": []
+      "kernel_sources": [],
+      "finished_at_utc": "2026-11-29T01:17:19Z"
     },
     {
       "id": "amp-calib-forensics-f-20261127-status",
@@ -4292,10 +4297,11 @@
       "mode": "status",
       "script_path": "cloud-gpu/jobs/amp_benchmark_external.py",
       "kernel_slug": "amp-calib-forensics-f-20261127",
-      "status": "pending",
+      "status": "completed",
       "wait": false,
       "created_at_utc": "2026-11-29T01:16:39Z",
-      "note": "amp-calib-forensics-f-20261127 poll."
+      "note": "amp-calib-forensics-f-20261127 poll.",
+      "finished_at_utc": "2026-11-29T01:17:20Z"
     },
     {
       "id": "amp-calib-forensics-f-20261127-fetch",
@@ -4303,10 +4309,11 @@
       "mode": "output",
       "script_path": "cloud-gpu/jobs/amp_benchmark_external.py",
       "kernel_slug": "amp-calib-forensics-f-20261127",
-      "status": "pending",
+      "status": "completed",
       "wait": false,
       "created_at_utc": "2026-11-29T01:16:39Z",
-      "note": "amp-calib-forensics-f-20261127 poll."
+      "note": "amp-calib-forensics-f-20261127 poll.",
+      "finished_at_utc": "2026-11-29T01:17:21Z"
     },
     {
       "id": "dualamp-v5-scram-only-20261127",
@@ -4330,7 +4337,7 @@
       "timeout_sec": 12600,
       "created_at_utc": "2026-11-29T01:16:39Z",
       "kernel_slug": "dualamp-v5-scram-only-20261127",
-      "status": "pending",
+      "status": "pushed_async",
       "env": {
         "V5_MODE": "scram_only",
         "V5_SKIP_BUNDLE": "1"
@@ -4338,7 +4345,8 @@
       "inline_json": {
         "V21_INPUTS_JSON": "cloud-gpu/jobs/v21_inputs.json"
       },
-      "note": "v5 controlled arm scram_only: Arm 3: v4 but challenged with a fresh, pool-disjoint scramble - separates 'learned the rule' from 'memorised the training pool'. V5_SKIP_BUNDLE=1 keeps the arm to metrics only."
+      "note": "v5 controlled arm scram_only: Arm 3: v4 but challenged with a fresh, pool-disjoint scramble - separates 'learned the rule' from 'memorised the training pool'. V5_SKIP_BUNDLE=1 keeps the arm to metrics only.",
+      "finished_at_utc": "2026-11-29T01:17:23Z"
     },
     {
       "id": "dualamp-v5-scram-only-20261127-status",
@@ -4346,10 +4354,11 @@
       "mode": "status",
       "script_path": "cloud-gpu/jobs/dualamp_v4_train.py",
       "kernel_slug": "dualamp-v5-scram-only-20261127",
-      "status": "pending",
+      "status": "completed",
       "wait": false,
       "created_at_utc": "2026-11-29T01:16:39Z",
-      "note": "dualamp-v5-scram-only-20261127 poll."
+      "note": "dualamp-v5-scram-only-20261127 poll.",
+      "finished_at_utc": "2026-11-29T01:17:24Z"
     },
     {
       "id": "dualamp-v5-scram-only-20261127-fetch",
@@ -4357,10 +4366,11 @@
       "mode": "output",
       "script_path": "cloud-gpu/jobs/dualamp_v4_train.py",
       "kernel_slug": "dualamp-v5-scram-only-20261127",
-      "status": "pending",
+      "status": "completed",
       "wait": false,
       "created_at_utc": "2026-11-29T01:16:39Z",
-      "note": "dualamp-v5-scram-only-20261127 poll."
+      "note": "dualamp-v5-scram-only-20261127 poll.",
+      "finished_at_utc": "2026-11-29T01:17:25Z"
     },
     {
       "id": "dualamp-v5-matched-neg-20261127",
@@ -4384,7 +4394,7 @@
       "timeout_sec": 12600,
       "created_at_utc": "2026-11-29T01:16:39Z",
       "kernel_slug": "dualamp-v5-matched-neg-20261127",
-      "status": "pending",
+      "status": "pushed_async",
       "env": {
         "V5_MODE": "matched_neg",
         "V5_SKIP_BUNDLE": "1"
@@ -4392,7 +4402,8 @@
       "inline_json": {
         "V21_INPUTS_JSON": "cloud-gpu/jobs/v21_inputs.json"
       },
-      "note": "v5 controlled arm matched_neg: Arm 4: v4 hard negatives plus composition-band-matched background - tests whether the sensitivity loss comes from a composition-shifted negative pool. V5_SKIP_BUNDLE=1 keeps the arm to metrics only."
+      "note": "v5 controlled arm matched_neg: Arm 4: v4 hard negatives plus composition-band-matched background - tests whether the sensitivity loss comes from a composition-shifted negative pool. V5_SKIP_BUNDLE=1 keeps the arm to metrics only.",
+      "finished_at_utc": "2026-11-29T01:17:27Z"
     },
     {
       "id": "dualamp-v5-matched-neg-20261127-status",
@@ -4400,10 +4411,11 @@
       "mode": "status",
       "script_path": "cloud-gpu/jobs/dualamp_v4_train.py",
       "kernel_slug": "dualamp-v5-matched-neg-20261127",
-      "status": "pending",
+      "status": "completed",
       "wait": false,
       "created_at_utc": "2026-11-29T01:16:39Z",
-      "note": "dualamp-v5-matched-neg-20261127 poll."
+      "note": "dualamp-v5-matched-neg-20261127 poll.",
+      "finished_at_utc": "2026-11-29T01:17:28Z"
     },
     {
       "id": "dualamp-v5-matched-neg-20261127-fetch",
@@ -4411,10 +4423,11 @@
       "mode": "output",
       "script_path": "cloud-gpu/jobs/dualamp_v4_train.py",
       "kernel_slug": "dualamp-v5-matched-neg-20261127",
-      "status": "pending",
+      "status": "completed",
       "wait": false,
       "created_at_utc": "2026-11-29T01:16:39Z",
-      "note": "dualamp-v5-matched-neg-20261127 poll."
+      "note": "dualamp-v5-matched-neg-20261127 poll.",
+      "finished_at_utc": "2026-11-29T01:17:29Z"
     }
   ],
   "updated_at_ts_utc": "2026-11-24T13:05:42Z"
