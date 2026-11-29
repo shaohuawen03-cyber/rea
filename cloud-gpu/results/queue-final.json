@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-11-29T06:35:23Z",
+  "updated_at_utc": "2026-11-29T07:04:38Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -5029,6 +5029,54 @@
       "created_at_utc": "2026-11-29T06:35:23Z",
       "note": "v5 arm poll 2.",
       "finished_at_utc": "2026-11-29T06:35:54Z"
+    },
+    {
+      "id": "dualamp-v5-scram-only-20261128-status-3",
+      "provider": "kaggle",
+      "mode": "status",
+      "script_path": "cloud-gpu/jobs/dualamp_v5_train.py",
+      "kernel_slug": "dualamp-v5-scram-only-20261128",
+      "status": "completed",
+      "wait": false,
+      "created_at_utc": "2026-11-29T07:04:38Z",
+      "note": "v5 arm poll 3.",
+      "finished_at_utc": "2026-11-29T07:05:21Z"
+    },
+    {
+      "id": "dualamp-v5-scram-only-20261128-fetch-3",
+      "provider": "kaggle",
+      "mode": "output",
+      "script_path": "cloud-gpu/jobs/dualamp_v5_train.py",
+      "kernel_slug": "dualamp-v5-scram-only-20261128",
+      "status": "completed",
+      "wait": false,
+      "created_at_utc": "2026-11-29T07:04:38Z",
+      "note": "v5 arm poll 3.",
+      "finished_at_utc": "2026-11-29T07:05:22Z"
+    },
+    {
+      "id": "dualamp-v5-matched-neg-20261128-status-3",
+      "provider": "kaggle",
+      "mode": "status",
+      "script_path": "cloud-gpu/jobs/dualamp_v5_train.py",
+      "kernel_slug": "dualamp-v5-matched-neg-20261128",
+      "status": "completed",
+      "wait": false,
+      "created_at_utc": "2026-11-29T07:04:38Z",
+      "note": "v5 arm poll 3.",
+      "finished_at_utc": "2026-11-29T07:05:23Z"
+    },
+    {
+      "id": "dualamp-v5-matched-neg-20261128-fetch-3",
+      "provider": "kaggle",
+      "mode": "output",
+      "script_path": "cloud-gpu/jobs/dualamp_v5_train.py",
+      "kernel_slug": "dualamp-v5-matched-neg-20261128",
+      "status": "completed",
+      "wait": false,
+      "created_at_utc": "2026-11-29T07:04:38Z",
+      "note": "v5 arm poll 3.",
+      "finished_at_utc": "2026-11-29T07:05:24Z"
     }
   ],
   "updated_at_ts_utc": "2026-11-24T13:05:42Z"
