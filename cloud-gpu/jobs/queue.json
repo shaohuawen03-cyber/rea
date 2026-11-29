@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-11-27T12:22:44Z",
+  "updated_at_utc": "2026-11-29T01:16:39Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -4259,6 +4259,162 @@
       "wait": false,
       "created_at_utc": "2026-11-27T12:22:44Z",
       "note": "forensics e poll."
+    },
+    {
+      "id": "amp-calib-forensics-f-20261127",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "NvidiaTeslaT4",
+      "script_path": "cloud-gpu/jobs/amp_benchmark_external.py",
+      "script_args": [],
+      "extra_pip": [
+        "gdown",
+        "requests",
+        "fair-esm",
+        "pyyaml",
+        "biopython",
+        "pandas",
+        "scikit-learn",
+        "joblib"
+      ],
+      "serve_minutes": 15.0,
+      "wait": false,
+      "timeout_sec": 12600,
+      "created_at_utc": "2026-11-29T01:16:39Z",
+      "kernel_slug": "amp-calib-forensics-f-20261127",
+      "status": "pending",
+      "note": "Threshold forensics final attempt: weights straight from the published v4 release verified against SHA256SUMS, so no Kaggle mount is needed at all.",
+      "kernel_sources": []
+    },
+    {
+      "id": "amp-calib-forensics-f-20261127-status",
+      "provider": "kaggle",
+      "mode": "status",
+      "script_path": "cloud-gpu/jobs/amp_benchmark_external.py",
+      "kernel_slug": "amp-calib-forensics-f-20261127",
+      "status": "pending",
+      "wait": false,
+      "created_at_utc": "2026-11-29T01:16:39Z",
+      "note": "amp-calib-forensics-f-20261127 poll."
+    },
+    {
+      "id": "amp-calib-forensics-f-20261127-fetch",
+      "provider": "kaggle",
+      "mode": "output",
+      "script_path": "cloud-gpu/jobs/amp_benchmark_external.py",
+      "kernel_slug": "amp-calib-forensics-f-20261127",
+      "status": "pending",
+      "wait": false,
+      "created_at_utc": "2026-11-29T01:16:39Z",
+      "note": "amp-calib-forensics-f-20261127 poll."
+    },
+    {
+      "id": "dualamp-v5-scram-only-20261127",
+      "provider": "kaggle",
+      "accelerator": "NvidiaTeslaT4",
+      "mode": "run",
+      "script_path": "cloud-gpu/jobs/dualamp_v4_train.py",
+      "script_args": [],
+      "extra_pip": [
+        "gdown",
+        "requests",
+        "fair-esm",
+        "pyyaml",
+        "biopython",
+        "pandas",
+        "scikit-learn",
+        "matplotlib"
+      ],
+      "serve_minutes": 15.0,
+      "wait": false,
+      "timeout_sec": 12600,
+      "created_at_utc": "2026-11-29T01:16:39Z",
+      "kernel_slug": "dualamp-v5-scram-only-20261127",
+      "status": "pending",
+      "env": {
+        "V5_MODE": "scram_only",
+        "V5_SKIP_BUNDLE": "1"
+      },
+      "inline_json": {
+        "V21_INPUTS_JSON": "cloud-gpu/jobs/v21_inputs.json"
+      },
+      "note": "v5 controlled arm scram_only: Arm 3: v4 but challenged with a fresh, pool-disjoint scramble - separates 'learned the rule' from 'memorised the training pool'. V5_SKIP_BUNDLE=1 keeps the arm to metrics only."
+    },
+    {
+      "id": "dualamp-v5-scram-only-20261127-status",
+      "provider": "kaggle",
+      "mode": "status",
+      "script_path": "cloud-gpu/jobs/dualamp_v4_train.py",
+      "kernel_slug": "dualamp-v5-scram-only-20261127",
+      "status": "pending",
+      "wait": false,
+      "created_at_utc": "2026-11-29T01:16:39Z",
+      "note": "dualamp-v5-scram-only-20261127 poll."
+    },
+    {
+      "id": "dualamp-v5-scram-only-20261127-fetch",
+      "provider": "kaggle",
+      "mode": "output",
+      "script_path": "cloud-gpu/jobs/dualamp_v4_train.py",
+      "kernel_slug": "dualamp-v5-scram-only-20261127",
+      "status": "pending",
+      "wait": false,
+      "created_at_utc": "2026-11-29T01:16:39Z",
+      "note": "dualamp-v5-scram-only-20261127 poll."
+    },
+    {
+      "id": "dualamp-v5-matched-neg-20261127",
+      "provider": "kaggle",
+      "accelerator": "NvidiaTeslaT4",
+      "mode": "run",
+      "script_path": "cloud-gpu/jobs/dualamp_v4_train.py",
+      "script_args": [],
+      "extra_pip": [
+        "gdown",
+        "requests",
+        "fair-esm",
+        "pyyaml",
+        "biopython",
+        "pandas",
+        "scikit-learn",
+        "matplotlib"
+      ],
+      "serve_minutes": 15.0,
+      "wait": false,
+      "timeout_sec": 12600,
+      "created_at_utc": "2026-11-29T01:16:39Z",
+      "kernel_slug": "dualamp-v5-matched-neg-20261127",
+      "status": "pending",
+      "env": {
+        "V5_MODE": "matched_neg",
+        "V5_SKIP_BUNDLE": "1"
+      },
+      "inline_json": {
+        "V21_INPUTS_JSON": "cloud-gpu/jobs/v21_inputs.json"
+      },
+      "note": "v5 controlled arm matched_neg: Arm 4: v4 hard negatives plus composition-band-matched background - tests whether the sensitivity loss comes from a composition-shifted negative pool. V5_SKIP_BUNDLE=1 keeps the arm to metrics only."
+    },
+    {
+      "id": "dualamp-v5-matched-neg-20261127-status",
+      "provider": "kaggle",
+      "mode": "status",
+      "script_path": "cloud-gpu/jobs/dualamp_v4_train.py",
+      "kernel_slug": "dualamp-v5-matched-neg-20261127",
+      "status": "pending",
+      "wait": false,
+      "created_at_utc": "2026-11-29T01:16:39Z",
+      "note": "dualamp-v5-matched-neg-20261127 poll."
+    },
+    {
+      "id": "dualamp-v5-matched-neg-20261127-fetch",
+      "provider": "kaggle",
+      "mode": "output",
+      "script_path": "cloud-gpu/jobs/dualamp_v4_train.py",
+      "kernel_slug": "dualamp-v5-matched-neg-20261127",
+      "status": "pending",
+      "wait": false,
+      "created_at_utc": "2026-11-29T01:16:39Z",
+      "note": "dualamp-v5-matched-neg-20261127 poll."
     }
   ],
   "updated_at_ts_utc": "2026-11-24T13:05:42Z"
