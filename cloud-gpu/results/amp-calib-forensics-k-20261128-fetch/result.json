@@ -1,0 +1,9 @@
+{
+  "job_id": "amp-calib-forensics-k-20261128-fetch",
+  "provider": "kaggle",
+  "mode": "output",
+  "kernel_ref": "shaohuawen/amp-calib-forensics-k-20261128",
+  "copied_files": [],
+  "cli_output": "",
+  "fetched_at_utc": "2026-11-29T04:34:01Z"
+}

@@ -4757,11 +4757,12 @@
       "timeout_sec": 12600,
       "created_at_utc": "2026-11-29T04:33:13Z",
       "kernel_slug": "amp-calib-forensics-k-20261128",
-      "status": "pending",
+      "status": "pushed_async",
       "kernel_sources": [
         "shaohuawen/dualamp-v4-full-20261126"
       ],
-      "note": "Forensics with the v4 encoder (encode returns residue, mean, mask - the lite module returns a different order) plus a self-check that recomputes v4's published decoy acceptance before any threshold is reported."
+      "note": "Forensics with the v4 encoder (encode returns residue, mean, mask - the lite module returns a different order) plus a self-check that recomputes v4's published decoy acceptance before any threshold is reported.",
+      "finished_at_utc": "2026-11-29T04:33:58Z"
     },
     {
       "id": "amp-calib-forensics-k-20261128-status",
@@ -4769,10 +4770,11 @@
       "mode": "status",
       "script_path": "cloud-gpu/jobs/amp_calibration_forensics.py",
       "kernel_slug": "amp-calib-forensics-k-20261128",
-      "status": "pending",
+      "status": "completed",
       "wait": false,
       "created_at_utc": "2026-11-29T04:33:13Z",
-      "note": "forensics k poll."
+      "note": "forensics k poll.",
+      "finished_at_utc": "2026-11-29T04:33:59Z"
     },
     {
       "id": "amp-calib-forensics-k-20261128-fetch",
@@ -4780,10 +4782,11 @@
       "mode": "output",
       "script_path": "cloud-gpu/jobs/amp_calibration_forensics.py",
       "kernel_slug": "amp-calib-forensics-k-20261128",
-      "status": "pending",
+      "status": "completed",
       "wait": false,
       "created_at_utc": "2026-11-29T04:33:13Z",
-      "note": "forensics k poll."
+      "note": "forensics k poll.",
+      "finished_at_utc": "2026-11-29T04:34:01Z"
     }
   ],
   "updated_at_ts_utc": "2026-11-24T13:05:42Z"
