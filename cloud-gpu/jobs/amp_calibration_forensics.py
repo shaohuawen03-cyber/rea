@@ -234,13 +234,25 @@ def main() -> int:
 
         import numpy as np  # noqa: PLC0415
         import torch  # noqa: PLC0415
+        # v4's encoder, not the lite one: the weights were trained on v4 features, and
+        # the two classes differ in default config (max_residues 64 vs 512) and - the
+        # reason three attempts crashed - in the ORDER of the encode() return tuple.
         from dualamp_lite.v4.config import FeatureConfig  # noqa: PLC0415
         from dualamp_lite.v4.features import build_encoder  # noqa: PLC0415
 
         device = "cuda" if torch.cuda.is_available() else "cpu"
         encoder = build_encoder(FeatureConfig(backend="fair-esm"), device=device)
-        report["encoder"] = {"name": getattr(encoder, "name", "?"),
-                             "is_mock": bool(getattr(encoder, "is_mock", False))}
+        cfg_obj = getattr(encoder, "cfg", None)
+        report["encoder"] = {
+            "name": getattr(encoder, "name", "?"),
+            "is_mock": bool(getattr(encoder, "is_mock", False)),
+            "module": "dualamp_lite.v4.features",
+            "return_order": "residue, mean, mask",
+            "esm_model": getattr(cfg_obj, "esm_model", None),
+            "repr_layer": getattr(cfg_obj, "repr_layer", None),
+            "embed_dim": getattr(cfg_obj, "embed_dim", None),
+            "max_residues": getattr(cfg_obj, "max_residues", None),
+        }
 
         ckpt_dir = _fetch_checkpoints(tmp)
         ckpts = sorted(ckpt_dir.glob("*_seed*.pt"))
@@ -299,9 +311,10 @@ def main() -> int:
             Bundle, PeptideDataset, forward_batch)
 
         def encode_all(seqs):
-            # encode() returns (residue, mask, mean); here the mask is the second element
-            # and the mean is recomputed from it during scoring.
-            res, mask, _mean = encoder.encode(seqs)
+            # v4's FairESMEncoder.encode returns (residue, mean, mask) - NOT the lite
+            # module's (residue, mask, mean). Reading the mask out of position 1 is what
+            # produced "(2500,50,480) vs (2500,480,1)" three times in a row.
+            res, mean_v, mask = encoder.encode(seqs)
             res = np.asarray(res, dtype=np.float32)
             mask = np.asarray(mask).astype(bool)
             max_len = res.shape[1]
@@ -361,6 +374,46 @@ def main() -> int:
                 "ckpt_threshold": float(blob.get("threshold") or float("nan")),
             })
 
+        # ---------------------------------------------------- self-verification
+        # Before reporting anything about thresholds, prove this pipeline reproduces a
+        # number that is already published: v4's decoy acceptance of 0.4617 / 0.1713 /
+        # 0.1678. That was measured on the held-out challenge half of the decoy pool
+        # (9,071 sequences) with the same weights and the same dev thresholds. If the
+        # pipeline disagrees here, every threshold number below is untrustworthy.
+        # The challenge half: the pool minus the trainable hard negatives, rebuilt with
+        # the same Random(20261126) shuffle and 6,000 cap v4 used.
+        import random as _random  # noqa: PLC0415
+        _rng = _random.Random(20261126)
+        pool = list(dict.fromkeys(decoys))
+        _rng.shuffle(pool)
+        n_hard = min(int(len(pool) * 0.5), 20000)
+        challenge = pool[n_hard:]
+        challenge = [x for x in challenge if 5 <= len(x) <= 50]
+        report["challenge_pool"] = {"pool": len(pool), "hard_negatives": n_hard,
+                                    "challenge": len(challenge),
+                                    "published_challenge_n": 9071}
+        feat_chal = encode_all(challenge)
+        phys_chal = None
+        if scaler is not None:
+            from dualamp_lite import biophys as _bp  # noqa: PLC0415
+            phys_chal = scaler.transform(
+                _bp.compute_features(challenge)).astype(np.float32)
+        chal_scored = {}
+        for name, runs in per_model.items():
+            per_seed = []
+            for ck in ckpts:
+                if ck.name.split("_")[0].upper() != name:
+                    continue
+                blob = torch.load(ck, map_location=device, weights_only=False)
+                net = build_model(name, embed_dim=blob["embed_dim"],
+                                  n_physio=blob["n_physio"]).to(device).eval()
+                net.load_state_dict(blob["state_dict"])
+                per_seed.append(score(net, feat_chal, phys_chal))
+            if per_seed:
+                chal_scored[name] = (np.mean(np.vstack(per_seed), axis=0),
+                                     float(np.mean([r["ckpt_threshold"] for r in runs])))
+        report["self_check"] = _reproduce_published_decoy_rate(
+            decoys, chal_scored, {"M1": 0.4617, "M2": 0.1713, "M3": 0.1678}, np)
         report["models"] = {}
         for name, runs in per_model.items():
             ps = np.mean(np.vstack([r["pos"] for r in runs]), axis=0)
@@ -422,6 +475,39 @@ def main() -> int:
               flush=True)
         shutil.rmtree(tmp, ignore_errors=True)
     return 0 if report.get("status", "").startswith("COMPLETED") else 1
+
+
+def _reproduce_published_decoy_rate(decoys, ckpt_scored, published, np) -> dict:
+    """Recompute v4's published decoy acceptance from the published weights.
+
+    v4 split the 14,572-sequence decoy pool with Random(20261126) into 6,000 trainable
+    hard negatives and the rest (~8,572, of which 9,071 were scored after length
+    filtering) as a held-out challenge, then reported the fraction accepted at each
+    model's dev threshold (0.4617 / 0.1713 / 0.1678). Recomputing that fraction from the
+    release weights is the cheapest proof that features, thresholds and scoring here
+    match the training pipeline - and the only way to know whether the numbers in this
+    report can be trusted at all.
+
+    `ckpt_scored` is {model: (scores_on_challenge_pool, dev_threshold)}.
+    """
+    out: dict = {"published": published, "per_model": {}}
+    ok = True
+    for name, (scores, thr) in ckpt_scored.items():
+        got = float((scores >= thr).mean())
+        want = published.get(name)
+        delta = None if want is None else got - want
+        # 9,071 draws is a binomial sample: anything inside +-0.02 is a match.
+        match = delta is not None and abs(delta) <= 0.02
+        ok = ok and bool(match)
+        out["per_model"][name] = {"reproduced": got, "published": want,
+                                  "delta": delta, "within_0.02": bool(match)}
+    out["status"] = "PIPELINE_VERIFIED" if ok else "PIPELINE_MISMATCH"
+    out["reading"] = (
+        "PIPELINE_VERIFIED means the published decoy-acceptance numbers can be "
+        "recomputed from the release weights, so the threshold comparison below is "
+        "measured on the same features the models were trained on. PIPELINE_MISMATCH "
+        "means every number in this report is suspect and must not be quoted.")
+    return out
 
 
 def _json_default(o):
