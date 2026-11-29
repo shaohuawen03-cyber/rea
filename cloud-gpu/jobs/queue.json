@@ -4948,14 +4948,15 @@
       "timeout_sec": 12600,
       "created_at_utc": "2026-11-29T05:41:04Z",
       "kernel_slug": "amp-benchmark-v4e-20261128",
-      "status": "pending",
+      "status": "pushed_async",
       "kernel_sources": [
         "shaohuawen/dualamp-v4-full-20261126"
       ],
       "inline_json": {
         "V21_INPUTS_JSON": "cloud-gpu/jobs/v21_inputs.json"
       },
-      "note": "External benchmark rerun on v4's own feature module and model contract: the first run used the lite encoder (different encode() return order, max_residues 512 vs 64) and the lite model builder, so it carried an unforced train/serve skew."
+      "note": "External benchmark rerun on v4's own feature module and model contract: the first run used the lite encoder (different encode() return order, max_residues 512 vs 64) and the lite model builder, so it carried an unforced train/serve skew.",
+      "finished_at_utc": "2026-11-29T05:41:38Z"
     },
     {
       "id": "amp-benchmark-v4e-20261128-status",
@@ -4963,10 +4964,11 @@
       "mode": "status",
       "script_path": "cloud-gpu/jobs/amp_benchmark_external.py",
       "kernel_slug": "amp-benchmark-v4e-20261128",
-      "status": "pending",
+      "status": "completed",
       "wait": false,
       "created_at_utc": "2026-11-29T05:41:04Z",
-      "note": "benchmark e poll."
+      "note": "benchmark e poll.",
+      "finished_at_utc": "2026-11-29T05:41:39Z"
     },
     {
       "id": "amp-benchmark-v4e-20261128-fetch",
@@ -4974,10 +4976,11 @@
       "mode": "output",
       "script_path": "cloud-gpu/jobs/amp_benchmark_external.py",
       "kernel_slug": "amp-benchmark-v4e-20261128",
-      "status": "pending",
+      "status": "completed",
       "wait": false,
       "created_at_utc": "2026-11-29T05:41:04Z",
-      "note": "benchmark e poll."
+      "note": "benchmark e poll.",
+      "finished_at_utc": "2026-11-29T05:41:40Z"
     }
   ],
   "updated_at_ts_utc": "2026-11-24T13:05:42Z"
