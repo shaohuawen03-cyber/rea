@@ -5246,10 +5246,11 @@
       "mode": "status",
       "script_path": "cloud-gpu/jobs/dualamp_v5_train.py",
       "kernel_slug": "dualamp-v5-scram-a-20261129",
-      "status": "pending",
+      "status": "completed",
       "wait": false,
       "created_at_utc": "2026-11-29T08:45:14Z",
-      "note": "v5 arm poll 2."
+      "note": "v5 arm poll 2.",
+      "finished_at_utc": "2026-11-29T08:45:46Z"
     },
     {
       "id": "dualamp-v5-scram-a-20261129-fetch-2",
@@ -5257,10 +5258,11 @@
       "mode": "output",
       "script_path": "cloud-gpu/jobs/dualamp_v5_train.py",
       "kernel_slug": "dualamp-v5-scram-a-20261129",
-      "status": "pending",
+      "status": "completed",
       "wait": false,
       "created_at_utc": "2026-11-29T08:45:14Z",
-      "note": "v5 arm poll 2."
+      "note": "v5 arm poll 2.",
+      "finished_at_utc": "2026-11-29T08:45:48Z"
     },
     {
       "id": "dualamp-v5-matched-a-20261129-status-2",
@@ -5268,10 +5270,11 @@
       "mode": "status",
       "script_path": "cloud-gpu/jobs/dualamp_v5_train.py",
       "kernel_slug": "dualamp-v5-matched-a-20261129",
-      "status": "pending",
+      "status": "completed",
       "wait": false,
       "created_at_utc": "2026-11-29T08:45:14Z",
-      "note": "v5 arm poll 2."
+      "note": "v5 arm poll 2.",
+      "finished_at_utc": "2026-11-29T08:45:49Z"
     },
     {
       "id": "dualamp-v5-matched-a-20261129-fetch-2",
@@ -5279,10 +5282,11 @@
       "mode": "output",
       "script_path": "cloud-gpu/jobs/dualamp_v5_train.py",
       "kernel_slug": "dualamp-v5-matched-a-20261129",
-      "status": "pending",
+      "status": "completed",
       "wait": false,
       "created_at_utc": "2026-11-29T08:45:14Z",
-      "note": "v5 arm poll 2."
+      "note": "v5 arm poll 2.",
+      "finished_at_utc": "2026-11-29T08:45:50Z"
     }
   ],
   "updated_at_ts_utc": "2026-11-24T13:05:42Z"
