@@ -1,0 +1,22 @@
+{
+  "stage": "amp_calibration_forensics",
+  "arms": {},
+  "cohort_source": "bundle.zip:frozen/*",
+  "cohort": {
+    "positives": 14577,
+    "decoys": 14572,
+    "positive_sha256": "9ca0d4076f6d61c16ad31b920afc9029ae463d3df3510049c9b6ac4366a8e40c"
+  },
+  "encoder": {
+    "name": "fair-esm",
+    "is_mock": false
+  },
+  "background_source": "repo clone (cloud-gpu/cache/*.gz)",
+  "real_negatives": {
+    "n": 2500,
+    "recipe": "dualamp_pilot.build_negatives seed=11 neg_mode=standard (same as v4)"
+  },
+  "status": "FAILED",
+  "error": "NameError: name 'encode_all' is not defined",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 324, in main\n    feat_pos = encode_all(pos_sample)\n               ^^^^^^^^^^\nNameError: name 'encode_all' is not defined\n"
+}

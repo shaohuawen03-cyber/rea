@@ -1,0 +1,53 @@
+[{"stream_name":"stdout","time":8.204550031,"data":"[pip] gdown: rc=0\n"}
+,{"stream_name":"stdout","time":9.79237345,"data":"[pip] requests: rc=0\n"}
+,{"stream_name":"stdout","time":12.01273835,"data":"[pip] fair-esm: rc=0\n"}
+,{"stream_name":"stdout","time":13.626565793,"data":"[pip] pyyaml: rc=0\n"}
+,{"stream_name":"stdout","time":17.094189995,"data":"[pip] biopython: rc=0\n"}
+,{"stream_name":"stdout","time":18.690396425,"data":"[pip] pandas: rc=0\n"}
+,{"stream_name":"stdout","time":20.316647904,"data":"[pip] scikit-learn: rc=0\n"}
+,{"stream_name":"stdout","time":21.987323609,"data":"[pip] joblib: rc=0\n"}
+,{"stream_name":"stdout","time":64.879009451,"data":"Downloading: \"https://dl.fbaipublicfiles.com/fair-esm/models/esm2_t12_35M_UR50D.pt\" to /root/.cache/torch/hub/checkpoints/esm2_t12_35M_UR50D.pt\n"}
+,{"stream_name":"stdout","time":65.79472665,"data":"Downloading: \"https://dl.fbaipublicfiles.com/fair-esm/regression/esm2_t12_35M_UR50D-contact-regression.pt\" to /root/.cache/torch/hub/checkpoints/esm2_t12_35M_UR50D-contact-regression.pt\n"}
+,{"stream_name":"stderr","time":77.459147997,"data":"{\n"}
+,{"stream_name":"stderr","time":77.459172774,"data":"  \"stage\": \"amp_calibration_forensics\",\n"}
+,{"stream_name":"stderr","time":77.459179257,"data":"  \"arms\": {},\n"}
+,{"stream_name":"stderr","time":77.459184365,"data":"  \"cohort_source\": \"bundle.zip:frozen/*\",\n"}
+,{"stream_name":"stderr","time":77.459189689,"data":"  \"cohort\": {\n"}
+,{"stream_name":"stderr","time":77.459195053,"data":"    \"positives\": 14577,\n"}
+,{"stream_name":"stderr","time":77.459199836,"data":"    \"decoys\": 14572,\n"}
+,{"stream_name":"stderr","time":77.459204515,"data":"    \"positive_sha256\": \"9ca0d4076f6d61c16ad31b920afc9029ae463d3df3510049c9b6ac4366a8e40c\"\n"}
+,{"stream_name":"stderr","time":77.459209655,"data":"  },\n"}
+,{"stream_name":"stderr","time":77.459214533,"data":"  \"encoder\": {\n"}
+,{"stream_name":"stderr","time":77.459219838,"data":"    \"name\": \"fair-esm\",\n"}
+,{"stream_name":"stderr","time":77.459225479,"data":"    \"is_mock\": false\n"}
+,{"stream_name":"stderr","time":77.459230261,"data":"  },\n"}
+,{"stream_name":"stderr","time":77.459234884,"data":"  \"background_source\": \"repo clone (cloud-gpu/cache/*.gz)\",\n"}
+,{"stream_name":"stderr","time":77.459240049,"data":"  \"real_negatives\": {\n"}
+,{"stream_name":"stderr","time":77.459245285,"data":"    \"n\": 2500,\n"}
+,{"stream_name":"stderr","time":77.459251015,"data":"    \"recipe\": \"dualamp_pilot.build_negatives seed=11 neg_mode=standard (same as v4)\"\n"}
+,{"stream_name":"stderr","time":77.459256591,"data":"  },\n"}
+,{"stream_name":"stderr","time":77.45926151,"data":"  \"status\": \"FAILED\",\n"}
+,{"stream_name":"stderr","time":77.459266606,"data":"  \"error\": \"NameError: name 'encode_all' is not defined\",\n"}
+,{"stream_name":"stderr","time":77.459272336,"data":"  \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/tmp/_payload.py\\\", line 324, in main\\n    feat_pos = encode_all(pos_sample)\\n               ^^^^^^^^^^\\nNameError: name 'encode_all' is not defined\\n\"\n"}
+,{"stream_name":"stderr","time":77.459280612,"data":"}\n"}
+,{"stream_name":"stderr","time":77.756418341,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":77.756955981,"data":"  File \"/kaggle/src/script.py\", line 15, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":77.75697954,"data":"    runpy.run_path('/tmp/_payload.py', run_name='__main__')\n"}
+,{"stream_name":"stderr","time":77.756987469,"data":"    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":77.756993463,"data":"  File \"\u003cfrozen runpy\u003e\", line 294, in run_path\n"}
+,{"stream_name":"stderr","time":77.757016924,"data":"  File \"\u003cfrozen runpy\u003e\", line 98, in _run_module_code\n"}
+,{"stream_name":"stderr","time":77.757022463,"data":"  File \"\u003cfrozen runpy\u003e\", line 88, in _run_code\n"}
+,{"stream_name":"stderr","time":77.757027887,"data":"  File \"/tmp/_payload.py\", line 462, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":77.757032951,"data":"    raise SystemExit(main())\n"}
+,{"stream_name":"stderr","time":77.757037849,"data":"                     ~~~~^^\n"}
+,{"stream_name":"stderr","time":77.757042214,"data":"  File \"/tmp/_payload.py\", line 324, in main\n"}
+,{"stream_name":"stderr","time":77.757047334,"data":"    feat_pos = encode_all(pos_sample)\n"}
+,{"stream_name":"stderr","time":77.757051768,"data":"               ^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":77.757056017,"data":"NameError: name 'encode_all' is not defined\n"}
+,{"stream_name":"stderr","time":86.289806094,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":86.289834489,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":86.724917838,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":86.724945224,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":87.607605391,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":89.077681934,"data":"[NbConvertApp] Writing 319867 bytes to __results__.html\n"}
+]
