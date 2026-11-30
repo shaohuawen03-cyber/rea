@@ -163,8 +163,29 @@ def heldout_evaluation(wd: Path, v6out: Path, pkg: Path, batch_size: int = 64) -
         frame["cluster"] = frame["seq"].map(cluster_of)
         frame.to_csv(paths.split_csv(split), index=False)
 
-    # the real signature: extract_all(cfg, paths, splits, force, logger)
-    dl_features.extract_all(dl_config.FeatureConfig(), paths, splits=("test", "scrambled"))
+    # extract_all() always refits the biophysical scaler on the 'train' split and
+    # raises when that split is absent, so it cannot featurise a *new* split after
+    # training. Refitting here would also be wrong in principle: the scaler the
+    # checkpoints were trained under was fitted on train once, during step 2. The saved
+    # scaler is reused and only the two new splits are encoded, through the library's
+    # own _save_split so the .npz keys match exactly what load_split expects.
+    import joblib
+
+    from dualamp_lite import biophys as dl_biophys        # noqa: PLC0415
+    from dualamp_lite import features as dl_feat          # noqa: PLC0415
+    from dualamp_lite import utils as dl_utils            # noqa: PLC0415
+
+    scaler = joblib.load(paths.scaler)
+    feat_cfg = dl_config.FeatureConfig()
+    encoder = dl_feat.build_encoder(feat_cfg, dl_utils.device_of(feat_cfg.device))
+    for split in ("test", "scrambled"):
+        frame = pd.read_csv(paths.split_csv(split))
+        raw = dl_biophys.compute_features(frame["seq"].tolist())
+        physio = scaler.transform(raw).astype(np.float32)
+        residue, mask, mean = encoder.encode(frame["seq"].tolist(),
+                                             batch_size=max(batch_size, 64))
+        dl_feat._save_split(paths.split_features(split), residue, mask, mean, physio,
+                            frame, feat_cfg.storage_dtype)
 
     test = dl_train.load_bundle(paths, "test")
     scr = dl_train.load_bundle(paths, "scrambled")
