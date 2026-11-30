@@ -490,11 +490,14 @@ def _predict(net, residue, mask, physio, tokens, device) -> "object":
         int(getattr(net, "n_physio", 0) or 0) > 0
     if needs_phys and physio is None:
         raise RuntimeError(f"{type(net).__name__} needs the standardised physio block")
-    residue = torch.from_numpy(np.asarray(residue, dtype=np.float32))
+    residue = torch.from_numpy(np.ascontiguousarray(residue, dtype=np.float32))
     mask = torch.from_numpy(np.asarray(mask).astype(bool))
-    mean = (residue * mask[..., None]).sum(1) / np.maximum(
-        mask.sum(1, keepdim=True), 1.0)
-    phys = torch.from_numpy(np.asarray(physio, dtype=np.float32))
+    # `residue * mask[..., None]` promotes to float64 because a bool multiplier is not
+    # float32, and the promotion survives into the network as a Double tensor.
+    mf = mask.to(torch.float32)
+    mean = (residue * mf[..., None]).sum(1) / torch.clamp(mf.sum(1, keepdim=True),
+                                                          min=1.0)
+    phys = torch.from_numpy(np.ascontiguousarray(physio, dtype=np.float32))
     outs = []
     with torch.no_grad():
         for start in range(0, n, 256):

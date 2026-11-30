@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-11-30T03:53:05Z",
+  "updated_at_utc": "2026-11-30T04:21:39Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -5575,6 +5575,59 @@
       "created_at_utc": "2026-11-30T03:53:05Z",
       "note": "benchmark h poll 2.",
       "finished_at_utc": "2026-11-30T03:53:41Z"
+    },
+    {
+      "id": "amp-benchmark-v4i-20261130",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "NvidiaTeslaT4",
+      "script_path": "cloud-gpu/jobs/amp_benchmark_external.py",
+      "script_args": [],
+      "extra_pip": [
+        "gdown",
+        "requests",
+        "fair-esm",
+        "pyyaml",
+        "biopython",
+        "pandas",
+        "scikit-learn",
+        "joblib"
+      ],
+      "serve_minutes": 15.0,
+      "wait": false,
+      "timeout_sec": 12600,
+      "created_at_utc": "2026-11-30T04:21:39Z",
+      "kernel_slug": "amp-benchmark-v4i-20261130",
+      "status": "pending",
+      "kernel_sources": [
+        "shaohuawen/dualamp-v4-full-20261126"
+      ],
+      "inline_json": {
+        "V21_INPUTS_JSON": "cloud-gpu/jobs/v21_inputs.json"
+      },
+      "note": "External benchmark, float64 fix in the masked mean: bool mask * float32 promotes to double."
+    },
+    {
+      "id": "amp-benchmark-v4i-20261130-status",
+      "provider": "kaggle",
+      "mode": "status",
+      "script_path": "cloud-gpu/jobs/amp_benchmark_external.py",
+      "kernel_slug": "amp-benchmark-v4i-20261130",
+      "status": "pending",
+      "wait": false,
+      "created_at_utc": "2026-11-30T04:21:39Z",
+      "note": "benchmark i poll."
+    },
+    {
+      "id": "amp-benchmark-v4i-20261130-fetch",
+      "provider": "kaggle",
+      "mode": "output",
+      "script_path": "cloud-gpu/jobs/amp_benchmark_external.py",
+      "kernel_slug": "amp-benchmark-v4i-20261130",
+      "status": "pending",
+      "wait": false,
+      "created_at_utc": "2026-11-30T04:21:39Z",
+      "note": "benchmark i poll."
     }
   ],
   "updated_at_ts_utc": "2026-11-24T13:05:42Z"
