@@ -1,0 +1,98 @@
+{
+ "stage": "v6_gate_h",
+ "status": "COMPLETED_GATE_H",
+ "predictors": {
+  "dualamp_v6": {
+   "status": "no_checkpoints",
+   "dir": "/tmp/gateh_v6/model"
+  },
+  "macrel": {
+   "status": "ok",
+   "n_scored": 13268,
+   "coverage": 1.0,
+   "vs_v6_test_set": {
+    "discrimination": {
+     "auroc": 0.5467,
+     "ci": [
+      0.5357,
+      0.5578
+     ],
+     "se": 0.0056,
+     "n_pos": 4423,
+     "n_neg": 8845
+    },
+    "threshold_at_1pct_fpr": 0.871,
+    "sensitivity_at_1pct_fpr": 0.1146,
+    "decoy_acceptance": 0.0156
+   }
+  },
+  "ampir": {
+   "status": "unavailable",
+   "error": "conda-forge only; not installable from PyPI in this runner"
+  },
+  "amplify": {
+   "status": "unavailable",
+   "error": "the PyPI package of this name is an unrelated quantum annealing solver; the real model needs Keras 2.2.4 / TF 1.12 / Python 3.6 and cannot run on a current runner"
+  }
+ },
+ "published": {
+  "macrel": {
+   "pip": "macrel==1.6.1",
+   "cite": "Santos-Junior et al., PeerJ 2020",
+   "source": "PyPI"
+  },
+  "ampir": {
+   "pip": null,
+   "cite": "Fingerhut et al., Bioinformatics 2021",
+   "source": "conda-forge",
+   "note": "conda-forge only; not installable from PyPI in this runner"
+  },
+  "amplify": {
+   "pip": null,
+   "cite": "Li et al., BMC Genomics 2022",
+   "source": "github.com/bcgsc/AMPlify",
+   "note": "the PyPI package of this name is an unrelated quantum annealing solver; the real model needs Keras 2.2.4 / TF 1.12 / Python 3.6 and cannot run on a current runner"
+  }
+ },
+ "test_manifest": {
+  "files": [
+   "v6_test_challenge_test.fasta",
+   "v6_test_matched_test.fasta",
+   "v6_test_negatives_test.fasta",
+   "v6_test_positives_test.fasta"
+  ],
+  "identity": 0.9,
+  "clusters_sha256": "75fc05c42c04d3cefa1af950ef3f3780437bfe847c2f617b0a2eebe37487ec5f",
+  "dataset_summary_sha256": "65822fd1d6d260792aba0ea45fe10b2d1e4133cb6b04b77518c3f14e656efce3",
+  "note": "the exact records the reported metrics were computed on"
+ },
+ "test_file_sha256": {
+  "v6_test_challenge_test.fasta": "8fae53578a1aae6034731f7cc48b9ac3e8c53013126512d826346e62070d9ea2",
+  "v6_test_matched_test.fasta": "5d3f9f1d6914cadf41dd19d493b27d64325f606665704568b8cc1a490477122d",
+  "v6_test_negatives_test.fasta": "99b6122ee90cd69d3db9d630466388e6a636a5227fd4aebc7baf590a0ed057dc",
+  "v6_test_positives_test.fasta": "97159f37249f98f8d60e146ebfe5863b9a303ab44557fb2d73eb60e0691d336e"
+ },
+ "weights_dir": "/tmp/gateh_v6/model",
+ "counts": {
+  "positives": 4423,
+  "weak_negatives": 5633,
+  "composition_negatives": 4422,
+  "challenge_decoys": 4423
+ },
+ "gate_H": {
+  "criterion": "at least one published model scored on the same frozen test set",
+  "published_models_scored": [
+   "macrel"
+  ],
+  "passes": true,
+  "caveat": "A predictor that failed to install or returned partial scores is recorded as unavailable/failed, never replaced with a number."
+ },
+ "dualamp_v6": {
+  "status": "numbers from the training report, not recomputed here",
+  "source": "cloud-gpu/results/dualamp-v6-r5-20261130-f56/v6_report.json",
+  "reason": "the released checkpoints are ~13.6 MB of GitHub Release assets, which this sandbox cannot download (release-assets.githubusercontent.com is outside the egress allowlist); the M3 numbers are quoted, with the file they come from named",
+  "m3_auroc_test": 0.9032630615269647,
+  "m3_sensitivity_at_1pct_fpr": 0.4018,
+  "m3_decoy_acceptance": 0.0185
+ }
+}
