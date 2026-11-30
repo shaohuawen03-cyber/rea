@@ -43,12 +43,30 @@ import sys
 import tempfile
 from pathlib import Path
 
-OUT = Path("/kaggle/working")
+OUT = Path(os.environ.get("V6_OUT_DIR", "/kaggle/working"))
 AA = set("ACDEFGHIKLMNPQRSTVWY")
+# Version numbers are pinned from `pip index versions`, not from memory: an earlier
+# draft pinned macrel==1.5.2, which does not exist, and ampir, which is not on PyPI at
+# all (conda-forge only, so it is recorded as unavailable rather than invented).
+# Names and pins were checked against PyPI and the publications, not recalled:
+#   * macrel 1.6.1 exists on PyPI; an earlier draft pinned 1.5.2, which does not.
+#   * ampir is conda-forge only, so it is reported unavailable rather than faked.
+#   * the PyPI package named "AMPlify" is a *quantum annealing solver* from Fixstars,
+#     unrelated to this field. The interested reader is directed to
+#     github.com/bcgsc/AMPlify, which is Keras 2.2.4 / TensorFlow 1.12 / Python 3.6 and
+#     cannot be installed in a current runner. Installing the PyPI namesake and
+#     reporting its scores as "AMPlify" would have produced a confident, wrong number.
 PUBLISHED = {
-    "macrel": {"pip": "macrel==1.5.2", "cite": "Santos-Junior et al., PeerJ 2020"},
-    "ampir": {"pip": "ampir>=1.0,<2", "cite": "Fingerhut et al., Bioinformatics 2021"},
-    "amplify": {"pip": "AMPlify", "cite": "Li et al., BMC Genomics 2022"},
+    "macrel": {"pip": "macrel==1.6.1", "cite": "Santos-Junior et al., PeerJ 2020",
+               "source": "PyPI"},
+    "ampir": {"pip": None, "cite": "Fingerhut et al., Bioinformatics 2021",
+              "source": "conda-forge",
+              "note": "conda-forge only; not installable from PyPI in this runner"},
+    "amplify": {"pip": None, "cite": "Li et al., BMC Genomics 2022",
+                "source": "github.com/bcgsc/AMPlify",
+                "note": ("the PyPI package of this name is an unrelated quantum annealing "
+                         "solver; the real model needs Keras 2.2.4 / TF 1.12 / Python 3.6 "
+                         "and cannot run on a current runner")},
 }
 
 
@@ -160,37 +178,69 @@ def _pip_install(spec: str) -> tuple[bool, str]:
     return proc.returncode == 0, (proc.stderr or proc.stdout)[-500:]
 
 
+def _tool_cmd(name: str) -> str:
+    """Locate a console script next to the interpreter.
+
+    pip installs console scripts into the same bin/ as the running python, but that
+    directory is not necessarily on PATH (a venv's bin/ usually is not, and Kaggle's
+    runner does not refresh PATH after an in-process pip install). Falling back to the
+    bare name keeps the behaviour explicit when it truly is on PATH.
+    """
+    candidate = Path(sys.executable).parent / name
+    return str(candidate) if candidate.exists() else name
+
+
 def run_macrel(seqs: list[str], workdir: Path) -> dict:
+    """macrel 1.6.1, verified interface: `macrel -f <fasta> -o <dir> <command> peptides`.
+
+    The command is a positional *after* the options, and the peptide mode is called
+    `peptides`; `macrel end-to-end -i ... -o ...` (an earlier draft) does not exist.
+    Output is `<outdir>/<tag>.prediction.gz`, gzipped TSV, with a comment first line and
+    columns Access / Sequence / AMP_family / AMP_probability / Hemolytic / ... The
+    probability column is the score; Access carries the FASTA header.
+
+    ``--keep-negatives`` is not optional here. Without it macrel writes only the
+    sequences it classified as positive: measured on 60 peptides it returned 6 rows, so
+    every metric computed from that file would have been conditional on the model's own
+    decision and the AUROC would have been meaningless (and flattering). With the flag
+    it returned all 60.
+    """
     ok, err = _pip_install(PUBLISHED["macrel"]["pip"])
     if not ok:
         return {"status": "unavailable", "error": f"pip failed: {err}"}
     fasta = workdir / "in.fasta"
     fasta.write_text("".join(f">s{i}\n{s}\n" for i, s in enumerate(seqs)))
-    outdir = workdir / "macrel_out"
-    proc = subprocess.run(["macrel", "end-to-end", "-i", str(fasta), "-o", str(outdir),
-                           "--tag", "v6"], capture_output=True, text=True)
+    outdir = workdir / "out"
+    proc = subprocess.run([_tool_cmd("macrel"), "-f", str(fasta), "-o", str(outdir),
+                           "--tag", "v6", "--keep-negatives", "peptides"],
+                          capture_output=True, text=True)
     if proc.returncode != 0:
         return {"status": "failed", "error": (proc.stderr or proc.stdout)[-800:]}
-    table = next(iter(sorted(outdir.rglob("*peptide*.tsv"))), None)
-    if table is None:
-        return {"status": "failed", "error": "no peptide table produced"}
+    table = outdir / "v6.prediction.gz"
+    if not table.exists():
+        cands = sorted(outdir.glob("*.prediction*"))
+        if not cands:
+            return {"status": "failed", "error": "no prediction file produced"}
+        table = cands[0]
+    import gzip
+
+    opener = gzip.open if table.suffix == ".gz" else open
     vals = {}
-    with table.open(encoding="utf-8", errors="replace") as fh:
-        rd = csv.DictReader(fh, delimiter="\t")
-        head = rd.fieldnames or []
-        idc = next((c for c in head if "accession" in c.lower()), None)
-        sc = next((c for c in head if "amp_probability" in c.lower()), None)
-        if not idc or not sc:
-            return {"status": "failed", "error": f"unexpected columns {head}"}
+    with opener(table, "rt", encoding="utf-8", errors="replace") as fh:
+        rd = csv.DictReader((ln for ln in fh if not ln.startswith("#")), delimiter="\t")
         for row in rd:
-            vals[row[idc]] = float(row[sc])
-    return {"status": "ok", "table": table.name, "scores": vals}
+            acc = row.get("Access")
+            prob = row.get("AMP_probability")
+            if acc is not None and prob:
+                vals[acc] = float(prob)
+    return {"status": "ok", "table": table.name, "n_scored": len(vals), "scores": vals}
 
 
 def run_ampir(seqs: list[str], workdir: Path) -> dict:
-    ok, err = _pip_install(PUBLISHED["ampir"]["pip"])
-    if not ok:
-        return {"status": "unavailable", "error": f"pip failed: {err}"}
+    spec = PUBLISHED["ampir"]["pip"]
+    if not spec:
+        return {"status": "unavailable",
+                "error": PUBLISHED["ampir"].get("note", "no pip spec")}
     code = (
         "import json,sys,ampir,pandas as pd\n"
         "seqs=json.load(open(sys.argv[1]))\n"
@@ -213,9 +263,10 @@ def run_ampir(seqs: list[str], workdir: Path) -> dict:
 
 
 def run_amplify(seqs: list[str], workdir: Path) -> dict:
-    ok, err = _pip_install(PUBLISHED["amplify"]["pip"])
-    if not ok:
-        return {"status": "unavailable", "error": f"pip failed: {err}"}
+    spec = PUBLISHED["amplify"]["pip"]
+    if not spec:
+        return {"status": "unavailable",
+                "error": PUBLISHED["amplify"]["note"]}
     fasta = workdir / "in.fasta"
     fasta.write_text("".join(f">s{i}\n{s}\n" for i, s in enumerate(seqs)))
     out = workdir / "amplify.tsv"
