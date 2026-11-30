@@ -240,6 +240,19 @@ def heldout_evaluation(wd: Path, v6out: Path, pkg: Path, batch_size: int = 64) -
             "n_seeds": len([s_ for s_ in (1, 2, 3, 4, 5)
                             if (paths.model / f"{name}_seed{s_}.pt").exists()]),
         }
+        # gate E: short peptides are the regime where composition features carry the
+        # least information and where the field's tools are weakest, so it is reported
+        # separately rather than averaged into the headline AUROC.
+        lengths = np.array([len(s_) for s_ in test.seqs])
+        for tag, mask in (("short_le8", lengths <= 8), ("long_ge21", lengths >= 21)):
+            if mask.sum() >= 40 and len(np.unique(labels[mask])) == 2:
+                out["models"][name][f"auroc_{tag}"] = auroc(labels[mask], p_test[mask])
+                out["models"][name][f"n_{tag}"] = int(mask.sum())
+        out.setdefault("length_strata", {
+            "short_le8": int((lengths <= 8).sum()),
+            "long_ge21": int((lengths >= 21).sum()),
+            "total": int(len(lengths)),
+        })
 
     # composition-only control: same splits, logistic regression on the 20-dim
     # amino-acid frequency vector. A deep model that cannot beat it learned composition.
@@ -302,7 +315,11 @@ def acceptance_gates(dataset: dict, held: dict) -> dict:
         "D_gap_ge_0.10": (ctrl.get("gap_deep_minus_control") is not None
                           and ctrl["gap_deep_minus_control"] >= 0.10),
         "D_values": ctrl,
-        "E_short_peptide_auroc_ge_0.85": "NOT_RUN",
+        "E_short_peptide_auroc_ge_0.85": (
+            all((m.get("auroc_short_le8") is not None and m["auroc_short_le8"] >= 0.85)
+                for m in models.values()) if models and any(
+                    "auroc_short_le8" in m for m in models.values()) else "NOT_RUN"),
+        "E_values": {n: m.get("auroc_short_le8") for n, m in models.items()},
         "F_test_positives_ge_800": split_pos >= 800,
         "F_value": split_pos,
         "G_trainable_share_ge_0.60": share >= 0.60,
