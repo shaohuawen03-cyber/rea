@@ -1,0 +1,12 @@
+{
+  "files": [
+    "v6_test_challenge_test.fasta",
+    "v6_test_matched_test.fasta",
+    "v6_test_negatives_test.fasta",
+    "v6_test_positives_test.fasta"
+  ],
+  "identity": 0.9,
+  "clusters_sha256": "75fc05c42c04d3cefa1af950ef3f3780437bfe847c2f617b0a2eebe37487ec5f",
+  "dataset_summary_sha256": "3f10d394ebd8d970907e935576d5ae400a577b885fcc84fb69cfa0736ff2feff",
+  "note": "the exact records the reported metrics were computed on"
+}
