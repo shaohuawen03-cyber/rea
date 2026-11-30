@@ -9868,7 +9868,7 @@
       "script_args": [],
       "wait": false,
       "kernel_slug": "dualamp-v6-r5-20261130",
-      "status": "pending",
+      "status": "completed",
       "note": "poll 33",
       "env": {
         "V6_SEEDS": "1,2,3",
@@ -9877,7 +9877,7 @@
       },
       "created_at_utc": "2026-11-30T20:34:49Z",
       "workflow_run": null,
-      "finished_at_utc": "2026-11-30T17:48:45Z"
+      "finished_at_utc": "2026-11-30T20:35:29Z"
     },
     {
       "id": "dualamp-v6-r5-20261130-f33",
@@ -9887,7 +9887,7 @@
       "script_args": [],
       "wait": false,
       "kernel_slug": "dualamp-v6-r5-20261130",
-      "status": "pending",
+      "status": "completed",
       "note": "poll 33",
       "env": {
         "V6_SEEDS": "1,2,3",
@@ -9896,7 +9896,7 @@
       },
       "created_at_utc": "2026-11-30T20:34:49Z",
       "workflow_run": null,
-      "finished_at_utc": "2026-11-30T17:48:45Z"
+      "finished_at_utc": "2026-11-30T20:35:31Z"
     }
   ],
   "updated_at_ts_utc": "2026-11-30T20:34:49Z"
