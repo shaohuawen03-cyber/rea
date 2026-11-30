@@ -1,0 +1,97 @@
+{
+  "stage": "dualamp_v6_training",
+  "started_utc": "2026-11-30T10:15:51.913340+00:00",
+  "training_started": true,
+  "v6_identity": 0.9,
+  "cohort_input": {
+    "positive_sha256": "9ca0d4076f6d61c16ad31b920afc9029ae463d3df3510049c9b6ac4366a8e40c",
+    "bundle_sha256": "d5dce04e7763dc1abe9cdcf2729de1701cccdf6c893a903e6aee2319058936bd"
+  },
+  "code_commit": "53cb07de26e3d66088fae69e06e6297819fe8344",
+  "leanrea_commit": "f610dc00b1aec3ab948a5b77574af0e644259a13",
+  "negatives": {
+    "proteins_total": 117172,
+    "keyword_excluded": 18,
+    "fragments_raw": 351462,
+    "fragments_standard_aa": 351429,
+    "fragments_dedup": 351119,
+    "fragments_hit_positive_4mer_gt08": 31495,
+    "negatives_final": 24000,
+    "seed": 11,
+    "cap": 24000,
+    "neg_mode": "standard",
+    "seconds": 9.8
+  },
+  "steps": {
+    "v6_homology_dataset": {
+      "returncode": 0,
+      "seconds": 195.9
+    },
+    "build": {
+      "returncode": 1,
+      "seconds": 28.5
+    }
+  },
+  "v6_dataset": {
+    "method": {
+      "cluster": "edlib NW global alignment, single linkage",
+      "identity": 0.9,
+      "min_len_ratio": 0.9
+    },
+    "n_sequences": 49149,
+    "n_clusters": 44456,
+    "layer_counts": {
+      "positive": 14577,
+      "decoy_challenge": 14572,
+      "weak_neg": 9547,
+      "matched_neg": 10453
+    },
+    "decoy_sharing_positive_cluster": 21,
+    "dropped_homolog": 21,
+    "split_positives": {
+      "train": 8559,
+      "val": 1556,
+      "test": 4462
+    },
+    "split_negatives": {
+      "train": 5713,
+      "val": 1145,
+      "test": 2689
+    },
+    "split_matched": {
+      "train": 6297,
+      "val": 1251,
+      "test": 2905
+    },
+    "split_decoys": {
+      "train": 8723,
+      "val": 1752,
+      "test": 4076
+    },
+    "merged_pairs": 4693,
+    "cluster_stats": {
+      "candidate_pairs": 1550300,
+      "aligned": 13340,
+      "above_threshold": 4693
+    },
+    "qa": {
+      "test_positives_ge_200": true,
+      "test_positives": 4462,
+      "trainable_positives_ge_8000": true,
+      "trainable_positives": 10115,
+      "negatives_present": true,
+      "decoy_clusters_not_merged_with_positives": true,
+      "decoy_positive_cluster_share": 0.0014
+    }
+  },
+  "manifest_sha256": "a5a24c246e0e1c3ae25ea9a7f6c1d2cbf0aa37ac5fbdf2f1e3d25a09c02228e7",
+  "cluster_table": {
+    "rows_in_manifest": 24645,
+    "rows_written": 24645,
+    "dropped_other_splits": 24504,
+    "missing": 0
+  },
+  "status": "FAILED_V6",
+  "error": "RuntimeError: pipeline step failed: build (rc=1)",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 307, in main\n    raise RuntimeError(f\"pipeline step failed: {c[3]} (rc={p.returncode})\")\nRuntimeError: pipeline step failed: build (rc=1)\n"
+}

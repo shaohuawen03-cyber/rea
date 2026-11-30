@@ -1,0 +1,100 @@
+[{"stream_name":"stdout","time":5.143377844,"data":"[pip] gdown: rc=0\n"}
+,{"stream_name":"stdout","time":6.645834984,"data":"[pip] requests: rc=0\n"}
+,{"stream_name":"stdout","time":8.613454624,"data":"[pip] fair-esm: rc=0\n"}
+,{"stream_name":"stdout","time":10.141273112,"data":"[pip] pyyaml: rc=0\n"}
+,{"stream_name":"stdout","time":13.517228281,"data":"[pip] biopython: rc=0\n"}
+,{"stream_name":"stdout","time":15.045587959,"data":"[pip] pandas: rc=0\n"}
+,{"stream_name":"stdout","time":16.603437333,"data":"[pip] scikit-learn: rc=0\n"}
+,{"stream_name":"stdout","time":18.166049166,"data":"[pip] joblib: rc=0\n"}
+,{"stream_name":"stdout","time":20.107436507,"data":"[pip] edlib: rc=0\n"}
+,{"stream_name":"stdout","time":249.102029747,"data":"{\n"}
+,{"stream_name":"stdout","time":249.102076335,"data":"  \"method\": {\n"}
+,{"stream_name":"stdout","time":249.102080861,"data":"    \"cluster\": \"edlib NW global alignment, single linkage\",\n"}
+,{"stream_name":"stdout","time":249.102084381,"data":"    \"identity\": 0.9,\n"}
+,{"stream_name":"stdout","time":249.102087653,"data":"    \"min_len_ratio\": 0.9\n"}
+,{"stream_name":"stdout","time":249.10209115,"data":"  },\n"}
+,{"stream_name":"stdout","time":249.102094307,"data":"  \"n_sequences\": 49149,\n"}
+,{"stream_name":"stdout","time":249.102097591,"data":"  \"n_clusters\": 44456,\n"}
+,{"stream_name":"stdout","time":249.102100986,"data":"  \"layer_counts\": {\n"}
+,{"stream_name":"stdout","time":249.10210418,"data":"    \"positive\": 14577,\n"}
+,{"stream_name":"stdout","time":249.102107322,"data":"    \"decoy_challenge\": 14572,\n"}
+,{"stream_name":"stdout","time":249.102111691,"data":"    \"weak_neg\": 9547,\n"}
+,{"stream_name":"stdout","time":249.102114847,"data":"    \"matched_neg\": 10453\n"}
+,{"stream_name":"stdout","time":249.102117959,"data":"  },\n"}
+,{"stream_name":"stdout","time":249.102121004,"data":"  \"decoy_sharing_positive_cluster\": 21,\n"}
+,{"stream_name":"stdout","time":249.102124215,"data":"  \"dropped_homolog\": 21,\n"}
+,{"stream_name":"stdout","time":249.102127317,"data":"  \"split_positives\": {\n"}
+,{"stream_name":"stdout","time":249.10213055,"data":"    \"train\": 8559,\n"}
+,{"stream_name":"stdout","time":249.102133703,"data":"    \"val\": 1556,\n"}
+,{"stream_name":"stdout","time":249.102136911,"data":"    \"test\": 4462\n"}
+,{"stream_name":"stdout","time":249.102140253,"data":"  },\n"}
+,{"stream_name":"stdout","time":249.102143384,"data":"  \"split_negatives\": {\n"}
+,{"stream_name":"stdout","time":249.102146511,"data":"    \"train\": 5713,\n"}
+,{"stream_name":"stdout","time":249.102149729,"data":"    \"val\": 1145,\n"}
+,{"stream_name":"stdout","time":249.102152843,"data":"    \"test\": 2689\n"}
+,{"stream_name":"stdout","time":249.102155959,"data":"  },\n"}
+,{"stream_name":"stdout","time":249.102159009,"data":"  \"split_matched\": {\n"}
+,{"stream_name":"stdout","time":249.102162144,"data":"    \"train\": 6297,\n"}
+,{"stream_name":"stdout","time":249.102165284,"data":"    \"val\": 1251,\n"}
+,{"stream_name":"stdout","time":249.102168358,"data":"    \"test\": 2905\n"}
+,{"stream_name":"stdout","time":249.102171537,"data":"  },\n"}
+,{"stream_name":"stdout","time":249.10217459,"data":"  \"split_decoys\": {\n"}
+,{"stream_name":"stdout","time":249.102177711,"data":"    \"train\": 8723,\n"}
+,{"stream_name":"stdout","time":249.10218083,"data":"    \"val\": 1752,\n"}
+,{"stream_name":"stdout","time":249.102183933,"data":"    \"test\": 4076\n"}
+,{"stream_name":"stdout","time":249.102187043,"data":"  },\n"}
+,{"stream_name":"stdout","time":249.102190085,"data":"  \"merged_pairs\": 4693,\n"}
+,{"stream_name":"stdout","time":249.102203221,"data":"  \"cluster_stats\": {\n"}
+,{"stream_name":"stdout","time":249.102205977,"data":"    \"candidate_pairs\": 1550300,\n"}
+,{"stream_name":"stdout","time":249.102208584,"data":"    \"aligned\": 13340,\n"}
+,{"stream_name":"stdout","time":249.10221117,"data":"    \"above_threshold\": 4693\n"}
+,{"stream_name":"stdout","time":249.102213707,"data":"  },\n"}
+,{"stream_name":"stdout","time":249.102216128,"data":"  \"qa\": {\n"}
+,{"stream_name":"stdout","time":249.102218695,"data":"    \"test_positives_ge_200\": true,\n"}
+,{"stream_name":"stdout","time":249.102221271,"data":"    \"test_positives\": 4462,\n"}
+,{"stream_name":"stdout","time":249.102223811,"data":"    \"trainable_positives_ge_8000\": true,\n"}
+,{"stream_name":"stdout","time":249.102226391,"data":"    \"trainable_positives\": 10115,\n"}
+,{"stream_name":"stdout","time":249.102228959,"data":"    \"negatives_present\": true,\n"}
+,{"stream_name":"stdout","time":249.102231527,"data":"    \"decoy_clusters_not_merged_with_positives\": true,\n"}
+,{"stream_name":"stdout","time":249.102234197,"data":"    \"decoy_positive_cluster_share\": 0.0014\n"}
+,{"stream_name":"stdout","time":249.102236813,"data":"  }\n"}
+,{"stream_name":"stdout","time":249.102239275,"data":"}\n"}
+,{"stream_name":"stdout","time":277.689667442,"data":"$ /usr/bin/python3 -m dualamp_lite build --manifest /tmp/v6-d0_5lv6t/work/data/sources.yaml --workdir /tmp/v6-d0_5lv6t/work/run --cluster-method precomputed --cluster-table /tmp/v6-d0_5lv6t/v6data/clusters_train.tsv\n"}
+,{"stream_name":"stdout","time":277.689709819,"data":"[10:19:42] INFO    reading sources from /tmp/v6-d0_5lv6t/work/data/sources.yaml\n"}
+,{"stream_name":"stdout","time":277.689715308,"data":"[10:19:42] INFO      source v6_positives           layer=bacterial_amp        kept= 8559 (from 8559 rows)\n"}
+,{"stream_name":"stdout","time":277.689723202,"data":"[10:19:42] INFO      source v6_weak_negatives      layer=negative_background  kept= 5713 (from 5713 rows)\n"}
+,{"stream_name":"stdout","time":277.689725917,"data":"[10:19:42] INFO      source v6_matched_negatives   layer=hard_negative        kept= 6297 (from 6297 rows)\n"}
+,{"stream_name":"stdout","time":277.689728481,"data":"[10:19:42] INFO      source v6_challenge           layer=scrambled            kept= 4076 (from 4076 rows)\n"}
+,{"stream_name":"stdout","time":277.689731,"data":"[10:19:42] INFO    after length/alphabet filtering: 24645 records\n"}
+,{"stream_name":"stdout","time":277.689733364,"data":"[10:20:09] INFO      dedup: 24645 records -\u003e 24645 unique sequences\n"}
+,{"stream_name":"stdout","time":277.689736151,"data":"[10:20:09] INFO      scrambled challenge set: +500 sequences\n"}
+,{"stream_name":"stdout","time":277.689738591,"data":"[10:20:09] INFO    step1 build_dataset finished in 26.7s\n"}
+,{"stream_name":"stdout","time":277.689741058,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":277.6897434,"data":"  File \"\u003cfrozen runpy\u003e\", line 203, in _run_module_as_main\n"}
+,{"stream_name":"stdout","time":277.689746158,"data":"  File \"\u003cfrozen runpy\u003e\", line 88, in _run_code\n"}
+,{"stream_name":"stdout","time":277.689748724,"data":"  File \"/tmp/v6-d0_5lv6t/leanrea/dualamp-lite/dualamp_lite/__main__.py\", line 4, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":277.689751565,"data":"    raise SystemExit(main())\n"}
+,{"stream_name":"stdout","time":277.689771539,"data":"                     ~~~~^^\n"}
+,{"stream_name":"stdout","time":277.689774171,"data":"  File \"/tmp/v6-d0_5lv6t/leanrea/dualamp-lite/dualamp_lite/cli.py\", line 354, in main\n"}
+,{"stream_name":"stdout","time":277.689784097,"data":"    return args.func(args)\n"}
+,{"stream_name":"stdout","time":277.689786763,"data":"           ~~~~~~~~~^^^^^^\n"}
+,{"stream_name":"stdout","time":277.689789253,"data":"  File \"/tmp/v6-d0_5lv6t/leanrea/dualamp-lite/dualamp_lite/cli.py\", line 138, in cmd_build\n"}
+,{"stream_name":"stdout","time":277.689791999,"data":"    summary = build_dataset(_dataset_cfg(args), paths, manifest=manifest, logger=logger)\n"}
+,{"stream_name":"stdout","time":277.689794677,"data":"  File \"/tmp/v6-d0_5lv6t/leanrea/dualamp-lite/dualamp_lite/dataset.py\", line 629, in build_dataset\n"}
+,{"stream_name":"stdout","time":277.689797449,"data":"    mapping = load_precomputed_clusters(cfg.cluster_table, seqs)\n"}
+,{"stream_name":"stdout","time":277.689800051,"data":"  File \"/tmp/v6-d0_5lv6t/leanrea/dualamp-lite/dualamp_lite/dataset.py\", line 522, in load_precomputed_clusters\n"}
+,{"stream_name":"stdout","time":277.689802703,"data":"    raise ValueError(f\"precomputed cluster table misses {len(missing)} sequences\")\n"}
+,{"stream_name":"stdout","time":277.689805404,"data":"ValueError: precomputed cluster table misses 500 sequences\n"}
+,{"stream_name":"stdout","time":277.689808075,"data":"\n"}
+,{"stream_name":"stdout","time":277.691338361,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":277.691352008,"data":"  File \"/tmp/_payload.py\", line 307, in main\n"}
+,{"stream_name":"stdout","time":277.691356413,"data":"    raise RuntimeError(f\"pipeline step failed: {c[3]} (rc={p.returncode})\")\n"}
+,{"stream_name":"stdout","time":277.691360096,"data":"RuntimeError: pipeline step failed: build (rc=1)\n"}
+,{"stream_name":"stdout","time":277.691363516,"data":"\n"}
+,{"stream_name":"stderr","time":279.988660976,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":279.988702218,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":280.265014035,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":280.265048534,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":281.334616634,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":282.446931839,"data":"[NbConvertApp] Writing 316886 bytes to __results__.html\n"}
+]

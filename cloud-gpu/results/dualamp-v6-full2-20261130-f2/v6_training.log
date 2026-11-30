@@ -1,0 +1,26 @@
+$ /usr/bin/python3 -m dualamp_lite build --manifest /tmp/v6-d0_5lv6t/work/data/sources.yaml --workdir /tmp/v6-d0_5lv6t/work/run --cluster-method precomputed --cluster-table /tmp/v6-d0_5lv6t/v6data/clusters_train.tsv
+[10:19:42] INFO    reading sources from /tmp/v6-d0_5lv6t/work/data/sources.yaml
+[10:19:42] INFO      source v6_positives           layer=bacterial_amp        kept= 8559 (from 8559 rows)
+[10:19:42] INFO      source v6_weak_negatives      layer=negative_background  kept= 5713 (from 5713 rows)
+[10:19:42] INFO      source v6_matched_negatives   layer=hard_negative        kept= 6297 (from 6297 rows)
+[10:19:42] INFO      source v6_challenge           layer=scrambled            kept= 4076 (from 4076 rows)
+[10:19:42] INFO    after length/alphabet filtering: 24645 records
+[10:20:09] INFO      dedup: 24645 records -> 24645 unique sequences
+[10:20:09] INFO      scrambled challenge set: +500 sequences
+[10:20:09] INFO    step1 build_dataset finished in 26.7s
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/v6-d0_5lv6t/leanrea/dualamp-lite/dualamp_lite/__main__.py", line 4, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/tmp/v6-d0_5lv6t/leanrea/dualamp-lite/dualamp_lite/cli.py", line 354, in main
+    return args.func(args)
+           ~~~~~~~~~^^^^^^
+  File "/tmp/v6-d0_5lv6t/leanrea/dualamp-lite/dualamp_lite/cli.py", line 138, in cmd_build
+    summary = build_dataset(_dataset_cfg(args), paths, manifest=manifest, logger=logger)
+  File "/tmp/v6-d0_5lv6t/leanrea/dualamp-lite/dualamp_lite/dataset.py", line 629, in build_dataset
+    mapping = load_precomputed_clusters(cfg.cluster_table, seqs)
+  File "/tmp/v6-d0_5lv6t/leanrea/dualamp-lite/dualamp_lite/dataset.py", line 522, in load_precomputed_clusters
+    raise ValueError(f"precomputed cluster table misses {len(missing)} sequences")
+ValueError: precomputed cluster table misses 500 sequences
