@@ -534,9 +534,10 @@ def execute_kaggle_job(job: dict[str, Any], run_dir: str) -> dict[str, Any]:
     kernel_ref = f"{username}/{slug}"
 
     if mode == "cancel":
-        # Kaggle's batch GPU slots are held by sessions, not by queue entries, and a
-        # kernel that is QUEUED or RUNNING still counts against the two-slot limit.
-        # Without this mode, superseded runs block their own replacements for hours.
+        # Kaggle's batch GPU slots are held by *sessions*, not by queue entries, so a
+        # superseded kernel that is QUEUED or RUNNING blocks its own replacement.
+        # The client is reached through api.build_kaggle_client(); KaggleApi has no
+        # `kernels_api` attribute (a first draft assumed it did and cancelled nothing).
         from kagglesdk.kernels.types.kernels_api_service import (  # noqa: PLC0415
             ApiCancelKernelSessionRequest,
         )
@@ -546,13 +547,17 @@ def execute_kaggle_job(job: dict[str, Any], run_dir: str) -> dict[str, Any]:
         results = []
         for target in targets:
             ref = target if "/" in target else f"{username}/{target}"
+            owner, _, name = ref.partition("/")
             try:
+                request = ApiCancelKernelSessionRequest()
+                for attr, value in (("owner_slug", owner), ("kernel_slug", name)):
+                    if hasattr(request, attr):
+                        setattr(request, attr, value)
                 api = KaggleApi()
                 api.authenticate()
-                resp = api.kernels_api.kernels_api_service.cancel_kernel_session(
-                    ApiCancelKernelSessionRequest(owner_slug=ref.split("/")[0],
-                                                  kernel_slug=ref.split("/")[1]))
-                results.append({"ref": ref, "ok": True, "response": str(resp)[:200]})
+                with api.build_kaggle_client() as client:
+                    response = client.kernels.kernels_api_client.cancel_kernel_session(request)
+                results.append({"ref": ref, "ok": True, "response": str(response)[:200]})
             except Exception as exc:  # noqa: BLE001
                 results.append({"ref": ref, "ok": False,
                                 "error": f"{type(exc).__name__}: {exc}"[:300]})
