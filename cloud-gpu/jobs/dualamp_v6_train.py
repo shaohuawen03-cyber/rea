@@ -616,6 +616,32 @@ def main() -> int:
         report["n_checkpoints"] = len(pt_files)
         if not pt_files:
             raise RuntimeError("no trained checkpoint produced")
+
+        # Publish the weights. `wd` lives under /tmp and is deleted in the finally
+        # block, so anything not copied into /kaggle/working is destroyed when the
+        # kernel exits: the r3 run reported n_checkpoints=9 and delivered zero .pt
+        # files, which is exactly the failure the v5 release chain hit. Layout is the
+        # one pack_release_assets.py expects (model/*.pt, features/*.joblib).
+        (out / "model").mkdir(exist_ok=True)
+        (out / "features").mkdir(exist_ok=True)
+        published = []
+        for pt in pt_files:
+            target = out / "model" / pt.name
+            shutil.copy2(pt, target)
+            published.append({"name": pt.name, "bytes": target.stat().st_size,
+                              "sha256": sha(target)})
+        for extra, dest in ((wd / "features" / "biophys_scaler.joblib",
+                             out / "features" / "biophys_scaler.joblib"),):
+            if extra.exists():
+                shutil.copy2(extra, dest)
+        meta = out / "meta"
+        meta.mkdir(exist_ok=True)
+        (meta / "train_summary.json").write_bytes(
+            (wd / "model" / "train_summary.json").read_bytes()
+            if (wd / "model" / "train_summary.json").exists() else b"{}")
+        report["published_weights"] = published
+        report["published_total_bytes"] = sum(p["bytes"] for p in published)
+
         report["status"] = "COMPLETED_V6_TRAINING"
         (out / "v6_report.json").write_text(
             json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
