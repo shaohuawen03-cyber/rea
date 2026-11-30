@@ -1,0 +1,8 @@
+{
+  "job_id": "dualamp-v6-full-20261130-status",
+  "provider": "kaggle",
+  "mode": "status",
+  "kernel_ref": "shaohuawen/dualamp-v6-full-20261130",
+  "status_output": "Cannot access kernel 'shaohuawen/dualamp-v6-full-20261130' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.",
+  "checked_at_utc": "2026-11-30T08:20:49Z"
+}
