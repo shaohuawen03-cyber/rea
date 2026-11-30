@@ -33,3 +33,16 @@ v4 把组成诱饵接受率从 ~67% 降到 17%（M2/M3），但未达 <10% 门�
 代价是固定特异度 0.99 下灵敏度从 85% 降到 45%。
 因此 v4 = **探索性发布**，不是「高分 SCI 支持的硕士论文发表版模型」。
 下一步是 `cloud-gpu/jobs/dualamp_v5_train.py` 里的四个对照 arm。
+
+
+---
+
+## 2026-11-30 更新
+
+- v5 阶段报告修正版（替代 2026-11-27 版，旧 Drive 文件 `1hrEvsYUarLZj2uj4aqbKvj3ZxOZofuqG` 已移入回收站）：
+  `1t8LuFg1DVGr2sZRf2g0rozTTTzBkQCOC`（49,531 B，任何人可读）
+  https://docs.google.com/document/d/1t8LuFg1DVGr2sZRf2g0rozTTTzBkQCOC/edit
+- 修正内容：① 撤回「v4 dev 阴性池含 3,090 诱饵」这一错误前提（实为 10,610 真实负例、0 诱饵）；
+  ② 披露四臂混杂——可训练正例数随可训练诱饵数单调下降（2,669 / 649 / 568 / 510），
+  四臂间不能做因果归因。
+- 详见 `THRESHOLD_FORENSICS_2026-11-28.md` 与 `V5_FOUR_ARMS_2026-11-30.md` 的文末更正章节。
