@@ -445,8 +445,10 @@ def _score_models(pkg: Path, encoder, checkpoints: list[Path], seqs: list[str],
     if scaler is not None:
         try:
             from dualamp_lite import biophys  # noqa: PLC0415
-            raw = biophys.compute_features(seqs)
-            physio = scaler.transform(raw).astype(np.float32)
+            raw = np.asarray(biophys.compute_features(seqs), dtype=np.float64)
+            # sklearn's transform preserves float64; the network parameters are float32,
+            # so an un-cast block fails with "mat1 and mat2 must have the same dtype".
+            physio = np.ascontiguousarray(scaler.transform(raw), dtype=np.float32)
         except Exception as exc:  # noqa: BLE001
             print(f"[warn] biophys unavailable: {exc}", flush=True)
 
