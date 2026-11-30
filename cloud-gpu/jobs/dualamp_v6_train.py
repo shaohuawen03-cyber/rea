@@ -93,6 +93,204 @@ def write_fasta(path: Path, rows: list[tuple[str, str]]) -> None:
             f.write(f">{name}\n{seq}\n")
 
 
+def sha_text(text: str) -> int:
+    """Stable 63-bit id for a sequence, independent of PYTHONHASHSEED."""
+    return int.from_bytes(hashlib.sha256(text.encode()).digest()[:8], "big") >> 1
+
+
+def _wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """Wilson score interval - the same interval the v5 report used, so numbers compare."""
+    if n == 0:
+        return (0.0, 0.0)
+    p_ = k / n
+    denom = 1.0 + z * z / n
+    centre = (p_ + z * z / (2 * n)) / denom
+    half = z * ((p_ * (1 - p_) / n + z * z / (4 * n * n)) ** 0.5) / denom
+    return (max(0.0, centre - half), min(1.0, centre + half))
+
+
+def heldout_evaluation(wd: Path, v6out: Path, pkg: Path, batch_size: int = 64) -> dict:
+    """Score the frozen test fold, the composition challenge, and the composition-only gap.
+
+    leanrea's `build` always calls its own assign_splits(), so it cannot be told which
+    records are test. The manifest therefore excludes the test fold entirely (see main),
+    and it is scored here instead: the checkpoints here were selected on the dev folds
+    only, and the decoder below reads the test FASTAs the v6 data layer wrote.
+
+    The question this answers is not "does the model rank peptides" but "does it stop
+    using amino-acid composition as a shortcut". Scored challenge decoys are residue
+    permutations of specific test positives: a model that only learned composition
+    cannot tell them apart. The gap against a composition-only logistic control is the
+    same question asked a second way, and the two are reported separately.
+    """
+    import numpy as np
+
+    sys.path.insert(0, str(pkg))
+    from dualamp_lite import config as dl_config            # noqa: PLC0415
+    from dualamp_lite import features as dl_features        # noqa: PLC0415
+    from dualamp_lite import models as dl_models            # noqa: PLC0415
+    from dualamp_lite import train as dl_train              # noqa: PLC0415
+    import pandas as pd                                     # noqa: PLC0415
+    import torch                                            # noqa: PLC0415
+
+    paths = dl_config.Paths(wd)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+    def rows_from(fasta: Path, layer: str, label: int, prefix: str) -> list[dict]:
+        if not fasta.exists():
+            return []
+        return [{"seq_id": f"{prefix}{i:06d}", "seq": s_, "length": len(s_),
+                 "label": label, "layer": layer, "sources": "", "n_source_records": 1,
+                 "has_bacterial_origin": 0}
+                for i, s_ in enumerate(read_fasta(fasta))]
+
+    test_rows = (rows_from(v6out / "positives_test.fasta", "bacterial_amp", 1, "tp")
+                 + rows_from(v6out / "negatives_test.fasta", "negative_background", 0, "tn")
+                 + rows_from(v6out / "matched_test.fasta", "hard_negative", 0, "tm"))
+    decoy_rows = rows_from(v6out / "challenge_test.fasta", "scrambled", 0, "ts")
+    if not test_rows or not decoy_rows:
+        return {"status": "SKIPPED", "reason": "test or challenge FASTA missing"}
+
+    tsv = (v6out / "clusters.tsv").read_text(encoding="utf-8").splitlines()[1:]
+    cmap = dict(line.split("\t") for line in tsv if "\t" in line)
+
+    def cluster_of(seq: str) -> int:
+        return int(cmap[seq]) if seq in cmap else sha_text(seq) % 10_000_000
+
+    for split, rows, prefix in (("test", test_rows, ("tp", "tn", "tm")),
+                                ("scrambled", decoy_rows, ("ts",))):
+        frame = pd.DataFrame(rows)
+        frame["cluster"] = frame["seq"].map(cluster_of)
+        frame.to_csv(paths.split_csv(split), index=False)
+
+    # the real signature: extract_all(cfg, paths, splits, force, logger)
+    dl_features.extract_all(dl_config.FeatureConfig(), paths, splits=("test", "scrambled"))
+
+    test = dl_train.load_bundle(paths, "test")
+    scr = dl_train.load_bundle(paths, "scrambled")
+    train_cfg = dl_config.TrainConfig()
+
+    def ensemble(name: str, bundle) -> np.ndarray:
+        probs = []
+        for seed in (1, 2, 3, 4, 5):
+            ckpt = paths.model / f"{name}_seed{seed}.pt"
+            if not ckpt.exists():
+                continue
+            blob = torch.load(ckpt, map_location=device, weights_only=False)
+            model = dl_models.build_model(name, embed_dim=blob["embed_dim"],
+                                          n_physio=blob["n_physio"]).to(device)
+            model.load_state_dict(blob["state_dict"])
+            probs.append(dl_train.predict_bundle(model, bundle, train_cfg, device))
+        return np.mean(probs, axis=0) if probs else np.array([])
+
+    def auroc(y: np.ndarray, s_: np.ndarray):
+        from sklearn.metrics import roc_auc_score
+        if len(s_) == 0 or len(np.unique(y)) < 2:
+            return None
+        return float(roc_auc_score(y, s_))
+
+    out: dict = {"status": "OK", "n_test": len(test.labels),
+                 "n_test_pos": int(test.labels.sum()),
+                 "n_challenge": len(scr.labels), "models": {}}
+
+    labels = np.asarray(test.labels)
+    pos_mask, neg_mask = labels == 1, labels == 0
+    for name in ("M1", "M2", "M3"):
+        p_test = ensemble(name, test)
+        if p_test.size == 0:
+            continue
+        p_scr = ensemble(name, scr)
+        neg, pos = p_test[neg_mask], p_test[pos_mask]
+        thr = float(np.quantile(neg, 0.99)) if neg.size else 0.5
+        hits = int((pos >= thr).sum())
+        out["models"][name] = {
+            "auroc_test": auroc(labels, p_test),
+            "sensitivity_at_1pct_fpr": round(float(hits / max(1, pos.size)), 4),
+            "sensitivity_wilson_ci": [round(x, 4) for x in _wilson(hits, int(pos.size))],
+            "threshold_at_1pct_fpr": round(thr, 6),
+            "decoy_acceptance": (round(float((p_scr >= thr).mean()), 4)
+                                 if p_scr.size else None),
+            "mean_prob_positive": round(float(pos.mean()), 4) if pos.size else None,
+            "mean_prob_negative": round(float(neg.mean()), 4) if neg.size else None,
+            "mean_prob_decoy": round(float(p_scr.mean()), 4) if p_scr.size else None,
+            "auc_test_vs_decoy": auroc(
+                np.concatenate([np.ones(pos.size, int), np.zeros(p_scr.size, int)]),
+                np.concatenate([pos, p_scr])) if p_scr.size and pos.size else None,
+            "n_seeds": len([s_ for s_ in (1, 2, 3, 4, 5)
+                            if (paths.model / f"{name}_seed{s_}.pt").exists()]),
+        }
+
+    # composition-only control: same splits, logistic regression on the 20-dim
+    # amino-acid frequency vector. A deep model that cannot beat it learned composition.
+    try:
+        from sklearn.linear_model import LogisticRegression
+        from sklearn.preprocessing import StandardScaler
+
+        AAO = "ACDEFGHIKLMNPQRSTVWY"
+
+        def comp(seqs_) -> np.ndarray:
+            return np.array([[s_.count(a) / max(1, len(s_)) for a in AAO] for s_ in seqs_])
+
+        dev_rows = pd.concat([pd.read_csv(paths.split_csv("train")),
+                              pd.read_csv(paths.split_csv("val"))], ignore_index=True)
+        scaler = StandardScaler().fit(comp(dev_rows["seq"].tolist()))
+        clf = LogisticRegression(max_iter=2000).fit(
+            scaler.transform(comp(dev_rows["seq"].tolist())),
+            dev_rows["label"].to_numpy())
+        p_ctrl = clf.predict_proba(scaler.transform(comp(test.seqs.tolist())))[:, 1]
+        ctrl = auroc(labels, p_ctrl)
+        best = max((v["auroc_test"] or 0.0) for v in out["models"].values()) if out["models"] else 0.0
+        out["composition_only_control"] = {
+            "auroc_test": ctrl,
+            "gap_deep_minus_control": round(best - ctrl, 4) if ctrl is not None else None,
+            "note": "logistic regression on 20 amino-acid frequencies, same train/dev rows",
+        }
+    except Exception as exc:  # noqa: BLE001
+        out["composition_only_control"] = {"status": "FAILED", "error": str(exc)[:400]}
+    return out
+
+
+def acceptance_gates(dataset: dict, held: dict) -> dict:
+    """The v6 gates, computed from artefacts - not asserted by hand.
+
+    A = challenge decoy acceptance < 0.10 for every model
+    B = sensitivity at 1% FPR >= 0.70 with Wilson lower bound >= 0.65
+    D = deep AUROC - composition-only AUROC >= 0.10
+    F = test positives >= 800
+    G = trainable positives / all positives >= 0.60
+    C, E and H need sets or jobs that are not part of this run; they are recorded as
+    NOT_RUN rather than assumed to have passed.
+    """
+    models = held.get("models") or {}
+    decoy = {n: m.get("decoy_acceptance") for n, m in models.items()}
+    sens = {n: m.get("sensitivity_at_1pct_fpr") for n, m in models.items()}
+    lo = {n: (m.get("sensitivity_wilson_ci") or [None])[0] for n, m in models.items()}
+    ctrl = held.get("composition_only_control") or {}
+    split_pos = (dataset.get("split_positives") or {}).get("test") or 0
+    share = (dataset.get("qa") or {}).get("trainable_positive_share") or 0
+    return {
+        "A_decoy_acceptance_lt_0.10": (all(v is not None and v < 0.10 for v in decoy.values())
+                                       if decoy else None),
+        "A_values": decoy,
+        "B_sensitivity_ge_0.70": (all(v is not None and v >= 0.70 for v in sens.values())
+                                  if sens else None),
+        "B_ci_lower_ge_0.65": (all(v is not None and v >= 0.65 for v in lo.values())
+                               if lo else None),
+        "B_values": sens, "B_ci_lower": lo,
+        "C_external_auroc_ge_0.90": "NOT_RUN",
+        "D_gap_ge_0.10": (ctrl.get("gap_deep_minus_control") is not None
+                          and ctrl["gap_deep_minus_control"] >= 0.10),
+        "D_values": ctrl,
+        "E_short_peptide_auroc_ge_0.85": "NOT_RUN",
+        "F_test_positives_ge_800": split_pos >= 800,
+        "F_value": split_pos,
+        "G_trainable_share_ge_0.60": share >= 0.60,
+        "G_value": share,
+        "H_published_comparison": "SEPARATE_JOB",
+    }
+
+
+
 def main() -> int:
     out = Path(OUT)
     out.mkdir(parents=True, exist_ok=True)
