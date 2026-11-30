@@ -415,36 +415,47 @@ def main() -> int:
         report["v6_dataset"] = v6sum
         print(json.dumps(v6sum, indent=2)[:3000], flush=True)
 
-        # the split is authoritative: feed exactly these records to leanrea
+        # leanrea's build always calls its own assign_splits(), so the v6 split cannot
+        # be handed to it. The manifest is shaped so that its split reproduces ours:
+        #   * the train fold enters as the trainable layers;
+        #   * the val fold enters as `external`, which leanrea splits off verbatim;
+        #   * the test fold never enters at all - it is scored afterwards by
+        #     heldout_evaluation(), so no record the model is graded on is in the
+        #     manifest it trains from.
+        # Clusters are injected through --cluster-table, so nothing is re-clustered and
+        # no cluster can straddle train/val/external.
         manifest = data / "sources.yaml"
-        manifest.write_text(
-            "sources:\n"
-            "  - id: v6_positives\n"
-            f"    path: {v6out / 'positives_train.fasta'}\n"
-            "    format: fasta\n    layer: bacterial_amp\n    label: 1\n"
-            "    min_len: 5\n    max_len: 50\n"
-            "  - id: v6_weak_negatives\n"
-            f"    path: {v6out / 'negatives_train.fasta'}\n"
-            "    format: fasta\n    layer: negative_background\n    label: 0\n"
-            "    min_len: 5\n    max_len: 50\n"
-            "  - id: v6_matched_negatives\n"
-            f"    path: {v6out / 'matched_train.fasta'}\n"
-            "    format: fasta\n    layer: hard_negative\n    label: 0\n"
-            "    min_len: 5\n    max_len: 50\n"
-            "  - id: v6_challenge\n"
-            f"    path: {v6out / 'challenge_test.fasta'}\n"
-            "    format: fasta\n    layer: scrambled\n    label: 0\n"
-            "    min_len: 5\n    max_len: 50\n",
-            encoding="utf-8")
+        specs = [
+            ("v6_positives_train", v6out / "positives_train.fasta", "bacterial_amp", 1),
+            ("v6_weak_negatives", v6out / "negatives_train.fasta", "negative_background", 0),
+            ("v6_matched_negatives", v6out / "matched_train.fasta", "hard_negative", 0),
+            ("v6_composition_negatives", v6out / "composition_train.fasta", "hard_negative", 0),
+            ("v6_positive_holdout", v6out / "positives_val.fasta", "external", None),
+            ("v6_negative_holdout", v6out / "negatives_val.fasta", "external", 0),
+        ]
+        lines = ["sources:"]
+        present = []
+        for sid, path, layer, label in specs:
+            if not path.exists():
+                continue
+            lines += [f"  - id: {sid}", f"    path: {path}", "    format: fasta",
+                      f"    layer: {layer}"]
+            if label is not None:
+                lines.append(f"    label: {label}")
+            lines += ["    min_len: 5", "    max_len: 50"]
+            present.append((sid, path, layer))
+        if not any(layer == "external" for _, _, layer in present):
+            raise RuntimeError("no holdout layer in the manifest - leanrea needs one")
+        manifest.write_text("\n".join(lines) + "\n", encoding="utf-8")
         report["manifest_sha256"] = sha(manifest)
+        report["manifest_sources"] = [{"id": i, "layer": l, "n": len(read_fasta(p))}
+                                      for i, p, l in present]
 
         # leanrea asserts that the cluster table covers *every* sequence it reads, and
-        # we only hand it the train split (test stays untouched for the final number).
-        # Trim the alignment-cluster table to the sequences actually in the manifest.
+        # it only reads the manifest - the test fold is deliberately absent.
         train_seqs: set[str] = set()
-        for fname in ("positives_train.fasta", "negatives_train.fasta",
-                      "matched_train.fasta", "challenge_test.fasta"):
-            train_seqs.update(read_fasta(v6out / fname))
+        for _, path, _ in present:
+            train_seqs.update(read_fasta(path))
         kept, dropped = [], 0
         with (v6out / "clusters.tsv").open(encoding="utf-8") as f:
             next(f)  # header
@@ -476,7 +487,11 @@ def main() -> int:
             # back to its own k-mer clusterer (the v5 failure).
             [sys.executable, "-m", "dualamp_lite", "build", "--manifest", str(manifest),
              "--workdir", str(wd), "--cluster-method", "precomputed",
-             "--cluster-table", str(v6out / "clusters_train.tsv")],
+             # --no-scrambled keeps leanrea from manufacturing its own 500 decoys: the
+             # challenge set is v6's, and a second, untracked one would both break the
+             # cluster-table coverage assertion and muddy what "decoy" means here.
+             "--cluster-table", str(v6out / "clusters_train.tsv"), "--no-scrambled",
+             "--test-frac", "0.0", "--val-frac", "0.0"],
             [sys.executable, "-m", "dualamp_lite", "features", "--workdir", str(wd),
              "--backend", "fair-esm", "--batch-size", "64"],
             [sys.executable, "-m", "dualamp_lite", "train", "--workdir", str(wd),
@@ -544,6 +559,26 @@ def main() -> int:
                 "decoys that share a positive's cluster are dropped, not scored.",
             ],
         })
+
+        # ------------------------------------------------- held-out evaluation
+        eval_report = heldout_evaluation(wd, v6out, pkg)
+        report["heldout"] = eval_report
+        report["acceptance"] = acceptance_gates(v6sum, eval_report)
+
+        # Publish the frozen test set. Gate H and any reviewer rescoring the released
+        # weights need the exact records the metrics were computed on; regenerating the
+        # split elsewhere could silently produce a different one.
+        for name in ("positives_test", "negatives_test", "matched_test", "challenge_test"):
+            src_fa = v6out / f"{name}.fasta"
+            if src_fa.exists():
+                (out / f"v6_test_{name}.fasta").write_bytes(src_fa.read_bytes())
+        (out / "v6_test_manifest.json").write_text(json.dumps({
+            "files": sorted(p_.name for p_ in out.glob("v6_test_*.fasta")),
+            "identity": report["v6_identity"],
+            "clusters_sha256": sha(v6out / "clusters.tsv"),
+            "dataset_summary_sha256": sha(v6out / "dataset_summary.json"),
+            "note": "the exact records the reported metrics were computed on",
+        }, indent=2), encoding="utf-8")
 
         pt_files = sorted(wd.rglob("*.pt"))
         report["n_checkpoints"] = len(pt_files)
