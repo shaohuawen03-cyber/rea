@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-11-30T00:36:32Z",
+  "updated_at_utc": "2026-11-30T00:44:00Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -5335,6 +5335,62 @@
       "created_at_utc": "2026-11-30T00:36:32Z",
       "note": "v5 arm poll 3.",
       "finished_at_utc": "2026-11-30T00:37:13Z"
+    },
+    {
+      "id": "amp-benchmark-v4f-20261130",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "NvidiaTeslaT4",
+      "script_path": "cloud-gpu/jobs/amp_benchmark_external.py",
+      "script_args": [],
+      "extra_pip": [
+        "gdown",
+        "requests",
+        "fair-esm",
+        "pyyaml",
+        "biopython",
+        "pandas",
+        "scikit-learn",
+        "joblib"
+      ],
+      "serve_minutes": 15.0,
+      "wait": false,
+      "timeout_sec": 12600,
+      "created_at_utc": "2026-11-30T00:44:00Z",
+      "kernel_slug": "amp-benchmark-v4f-20261130",
+      "status": "pushed_async",
+      "kernel_sources": [
+        "shaohuawen/dualamp-v4-full-20261126"
+      ],
+      "inline_json": {
+        "V21_INPUTS_JSON": "cloud-gpu/jobs/v21_inputs.json"
+      },
+      "note": "External benchmark on v4's own feature module and model contract (encode returns residue/mean/mask, build_model takes n_phys=35). The v4d run used the lite encoder and carried an unforced train/serve skew.",
+      "finished_at_utc": "2026-11-30T00:44:39Z"
+    },
+    {
+      "id": "amp-benchmark-v4f-20261130-status",
+      "provider": "kaggle",
+      "mode": "status",
+      "script_path": "cloud-gpu/jobs/amp_benchmark_external.py",
+      "kernel_slug": "amp-benchmark-v4f-20261130",
+      "status": "completed",
+      "wait": false,
+      "created_at_utc": "2026-11-30T00:44:00Z",
+      "note": "benchmark f poll.",
+      "finished_at_utc": "2026-11-30T00:44:41Z"
+    },
+    {
+      "id": "amp-benchmark-v4f-20261130-fetch",
+      "provider": "kaggle",
+      "mode": "output",
+      "script_path": "cloud-gpu/jobs/amp_benchmark_external.py",
+      "kernel_slug": "amp-benchmark-v4f-20261130",
+      "status": "completed",
+      "wait": false,
+      "created_at_utc": "2026-11-30T00:44:00Z",
+      "note": "benchmark f poll.",
+      "finished_at_utc": "2026-11-30T00:44:42Z"
     }
   ],
   "updated_at_ts_utc": "2026-11-24T13:05:42Z"
