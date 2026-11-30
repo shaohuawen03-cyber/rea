@@ -1,0 +1,336 @@
+[{"stream_name":"stdout","time":4.502837469,"data":"[pip] gdown: rc=0\n"}
+,{"stream_name":"stdout","time":6.120976393,"data":"[pip] requests: rc=0\n"}
+,{"stream_name":"stdout","time":8.043191861,"data":"[pip] fair-esm: rc=0\n"}
+,{"stream_name":"stdout","time":9.601093298,"data":"[pip] pyyaml: rc=0\n"}
+,{"stream_name":"stdout","time":12.663596063,"data":"[pip] biopython: rc=0\n"}
+,{"stream_name":"stdout","time":14.308207668,"data":"[pip] pandas: rc=0\n"}
+,{"stream_name":"stdout","time":15.909400341,"data":"[pip] scikit-learn: rc=0\n"}
+,{"stream_name":"stdout","time":17.45282506,"data":"[pip] joblib: rc=0\n"}
+,{"stream_name":"stdout","time":19.307687379,"data":"[pip] edlib: rc=0\n"}
+,{"stream_name":"stdout","time":90.558239209,"data":"{\n"}
+,{"stream_name":"stdout","time":90.558274019,"data":"  \"method\": {\n"}
+,{"stream_name":"stdout","time":90.558279912,"data":"    \"cluster\": \"edlib NW global alignment, single linkage\",\n"}
+,{"stream_name":"stdout","time":90.558284902,"data":"    \"identity\": 0.9,\n"}
+,{"stream_name":"stdout","time":90.558289959,"data":"    \"min_len_ratio\": 0.9\n"}
+,{"stream_name":"stdout","time":90.558294631,"data":"  },\n"}
+,{"stream_name":"stdout","time":90.558300675,"data":"  \"n_sequences\": 63721,\n"}
+,{"stream_name":"stdout","time":90.558308522,"data":"  \"n_clusters\": 59969,\n"}
+,{"stream_name":"stdout","time":90.558311654,"data":"  \"layer_counts\": {\n"}
+,{"stream_name":"stdout","time":90.558314849,"data":"    \"positive\": 14577,\n"}
+,{"stream_name":"stdout","time":90.558317972,"data":"    \"decoy_train\": 8270,\n"}
+,{"stream_name":"stdout","time":90.558321092,"data":"    \"decoy_scored\": 6302,\n"}
+,{"stream_name":"stdout","time":90.558324438,"data":"    \"decoy_dropped\": 0,\n"}
+,{"stream_name":"stdout","time":90.558327493,"data":"    \"weak_neg\": 20000,\n"}
+,{"stream_name":"stdout","time":90.558344674,"data":"    \"matched_neg\": 14572\n"}
+,{"stream_name":"stdout","time":90.558350108,"data":"  },\n"}
+,{"stream_name":"stdout","time":90.558355176,"data":"  \"decoy_sharing_positive_cluster\": 1,\n"}
+,{"stream_name":"stdout","time":90.558360613,"data":"  \"dropped_homolog\": 0,\n"}
+,{"stream_name":"stdout","time":90.558365798,"data":"  \"paired_decoys\": 6302,\n"}
+,{"stream_name":"stdout","time":90.558370468,"data":"  \"matched_negatives\": {\n"}
+,{"stream_name":"stdout","time":90.558375026,"data":"    \"requested\": 14577,\n"}
+,{"stream_name":"stdout","time":90.558379498,"data":"    \"built\": 14572,\n"}
+,{"stream_name":"stdout","time":90.55838398,"data":"    \"rejected_too_similar\": 29,\n"}
+,{"stream_name":"stdout","time":90.55838857,"data":"    \"rejected_duplicate\": 19,\n"}
+,{"stream_name":"stdout","time":90.558394536,"data":"    \"rejected_no_valid_shuffle\": 5,\n"}
+,{"stream_name":"stdout","time":90.558399213,"data":"    \"identity_ceiling\": 0.75\n"}
+,{"stream_name":"stdout","time":90.558403742,"data":"  },\n"}
+,{"stream_name":"stdout","time":90.558408184,"data":"  \"matched_followed_parent\": 8145,\n"}
+,{"stream_name":"stdout","time":90.558418243,"data":"  \"split_positives\": {\n"}
+,{"stream_name":"stdout","time":90.558422439,"data":"    \"train\": 8275,\n"}
+,{"stream_name":"stdout","time":90.55842562,"data":"    \"val\": 1879,\n"}
+,{"stream_name":"stdout","time":90.558460491,"data":"    \"test\": 4423\n"}
+,{"stream_name":"stdout","time":90.55846712,"data":"  },\n"}
+,{"stream_name":"stdout","time":90.558472561,"data":"  \"split_negatives\": {\n"}
+,{"stream_name":"stdout","time":90.558477772,"data":"    \"train\": 11985,\n"}
+,{"stream_name":"stdout","time":90.558493878,"data":"    \"val\": 2382,\n"}
+,{"stream_name":"stdout","time":90.558497751,"data":"    \"test\": 5633\n"}
+,{"stream_name":"stdout","time":90.5585014,"data":"  },\n"}
+,{"stream_name":"stdout","time":90.558504816,"data":"  \"split_matched\": {\n"}
+,{"stream_name":"stdout","time":90.558508415,"data":"    \"train\": 8271,\n"}
+,{"stream_name":"stdout","time":90.55851194,"data":"    \"val\": 1879,\n"}
+,{"stream_name":"stdout","time":90.558515448,"data":"    \"test\": 4422\n"}
+,{"stream_name":"stdout","time":90.558518926,"data":"  },\n"}
+,{"stream_name":"stdout","time":90.558522622,"data":"  \"split_decoys\": {\n"}
+,{"stream_name":"stdout","time":90.558526452,"data":"    \"train\": 0,\n"}
+,{"stream_name":"stdout","time":90.55853008,"data":"    \"val\": 1879,\n"}
+,{"stream_name":"stdout","time":90.55853536,"data":"    \"test\": 4423\n"}
+,{"stream_name":"stdout","time":90.558543239,"data":"  },\n"}
+,{"stream_name":"stdout","time":90.558560751,"data":"  \"split_fractions\": {\n"}
+,{"stream_name":"stdout","time":90.558564912,"data":"    \"train\": 0.6,\n"}
+,{"stream_name":"stdout","time":90.558569279,"data":"    \"val\": 0.12,\n"}
+,{"stream_name":"stdout","time":90.558572875,"data":"    \"test\": 0.28\n"}
+,{"stream_name":"stdout","time":90.558577108,"data":"  },\n"}
+,{"stream_name":"stdout","time":90.558581043,"data":"  \"cross_split_homology\": {\n"}
+,{"stream_name":"stdout","time":90.558584797,"data":"    \"pairs_aligned\": 0,\n"}
+,{"stream_name":"stdout","time":90.558588363,"data":"    \"worst_identity\": null,\n"}
+,{"stream_name":"stdout","time":90.558592031,"data":"    \"checked\": 4940\n"}
+,{"stream_name":"stdout","time":90.558595547,"data":"  },\n"}
+,{"stream_name":"stdout","time":90.55859894,"data":"  \"split_routing\": {\n"}
+,{"stream_name":"stdout","time":90.558602565,"data":"    \"dropped_homolog\": 0,\n"}
+,{"stream_name":"stdout","time":90.558606125,"data":"    \"decoy_scored\": 6302,\n"}
+,{"stream_name":"stdout","time":90.558609582,"data":"    \"decoy_train\": 8270,\n"}
+,{"stream_name":"stdout","time":90.558613133,"data":"    \"matched_followed_parent\": 8145\n"}
+,{"stream_name":"stdout","time":90.558616784,"data":"  },\n"}
+,{"stream_name":"stdout","time":90.558620193,"data":"  \"merged_pairs\": 3752,\n"}
+,{"stream_name":"stdout","time":90.5586237,"data":"  \"cluster_stats\": {\n"}
+,{"stream_name":"stdout","time":90.558627235,"data":"    \"candidate_pairs\": 2428950,\n"}
+,{"stream_name":"stdout","time":90.558630884,"data":"    \"aligned\": 36143,\n"}
+,{"stream_name":"stdout","time":90.558634447,"data":"    \"above_threshold\": 3752\n"}
+,{"stream_name":"stdout","time":90.558643181,"data":"  },\n"}
+,{"stream_name":"stdout","time":90.558658659,"data":"  \"qa\": {\n"}
+,{"stream_name":"stdout","time":90.558663042,"data":"    \"test_positives_ge_200\": true,\n"}
+,{"stream_name":"stdout","time":90.558667407,"data":"    \"test_positives\": 4423,\n"}
+,{"stream_name":"stdout","time":90.558671439,"data":"    \"trainable_positives_ge_8000\": true,\n"}
+,{"stream_name":"stdout","time":90.558675986,"data":"    \"trainable_positives\": 10154,\n"}
+,{"stream_name":"stdout","time":90.558679785,"data":"    \"negatives_present\": true,\n"}
+,{"stream_name":"stdout","time":90.558683383,"data":"    \"decoy_clusters_not_merged_with_positives\": true,\n"}
+,{"stream_name":"stdout","time":90.558687123,"data":"    \"decoy_positive_cluster_share\": 0.0001,\n"}
+,{"stream_name":"stdout","time":90.558690809,"data":"    \"challenge_decoys_scored_ge_500\": true,\n"}
+,{"stream_name":"stdout","time":90.558698712,"data":"    \"challenge_decoys_in_test\": 4423,\n"}
+,{"stream_name":"stdout","time":90.558702449,"data":"    \"trainable_positive_share_ge_0_60\": true,\n"}
+,{"stream_name":"stdout","time":90.558706054,"data":"    \"trainable_positive_share\": 0.6966,\n"}
+,{"stream_name":"stdout","time":90.558709711,"data":"    \"homology_cross_split_pairs_zero\": true,\n"}
+,{"stream_name":"stdout","time":90.558713369,"data":"    \"homology_cross_split_pairs\": 0,\n"}
+,{"stream_name":"stdout","time":90.558716999,"data":"    \"composition_training_negatives_present\": true\n"}
+,{"stream_name":"stdout","time":90.558720731,"data":"  }\n"}
+,{"stream_name":"stdout","time":90.558724096,"data":"}\n"}
+,{"stream_name":"stdout","time":10424.426718501,"data":"{\n"}
+,{"stream_name":"stdout","time":10424.42678225,"data":"  \"stage\": \"dualamp_v6_training\",\n"}
+,{"stream_name":"stdout","time":10424.426787103,"data":"  \"started_utc\": \"2026-11-30T12:50:11.351748+00:00\",\n"}
+,{"stream_name":"stdout","time":10424.42679043,"data":"  \"training_started\": true,\n"}
+,{"stream_name":"stdout","time":10424.426793849,"data":"  \"v6_identity\": 0.9,\n"}
+,{"stream_name":"stdout","time":10424.426796838,"data":"  \"cohort_input\": {\n"}
+,{"stream_name":"stdout","time":10424.426799893,"data":"    \"positive_sha256\": \"9ca0d4076f6d61c16ad31b920afc9029ae463d3df3510049c9b6ac4366a8e40c\",\n"}
+,{"stream_name":"stdout","time":10424.426803101,"data":"    \"bundle_sha256\": \"d5dce04e7763dc1abe9cdcf2729de1701cccdf6c893a903e6aee2319058936bd\"\n"}
+,{"stream_name":"stdout","time":10424.426806447,"data":"  },\n"}
+,{"stream_name":"stdout","time":10424.426809417,"data":"  \"code_commit\": \"1f297b8ffe0da1ae44ab20f577d11a9cbc6d2713\",\n"}
+,{"stream_name":"stdout","time":10424.426812573,"data":"  \"leanrea_commit\": \"f610dc00b1aec3ab948a5b77574af0e644259a13\",\n"}
+,{"stream_name":"stdout","time":10424.426815736,"data":"  \"negatives\": {\n"}
+,{"stream_name":"stdout","time":10424.426818751,"data":"    \"proteins_total\": 117172,\n"}
+,{"stream_name":"stdout","time":10424.426821744,"data":"    \"keyword_excluded\": 18,\n"}
+,{"stream_name":"stdout","time":10424.42682475,"data":"    \"fragments_raw\": 351462,\n"}
+,{"stream_name":"stdout","time":10424.426827701,"data":"    \"fragments_standard_aa\": 351429,\n"}
+,{"stream_name":"stdout","time":10424.42683064,"data":"    \"fragments_dedup\": 351119,\n"}
+,{"stream_name":"stdout","time":10424.426833572,"data":"    \"fragments_hit_positive_4mer_gt08\": 31495,\n"}
+,{"stream_name":"stdout","time":10424.426836624,"data":"    \"negatives_final\": 24000,\n"}
+,{"stream_name":"stdout","time":10424.426839571,"data":"    \"seed\": 11,\n"}
+,{"stream_name":"stdout","time":10424.426842559,"data":"    \"cap\": 24000,\n"}
+,{"stream_name":"stdout","time":10424.426845464,"data":"    \"neg_mode\": \"standard\",\n"}
+,{"stream_name":"stdout","time":10424.426848499,"data":"    \"seconds\": 10.1\n"}
+,{"stream_name":"stdout","time":10424.426851431,"data":"  },\n"}
+,{"stream_name":"stdout","time":10424.426854248,"data":"  \"steps\": {\n"}
+,{"stream_name":"stdout","time":10424.426857135,"data":"    \"v6_homology_dataset\": {\n"}
+,{"stream_name":"stdout","time":10424.426860158,"data":"      \"returncode\": 0,\n"}
+,{"stream_name":"stdout","time":10424.426863283,"data":"      \"seconds\": 25.4\n"}
+,{"stream_name":"stdout","time":10424.426866286,"data":"    },\n"}
+,{"stream_name":"stdout","time":10424.426869156,"data":"    \"build\": {\n"}
+,{"stream_name":"stdout","time":10424.426872056,"data":"      \"returncode\": 0,\n"}
+,{"stream_name":"stdout","time":10424.426874981,"data":"      \"seconds\": 59.5\n"}
+,{"stream_name":"stdout","time":10424.426886181,"data":"    },\n"}
+,{"stream_name":"stdout","time":10424.426888635,"data":"    \"features\": {\n"}
+,{"stream_name":"stdout","time":10424.426890977,"data":"      \"returncode\": 0,\n"}
+,{"stream_name":"stdout","time":10424.426893287,"data":"      \"seconds\": 67.7\n"}
+,{"stream_name":"stdout","time":10424.426895581,"data":"    },\n"}
+,{"stream_name":"stdout","time":10424.426897776,"data":"    \"train\": {\n"}
+,{"stream_name":"stdout","time":10424.426900068,"data":"      \"returncode\": 0,\n"}
+,{"stream_name":"stdout","time":10424.426902375,"data":"      \"seconds\": 10109.3\n"}
+,{"stream_name":"stdout","time":10424.426904666,"data":"    },\n"}
+,{"stream_name":"stdout","time":10424.426906866,"data":"    \"report\": {\n"}
+,{"stream_name":"stdout","time":10424.42690915,"data":"      \"returncode\": 0,\n"}
+,{"stream_name":"stdout","time":10424.426911721,"data":"      \"seconds\": 25.9\n"}
+,{"stream_name":"stdout","time":10424.426914111,"data":"    }\n"}
+,{"stream_name":"stdout","time":10424.42691633,"data":"  },\n"}
+,{"stream_name":"stdout","time":10424.426918581,"data":"  \"v6_dataset\": {\n"}
+,{"stream_name":"stdout","time":10424.426920906,"data":"    \"method\": {\n"}
+,{"stream_name":"stdout","time":10424.426923188,"data":"      \"cluster\": \"edlib NW global alignment, single linkage\",\n"}
+,{"stream_name":"stdout","time":10424.426925632,"data":"      \"identity\": 0.9,\n"}
+,{"stream_name":"stdout","time":10424.426928071,"data":"      \"min_len_ratio\": 0.9\n"}
+,{"stream_name":"stdout","time":10424.426930409,"data":"    },\n"}
+,{"stream_name":"stdout","time":10424.426932703,"data":"    \"n_sequences\": 63721,\n"}
+,{"stream_name":"stdout","time":10424.426935093,"data":"    \"n_clusters\": 59969,\n"}
+,{"stream_name":"stdout","time":10424.426937473,"data":"    \"layer_counts\": {\n"}
+,{"stream_name":"stdout","time":10424.426939772,"data":"      \"positive\": 14577,\n"}
+,{"stream_name":"stdout","time":10424.426942069,"data":"      \"decoy_train\": 8270,\n"}
+,{"stream_name":"stdout","time":10424.426944373,"data":"      \"decoy_scored\": 6302,\n"}
+,{"stream_name":"stdout","time":10424.426946743,"data":"      \"decoy_dropped\": 0,\n"}
+,{"stream_name":"stdout","time":10424.426949036,"data":"      \"weak_neg\": 20000,\n"}
+,{"stream_name":"stdout","time":10424.426951329,"data":"      \"matched_neg\": 14572\n"}
+,{"stream_name":"stdout","time":10424.426953633,"data":"    },\n"}
+,{"stream_name":"stdout","time":10424.426955828,"data":"    \"decoy_sharing_positive_cluster\": 1,\n"}
+,{"stream_name":"stdout","time":10424.426958174,"data":"    \"dropped_homolog\": 0,\n"}
+,{"stream_name":"stdout","time":10424.426960475,"data":"    \"paired_decoys\": 6302,\n"}
+,{"stream_name":"stdout","time":10424.426962763,"data":"    \"matched_negatives\": {\n"}
+,{"stream_name":"stdout","time":10424.426965067,"data":"      \"requested\": 14577,\n"}
+,{"stream_name":"stdout","time":10424.426967371,"data":"      \"built\": 14572,\n"}
+,{"stream_name":"stdout","time":10424.426969664,"data":"      \"rejected_too_similar\": 29,\n"}
+,{"stream_name":"stdout","time":10424.426971994,"data":"      \"rejected_duplicate\": 19,\n"}
+,{"stream_name":"stdout","time":10424.426974336,"data":"      \"rejected_no_valid_shuffle\": 5,\n"}
+,{"stream_name":"stdout","time":10424.42697668,"data":"      \"identity_ceiling\": 0.75\n"}
+,{"stream_name":"stdout","time":10424.426979005,"data":"    },\n"}
+,{"stream_name":"stdout","time":10424.426981191,"data":"    \"matched_followed_parent\": 8145,\n"}
+,{"stream_name":"stdout","time":10424.426983505,"data":"    \"split_positives\": {\n"}
+,{"stream_name":"stdout","time":10424.426988565,"data":"      \"train\": 8275,\n"}
+,{"stream_name":"stdout","time":10424.426990993,"data":"      \"val\": 1879,\n"}
+,{"stream_name":"stdout","time":10424.426993274,"data":"      \"test\": 4423\n"}
+,{"stream_name":"stdout","time":10424.426995556,"data":"    },\n"}
+,{"stream_name":"stdout","time":10424.426997745,"data":"    \"split_negatives\": {\n"}
+,{"stream_name":"stdout","time":10424.427001404,"data":"      \"train\": 11985,\n"}
+,{"stream_name":"stdout","time":10424.427003778,"data":"      \"val\": 2382,\n"}
+,{"stream_name":"stdout","time":10424.427006057,"data":"      \"test\": 5633\n"}
+,{"stream_name":"stdout","time":10424.427008335,"data":"    },\n"}
+,{"stream_name":"stdout","time":10424.427010526,"data":"    \"split_matched\": {\n"}
+,{"stream_name":"stdout","time":10424.427012894,"data":"      \"train\": 8271,\n"}
+,{"stream_name":"stdout","time":10424.427015164,"data":"      \"val\": 1879,\n"}
+,{"stream_name":"stdout","time":10424.427017423,"data":"      \"test\": 4422\n"}
+,{"stream_name":"stdout","time":10424.427019696,"data":"    },\n"}
+,{"stream_name":"stdout","time":10424.427021891,"data":"    \"split_decoys\": {\n"}
+,{"stream_name":"stdout","time":10424.427024193,"data":"      \"train\": 0,\n"}
+,{"stream_name":"stdout","time":10424.427026628,"data":"      \"val\": 1879,\n"}
+,{"stream_name":"stdout","time":10424.427028966,"data":"      \"test\": 4423\n"}
+,{"stream_name":"stdout","time":10424.42703126,"data":"    },\n"}
+,{"stream_name":"stdout","time":10424.427033461,"data":"    \"split_fractions\": {\n"}
+,{"stream_name":"stdout","time":10424.427035747,"data":"      \"train\": 0.6,\n"}
+,{"stream_name":"stdout","time":10424.42703803,"data":"      \"val\": 0.12,\n"}
+,{"stream_name":"stdout","time":10424.427040298,"data":"      \"test\": 0.28\n"}
+,{"stream_name":"stdout","time":10424.42704256,"data":"    },\n"}
+,{"stream_name":"stdout","time":10424.42704473,"data":"    \"cross_split_homology\": {\n"}
+,{"stream_name":"stdout","time":10424.427047048,"data":"      \"pairs_aligned\": 0,\n"}
+,{"stream_name":"stdout","time":10424.427049341,"data":"      \"worst_identity\": null,\n"}
+,{"stream_name":"stdout","time":10424.427051647,"data":"      \"checked\": 4940\n"}
+,{"stream_name":"stdout","time":10424.42705395,"data":"    },\n"}
+,{"stream_name":"stdout","time":10424.427056143,"data":"    \"split_routing\": {\n"}
+,{"stream_name":"stdout","time":10424.42705845,"data":"      \"dropped_homolog\": 0,\n"}
+,{"stream_name":"stdout","time":10424.427060738,"data":"      \"decoy_scored\": 6302,\n"}
+,{"stream_name":"stdout","time":10424.427063076,"data":"      \"decoy_train\": 8270,\n"}
+,{"stream_name":"stdout","time":10424.427065388,"data":"      \"matched_followed_parent\": 8145\n"}
+,{"stream_name":"stdout","time":10424.427067717,"data":"    },\n"}
+,{"stream_name":"stdout","time":10424.427069891,"data":"    \"merged_pairs\": 3752,\n"}
+,{"stream_name":"stdout","time":10424.427072199,"data":"    \"cluster_stats\": {\n"}
+,{"stream_name":"stdout","time":10424.427074502,"data":"      \"candidate_pairs\": 2428950,\n"}
+,{"stream_name":"stdout","time":10424.427076839,"data":"      \"aligned\": 36143,\n"}
+,{"stream_name":"stdout","time":10424.427079127,"data":"      \"above_threshold\": 3752\n"}
+,{"stream_name":"stdout","time":10424.427081442,"data":"    },\n"}
+,{"stream_name":"stdout","time":10424.427083624,"data":"    \"qa\": {\n"}
+,{"stream_name":"stdout","time":10424.427085909,"data":"      \"test_positives_ge_200\": true,\n"}
+,{"stream_name":"stdout","time":10424.427088263,"data":"      \"test_positives\": 4423,\n"}
+,{"stream_name":"stdout","time":10424.427090596,"data":"      \"trainable_positives_ge_8000\": true,\n"}
+,{"stream_name":"stdout","time":10424.427095436,"data":"      \"trainable_positives\": 10154,\n"}
+,{"stream_name":"stdout","time":10424.427097924,"data":"      \"negatives_present\": true,\n"}
+,{"stream_name":"stdout","time":10424.427100259,"data":"      \"decoy_clusters_not_merged_with_positives\": true,\n"}
+,{"stream_name":"stdout","time":10424.427102616,"data":"      \"decoy_positive_cluster_share\": 0.0001,\n"}
+,{"stream_name":"stdout","time":10424.427104976,"data":"      \"challenge_decoys_scored_ge_500\": true,\n"}
+,{"stream_name":"stdout","time":10424.427107314,"data":"      \"challenge_decoys_in_test\": 4423,\n"}
+,{"stream_name":"stdout","time":10424.427109623,"data":"      \"trainable_positive_share_ge_0_60\": true,\n"}
+,{"stream_name":"stdout","time":10424.427111957,"data":"      \"trainable_positive_share\": 0.6966,\n"}
+,{"stream_name":"stdout","time":10424.42711428,"data":"      \"homology_cross_split_pairs_zero\": true,\n"}
+,{"stream_name":"stdout","time":10424.427116607,"data":"      \"homology_cross_split_pairs\": 0,\n"}
+,{"stream_name":"stdout","time":10424.427118923,"data":"      \"composition_training_negatives_present\": true\n"}
+,{"stream_name":"stdout","time":10424.427121304,"data":"    }\n"}
+,{"stream_name":"stdout","time":10424.427123651,"data":"  },\n"}
+,{"stream_name":"stdout","time":10424.427125935,"data":"  \"manifest_sha256\": \"827d7dfe2bdccd55070f1c1972bf2e81f269ad73be339f814a059926e555de8b\",\n"}
+,{"stream_name":"stdout","time":10424.427128435,"data":"  \"manifest_sources\": [\n"}
+,{"stream_name":"stdout","time":10424.427130793,"data":"    {\n"}
+,{"stream_name":"stdout","time":10424.42713301,"data":"      \"id\": \"v6_positives_train\",\n"}
+,{"stream_name":"stdout","time":10424.427135382,"data":"      \"layer\": \"bacterial_amp\",\n"}
+,{"stream_name":"stdout","time":10424.42713774,"data":"      \"n\": 8275\n"}
+,{"stream_name":"stdout","time":10424.427140014,"data":"    },\n"}
+,{"stream_name":"stdout","time":10424.427142197,"data":"    {\n"}
+,{"stream_name":"stdout","time":10424.427144408,"data":"      \"id\": \"v6_weak_negatives\",\n"}
+,{"stream_name":"stdout","time":10424.427146784,"data":"      \"layer\": \"negative_background\",\n"}
+,{"stream_name":"stdout","time":10424.427149164,"data":"      \"n\": 11985\n"}
+,{"stream_name":"stdout","time":10424.427151441,"data":"    },\n"}
+,{"stream_name":"stdout","time":10424.427153628,"data":"    {\n"}
+,{"stream_name":"stdout","time":10424.427155824,"data":"      \"id\": \"v6_matched_negatives\",\n"}
+,{"stream_name":"stdout","time":10424.427158194,"data":"      \"layer\": \"hard_negative\",\n"}
+,{"stream_name":"stdout","time":10424.427160539,"data":"      \"n\": 8271\n"}
+,{"stream_name":"stdout","time":10424.427162802,"data":"    },\n"}
+,{"stream_name":"stdout","time":10424.427165003,"data":"    {\n"}
+,{"stream_name":"stdout","time":10424.427167207,"data":"      \"id\": \"v6_composition_negatives\",\n"}
+,{"stream_name":"stdout","time":10424.427169538,"data":"      \"layer\": \"hard_negative\",\n"}
+,{"stream_name":"stdout","time":10424.427171901,"data":"      \"n\": 8270\n"}
+,{"stream_name":"stdout","time":10424.427174188,"data":"    },\n"}
+,{"stream_name":"stdout","time":10424.427176377,"data":"    {\n"}
+,{"stream_name":"stdout","time":10424.427178567,"data":"      \"id\": \"v6_positive_holdout\",\n"}
+,{"stream_name":"stdout","time":10424.427180911,"data":"      \"layer\": \"external\",\n"}
+,{"stream_name":"stdout","time":10424.427183261,"data":"      \"n\": 1879\n"}
+,{"stream_name":"stdout","time":10424.427185512,"data":"    },\n"}
+,{"stream_name":"stdout","time":10424.427187696,"data":"    {\n"}
+,{"stream_name":"stdout","time":10424.427192009,"data":"      \"id\": \"v6_negative_holdout\",\n"}
+,{"stream_name":"stdout","time":10424.427194453,"data":"      \"layer\": \"external\",\n"}
+,{"stream_name":"stdout","time":10424.427196803,"data":"      \"n\": 2382\n"}
+,{"stream_name":"stdout","time":10424.427199086,"data":"    },\n"}
+,{"stream_name":"stdout","time":10424.427201316,"data":"    {\n"}
+,{"stream_name":"stdout","time":10424.427203849,"data":"      \"id\": \"v6_filler\",\n"}
+,{"stream_name":"stdout","time":10424.427206224,"data":"      \"layer\": \"bacterial_amp\",\n"}
+,{"stream_name":"stdout","time":10424.427210734,"data":"      \"n\": 1655\n"}
+,{"stream_name":"stdout","time":10424.427213089,"data":"    }\n"}
+,{"stream_name":"stdout","time":10424.427215364,"data":"  ],\n"}
+,{"stream_name":"stdout","time":10424.427217709,"data":"  \"cluster_table\": {\n"}
+,{"stream_name":"stdout","time":10424.427220216,"data":"    \"rows_in_manifest\": 41062,\n"}
+,{"stream_name":"stdout","time":10424.427222695,"data":"    \"rows_written\": 41062,\n"}
+,{"stream_name":"stdout","time":10424.427225174,"data":"    \"dropped_other_splits\": 22659,\n"}
+,{"stream_name":"stdout","time":10424.427227639,"data":"    \"missing\": 0\n"}
+,{"stream_name":"stdout","time":10424.42723006,"data":"  },\n"}
+,{"stream_name":"stdout","time":10424.427232256,"data":"  \"dataset_summary\": {\n"}
+,{"stream_name":"stdout","time":10424.427234632,"data":"    \"cluster_method\": \"precomputed\",\n"}
+,{"stream_name":"stdout","time":10424.42723701,"data":"    \"cluster_identity\": 0.4,\n"}
+,{"stream_name":"stdout","time":10424.427239331,"data":"    \"cluster_coverage\": 0.8,\n"}
+,{"stream_name":"stdout","time":10424.427241636,"data":"    \"n_clusters\": 38701,\n"}
+,{"stream_name":"stdout","time":10424.427243953,"data":"    \"n_sequences\": 41062,\n"}
+,{"stream_name":"stdout","time":10424.427246262,"data":"    \"layer_counts\": {\n"}
+,{"stream_name":"stdout","time":10424.427248553,"data":"      \"hard_negative\": 16541,\n"}
+,{"stream_name":"stdout","time":10424.427250889,"data":"      \"negative_background\": 11985,\n"}
+,{"stream_name":"stdout","time":10424.427253219,"data":"      \"bacterial_amp\": 8275,\n"}
+,{"stream_name":"stdout","time":10424.427255536,"data":"      \"external\": 4261\n"}
+,{"stream_name":"stdout","time":10424.427257855,"data":"    },\n"}
+,{"stream_name":"stdout","time":10424.427260064,"data":"    \"split_counts\": {\n"}
+,{"stream_name":"stdout","time":10424.427263525,"data":"      \"train\": 33855,\n"}
+,{"stream_name":"stdout","time":10424.427267156,"data":"      \"external\": 4261,\n"}
+,{"stream_name":"stdout","time":10424.42727033,"data":"      \"test\": 1840,\n"}
+,{"stream_name":"stdout","time":10424.427272732,"data":"      \"val\": 1104,\n"}
+,{"stream_name":"stdout","time":10424.427275097,"data":"      \"review\": 2,\n"}
+,{"stream_name":"stdout","time":10424.427277475,"data":"      \"dev\": 34959\n"}
+,{"stream_name":"stdout","time":10424.427279825,"data":"    },\n"}
+,{"stream_name":"stdout","time":10424.4272821,"data":"    \"split_positives\": {\n"}
+,{"stream_name":"stdout","time":10424.427284452,"data":"      \"train\": 7612,\n"}
+,{"stream_name":"stdout","time":10424.427286754,"data":"      \"val\": 248,\n"}
+,{"stream_name":"stdout","time":10424.427289042,"data":"      \"test\": 414,\n"}
+,{"stream_name":"stdout","time":10424.427291333,"data":"      \"dev\": 0,\n"}
+,{"stream_name":"stdout","time":10424.427293619,"data":"      \"external\": 1753,\n"}
+,{"stream_name":"stdout","time":10424.427295913,"data":"      \"external_homolog\": 0,\n"}
+,{"stream_name":"stdout","time":10424.427298211,"data":"      \"scrambled\": 0,\n"}
+,{"stream_name":"stdout","time":10424.427302953,"data":"      \"review\": 1\n"}
+,{"stream_name":"stdout","time":10424.42730538,"data":"    },\n"}
+,{"stream_name":"stdout","time":10424.427308144,"data":"    \"split_negatives\": {\n"}
+,{"stream_name":"stdout","time":10424.427310754,"data":"      \"train\": 26243,\n"}
+,{"stream_name":"stdout","time":10424.427313051,"data":"      \"val\": 856,\n"}
+,{"stream_name":"stdout","time":10424.427315396,"data":"      \"test\": 1426,\n"}
+,{"stream_name":"stdout","time":10424.427317918,"data":"      \"dev\": 0,\n"}
+,{"stream_name":"stdout","time":10424.427320237,"data":"      \"external\": 2508,\n"}
+,{"stream_name":"stdout","time":10424.427322599,"data":"      \"external_homolog\": 0,\n"}
+,{"stream_name":"stdout","time":10424.427324991,"data":"      \"scrambled\": 0,\n"}
+,{"stream_name":"stdout","time":10424.427327342,"data":"      \"review\": 1\n"}
+,{"stream_name":"stdout","time":10424.427329629,"data":"    },\n"}
+,{"stream_name":"stdout","time":10424.427331953,"data":"    \"external_homolog_overlap\": 0,\n"}
+,{"stream_name":"stdout","time":10424.427334356,"data":"    \"dropped_records\": 0,\n"}
+,{"stream_name":"stdout","time":10424.427336752,"data":"    \"drop_reasons\": {},\n"}
+,{"stream_name":"stdout","time":10424.427339139,"data":"    \"inputs\": {\n"}
+,{"stream_name":"stdout","time":10424.427341422,"data":"      \"manifest\": \"/tmp/v6-qzn9qm2l/work/data/sources.yaml\",\n"}
+,{"stream_name":"stdout","time":10424.427344003,"data":"      \"sha256\": \"827d7dfe2bdccd55070f1c1972bf2e81f269ad73be339f814a059926e555de8b\"\n"}
+,{"stream_name":"stdout","time":10424.427346494,"data":"    },\n"}
+,{"stream_name":"stdout","time":10424.427348667,"data":"    \"min_len\": 5,\n"}
+,{"stream_name":"stdout","time":10424.42735095,"data":"    \"max_len\": 50,\n"}
+,{"stream_name":"stdout","time":10424.427353296,"data":"    \"demo_mode\": false\n"}
+,{"stream_name":"stdout","time":10424.427355589,"data":"  },\n"}
+,{"stream_name":"stdout","time":10424.427358611,"data":"  \"completed_utc\": \"2026-11-30T15:42:25.082148+00:00\",\n"}
+,{"stream_name":"stdout","time":10424.427361042,"data":"  \"caveats\": [\n"}
+,{"stream_name":"stdout","time":10424.427364371,"data":"    \"Negatives are a mix of weak UniProt background and composition-matched background; the headline number never mixes in experimentally verified inactive peptides unless DBAASP inactive records were available.\",\n"}
+,{"stream_name":"stdout","time":10424.427368069,"data":"    \"The homology screen is an edlib global-alignment single-linkage pass at 0.90 identity, run over all layers jointly.\",\n"}
+,{"stream_name":"stdout","time":10424.42737064,"data":"    \"The composition challenge is scored on a held-out cluster-disjoint split; decoys that share a po\n"}
+,{"stream_name":"stderr","time":10427.739766875,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":10427.739804877,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":10427.959449274,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":10427.959473698,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":10428.78272315,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":10429.974621086,"data":"[NbConvertApp] Writing 342173 bytes to __results__.html\n"}
+]
