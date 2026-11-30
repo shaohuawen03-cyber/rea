@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-11-30T21:33:00Z",
+  "updated_at_utc": "2026-11-30T21:37:50Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -10353,7 +10353,45 @@
       "created_at_utc": "2026-11-30T21:33:00Z",
       "workflow_run": null,
       "finished_at_utc": "2026-11-30T21:33:45Z"
+    },
+    {
+      "id": "dualamp-v6-r5-20261130-s46",
+      "provider": "kaggle",
+      "mode": "status",
+      "script_path": "cloud-gpu/jobs/dualamp_v6_train.py",
+      "script_args": [],
+      "wait": false,
+      "kernel_slug": "dualamp-v6-r5-20261130",
+      "status": "pending",
+      "note": "poll 46",
+      "env": {
+        "V6_SEEDS": "1,2,3",
+        "V6_FOLDS": "5",
+        "V6_EPOCHS": "45"
+      },
+      "created_at_utc": "2026-11-30T21:37:50Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-11-30T17:48:45Z"
+    },
+    {
+      "id": "dualamp-v6-r5-20261130-f46",
+      "provider": "kaggle",
+      "mode": "output",
+      "script_path": "cloud-gpu/jobs/dualamp_v6_train.py",
+      "script_args": [],
+      "wait": false,
+      "kernel_slug": "dualamp-v6-r5-20261130",
+      "status": "pending",
+      "note": "poll 46",
+      "env": {
+        "V6_SEEDS": "1,2,3",
+        "V6_FOLDS": "5",
+        "V6_EPOCHS": "45"
+      },
+      "created_at_utc": "2026-11-30T21:37:50Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-11-30T17:48:45Z"
     }
   ],
-  "updated_at_ts_utc": "2026-11-30T21:33:00Z"
+  "updated_at_ts_utc": "2026-11-30T21:37:50Z"
 }
