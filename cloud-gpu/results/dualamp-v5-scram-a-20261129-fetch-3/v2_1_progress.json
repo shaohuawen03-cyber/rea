@@ -1,0 +1,82 @@
+{
+  "stage": "dualamp_v4_training",
+  "dataset_version": "positive_core_v2_1_dramp_v4_hardneg",
+  "rule_version": "auto_evidence_v2_2.0",
+  "leanrea_commit": "f610dc00b1aec3ab948a5b77574af0e644259a13",
+  "started_utc": "2026-11-29T08:26:00.362522+00:00",
+  "training_started": true,
+  "upload_session_present": false,
+  "cohort": {
+    "positives": 14577,
+    "composition_decoys": 14572,
+    "positive_fasta_sha256": "9ca0d4076f6d61c16ad31b920afc9029ae463d3df3510049c9b6ac4366a8e40c"
+  },
+  "v5_fresh_scramble": {
+    "n": 8000,
+    "excluded_pool": true
+  },
+  "v4_decoy_split": {
+    "decoy_pool_total": 14572,
+    "hard_negatives_trainable": 7286,
+    "challenge_held_out": 7286,
+    "overlap": 0,
+    "hardneg_frac": 0.5,
+    "negative_share_policy": "0.5",
+    "v5_mode": "scram_only"
+  },
+  "v5_mode": "scram_only",
+  "negatives": {
+    "proteins_total": 117172,
+    "keyword_excluded": 18,
+    "fragments_raw": 351462,
+    "fragments_standard_aa": 351429,
+    "fragments_dedup": 351119,
+    "fragments_hit_positive_4mer_gt08": 31495,
+    "negatives_final": 20000,
+    "seed": 11,
+    "cap": 20000,
+    "neg_mode": "standard",
+    "seconds": 10.4
+  },
+  "manifest_sha256": "4df083fe2b8a042595ba74c34ec176dfb1b76dee80fa08f73a3ea747d287bc6b",
+  "smoke_mode": false,
+  "encoder_preflight": {
+    "encoder": "fair-esm",
+    "is_mock": false,
+    "embed_dim": 480,
+    "probe_shapes": [
+      [
+        2,
+        23,
+        480
+      ],
+      [
+        2,
+        480
+      ]
+    ],
+    "finite": true
+  },
+  "steps": {
+    "build": {
+      "returncode": 0,
+      "seconds": 268.3
+    },
+    "features": {
+      "returncode": 0,
+      "seconds": 43.8
+    },
+    "train": {
+      "returncode": 0,
+      "seconds": 4735.0
+    },
+    "evaluation": {
+      "returncode": 0,
+      "seconds": 0.2
+    },
+    "report": {
+      "returncode": 0,
+      "seconds": 26.7
+    }
+  }
+}

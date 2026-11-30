@@ -1,0 +1,259 @@
+[{"stream_name":"stdout","time":4.733894784,"data":"[pip] gdown: rc=0\n"}
+,{"stream_name":"stdout","time":6.25199061,"data":"[pip] requests: rc=0\n"}
+,{"stream_name":"stdout","time":8.154886839,"data":"[pip] fair-esm: rc=0\n"}
+,{"stream_name":"stdout","time":9.68909304,"data":"[pip] pyyaml: rc=0\n"}
+,{"stream_name":"stdout","time":12.899474219,"data":"[pip] biopython: rc=0\n"}
+,{"stream_name":"stdout","time":14.396015324,"data":"[pip] pandas: rc=0\n"}
+,{"stream_name":"stdout","time":15.911769737,"data":"[pip] scikit-learn: rc=0\n"}
+,{"stream_name":"stdout","time":17.418457198,"data":"[pip] matplotlib: rc=0\n"}
+,{"stream_name":"stdout","time":37.573597314,"data":"[v4] decoy pool 14572 -\u003e hard negatives 7286 (trainable) + challenge 7286 (held out)\n"}
+,{"stream_name":"stdout","time":54.880613615,"data":"Downloading: \"https://dl.fbaipublicfiles.com/fair-esm/models/esm2_t12_35M_UR50D.pt\" to /root/.cache/torch/hub/checkpoints/esm2_t12_35M_UR50D.pt\n"}
+,{"stream_name":"stdout","time":55.485232189,"data":"Downloading: \"https://dl.fbaipublicfiles.com/fair-esm/regression/esm2_t12_35M_UR50D-contact-regression.pt\" to /root/.cache/torch/hub/checkpoints/esm2_t12_35M_UR50D-contact-regression.pt\n"}
+,{"stream_name":"stdout","time":4790.19006016,"data":"[package] private files: 43\n"}
+,{"stream_name":"stdout","time":4790.19013681,"data":"[package] bytes by directory: {'model': 24058606, 'features': 1062041584, 'dataset': 16746972}\n"}
+,{"stream_name":"stdout","time":4817.046877371,"data":"{\n"}
+,{"stream_name":"stdout","time":4817.046925898,"data":"  \"stage\": \"dualamp_v4_training\",\n"}
+,{"stream_name":"stdout","time":4817.04693184,"data":"  \"dataset_version\": \"positive_core_v2_1_dramp_v4_hardneg\",\n"}
+,{"stream_name":"stdout","time":4817.046942362,"data":"  \"rule_version\": \"auto_evidence_v2_2.0\",\n"}
+,{"stream_name":"stdout","time":4817.046945763,"data":"  \"leanrea_commit\": \"f610dc00b1aec3ab948a5b77574af0e644259a13\",\n"}
+,{"stream_name":"stdout","time":4817.046949066,"data":"  \"started_utc\": \"2026-11-29T09:30:32.865524+00:00\",\n"}
+,{"stream_name":"stdout","time":4817.046952238,"data":"  \"training_started\": true,\n"}
+,{"stream_name":"stdout","time":4817.046955135,"data":"  \"upload_session_present\": false,\n"}
+,{"stream_name":"stdout","time":4817.046958084,"data":"  \"cohort\": {\n"}
+,{"stream_name":"stdout","time":4817.046960828,"data":"    \"positives\": 14577,\n"}
+,{"stream_name":"stdout","time":4817.046963703,"data":"    \"composition_decoys\": 14572,\n"}
+,{"stream_name":"stdout","time":4817.046966648,"data":"    \"positive_fasta_sha256\": \"9ca0d4076f6d61c16ad31b920afc9029ae463d3df3510049c9b6ac4366a8e40c\"\n"}
+,{"stream_name":"stdout","time":4817.046969779,"data":"  },\n"}
+,{"stream_name":"stdout","time":4817.04698211,"data":"  \"v4_decoy_split\": {\n"}
+,{"stream_name":"stdout","time":4817.04698505,"data":"    \"decoy_pool_total\": 14572,\n"}
+,{"stream_name":"stdout","time":4817.046987852,"data":"    \"hard_negatives_trainable\": 7286,\n"}
+,{"stream_name":"stdout","time":4817.046990738,"data":"    \"challenge_held_out\": 7286,\n"}
+,{"stream_name":"stdout","time":4817.046993525,"data":"    \"overlap\": 0,\n"}
+,{"stream_name":"stdout","time":4817.046996344,"data":"    \"hardneg_frac\": 0.5,\n"}
+,{"stream_name":"stdout","time":4817.046999191,"data":"    \"negative_share_policy\": \"0.5\",\n"}
+,{"stream_name":"stdout","time":4817.047002125,"data":"    \"v5_mode\": \"matched_neg\"\n"}
+,{"stream_name":"stdout","time":4817.047004967,"data":"  },\n"}
+,{"stream_name":"stdout","time":4817.047007652,"data":"  \"v5_mode\": \"matched_neg\",\n"}
+,{"stream_name":"stdout","time":4817.047010487,"data":"  \"negatives\": {\n"}
+,{"stream_name":"stdout","time":4817.047022703,"data":"    \"proteins_total\": 117172,\n"}
+,{"stream_name":"stdout","time":4817.047025262,"data":"    \"keyword_excluded\": 18,\n"}
+,{"stream_name":"stdout","time":4817.047027478,"data":"    \"fragments_raw\": 351462,\n"}
+,{"stream_name":"stdout","time":4817.047029714,"data":"    \"fragments_standard_aa\": 351429,\n"}
+,{"stream_name":"stdout","time":4817.047032125,"data":"    \"fragments_dedup\": 351119,\n"}
+,{"stream_name":"stdout","time":4817.047034368,"data":"    \"fragments_hit_positive_4mer_gt08\": 31495,\n"}
+,{"stream_name":"stdout","time":4817.047036741,"data":"    \"negatives_final\": 20000,\n"}
+,{"stream_name":"stdout","time":4817.047038997,"data":"    \"seed\": 11,\n"}
+,{"stream_name":"stdout","time":4817.047041195,"data":"    \"cap\": 20000,\n"}
+,{"stream_name":"stdout","time":4817.047043402,"data":"    \"neg_mode\": \"standard\",\n"}
+,{"stream_name":"stdout","time":4817.04704574,"data":"    \"seconds\": 9.7\n"}
+,{"stream_name":"stdout","time":4817.047047944,"data":"  },\n"}
+,{"stream_name":"stdout","time":4817.047050145,"data":"  \"manifest_sha256\": \"d6823be9e8e6f2d43de29f2f6f191f485edf7f3bdd5930ce6456b8ff69af232f\",\n"}
+,{"stream_name":"stdout","time":4817.047052527,"data":"  \"smoke_mode\": false,\n"}
+,{"stream_name":"stdout","time":4817.047054827,"data":"  \"encoder_preflight\": {\n"}
+,{"stream_name":"stdout","time":4817.047057055,"data":"    \"encoder\": \"fair-esm\",\n"}
+,{"stream_name":"stdout","time":4817.047059341,"data":"    \"is_mock\": false,\n"}
+,{"stream_name":"stdout","time":4817.047061555,"data":"    \"embed_dim\": 480,\n"}
+,{"stream_name":"stdout","time":4817.04706384,"data":"    \"probe_shapes\": [\n"}
+,{"stream_name":"stdout","time":4817.04706629,"data":"      [\n"}
+,{"stream_name":"stdout","time":4817.047068461,"data":"        2,\n"}
+,{"stream_name":"stdout","time":4817.047070645,"data":"        23,\n"}
+,{"stream_name":"stdout","time":4817.047072907,"data":"        480\n"}
+,{"stream_name":"stdout","time":4817.04707503,"data":"      ],\n"}
+,{"stream_name":"stdout","time":4817.04707722,"data":"      [\n"}
+,{"stream_name":"stdout","time":4817.04707945,"data":"        2,\n"}
+,{"stream_name":"stdout","time":4817.047081633,"data":"        480\n"}
+,{"stream_name":"stdout","time":4817.047083768,"data":"      ]\n"}
+,{"stream_name":"stdout","time":4817.047085894,"data":"    ],\n"}
+,{"stream_name":"stdout","time":4817.047088033,"data":"    \"finite\": true\n"}
+,{"stream_name":"stdout","time":4817.04709025,"data":"  },\n"}
+,{"stream_name":"stdout","time":4817.047092364,"data":"  \"steps\": {\n"}
+,{"stream_name":"stdout","time":4817.047094574,"data":"    \"build\": {\n"}
+,{"stream_name":"stdout","time":4817.047096753,"data":"      \"returncode\": 0,\n"}
+,{"stream_name":"stdout","time":4817.047099036,"data":"      \"seconds\": 249.6\n"}
+,{"stream_name":"stdout","time":4817.047101303,"data":"    },\n"}
+,{"stream_name":"stdout","time":4817.047103442,"data":"    \"features\": {\n"}
+,{"stream_name":"stdout","time":4817.047105663,"data":"      \"returncode\": 0,\n"}
+,{"stream_name":"stdout","time":4817.047107869,"data":"      \"seconds\": 39.8\n"}
+,{"stream_name":"stdout","time":4817.047110068,"data":"    },\n"}
+,{"stream_name":"stdout","time":4817.04711219,"data":"    \"train\": {\n"}
+,{"stream_name":"stdout","time":4817.04711438,"data":"      \"returncode\": 0,\n"}
+,{"stream_name":"stdout","time":4817.047116579,"data":"      \"seconds\": 4421.9\n"}
+,{"stream_name":"stdout","time":4817.04711887,"data":"    },\n"}
+,{"stream_name":"stdout","time":4817.047121005,"data":"    \"evaluation\": {\n"}
+,{"stream_name":"stdout","time":4817.047125937,"data":"      \"returncode\": 0,\n"}
+,{"stream_name":"stdout","time":4817.04712828,"data":"      \"seconds\": 0.2\n"}
+,{"stream_name":"stdout","time":4817.04713051,"data":"    },\n"}
+,{"stream_name":"stdout","time":4817.047132631,"data":"    \"report\": {\n"}
+,{"stream_name":"stdout","time":4817.047134831,"data":"      \"returncode\": 0,\n"}
+,{"stream_name":"stdout","time":4817.047137008,"data":"      \"seconds\": 19.9\n"}
+,{"stream_name":"stdout","time":4817.047139229,"data":"    }\n"}
+,{"stream_name":"stdout","time":4817.047141367,"data":"  },\n"}
+,{"stream_name":"stdout","time":4817.047143482,"data":"  \"v4_composition_control\": {\n"}
+,{"stream_name":"stdout","time":4817.04714578,"data":"    \"status\": \"ok\",\n"}
+,{"stream_name":"stdout","time":4817.047148212,"data":"    \"protocol\": \"fit on train, threshold on val (Youden J), score test; scaler+logistic regression inside one pipeline (no leakage)\",\n"}
+,{"stream_name":"stdout","time":4817.047150707,"data":"    \"n_train\": 9287,\n"}
+,{"stream_name":"stdout","time":4817.047152917,"data":"    \"n_val\": 1991,\n"}
+,{"stream_name":"stdout","time":4817.047155152,"data":"    \"n_test\": 1990,\n"}
+,{"stream_name":"stdout","time":4817.047158739,"data":"    \"n_pos_test\": 76,\n"}
+,{"stream_name":"stdout","time":4817.047160996,"data":"    \"threshold\": 0.0657,\n"}
+,{"stream_name":"stdout","time":4817.047163333,"data":"    \"auroc\": 0.7977265852719573,\n"}
+,{"stream_name":"stdout","time":4817.04716562,"data":"    \"brier\": 0.03774650326458044,\n"}
+,{"stream_name":"stdout","time":4817.047167897,"data":"    \"ece\": 0.023523218276482488,\n"}
+,{"stream_name":"stdout","time":4817.047170147,"data":"    \"mcc\": 0.282161,\n"}
+,{"stream_name":"stdout","time":4817.047172363,"data":"    \"top_coefficients\": [\n"}
+,{"stream_name":"stdout","time":4817.047174593,"data":"      {\n"}
+,{"stream_name":"stdout","time":4817.047176737,"data":"        \"aa\": \"A\",\n"}
+,{"stream_name":"stdout","time":4817.047179019,"data":"        \"coef\": -0.6133450585669086\n"}
+,{"stream_name":"stdout","time":4817.047181304,"data":"      },\n"}
+,{"stream_name":"stdout","time":4817.047183458,"data":"      {\n"}
+,{"stream_name":"stdout","time":4817.047185588,"data":"        \"aa\": \"C\",\n"}
+,{"stream_name":"stdout","time":4817.047187825,"data":"        \"coef\": 0.5469030270783983\n"}
+,{"stream_name":"stdout","time":4817.047190079,"data":"      },\n"}
+,{"stream_name":"stdout","time":4817.047192207,"data":"      {\n"}
+,{"stream_name":"stdout","time":4817.047194353,"data":"        \"aa\": \"S\",\n"}
+,{"stream_name":"stdout","time":4817.047196593,"data":"        \"coef\": 0.4223198013484363\n"}
+,{"stream_name":"stdout","time":4817.047198958,"data":"      },\n"}
+,{"stream_name":"stdout","time":4817.047201094,"data":"      {\n"}
+,{"stream_name":"stdout","time":4817.047203224,"data":"        \"aa\": \"V\",\n"}
+,{"stream_name":"stdout","time":4817.047205455,"data":"        \"coef\": -0.3506930209619196\n"}
+,{"stream_name":"stdout","time":4817.04720769,"data":"      },\n"}
+,{"stream_name":"stdout","time":4817.047209819,"data":"      {\n"}
+,{"stream_name":"stdout","time":4817.047212007,"data":"        \"aa\": \"P\",\n"}
+,{"stream_name":"stdout","time":4817.047214368,"data":"        \"coef\": 0.3437508196165577\n"}
+,{"stream_name":"stdout","time":4817.047216604,"data":"      }\n"}
+,{"stream_name":"stdout","time":4817.047218801,"data":"    ],\n"}
+,{"stream_name":"stdout","time":4817.047220948,"data":"    \"deep_model\": \"M2\",\n"}
+,{"stream_name":"stdout","time":4817.047231784,"data":"    \"deep_auroc\": 0.9628086674366166,\n"}
+,{"stream_name":"stdout","time":4817.0472342,"data":"    \"auroc_gap\": 0.16508208216465936,\n"}
+,{"stream_name":"stdout","time":4817.047236478,"data":"    \"composition_share_of_deep_auroc\": 0.8285411341339768,\n"}
+,{"stream_name":"stdout","time":4817.047238811,"data":"    \"paired_bootstrap\": {\n"}
+,{"stream_name":"stdout","time":4817.047241149,"data":"      \"metric\": \"auroc(deep) - auroc(composition_only)\",\n"}
+,{"stream_name":"stdout","time":4817.047243518,"data":"      \"n_boot_valid\": 1000,\n"}
+,{"stream_name":"stdout","time":4817.047245799,"data":"      \"mean_delta\": 0.16498398917739532,\n"}
+,{"stream_name":"stdout","time":4817.047248172,"data":"      \"ci95_low\": 0.10465025831180212,\n"}
+,{"stream_name":"stdout","time":4817.047250596,"data":"      \"ci95_high\": 0.23043926480292964,\n"}
+,{"stream_name":"stdout","time":4817.047252907,"data":"      \"p_two_sided\": 0.0,\n"}
+,{"stream_name":"stdout","time":4817.047255156,"data":"      \"significant_at_0.05\": true\n"}
+,{"stream_name":"stdout","time":4817.047257446,"data":"    },\n"}
+,{"stream_name":"stdout","time":4817.047259706,"data":"    \"source\": \"composition_control_v4 (train-fit, val-threshold, test-scored)\"\n"}
+,{"stream_name":"stdout","time":4817.047262118,"data":"  },\n"}
+,{"stream_name":"stdout","time":4817.047264301,"data":"  \"v4_hardneg_composition_audit\": {\n"}
+,{"stream_name":"stdout","time":4817.047266602,"data":"    \"status\": \"ok\",\n"}
+,{"stream_name":"stdout","time":4817.047268873,"data":"    \"hard_negatives_scored\": 7286,\n"}
+,{"stream_name":"stdout","time":4817.047271151,"data":"    \"heldout_positive_compositions\": 13343,\n"}
+,{"stream_name":"stdout","time":4817.047273443,"data":"    \"hardneg_permutations_of_heldout_positives\": 7118,\n"}
+,{"stream_name":"stdout","time":4817.047275769,"data":"    \"fraction\": 0.9769,\n"}
+,{"stream_name":"stdout","time":4817.047278119,"data":"    \"reading\": \"Non-zero means the trained threshold is conservative for those positives (their exact composition was shown as a negative). It cannot inflate the test AUROC; report it as a limitation.\"\n"}
+,{"stream_name":"stdout","time":4817.047281776,"data":"  },\n"}
+,{"stream_name":"stdout","time":4817.047283928,"data":"  \"status\": \"COMPLETED_V4_TRAINING\",\n"}
+,{"stream_name":"stdout","time":4817.047286213,"data":"  \"completed_utc\": \"2026-11-29T10:50:05.613329+00:00\",\n"}
+,{"stream_name":"stdout","time":4817.047288531,"data":"  \"code_commit\": \"2cb6fd79bc27732c81b60922e474d97f5734a9d5\",\n"}
+,{"stream_name":"stdout","time":4817.047290868,"data":"  \"dataset_summary\": {\n"}
+,{"stream_name":"stdout","time":4817.047293087,"data":"    \"cluster_method\": \"kmer_fallback(k=3)\",\n"}
+,{"stream_name":"stdout","time":4817.047295396,"data":"    \"cluster_identity\": 0.4,\n"}
+,{"stream_name":"stdout","time":4817.047297658,"data":"    \"cluster_coverage\": 0.8,\n"}
+,{"stream_name":"stdout","time":4817.047299903,"data":"    \"n_clusters\": 7469,\n"}
+,{"stream_name":"stdout","time":4817.047302154,"data":"    \"n_sequences\": 49648,\n"}
+,{"stream_name":"stdout","time":4817.047304396,"data":"    \"layer_counts\": {\n"}
+,{"stream_name":"stdout","time":4817.04730662,"data":"      \"negative_background\": 20000,\n"}
+,{"stream_name":"stdout","time":4817.04730891,"data":"      \"bacterial_amp\": 14577,\n"}
+,{"stream_name":"stdout","time":4817.047311149,"data":"      \"scrambled\": 7785,\n"}
+,{"stream_name":"stdout","time":4817.047313376,"data":"      \"hard_negative\": 7286\n"}
+,{"stream_name":"stdout","time":4817.047315624,"data":"    },\n"}
+,{"stream_name":"stdout","time":4817.047317781,"data":"    \"split_counts\": {\n"}
+,{"stream_name":"stdout","time":4817.047322004,"data":"      \"review\": 28595,\n"}
+,{"stream_name":"stdout","time":4817.047324744,"data":"      \"train\": 9287,\n"}
+,{"stream_name":"stdout","time":4817.047327038,"data":"      \"scrambled\": 7785,\n"}
+,{"stream_name":"stdout","time":4817.047329431,"data":"      \"val\": 1991,\n"}
+,{"stream_name":"stdout","time":4817.047331647,"data":"      \"test\": 1990,\n"}
+,{"stream_name":"stdout","time":4817.047333849,"data":"      \"dev\": 11278\n"}
+,{"stream_name":"stdout","time":4817.047336048,"data":"    },\n"}
+,{"stream_name":"stdout","time":4817.047338159,"data":"    \"split_positives\": {\n"}
+,{"stream_name":"stdout","time":4817.047340389,"data":"      \"train\": 357,\n"}
+,{"stream_name":"stdout","time":4817.047342614,"data":"      \"val\": 77,\n"}
+,{"stream_name":"stdout","time":4817.047344816,"data":"      \"test\": 76,\n"}
+,{"stream_name":"stdout","time":4817.04734701,"data":"      \"dev\": 0,\n"}
+,{"stream_name":"stdout","time":4817.047349192,"data":"      \"external\": 0,\n"}
+,{"stream_name":"stdout","time":4817.047351421,"data":"      \"external_homolog\": 0,\n"}
+,{"stream_name":"stdout","time":4817.047353669,"data":"      \"scrambled\": 2763,\n"}
+,{"stream_name":"stdout","time":4817.047355855,"data":"      \"review\": 14067\n"}
+,{"stream_name":"stdout","time":4817.047358083,"data":"    },\n"}
+,{"stream_name":"stdout","time":4817.047360199,"data":"    \"split_negatives\": {\n"}
+,{"stream_name":"stdout","time":4817.047362418,"data":"      \"train\": 8930,\n"}
+,{"stream_name":"stdout","time":4817.047364608,"data":"      \"val\": 1914,\n"}
+,{"stream_name":"stdout","time":4817.047366824,"data":"      \"test\": 1914,\n"}
+,{"stream_name":"stdout","time":4817.047369034,"data":"      \"dev\": 0,\n"}
+,{"stream_name":"stdout","time":4817.047371244,"data":"      \"external\": 0,\n"}
+,{"stream_name":"stdout","time":4817.047373445,"data":"      \"external_homolog\": 0,\n"}
+,{"stream_name":"stdout","time":4817.047375674,"data":"      \"scrambled\": 5022,\n"}
+,{"stream_name":"stdout","time":4817.047377868,"data":"      \"review\": 14528\n"}
+,{"stream_name":"stdout","time":4817.047380072,"data":"    },\n"}
+,{"stream_name":"stdout","time":4817.047382199,"data":"    \"external_homolog_overlap\": 0,\n"}
+,{"stream_name":"stdout","time":4817.047384501,"data":"    \"dropped_records\": 0,\n"}
+,{"stream_name":"stdout","time":4817.047386734,"data":"    \"drop_reasons\": {},\n"}
+,{"stream_name":"stdout","time":4817.047388977,"data":"    \"inputs\": {\n"}
+,{"stream_name":"stdout","time":4817.047391216,"data":"      \"manifest\": \"/tmp/v21-hbsurhzf/work/data/sources.yaml\",\n"}
+,{"stream_name":"stdout","time":4817.047393594,"data":"      \"sha256\": \"d6823be9e8e6f2d43de29f2f6f191f485edf7f3bdd5930ce6456b8ff69af232f\"\n"}
+,{"stream_name":"stdout","time":4817.047395925,"data":"    },\n"}
+,{"stream_name":"stdout","time":4817.047398065,"data":"    \"min_len\": 5,\n"}
+,{"stream_name":"stdout","time":4817.047400259,"data":"    \"max_len\": 50,\n"}
+,{"stream_name":"stdout","time":4817.047402476,"data":"    \"demo_mode\": false\n"}
+,{"stream_name":"stdout","time":4817.047404719,"data":"  },\n"}
+,{"stream_name":"stdout","time":4817.047406844,"data":"  \"evaluation_stage\": {\n"}
+,{"stream_name":"stdout","time":4817.047409061,"data":"    \"evaluation_stage\": \"not_applicable\",\n"}
+,{"stream_name":"stdout","time":4817.047411365,"data":"    \"reason\": \"no runs/\u003crun_id\u003e tree on this CLI path\",\n"}
+,{"stream_name":"stdout","time":4817.047414056,"data":"    \"workdir_dirs\": [\n"}
+,{"stream_name":"stdout","time":4817.047418214,"data":"      \"ablation\",\n"}
+,{"stream_name":"stdout","time":4817.047420529,"data":"      \"baseline\",\n"}
+,{"stream_name":"stdout","time":4817.047422762,"data":"      \"cache\",\n"}
+,{"stream_name":"stdout","time":4817.047424953,"data":"      \"dataset\",\n"}
+,{"stream_name":"stdout","time":4817.047429363,"data":"      \"features\",\n"}
+,{"stream_name":"stdout","time":4817.047431768,"data":"      \"figures\",\n"}
+,{"stream_name":"stdout","time":4817.047434093,"data":"      \"logs\",\n"}
+,{"stream_name":"stdout","time":4817.047436383,"data":"      \"manuscript\",\n"}
+,{"stream_name":"stdout","time":4817.047438602,"data":"      \"model\"\n"}
+,{"stream_name":"stdout","time":4817.047440857,"data":"    ]\n"}
+,{"stream_name":"stdout","time":4817.047442989,"data":"  },\n"}
+,{"stream_name":"stdout","time":4817.047445094,"data":"  \"calibration_metrics\": [\n"}
+,{"stream_name":"stdout","time":4817.04744741,"data":"    {\n"}
+,{"stream_name":"stdout","time":4817.047449538,"data":"      \"model\": \"M1\",\n"}
+,{"stream_name":"stdout","time":4817.047451766,"data":"      \"n_test\": 1990,\n"}
+,{"stream_name":"stdout","time":4817.047454727,"data":"      \"n_pos\": 76,\n"}
+,{"stream_name":"stdout","time":4817.047457054,"data":"      \"auroc\": 0.9504,\n"}
+,{"stream_name":"stdout","time":4817.047459338,"data":"      \"brier\": 0.10647,\n"}
+,{"stream_name":"stdout","time":4817.047461583,"data":"      \"brier_ref_all_positive\": 0.03673,\n"}
+,{"stream_name":"stdout","time":4817.047463951,"data":"      \"ece\": 0.15797,\n"}
+,{"stream_name":"stdout","time":4817.047466241,"data":"      \"mean_predicted\": 0.1962,\n"}
+,{"stream_name":"stdout","time":4817.047468601,"data":"      \"observed_rate\": 0.0382\n"}
+,{"stream_name":"stdout","time":4817.047471009,"data":"    },\n"}
+,{"stream_name":"stdout","time":4817.047474264,"data":"    {\n"}
+,{"stream_name":"stdout","time":4817.047477781,"data":"      \"model\": \"M2\",\n"}
+,{"stream_name":"stdout","time":4817.047481054,"data":"      \"n_test\": 1990,\n"}
+,{"stream_name":"stdout","time":4817.047483323,"data":"      \"n_pos\": 76,\n"}
+,{"stream_name":"stdout","time":4817.047485688,"data":"      \"auroc\": 0.9628,\n"}
+,{"stream_name":"stdout","time":4817.047488036,"data":"      \"brier\": 0.03954,\n"}
+,{"stream_name":"stdout","time":4817.047490394,"data":"      \"brier_ref_all_positive\": 0.03673,\n"}
+,{"stream_name":"stdout","time":4817.047492654,"data":"      \"ece\": 0.0439,\n"}
+,{"stream_name":"stdout","time":4817.04749497,"data":"      \"mean_predicted\": 0.0819,\n"}
+,{"stream_name":"stdout","time":4817.047497281,"data":"      \"observed_rate\": 0.0382\n"}
+,{"stream_name":"stdout","time":4817.047499616,"data":"    },\n"}
+,{"stream_name":"stdout","time":4817.047501826,"data":"    {\n"}
+,{"stream_name":"stdout","time":4817.047503986,"data":"      \"model\": \"M3\",\n"}
+,{"stream_name":"stdout","time":4817.047506231,"data":"      \"n_test\": 1990,\n"}
+,{"stream_name":"stdout","time":4817.047508448,"data":"      \"n_pos\": 76,\n"}
+,{"stream_name":"stdout","time":4817.047510643,"data":"      \"auroc\": 0.9587,\n"}
+,{"stream_name":"stdout","time":4817.047512857,"data":"      \"brier\": 0.03031,\n"}
+,{"stream_name":"stdout","time":4817.047560651,"data":"      \"brier_ref_all_positive\": 0.03673,\n"}
+,{"stream_name":"stdout","time":4817.047567681,"data":"      \"ece\": 0.02677,\n"}
+,{"stream_name":"stdout","time":4817.047571751,"data":"      \"mean_predicted\": 0.0608,\n"}
+,{"stream_name":"stdout","time":4817.047575548,"data":"      \"observed_rate\": 0.0382\n"}
+,{"stream_name":"stdout","time":4817.047579341,"data":"    }\n"}
+,{"stream_name":"stdout","time":4817.047590456,"data":"  ],\n"}
+,{"stream_name":"stdout","time":4817.047593644,"data":" \n"}
+,{"stream_name":"stderr","time":4819.971271726,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4819.971298136,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4820.175962191,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4820.175997855,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4820.893001323,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4821.8286699,"data":"[NbConvertApp] Writing 426200 bytes to __results__.html\n"}
+]

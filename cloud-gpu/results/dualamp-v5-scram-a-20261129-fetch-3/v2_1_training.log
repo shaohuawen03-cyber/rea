@@ -1,0 +1,141 @@
+$ /usr/bin/python3 -m dualamp_lite build --manifest /tmp/v21-kwp06c9o/work/data/sources.yaml --workdir /tmp/v21-kwp06c9o/work/run --cluster-method auto
+[08:27:00] INFO    reading sources from /tmp/v21-kwp06c9o/work/data/sources.yaml
+[08:27:01] INFO      source dramp_v2_1_positives   layer=bacterial_amp        kept=14577 (from 14577 rows)
+[08:27:01] INFO      source uniprot_a_fragments    layer=negative_background  kept=20000 (from 20000 rows)
+[08:27:01] INFO      source composition_hard_negatives_v4 layer=hard_negative        kept= 7286 (from 7286 rows)
+[08:27:01] INFO      source composition_challenge_v4 layer=scrambled            kept= 8000 (from 8000 rows)
+[08:27:01] INFO    after length/alphabet filtering: 49863 records
+[08:27:52] INFO      dedup: 49863 records -> 49861 unique sequences
+[08:27:52] INFO      scrambled challenge set: +499 sequences
+[08:27:52] WARNING   CD-HIT / MMseqs2 not found - using the built-in k-mer clustering fallback. Record this in the methods section (plan §5 requires naming the tool and params).
+[08:31:24] INFO    clustering: kmer_fallback(k=3) at identity 0.40 / coverage 0.80 -> 7491 clusters
+[08:31:24] WARNING   3018 homology clusters contain both labels - assigned to 'review' (never trained on)
+[08:31:26] INFO      split sizes: {'review': 28404, 'train': 9422, 'scrambled': 8497, 'val': 2019, 'test': 2018}
+[08:31:27] INFO    dataset written: 50360 sequences, 7491 clusters, test=2018 (pos=85) - see /tmp/v21-kwp06c9o/work/run/dataset/dataset_all.csv
+[08:31:27] INFO    step1 build_dataset finished in 267.6s
+sequences=50360 clusters=7491 test=2018
+$ /usr/bin/python3 -m dualamp_lite features --workdir /tmp/v21-kwp06c9o/work/run --backend fair-esm --batch-size 64
+[08:31:30] INFO    device: cuda
+[08:31:32] INFO      biophys 5000/9422
+[08:31:35] INFO      biophys 5000/8497
+[08:31:36] INFO    biophys: 35 features, 4 pairs with |r| >= 0.85 (see biophys_correlation.csv)
+[08:31:36] WARNING   estimated residue-tensor RAM ~10.4 GB for the train split; consider splitting the dataset or lowering --max-residues
+[08:31:36] INFO    feature backend: fair-esm
+[08:31:52] INFO      train: 9422 x 50 x 480 (453.4 MB) in 15.4s -> train_feat.npz
+[08:31:55] INFO      val: 2019 x 50 x 480 (97.2 MB) in 3.3s -> val_feat.npz
+[08:31:58] INFO      test: 2018 x 50 x 480 (97.1 MB) in 3.2s -> test_feat.npz
+[08:32:08] INFO      scrambled: 8497 x 50 x 480 (408.6 MB) in 9.3s -> scrambled_feat.npz
+[08:32:08] INFO    step2 extract_features finished in 39.6s
+backend=fair-esm embed_dim=480 demo=False
+$ /usr/bin/python3 -m dualamp_lite train --workdir /tmp/v21-kwp06c9o/work/run --models M1,M2,M3 --seeds 1,2,3,4,5 --folds 5 --epochs 60 --loss bce
+[08:32:15] INFO    dev: 11441 peptides (483 pos) in 3188 clusters | test: 2018 peptides (85 pos) in 998 clusters
+[08:32:15] INFO    training M1 ...
+[08:33:01] INFO        M1/s1/f0 early stop at epoch 18 (best 6, val AUROC 0.972)
+[08:33:45] INFO        M1/s1/f1 early stop at epoch 21 (best 9, val AUROC 0.972)
+[08:34:23] INFO        M1/s1/f2 early stop at epoch 18 (best 6, val AUROC 0.975)
+[08:34:52] INFO        M1/s1/f3 early stop at epoch 14 (best 2, val AUROC 0.908)
+[08:35:53] INFO        M1/s1/f4 early stop at epoch 29 (best 17, val AUROC 0.977)
+[08:36:20] INFO      M1 seed 1: dev OOF AUROC 0.959, test AUROC 0.922 MCC 0.362 (epochs=6)
+[08:37:01] INFO        M1/s2/f0 early stop at epoch 19 (best 7, val AUROC 0.945)
+[08:37:59] INFO        M1/s2/f1 early stop at epoch 28 (best 16, val AUROC 0.975)
+[08:38:43] INFO        M1/s2/f2 early stop at epoch 21 (best 9, val AUROC 0.973)
+[08:39:45] INFO        M1/s2/f3 early stop at epoch 30 (best 18, val AUROC 0.972)
+[08:40:49] INFO        M1/s2/f4 early stop at epoch 31 (best 19, val AUROC 0.969)
+[08:41:32] INFO      M1 seed 2: dev OOF AUROC 0.965, test AUROC 0.927 MCC 0.442 (epochs=16)
+[08:42:41] INFO        M1/s3/f0 early stop at epoch 33 (best 21, val AUROC 0.976)
+[08:43:25] INFO        M1/s3/f1 early stop at epoch 21 (best 9, val AUROC 0.988)
+[08:44:01] INFO        M1/s3/f2 early stop at epoch 17 (best 5, val AUROC 0.968)
+[08:44:39] INFO        M1/s3/f3 early stop at epoch 18 (best 6, val AUROC 0.931)
+[08:45:44] INFO        M1/s3/f4 early stop at epoch 31 (best 19, val AUROC 0.965)
+[08:46:16] INFO      M1 seed 3: dev OOF AUROC 0.961, test AUROC 0.925 MCC 0.413 (epochs=9)
+[08:46:47] INFO        M1/s4/f0 early stop at epoch 14 (best 2, val AUROC 0.976)
+[08:47:40] INFO        M1/s4/f1 early stop at epoch 25 (best 13, val AUROC 0.973)
+[08:48:36] INFO        M1/s4/f2 early stop at epoch 27 (best 15, val AUROC 0.968)
+[08:49:22] INFO        M1/s4/f3 early stop at epoch 22 (best 10, val AUROC 0.982)
+[08:50:05] INFO        M1/s4/f4 early stop at epoch 21 (best 9, val AUROC 0.922)
+[08:50:40] INFO      M1 seed 4: dev OOF AUROC 0.955, test AUROC 0.926 MCC 0.401 (epochs=10)
+[08:51:42] INFO        M1/s5/f0 early stop at epoch 29 (best 17, val AUROC 0.971)
+[08:52:28] INFO        M1/s5/f1 early stop at epoch 22 (best 10, val AUROC 0.975)
+[08:53:21] INFO        M1/s5/f2 early stop at epoch 25 (best 13, val AUROC 0.983)
+[08:54:09] INFO        M1/s5/f3 early stop at epoch 23 (best 11, val AUROC 0.919)
+[08:55:14] INFO        M1/s5/f4 early stop at epoch 31 (best 19, val AUROC 0.973)
+[08:55:52] INFO      M1 seed 5: dev OOF AUROC 0.960, test AUROC 0.927 MCC 0.432 (epochs=13)
+[08:58:06] INFO    training M2 ...
+[08:58:55] INFO        M2/s1/f0 early stop at epoch 17 (best 5, val AUROC 0.972)
+[08:59:44] INFO        M2/s1/f1 early stop at epoch 19 (best 7, val AUROC 0.977)
+[09:00:22] INFO        M2/s1/f2 early stop at epoch 15 (best 3, val AUROC 0.974)
+[09:00:56] INFO        M2/s1/f3 early stop at epoch 13 (best 1, val AUROC 0.913)
+[09:01:42] INFO        M2/s1/f4 early stop at epoch 18 (best 6, val AUROC 0.978)
+[09:02:02] INFO      M2 seed 1: dev OOF AUROC 0.950, test AUROC 0.936 MCC 0.483 (epochs=5)
+[09:02:52] INFO        M2/s2/f0 early stop at epoch 19 (best 7, val AUROC 0.946)
+[09:04:08] INFO        M2/s2/f1 early stop at epoch 30 (best 18, val AUROC 0.977)
+[09:05:28] INFO        M2/s2/f2 early stop at epoch 31 (best 19, val AUROC 0.977)
+[09:06:16] INFO        M2/s2/f3 early stop at epoch 19 (best 7, val AUROC 0.971)
+[09:07:02] INFO        M2/s2/f4 early stop at epoch 18 (best 6, val AUROC 0.971)
+[09:07:24] INFO      M2 seed 2: dev OOF AUROC 0.941, test AUROC 0.932 MCC 0.469 (epochs=7)
+[09:08:13] INFO        M2/s3/f0 early stop at epoch 19 (best 7, val AUROC 0.976)
+[09:08:51] INFO        M2/s3/f1 early stop at epoch 15 (best 3, val AUROC 0.989)
+[09:09:40] INFO        M2/s3/f2 early stop at epoch 19 (best 7, val AUROC 0.971)
+[09:10:34] INFO        M2/s3/f3 early stop at epoch 21 (best 9, val AUROC 0.944)
+[09:11:20] INFO        M2/s3/f4 early stop at epoch 18 (best 6, val AUROC 0.973)
+[09:11:43] INFO      M2 seed 3: dev OOF AUROC 0.948, test AUROC 0.926 MCC 0.496 (epochs=7)
+[09:12:35] INFO        M2/s4/f0 early stop at epoch 20 (best 8, val AUROC 0.977)
+[09:13:26] INFO        M2/s4/f1 early stop at epoch 20 (best 8, val AUROC 0.975)
+[09:14:27] INFO        M2/s4/f2 early stop at epoch 24 (best 12, val AUROC 0.968)
+[09:15:13] INFO        M2/s4/f3 early stop at epoch 18 (best 6, val AUROC 0.982)
+[09:15:51] INFO        M2/s4/f4 early stop at epoch 15 (best 3, val AUROC 0.914)
+[09:16:17] INFO      M2 seed 4: dev OOF AUROC 0.958, test AUROC 0.933 MCC 0.465 (epochs=8)
+[09:16:53] INFO        M2/s5/f0 early stop at epoch 14 (best 2, val AUROC 0.972)
+[09:17:55] INFO        M2/s5/f1 early stop at epoch 24 (best 12, val AUROC 0.977)
+[09:18:31] INFO        M2/s5/f2 early stop at epoch 13 (best 1, val AUROC 0.985)
+[09:20:57] INFO        M2/s5/f3 early stop at epoch 56 (best 44, val AUROC 0.929)
+[09:21:35] INFO        M2/s5/f4 early stop at epoch 15 (best 3, val AUROC 0.973)
+[09:21:52] INFO      M2 seed 5: dev OOF AUROC 0.868, test AUROC 0.933 MCC 0.482 (epochs=3)
+[09:24:03] INFO    training M3 ...
+[09:24:50] INFO        M3/s1/f0 early stop at epoch 17 (best 5, val AUROC 0.968)
+[09:25:30] INFO        M3/s1/f1 early stop at epoch 15 (best 3, val AUROC 0.975)
+[09:26:28] INFO        M3/s1/f2 early stop at epoch 20 (best 8, val AUROC 0.976)
+[09:27:21] INFO        M3/s1/f3 early stop at epoch 18 (best 6, val AUROC 0.922)
+[09:28:04] INFO        M3/s1/f4 early stop at epoch 16 (best 4, val AUROC 0.979)
+[09:28:24] INFO      M3 seed 1: dev OOF AUROC 0.952, test AUROC 0.930 MCC 0.465 (epochs=5)
+[09:29:32] INFO        M3/s2/f0 early stop at epoch 25 (best 13, val AUROC 0.956)
+[09:30:55] INFO        M3/s2/f1 early stop at epoch 31 (best 19, val AUROC 0.978)
+[09:31:46] INFO        M3/s2/f2 early stop at epoch 19 (best 7, val AUROC 0.977)
+[09:32:27] INFO        M3/s2/f3 early stop at epoch 15 (best 3, val AUROC 0.973)
+[09:33:18] INFO        M3/s2/f4 early stop at epoch 19 (best 7, val AUROC 0.971)
+[09:33:42] INFO      M3 seed 2: dev OOF AUROC 0.955, test AUROC 0.934 MCC 0.463 (epochs=7)
+[09:34:25] INFO        M3/s3/f0 early stop at epoch 16 (best 4, val AUROC 0.978)
+[09:35:16] INFO        M3/s3/f1 early stop at epoch 19 (best 7, val AUROC 0.988)
+[09:36:07] INFO        M3/s3/f2 early stop at epoch 19 (best 7, val AUROC 0.972)
+[09:37:02] INFO        M3/s3/f3 early stop at epoch 21 (best 9, val AUROC 0.941)
+[09:37:56] INFO        M3/s3/f4 early stop at epoch 20 (best 8, val AUROC 0.970)
+[09:38:20] INFO      M3 seed 3: dev OOF AUROC 0.940, test AUROC 0.926 MCC 0.437 (epochs=7)
+[09:39:03] INFO        M3/s4/f0 early stop at epoch 16 (best 4, val AUROC 0.976)
+[09:40:18] INFO        M3/s4/f1 early stop at epoch 28 (best 16, val AUROC 0.977)
+[09:40:58] INFO        M3/s4/f2 early stop at epoch 15 (best 3, val AUROC 0.969)
+[09:41:35] INFO        M3/s4/f3 early stop at epoch 14 (best 2, val AUROC 0.982)
+[09:42:15] INFO        M3/s4/f4 early stop at epoch 15 (best 3, val AUROC 0.917)
+[09:42:33] INFO      M3 seed 4: dev OOF AUROC 0.954, test AUROC 0.937 MCC 0.489 (epochs=3)
+[09:43:11] INFO        M3/s5/f0 early stop at epoch 14 (best 2, val AUROC 0.970)
+[09:44:00] INFO        M3/s5/f1 early stop at epoch 18 (best 6, val AUROC 0.975)
+[09:44:35] INFO        M3/s5/f2 early stop at epoch 13 (best 1, val AUROC 0.987)
+[09:45:41] INFO        M3/s5/f3 early stop at epoch 25 (best 13, val AUROC 0.940)
+[09:46:34] INFO        M3/s5/f4 early stop at epoch 20 (best 8, val AUROC 0.974)
+[09:47:00] INFO      M3 seed 5: dev OOF AUROC 0.907, test AUROC 0.929 MCC 0.449 (epochs=6)
+[09:50:43] INFO      comparisons: 6 (BH-FDR controlled at 0.05)
+[09:50:49] INFO      external[scrambled] M1: {'n': 8497, 'n_pos': 0, 'mean_score': 0.6196923851966858, 'frac_predicted_positive': 0.3816641167470872}
+[09:50:56] INFO      external[scrambled] M2: {'n': 8497, 'n_pos': 0, 'mean_score': 0.33207786083221436, 'frac_predicted_positive': 0.14616923620101213}
+[09:51:03] INFO      external[scrambled] M3: {'n': 8497, 'n_pos': 0, 'mean_score': 0.3831707239151001, 'frac_predicted_positive': 0.19018477109568083}
+[09:51:03] INFO    wrote D10_test_metrics.csv and D9_ablation.csv
+[09:51:03] INFO    step3 train_and_eval finished in 4728.5s
+models=['M1', 'M2', 'M3']
+  M1           AUROC=0.926 MCC=0.401 AUPRC=0.472
+  M2           AUROC=0.936 MCC=0.475 AUPRC=0.521
+  M3           AUROC=0.938 MCC=0.464 AUPRC=0.516
+$ /usr/bin/python3 /tmp/v21-kwp06c9o/run_evaluation_stage.py
+{"evaluation_stage": "not_applicable", "reason": "no runs/<run_id> tree on this CLI path", "workdir_dirs": ["ablation", "baseline", "cache", "dataset", "features", "figures", "logs", "manuscript", "model"]}
+
+$ /usr/bin/python3 -m dualamp_lite report --workdir /tmp/v21-kwp06c9o/work/run
+[09:51:29] INFO    report written: /tmp/v21-kwp06c9o/work/run/manuscript/D10_evaluation_report.md
+report: /tmp/v21-kwp06c9o/work/run/manuscript/D10_evaluation_report.md
+manifest: /tmp/v21-kwp06c9o/work/run/manuscript/D15_input_sha256.tsv (54 files)

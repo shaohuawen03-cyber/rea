@@ -1,0 +1,846 @@
+{
+  "v5_mode": "scram_only",
+  "report": {
+    "stage": "dualamp_v4_training",
+    "dataset_version": "positive_core_v2_1_dramp_v4_hardneg",
+    "rule_version": "auto_evidence_v2_2.0",
+    "leanrea_commit": "f610dc00b1aec3ab948a5b77574af0e644259a13",
+    "started_utc": "2026-11-29T08:26:00.362522+00:00",
+    "training_started": true,
+    "upload_session_present": false,
+    "cohort": {
+      "positives": 14577,
+      "composition_decoys": 14572,
+      "positive_fasta_sha256": "9ca0d4076f6d61c16ad31b920afc9029ae463d3df3510049c9b6ac4366a8e40c"
+    },
+    "v5_fresh_scramble": {
+      "n": 8000,
+      "excluded_pool": true
+    },
+    "v4_decoy_split": {
+      "decoy_pool_total": 14572,
+      "hard_negatives_trainable": 7286,
+      "challenge_held_out": 7286,
+      "overlap": 0,
+      "hardneg_frac": 0.5,
+      "negative_share_policy": "0.5",
+      "v5_mode": "scram_only"
+    },
+    "v5_mode": "scram_only",
+    "negatives": {
+      "proteins_total": 117172,
+      "keyword_excluded": 18,
+      "fragments_raw": 351462,
+      "fragments_standard_aa": 351429,
+      "fragments_dedup": 351119,
+      "fragments_hit_positive_4mer_gt08": 31495,
+      "negatives_final": 20000,
+      "seed": 11,
+      "cap": 20000,
+      "neg_mode": "standard",
+      "seconds": 10.4
+    },
+    "manifest_sha256": "4df083fe2b8a042595ba74c34ec176dfb1b76dee80fa08f73a3ea747d287bc6b",
+    "smoke_mode": false,
+    "encoder_preflight": {
+      "encoder": "fair-esm",
+      "is_mock": false,
+      "embed_dim": 480,
+      "probe_shapes": [
+        [
+          2,
+          23,
+          480
+        ],
+        [
+          2,
+          480
+        ]
+      ],
+      "finite": true
+    },
+    "steps": {
+      "build": {
+        "returncode": 0,
+        "seconds": 268.3
+      },
+      "features": {
+        "returncode": 0,
+        "seconds": 43.8
+      },
+      "train": {
+        "returncode": 0,
+        "seconds": 4735.0
+      },
+      "evaluation": {
+        "returncode": 0,
+        "seconds": 0.2
+      },
+      "report": {
+        "returncode": 0,
+        "seconds": 26.7
+      }
+    },
+    "v4_composition_control": {
+      "status": "ok",
+      "protocol": "fit on train, threshold on val (Youden J), score test; scaler+logistic regression inside one pipeline (no leakage)",
+      "n_train": 9422,
+      "n_val": 2019,
+      "n_test": 2018,
+      "n_pos_test": 85,
+      "threshold": 0.1053,
+      "auroc": 0.8379172879705425,
+      "brier": 0.04788328639995753,
+      "ece": 0.03291481650109012,
+      "mcc": 0.274582,
+      "top_coefficients": [
+        {
+          "aa": "C",
+          "coef": 0.5940155018063215
+        },
+        {
+          "aa": "A",
+          "coef": -0.5789560950790136
+        },
+        {
+          "aa": "D",
+          "coef": -0.38338289341624837
+        },
+        {
+          "aa": "S",
+          "coef": 0.37215645972704914
+        },
+        {
+          "aa": "V",
+          "coef": -0.3668185731854181
+        }
+      ],
+      "deep_model": "M3",
+      "deep_auroc": 0.9375368978424272,
+      "auroc_gap": 0.09961960987188467,
+      "composition_share_of_deep_auroc": 0.8937432648238791,
+      "paired_bootstrap": {
+        "metric": "auroc(deep) - auroc(composition_only)",
+        "n_boot_valid": 1000,
+        "mean_delta": 0.0993430165246901,
+        "ci95_low": 0.06408449442935141,
+        "ci95_high": 0.14064409214920942,
+        "p_two_sided": 0.0,
+        "significant_at_0.05": true
+      },
+      "source": "composition_control_v4 (train-fit, val-threshold, test-scored)"
+    },
+    "v4_hardneg_composition_audit": {
+      "status": "ok",
+      "hard_negatives_scored": 7286,
+      "heldout_positive_compositions": 13304,
+      "hardneg_permutations_of_heldout_positives": 7098,
+      "fraction": 0.9742,
+      "reading": "Non-zero means the trained threshold is conservative for those positives (their exact composition was shown as a negative). It cannot inflate the test AUROC; report it as a limitation."
+    },
+    "status": "COMPLETED_V4_TRAINING",
+    "completed_utc": "2026-11-29T09:51:36.719876+00:00",
+    "code_commit": "272344784f57145cd59c27426ec930e8ed0a1fdd",
+    "dataset_summary": {
+      "cluster_method": "kmer_fallback(k=3)",
+      "cluster_identity": 0.4,
+      "cluster_coverage": 0.8,
+      "n_clusters": 7491,
+      "n_sequences": 50360,
+      "layer_counts": {
+        "negative_background": 20000,
+        "bacterial_amp": 14577,
+        "scrambled": 8497,
+        "hard_negative": 7286
+      },
+      "split_counts": {
+        "review": 28404,
+        "train": 9422,
+        "scrambled": 8497,
+        "val": 2019,
+        "test": 2018,
+        "dev": 11441
+      },
+      "split_positives": {
+        "train": 398,
+        "val": 85,
+        "test": 85,
+        "dev": 0,
+        "external": 0,
+        "external_homolog": 0,
+        "scrambled": 2896,
+        "review": 14009
+      },
+      "split_negatives": {
+        "train": 9024,
+        "val": 1934,
+        "test": 1933,
+        "dev": 0,
+        "external": 0,
+        "external_homolog": 0,
+        "scrambled": 5601,
+        "review": 14395
+      },
+      "external_homolog_overlap": 0,
+      "dropped_records": 0,
+      "drop_reasons": {},
+      "inputs": {
+        "manifest": "/tmp/v21-kwp06c9o/work/data/sources.yaml",
+        "sha256": "4df083fe2b8a042595ba74c34ec176dfb1b76dee80fa08f73a3ea747d287bc6b"
+      },
+      "min_len": 5,
+      "max_len": 50,
+      "demo_mode": false
+    },
+    "evaluation_stage": {
+      "evaluation_stage": "not_applicable",
+      "reason": "no runs/<run_id> tree on this CLI path",
+      "workdir_dirs": [
+        "ablation",
+        "baseline",
+        "cache",
+        "dataset",
+        "features",
+        "figures",
+        "logs",
+        "manuscript",
+        "model"
+      ]
+    },
+    "metrics": [
+      {
+        "model": "M3",
+        "family": "torch",
+        "n_test": "2018",
+        "threshold": "0.8829450000000001",
+        "seconds": "1506.0",
+        "n_pos": "85",
+        "auroc": "0.9375368978424272",
+        "auroc_ci_low": "0.9138618178369534",
+        "auroc_ci_high": "0.9578025311521562",
+        "auprc": "0.5164176818937454",
+        "auprc_ci_low": "0.40147250547212965",
+        "auprc_ci_high": "0.6220127177847843",
+        "mcc": "0.4639787921477685",
+        "mcc_ci_low": "0.36960242172459035",
+        "mcc_ci_high": "0.5550874765913322",
+        "f1": "0.48484848484848486",
+        "f1_ci_low": "0.39251889281402313",
+        "f1_ci_high": "0.5728362309023857",
+        "precision": "0.4247787610619469",
+        "precision_ci_low": "0.3301339622641509",
+        "precision_ci_high": "0.5274932614555256",
+        "sensitivity": "0.5647058823529412",
+        "sensitivity_ci_low": "0.45566743383199076",
+        "sensitivity_ci_high": "0.680570652173913",
+        "specificity": "0.966373512674599",
+        "specificity_ci_low": "0.957649035437767",
+        "specificity_ci_high": "0.9746385071142241",
+        "accuracy": "0.9494549058473737",
+        "accuracy_ci_low": "0.938692855762947",
+        "accuracy_ci_high": "0.9602907371469427",
+        "mean_score": "0.10287972289337743",
+        "frac_predicted_positive": "0.05599603567888999",
+        "auroc_delong_ci_low": "0.9174245379578015",
+        "auroc_delong_ci_high": "0.9576492577270529",
+        "test_auroc_seed_mean": "0.9312644167858556",
+        "test_auroc_seed_sd": "0.004342525385688405"
+      },
+      {
+        "model": "M2",
+        "family": "torch",
+        "n_test": "2018",
+        "threshold": "0.882521",
+        "seconds": "1557.7",
+        "n_pos": "85",
+        "auroc": "0.9357536289218222",
+        "auroc_ci_low": "0.9107447574409688",
+        "auroc_ci_high": "0.9575996364706822",
+        "auprc": "0.5212402991295423",
+        "auprc_ci_low": "0.40696744055134154",
+        "auprc_ci_high": "0.6270757539259645",
+        "mcc": "0.47468461917438115",
+        "mcc_ci_low": "0.37628145645933897",
+        "mcc_ci_high": "0.5696375932776445",
+        "f1": "0.4972375690607735",
+        "f1_ci_low": "0.40236355822948",
+        "f1_ci_high": "0.5882352941176471",
+        "precision": "0.46875",
+        "precision_ci_low": "0.36840863952333663",
+        "precision_ci_high": "0.5773473822518697",
+        "sensitivity": "0.5294117647058824",
+        "sensitivity_ci_low": "0.4197322322322322",
+        "sensitivity_ci_high": "0.6413043478260869",
+        "specificity": "0.9736161407139162",
+        "specificity_ci_low": "0.9661096474232684",
+        "specificity_ci_high": "0.9809393734786044",
+        "accuracy": "0.9549058473736373",
+        "accuracy_ci_low": "0.9450486527326936",
+        "accuracy_ci_high": "0.9647581402967318",
+        "mean_score": "0.08759047249762676",
+        "frac_predicted_positive": "0.04757185332011893",
+        "auroc_delong_ci_low": "0.9142419395311796",
+        "auroc_delong_ci_high": "0.9572653183124649",
+        "test_auroc_seed_mean": "0.9319448586470284",
+        "test_auroc_seed_sd": "0.003766841534171907"
+      },
+      {
+        "model": "M1",
+        "family": "torch",
+        "n_test": "2018",
+        "threshold": "0.847311",
+        "seconds": "1550.4",
+        "n_pos": "85",
+        "auroc": "0.9260704178205168",
+        "auroc_ci_low": "0.9009674968398584",
+        "auroc_ci_high": "0.9483912479731731",
+        "auprc": "0.4715104500434863",
+        "auprc_ci_low": "0.36227732070032975",
+        "auprc_ci_high": "0.5804526337899615",
+        "mcc": "0.40105501767416135",
+        "mcc_ci_low": "0.32080590057677644",
+        "mcc_ci_high": "0.4774823597236297",
+        "f1": "0.4",
+        "f1_ci_low": "0.3248855951594041",
+        "f1_ci_high": "0.47745108408249587",
+        "precision": "0.285",
+        "precision_ci_low": "0.22162162162162163",
+        "precision_ci_high": "0.356392323174238",
+        "sensitivity": "0.6705882352941176",
+        "sensitivity_ci_low": "0.5616271299699299",
+        "sensitivity_ci_high": "0.7752808988764045",
+        "specificity": "0.926021727884118",
+        "specificity_ci_low": "0.9131534002044777",
+        "specificity_ci_high": "0.9396647567449126",
+        "accuracy": "0.9152626362735382",
+        "accuracy_ci_low": "0.9021459878554033",
+        "accuracy_ci_high": "0.9292939071254657",
+        "mean_score": "0.21481673440965426",
+        "frac_predicted_positive": "0.09910802775024777",
+        "auroc_delong_ci_low": "0.9042438855086391",
+        "auroc_delong_ci_high": "0.9478969501323943",
+        "test_auroc_seed_mean": "0.9255007455646511",
+        "test_auroc_seed_sd": "0.0023304529966925386"
+      }
+    ],
+    "metrics_summary": [],
+    "calibration_metrics": [
+      {
+        "model": "M1",
+        "n_test": 2018,
+        "n_pos": 85,
+        "auroc": 0.9261,
+        "brier": 0.12608,
+        "brier_ref_all_positive": 0.04035,
+        "ece": 0.1727,
+        "mean_predicted": 0.2148,
+        "observed_rate": 0.0421
+      },
+      {
+        "model": "M2",
+        "n_test": 2018,
+        "n_pos": 85,
+        "auroc": 0.9358,
+        "brier": 0.05169,
+        "brier_ref_all_positive": 0.04035,
+        "ece": 0.05099,
+        "mean_predicted": 0.0876,
+        "observed_rate": 0.0421
+      },
+      {
+        "model": "M3",
+        "n_test": 2018,
+        "n_pos": 85,
+        "auroc": 0.9375,
+        "brier": 0.05886,
+        "brier_ref_all_positive": 0.04035,
+        "ece": 0.06477,
+        "mean_predicted": 0.1029,
+        "observed_rate": 0.0421
+      }
+    ],
+    "calibration_bins": [
+      {
+        "model": "M1",
+        "bin_low": 0.0,
+        "bin_high": 0.1,
+        "n": 1309,
+        "mean_predicted": 0.0145,
+        "observed_rate": 0.0031
+      },
+      {
+        "model": "M1",
+        "bin_low": 0.1,
+        "bin_high": 0.2,
+        "n": 114,
+        "mean_predicted": 0.1446,
+        "observed_rate": 0.0088
+      },
+      {
+        "model": "M1",
+        "bin_low": 0.2,
+        "bin_high": 0.3,
+        "n": 68,
+        "mean_predicted": 0.2468,
+        "observed_rate": 0.0735
+      },
+      {
+        "model": "M1",
+        "bin_low": 0.3,
+        "bin_high": 0.4,
+        "n": 55,
+        "mean_predicted": 0.35,
+        "observed_rate": 0.0364
+      },
+      {
+        "model": "M1",
+        "bin_low": 0.4,
+        "bin_high": 0.5,
+        "n": 52,
+        "mean_predicted": 0.4443,
+        "observed_rate": 0.0192
+      },
+      {
+        "model": "M1",
+        "bin_low": 0.5,
+        "bin_high": 0.6,
+        "n": 54,
+        "mean_predicted": 0.5568,
+        "observed_rate": 0.037
+      },
+      {
+        "model": "M1",
+        "bin_low": 0.6,
+        "bin_high": 0.7,
+        "n": 55,
+        "mean_predicted": 0.6485,
+        "observed_rate": 0.0545
+      },
+      {
+        "model": "M1",
+        "bin_low": 0.7,
+        "bin_high": 0.8,
+        "n": 75,
+        "mean_predicted": 0.744,
+        "observed_rate": 0.0133
+      },
+      {
+        "model": "M1",
+        "bin_low": 0.8,
+        "bin_high": 0.9,
+        "n": 77,
+        "mean_predicted": 0.8516,
+        "observed_rate": 0.1948
+      },
+      {
+        "model": "M1",
+        "bin_low": 0.9,
+        "bin_high": 1.0,
+        "n": 159,
+        "mean_predicted": 0.9549,
+        "observed_rate": 0.3208
+      },
+      {
+        "model": "M2",
+        "bin_low": 0.0,
+        "bin_high": 0.1,
+        "n": 1725,
+        "mean_predicted": 0.0049,
+        "observed_rate": 0.0081
+      },
+      {
+        "model": "M2",
+        "bin_low": 0.1,
+        "bin_high": 0.2,
+        "n": 69,
+        "mean_predicted": 0.1413,
+        "observed_rate": 0.0725
+      },
+      {
+        "model": "M2",
+        "bin_low": 0.2,
+        "bin_high": 0.3,
+        "n": 25,
+        "mean_predicted": 0.2468,
+        "observed_rate": 0.16
+      },
+      {
+        "model": "M2",
+        "bin_low": 0.3,
+        "bin_high": 0.4,
+        "n": 26,
+        "mean_predicted": 0.3482,
+        "observed_rate": 0.1538
+      },
+      {
+        "model": "M2",
+        "bin_low": 0.4,
+        "bin_high": 0.5,
+        "n": 14,
+        "mean_predicted": 0.4498,
+        "observed_rate": 0.2143
+      },
+      {
+        "model": "M2",
+        "bin_low": 0.5,
+        "bin_high": 0.6,
+        "n": 15,
+        "mean_predicted": 0.5396,
+        "observed_rate": 0.2
+      },
+      {
+        "model": "M2",
+        "bin_low": 0.6,
+        "bin_high": 0.7,
+        "n": 16,
+        "mean_predicted": 0.6442,
+        "observed_rate": 0.0625
+      },
+      {
+        "model": "M2",
+        "bin_low": 0.7,
+        "bin_high": 0.8,
+        "n": 18,
+        "mean_predicted": 0.7514,
+        "observed_rate": 0.1111
+      },
+      {
+        "model": "M2",
+        "bin_low": 0.8,
+        "bin_high": 0.9,
+        "n": 20,
+        "mean_predicted": 0.8572,
+        "observed_rate": 0.3
+      },
+      {
+        "model": "M2",
+        "bin_low": 0.9,
+        "bin_high": 1.0,
+        "n": 90,
+        "mean_predicted": 0.9777,
+        "observed_rate": 0.4778
+      },
+      {
+        "model": "M3",
+        "bin_low": 0.0,
+        "bin_high": 0.1,
+        "n": 1653,
+        "mean_predicted": 0.0054,
+        "observed_rate": 0.0079
+      },
+      {
+        "model": "M3",
+        "bin_low": 0.1,
+        "bin_high": 0.2,
+        "n": 107,
+        "mean_predicted": 0.1507,
+        "observed_rate": 0.028
+      },
+      {
+        "model": "M3",
+        "bin_low": 0.2,
+        "bin_high": 0.3,
+        "n": 35,
+        "mean_predicted": 0.2457,
+        "observed_rate": 0.1143
+      },
+      {
+        "model": "M3",
+        "bin_low": 0.3,
+        "bin_high": 0.4,
+        "n": 27,
+        "mean_predicted": 0.3504,
+        "observed_rate": 0.0741
+      },
+      {
+        "model": "M3",
+        "bin_low": 0.4,
+        "bin_high": 0.5,
+        "n": 16,
+        "mean_predicted": 0.4419,
+        "observed_rate": 0.1875
+      },
+      {
+        "model": "M3",
+        "bin_low": 0.5,
+        "bin_high": 0.6,
+        "n": 16,
+        "mean_predicted": 0.5514,
+        "observed_rate": 0.1875
+      },
+      {
+        "model": "M3",
+        "bin_low": 0.6,
+        "bin_high": 0.7,
+        "n": 13,
+        "mean_predicted": 0.6495,
+        "observed_rate": 0.2308
+      },
+      {
+        "model": "M3",
+        "bin_low": 0.7,
+        "bin_high": 0.8,
+        "n": 20,
+        "mean_predicted": 0.7546,
+        "observed_rate": 0.15
+      },
+      {
+        "model": "M3",
+        "bin_low": 0.8,
+        "bin_high": 0.9,
+        "n": 23,
+        "mean_predicted": 0.8547,
+        "observed_rate": 0.1739
+      },
+      {
+        "model": "M3",
+        "bin_low": 0.9,
+        "bin_high": 1.0,
+        "n": 108,
+        "mean_predicted": 0.9758,
+        "observed_rate": 0.4352
+      }
+    ],
+    "calibration_source": [
+      "model/M1_scores.npz",
+      "model/M2_scores.npz",
+      "model/M3_scores.npz"
+    ],
+    "calibration_in_metrics": [
+      {
+        "model": "M1",
+        "n_test": 2018,
+        "n_pos": 85,
+        "auroc": 0.9261,
+        "brier": 0.12608,
+        "ece": 0.1727,
+        "mean_predicted": 0.2148,
+        "observed_rate": 0.0421
+      },
+      {
+        "model": "M2",
+        "n_test": 2018,
+        "n_pos": 85,
+        "auroc": 0.9358,
+        "brier": 0.05169,
+        "ece": 0.05099,
+        "mean_predicted": 0.0876,
+        "observed_rate": 0.0421
+      },
+      {
+        "model": "M3",
+        "n_test": 2018,
+        "n_pos": 85,
+        "auroc": 0.9375,
+        "brier": 0.05886,
+        "ece": 0.06477,
+        "mean_predicted": 0.1029,
+        "observed_rate": 0.0421
+      }
+    ],
+    "fixed_specificity_operating_points": [
+      {
+        "target_specificity": 0.99,
+        "dev_threshold": 0.950333,
+        "dev_specificity": 0.9901,
+        "dev_sensitivity": 0.4534,
+        "dev_n_neg": 10958,
+        "dev_n_pos": 483,
+        "source": "dev OOF (seed 1) per model/<MODEL>_scores.npz",
+        "model": "M1",
+        "test_at_dev_threshold": {
+          "sensitivity": 0.4824,
+          "specificity": 0.9741,
+          "mcc": 0.4419,
+          "precision": 0.4505,
+          "f1": 0.4659
+        }
+      },
+      {
+        "target_specificity": 0.995,
+        "dev_threshold": 0.96763,
+        "dev_specificity": 0.9951,
+        "dev_sensitivity": 0.3685,
+        "dev_n_neg": 10958,
+        "dev_n_pos": 483,
+        "source": "dev OOF (seed 1) per model/<MODEL>_scores.npz",
+        "model": "M1",
+        "test_at_dev_threshold": {
+          "sensitivity": 0.3882,
+          "specificity": 0.9824,
+          "mcc": 0.4155,
+          "precision": 0.4925,
+          "f1": 0.4342
+        }
+      },
+      {
+        "target_specificity": 0.99,
+        "dev_threshold": 0.972643,
+        "dev_specificity": 0.9901,
+        "dev_sensitivity": 0.4306,
+        "dev_n_neg": 10958,
+        "dev_n_pos": 483,
+        "source": "dev OOF (seed 1) per model/<MODEL>_scores.npz",
+        "model": "M2",
+        "test_at_dev_threshold": {
+          "sensitivity": 0.4353,
+          "specificity": 0.9865,
+          "mcc": 0.4872,
+          "precision": 0.5873,
+          "f1": 0.5
+        }
+      },
+      {
+        "target_specificity": 0.995,
+        "dev_threshold": 0.985807,
+        "dev_specificity": 0.9951,
+        "dev_sensitivity": 0.3644,
+        "dev_n_neg": 10958,
+        "dev_n_pos": 483,
+        "source": "dev OOF (seed 1) per model/<MODEL>_scores.npz",
+        "model": "M2",
+        "test_at_dev_threshold": {
+          "sensitivity": 0.4,
+          "specificity": 0.9886,
+          "mcc": 0.4752,
+          "precision": 0.6071,
+          "f1": 0.4823
+        }
+      },
+      {
+        "target_specificity": 0.99,
+        "dev_threshold": 0.971178,
+        "dev_specificity": 0.9901,
+        "dev_sensitivity": 0.4348,
+        "dev_n_neg": 10958,
+        "dev_n_pos": 483,
+        "source": "dev OOF (seed 1) per model/<MODEL>_scores.npz",
+        "model": "M3",
+        "test_at_dev_threshold": {
+          "sensitivity": 0.4471,
+          "specificity": 0.9803,
+          "mcc": 0.451,
+          "precision": 0.5,
+          "f1": 0.472
+        }
+      },
+      {
+        "target_specificity": 0.995,
+        "dev_threshold": 0.988797,
+        "dev_specificity": 0.9951,
+        "dev_sensitivity": 0.3209,
+        "dev_n_neg": 10958,
+        "dev_n_pos": 483,
+        "source": "dev OOF (seed 1) per model/<MODEL>_scores.npz",
+        "model": "M3",
+        "test_at_dev_threshold": {
+          "sensitivity": 0.3412,
+          "specificity": 0.9891,
+          "mcc": 0.4268,
+          "precision": 0.58,
+          "f1": 0.4296
+        }
+      }
+    ],
+    "fixed_specificity_source": "dev OOF vector in model/<MODEL>_scores.npz",
+    "composition_challenge": {
+      "rows": [
+        {
+          "split": "scrambled_test",
+          "model": "M1",
+          "source": "training log",
+          "n": 8497,
+          "n_pos": 0,
+          "mean_score": 0.6197,
+          "frac_predicted_positive": 0.3817
+        },
+        {
+          "split": "scrambled_test",
+          "model": "M2",
+          "source": "training log",
+          "n": 8497,
+          "n_pos": 0,
+          "mean_score": 0.3321,
+          "frac_predicted_positive": 0.1462
+        },
+        {
+          "split": "scrambled_test",
+          "model": "M3",
+          "source": "training log",
+          "n": 8497,
+          "n_pos": 0,
+          "mean_score": 0.3832,
+          "frac_predicted_positive": 0.1902
+        }
+      ],
+      "max_frac_predicted_positive": 0.3817,
+      "best_model_frac": 0.1462,
+      "verdict": "FAIL_COMPOSITION_SHORTCUT",
+      "criterion": "PASS only if every model keeps composition-decoy acceptance < 10%",
+      "note": "decoy sequences are length+composition matched shuffles of the positives; a high acceptance rate means the model reads composition, not order",
+      "best_model": "M2"
+    },
+    "calibration_bins_count": 0,
+    "v4_acceptance": {
+      "decoy_acceptance_by_model": {
+        "M1": 0.3817,
+        "M2": 0.1462,
+        "M3": 0.1902
+      },
+      "decoy_acceptance": 0.3817,
+      "decoy_acceptance_target": 0.1,
+      "decoy_acceptance_pass": false,
+      "headline_model": "M3",
+      "headline_decoy_acceptance": 0.1902,
+      "headline_decoy_acceptance_pass": false,
+      "baselines_failing_composition": [
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "composition_only_auroc": 0.8379172879705425,
+      "best_deep_auroc": 0.9375368978424272,
+      "composition_only_auroc_target": 0.9,
+      "composition_only_pass": true,
+      "test_positives": 85,
+      "test_positives_target": 100,
+      "test_positives_pass": false,
+      "decoy_split_overlap": 0,
+      "decoy_split_pass": true,
+      "all_pass": false,
+      "verdict": "V4_IMPROVED_BUT_NOT_READY",
+      "hardneg_permutation_fraction": 0.9742,
+      "note": "Passing these gates is necessary, not sufficient: an external benchmark (AMPBenchmark multi-negative) and wet-lab hit rate are still required before any paper claim."
+    },
+    "caveats": [
+      "Positives are DRAMP-curated bacterial actives (TIER_B_LABEL: bacterial activity label + named target + PubMed reference). The bulk dumps do not carry per-record MIC values, so this is not a MIC-quantitative cohort.",
+      "Negatives are UniProt bacterial-cytoplasm fragments: a weak negative label, not experimentally verified inactivity.",
+      "The composition-matched challenge is reported as a challenge; a high flag rate is published as a failure mode, not hidden."
+    ],
+    "private_bundle_breakdown": {
+      "model": 24078216,
+      "features": 1107579571,
+      "dataset": 16967348
+    },
+    "private_bundle_model_files": [
+      "model/M1_seed1.pt",
+      "model/M1_seed2.pt",
+      "model/M1_seed3.pt",
+      "model/M1_seed4.pt",
+      "model/M1_seed5.pt",
+      "model/M2_seed1.pt",
+      "model/M2_seed2.pt",
+      "model/M2_seed3.pt",
+      "model/M2_seed4.pt",
+      "model/M2_seed5.pt",
+      "model/M3_seed1.pt",
+      "model/M3_seed2.pt",
+      "model/M3_seed3.pt",
+      "model/M3_seed4.pt",
+      "model/M3_seed5.pt"
+    ],
+    "private_bundle_export": {
+      "skipped": "V5_SKIP_BUNDLE=1 (arm run)"
+    }
+  }
+}
