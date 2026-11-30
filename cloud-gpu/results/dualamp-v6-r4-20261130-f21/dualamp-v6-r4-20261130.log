@@ -1,0 +1,18 @@
+[{"stream_name":"stdout","time":3.137288195,"data":"{\n"}
+,{"stream_name":"stdout","time":3.137333051,"data":"  \"label\": \"v6-check\",\n"}
+,{"stream_name":"stdout","time":3.137338424,"data":"  \"captured_at_utc\": \"2026-11-30T17:35:32Z\",\n"}
+,{"stream_name":"stdout","time":3.137341514,"data":"  \"source\": \"none\",\n"}
+,{"stream_name":"stdout","time":3.137345238,"data":"  \"accelerators\": {},\n"}
+,{"stream_name":"stdout","time":3.137349042,"data":"  \"errors\": [\n"}
+,{"stream_name":"stdout","time":3.137352819,"data":"    \"direct: no KAGGLE_API_TOKEN / ~/.kaggle/access_token\",\n"}
+,{"stream_name":"stdout","time":3.137357738,"data":"    \"cli: RuntimeError: kaggle quota failed: usage: kaggle [-h] [-v] [-W]\\n              {competitions,c,datasets,d,kernels,k,models,m,files,f,benchmarks,b,config,auth} ...\\nkaggle: error: argument command: invalid choice: 'quota' (choose from 'competitions', 'c', 'datasets', 'd', 'kernels', 'k', 'models', 'm', 'files', 'f', 'benchmarks', 'b', '\"\n"}
+,{"stream_name":"stdout","time":3.137364086,"data":"  ]\n"}
+,{"stream_name":"stdout","time":3.137367958,"data":"}\n"}
+,{"stream_name":"stderr","time":3.138121518,"data":"quota unavailable (see errors)\n"}
+,{"stream_name":"stderr","time":5.7892667719999995,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5.789308161,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":6.130017518,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":6.130044793,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7.915672119,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":9.09861165,"data":"[NbConvertApp] Writing 302202 bytes to __results__.html\n"}
+]
