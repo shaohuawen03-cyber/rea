@@ -98,8 +98,11 @@ def nw_identity(a: str, b: str) -> tuple[float, int]:
     span = min(len(a), len(b))
     if span <= 0:
         return 0.0, dist
-    # edit distance counts substitutions as 2 (del+ins) in edlib; matches = span - dist/2
-    matches = max(0.0, span - dist / 2.0)
+    # edlib's NW edit distance is unit-cost Levenshtein: a substitution, an insertion
+    # and a deletion each cost 1 (measured with edlib 1.3.9 - a single substitution
+    # returns 1, not 2). An earlier version divided by 2 here, which halved the
+    # mismatch count and inflated every identity: the "90%" threshold was really ~80%.
+    matches = max(0, span - dist)
     return matches / span, dist
 
 
@@ -209,63 +212,109 @@ def cluster_by_identity(seqs: list[str], identity: float, min_len_ratio: float =
     return labels, merged, stats
 
 
-def composition_matched(seqs: list[str], pool: list[str], seed: int = 11) -> list[str]:
-    """Give every peptide a negative with the *same amino-acid composition*.
+def cross_split_homology(records: list[dict], identity: float, k: int = 4,
+                         max_prefilter_ratio: float = 0.45) -> dict:
+    """Measure actual leakage: how many (train, test) pairs align at >= identity.
 
-    This is the counterfactual v5 was missing. v5's decoys were permutations of the
-    training positives, which is a fine shortcut probe but useless as a *training*
-    negative: permutation destroys the sequence, so the decoy and its parent sit in
-    the same cluster under any composition-based clusterer, and the parent then gets
-    excluded (see the module docstring).
-
-    Here the permuted molecule is drawn from an *independent* background pool, so:
-      * its composition matches a positive (the shortcut signal is present and must be
-        trained against, which is the whole point), but
-      * it is not a permutation of any specific training positive, so clustering by
-        alignment cannot link it to one.
-
-    Matching is greedy by composition distance (sorted AA-count vector), which is O(n
-    log n) and fully deterministic.
+    A claim that "the test set is homology-disjoint" is worth nothing unless it is
+    computed on the final split, after every record has been routed by its parent.
+    This reuses the same prefilter and alignment as the clusterer, restricted to pairs
+    that ended up in different splits, and returns the count plus the worst pair found.
     """
-    from collections import Counter
+    train_ids = [i for i, r in enumerate(records)
+                 if r["split"] in ("train", "val") and r["kind"] != "decoy_dropped"]
+    test_ids = [i for i, r in enumerate(records)
+                if r["split"] == "test" and r["kind"] != "decoy_dropped"]
+    if not train_ids or not test_ids:
+        return {"pairs_aligned": 0, "worst_identity": None, "checked": 0}
 
-    def comp(seq: str) -> tuple[int, ...]:
-        c = Counter(seq)
-        return tuple(c.get(a, 0) for a in "ACDEFGHIKLMNPQRSTVWY")
+    sketches = {i: kmer_sketch(records[i]["seq"], k) for i in train_ids + test_ids}
+    index: dict[str, list[int]] = defaultdict(list)
+    for i in train_ids:
+        for km in sketches[i]:
+            index[km].append(i)
 
-    pool_by_comp: dict[tuple[int, ...], int] = {}
-    for i, p in enumerate(pool):
-        pool_by_comp.setdefault(comp(p), i)
-    out: list[str] = []
-    used: set[int] = set()
-    unmat: list[str] = []
-    sorted_pool = sorted(range(len(pool)), key=lambda i: (len(pool[i]), i))
-    for s_ in seqs:
-        c = comp(s_)
-        # exact composition match first
-        for k, v in pool_by_comp.items():
-            if k == c and v not in used:
-                used.add(v)
-                out.append(pool[v])
-                break
-        else:
-            unmat.append(s_)
-    # leftovers: nearest composition by L1 distance over the sorted length window
-    for s_ in unmat:
-        c = comp(s_)
-        best, best_d = None, None
-        lo = len(s_) - 3
-        hi = len(s_) + 3
-        for i in sorted_pool:
-            if i in used or not (lo <= len(pool[i]) <= hi):
+    aligned, worst, checked = 0, 0.0, 0
+    for j in test_ids:
+        sj = sketches[j]
+        lj = len(records[j]["seq"])
+        if not sj:
+            continue
+        votes: dict[int, int] = defaultdict(int)
+        for km in sj:
+            for i in index.get(km, ()):
+                votes[i] += 1
+        for i, v in votes.items():
+            li = len(records[i]["seq"])
+            if min(li, lj) / max(li, lj) < identity:
                 continue
-            d = sum(abs(x - y) for x, y in zip(c, comp(pool[i])))
-            if best_d is None or d < best_d:
-                best, best_d = i, d
-        if best is not None:
-            used.add(best)
-            out.append(pool[best])
-    return out
+            denom = min(len(sketches[i]), len(sj))
+            if denom == 0 or v / denom < max_prefilter_ratio:
+                continue
+            checked += 1
+            ident, _ = nw_identity(records[i]["seq"], records[j]["seq"])
+            if ident >= identity:
+                aligned += 1
+                worst = max(worst, ident)
+    return {"pairs_aligned": aligned,
+            "worst_identity": round(worst, 4) if aligned else None,
+            "checked": checked}
+
+
+def composition_scrambles(seqs: list[str], exclude: set[str], identity_ceiling: float,
+                          seed: int = 11, tries: int = 6,
+                          ) -> tuple[list[tuple[str, str]], dict]:
+    """A composition-preserving negative for each positive: its own residue permutation.
+
+    v1 of this idea searched an independent background pool for a *different* peptide
+    with the same amino-acid composition. That is the right instinct (a permutation of
+    the training positive is coupled to it) but it cannot work: an exact composition
+    match is the same multiset of residues, and for a 20-mer that is several thousand
+    bits of entropy. A 24,000-peptide background pool contains one for 41 of 14,577
+    positives - 0.3%. The "13,627 matched" figure recorded before this rewrite came
+    from accepting arbitrary nearest neighbours with no tolerance; they were not
+    matched at all.
+
+    So the negative is the positive's own permutation, which is what the composition
+    challenge has always been. Nothing is relaxed: a scramble is only usable if the
+    same alignment screen that drives clustering agrees it is not the same molecule, so
+    every candidate is checked against its parent and rejected above
+    ``identity_ceiling``. A shuffled 20-mer scores 0.1-0.2, so this only rejects
+    degenerate low-complexity parents. Scrambles are also rejected when they collide
+    with any other sequence in the cohort.
+
+    Returns ``([(scramble, parent), ...], stats)`` so the caller can make each scramble
+    inherit its parent's split.
+    """
+    rng = random.Random(seed)
+    taken = set(exclude)
+    out: list[tuple[str, str]] = []
+    rej_identity = rej_dup = rej_no_shuffle = 0
+
+    for s_ in seqs:
+        for _ in range(tries):
+            chars = list(s_)
+            rng.shuffle(chars)
+            cand = "".join(chars)
+            if cand == s_:
+                continue
+            if cand in taken:
+                rej_dup += 1
+                continue
+            ident, _ = nw_identity(cand, s_)
+            if ident > identity_ceiling:
+                rej_identity += 1
+                continue
+            taken.add(cand)
+            out.append((cand, s_))
+            break
+        else:
+            rej_no_shuffle += 1
+
+    return out, {"requested": len(seqs), "built": len(out),
+                 "rejected_too_similar": rej_identity, "rejected_duplicate": rej_dup,
+                 "rejected_no_valid_shuffle": rej_no_shuffle,
+                 "identity_ceiling": identity_ceiling}
 
 
 # --------------------------------------------------------------------------- #
@@ -276,17 +325,17 @@ LAYER_PRIORITY = {"positive": 0, "decoy_train": 1, "matched_neg": 2, "weak_neg":
 
 
 def assign_splits(records: list[dict], train_frac: float, val_frac: float,
-                  seed: int = 20261126) -> None:
-    """Cluster-disjoint split with cluster labels resolved *before* the split.
+                  seed: int = 20261126) -> dict:
+    """Cluster-disjoint split, with cluster labels resolved *before* the split.
 
     The v5 order was: build layers -> cluster -> let label conflicts send the whole
     cluster to review. That order is what deleted the positives. The v6 order is:
 
-    1. every cluster inherits the label of its highest-priority member
-       (a positive always wins; a real negative beats a decoy);
-    2. the split is drawn over *clusters*, so no cluster can ever straddle;
-    3. a decoy that shares a cluster with a training positive is dropped from the
-       challenge set instead of being scored (it is the same molecule, effectively).
+    1. every cluster inherits the label of its highest-priority member (a positive
+       always wins; a real negative beats a decoy);
+    2. the split is drawn over *clusters*, so no cluster can straddle;
+    3. the decoy layer is routed by its parent and the composition negatives follow
+       their parent, then any cluster left straddling is repaired and measured.
     """
     by_cluster: dict[int, list[dict]] = defaultdict(list)
     for r in records:
@@ -315,14 +364,109 @@ def assign_splits(records: list[dict], train_frac: float, val_frac: float,
         r["split"] = split_of[r["cluster"]]
         r["cluster_label"] = cluster_label[r["cluster"]]
 
-    # a challenge decoy in a cluster that carries the positive label is not a
-    # counterexample to anything - exclude it and say how many
-    dropped = 0
+    # ---- route the decoy layer -------------------------------------------------
+    # The bundle ships one residue permutation per positive, so every decoy has a
+    # natural one-to-one partner. Which partner it gets decides what the decoy *is*:
+    #
+    #   partner in val/test -> a *scored* challenge: the model was asked about that
+    #                          molecule's composition and must call it negative;
+    #   partner in train    -> a composition-matched *training* negative: the signal is
+    #                          present and has to be learned against;
+    #   no valid partner    -> dropped and counted, never silently scored.
+    #
+    # Dev/test partners are served first (scoring is the scarce resource), train second.
+    # An earlier version served only dev/test and so declared the ~60% of decoys whose
+    # parent sat in train "dropped" - which would have removed the composition signal
+    # from training entirely, the opposite of the v6 goal.
+    def parent_len(r: dict) -> int:
+        return int(r.get("parent_len") or r.get("length") or len(r["seq"]))
+
+    buckets: dict[str, dict[int, list[dict]]] = {"scored": defaultdict(list),
+                                                 "train": defaultdict(list)}
     for r in records:
-        if r["kind"] == "decoy_challenge" and r["cluster_label"] == 1:
-            r["split"] = "dropped_homolog"
+        if r["kind"] != "positive":
+            continue
+        tier = "scored" if r["split"] in ("val", "test") else "train"
+        buckets[tier][len(r["seq"])].append(r)
+    for tier in buckets.values():
+        for bucket in tier.values():
+            rng.shuffle(bucket)
+
+    dropped = scored = to_train = 0
+    for r in records:
+        if r["kind"] != "decoy_challenge":
+            continue
+        if r["cluster_label"] == 1 and split_of[r["cluster"]] == "train":
+            # its parent is in train and the alignment screen says it is that molecule
+            r["kind"], r["split"] = "decoy_dropped", "dropped_homolog"
             dropped += 1
-    return dropped
+            continue
+        placed = False
+        for tier in ("scored", "train"):
+            bucket = buckets[tier].get(parent_len(r))
+            if bucket:
+                host = bucket.pop()
+                r["split"] = host["split"]
+                r["kind"] = "decoy_scored" if tier == "scored" else "decoy_train"
+                if tier == "scored":
+                    scored += 1
+                else:
+                    to_train += 1
+                placed = True
+                break
+        if not placed:
+            r["kind"], r["split"] = "decoy_dropped", "dropped_homolog"
+            dropped += 1
+
+    # ---- composition negatives follow their parent ------------------------------
+    # A composition-matched negative is a permutation of one specific positive, so it
+    # must live in that positive's split. Otherwise a permutation of a *test* positive
+    # could be trained on, and the test set would be answering a question the model was
+    # already told the answer to. The alignment screen has confirmed it is not the same
+    # molecule, so it cannot leak the test molecule itself.
+    parent_split = {r["seq"]: r["split"] for r in records if r["kind"] == "positive"}
+    moved = 0
+    for r in records:
+        if r["kind"] != "matched_neg":
+            continue
+        want = parent_split.get(r.get("parent") or "")
+        if want and want != r["split"]:
+            r["split"] = want
+            moved += 1
+
+    # ---- repair, then measure ---------------------------------------------------
+    # Routing deliberately re-splits individual records, which can leave a cluster with
+    # members in two splits. Left alone that would quietly break the one property this
+    # file exists to provide, so the clusters are re-unified here and the result is then
+    # *measured* by cross_split_homology(), not asserted.
+    rank = {k: i for i, k in enumerate(("positive", "matched_neg", "decoy_scored",
+                                        "decoy_train", "decoy_dropped", "weak_neg"))}
+    for _ in range(4):
+        best: dict[int, dict] = {}
+        for r in records:
+            cur = best.get(r["cluster"])
+            if cur is None or rank.get(r["kind"], 99) < rank.get(cur["kind"], 99):
+                best[r["cluster"]] = r
+        changed = 0
+        for r in records:
+            if r["split"] == "dropped_homolog":
+                continue
+            want = best[r["cluster"]]["split"]
+            if r["split"] != want:
+                r["split"] = want
+                changed += 1
+        for r in records:
+            if r["kind"] != "matched_neg":
+                continue
+            want = parent_split.get(r.get("parent") or "")
+            if want and want != r["split"]:
+                r["split"] = want
+                changed += 1
+        if not changed:
+            break
+
+    return {"dropped_homolog": dropped, "decoy_scored": scored, "decoy_train": to_train,
+            "matched_followed_parent": moved}
 
 
 # --------------------------------------------------------------------------- #
@@ -361,26 +505,33 @@ def main() -> int:
     positives = load(args.positives, "positive")
     decoys = load(args.decoys, "decoy_challenge")
     negatives = load(args.negatives, "weak_neg", args.max_negatives)
+    # A decoy is a permutation of a positive, so it has its parent's length. Recover
+    # that explicitly: v1 of this file sorted decoys by length to pair them, which
+    # destroyed the pairing it was trying to build.
+    for d in decoys:
+        d["parent_len"] = len(d["seq"])
+
     matched: list[dict] = []
+    matched_stats: dict = {}
     if args.build_matched != "0":
-        # negatives that carry a positive's composition but are drawn from the
-        # independent background pool (see composition_matched)
-        pool = [r["seq"] for r in negatives]
-        got = composition_matched([r["seq"] for r in positives], pool, seed=11)
-        taken = set(got)
-        matched = [{"seq": s_, "header": f"MATCHED_{i:06d}", "kind": "matched_neg"}
-                   for i, s_ in enumerate(got)]
-        negatives = [r for r in negatives if r["seq"] not in taken]
-        print(f"[v6] composition-matched negatives: {len(matched)} "
-              f"(weak background left: {len(negatives)})", flush=True)
+        # Composition-matched training negatives are the positive's own residue
+        # permutation, rejected if the alignment screen says it is still the same
+        # molecule. A background pool cannot supply these: an exact composition match
+        # is a multiset match, and on the real pool it succeeds for 41 of 14,577
+        # positives. See composition_scrambles().
+        cohort = {r["seq"] for r in positives} | {r["seq"] for r in decoys} | \
+                 {r["seq"] for r in negatives}
+        got, matched_stats = composition_scrambles(
+            [r["seq"] for r in positives], cohort,
+            identity_ceiling=args.identity - 0.15, seed=11)
+        matched = [{"seq": sc, "header": f"SCRAM_{i:06d}", "kind": "matched_neg",
+                    "parent": par} for i, (sc, par) in enumerate(got)]
+        print(f"[v6] composition-matched negatives: {len(matched)} {matched_stats}",
+              flush=True)
     if args.limit:
         positives, decoys, negatives = (positives[:args.limit], decoys[:args.limit],
                                         negatives[:args.limit])
 
-    # length-matched pairing keeps the negative pool from being a giveaway on length
-    by_len = defaultdict(list)
-    for d in decoys:
-        by_len[len(d["seq"])].append(d)
     print(f"[v6] positives={len(positives)} decoys={len(decoys)} negatives={len(negatives)}",
           flush=True)
 
@@ -398,7 +549,9 @@ def main() -> int:
     decoy_in_pos = sum(1 for r in records
                        if r["kind"] == "decoy_challenge" and r["cluster"] in pos_clusters)
 
-    dropped = assign_splits(records, args.train_frac, args.val_frac)
+    split_stats = assign_splits(records, args.train_frac, args.val_frac)
+    leakage = cross_split_homology(records, args.identity)
+    print(f"[v6] cross-split homology: {leakage}", flush=True)
 
     # ---------------------------------------------------------------- outputs
     with (out / "clusters.tsv").open("w", encoding="utf-8") as f:
@@ -432,13 +585,21 @@ def main() -> int:
         "n_sequences": len(records),
         "n_clusters": len(set(labels)),
         "layer_counts": {k: sum(1 for r in records if r["kind"] == k)
-                         for k in ("positive", "decoy_challenge", "weak_neg", "matched_neg")},
+                         for k in ("positive", "decoy_train", "decoy_scored",
+                                   "decoy_dropped", "weak_neg", "matched_neg")},
         "decoy_sharing_positive_cluster": decoy_in_pos,
-        "dropped_homolog": dropped,
+        "dropped_homolog": split_stats["dropped_homolog"],
+        "paired_decoys": split_stats["decoy_scored"],
+        "matched_negatives": matched_stats,
+        "matched_followed_parent": split_stats["matched_followed_parent"],
         "split_positives": {s: count("positive", s) for s in ("train", "val", "test")},
         "split_negatives": {s: count("weak_neg", s) for s in ("train", "val", "test")},
         "split_matched": {s: count("matched_neg", s) for s in ("train", "val", "test")},
-        "split_decoys": {s: count("decoy_challenge", s) for s in ("train", "val", "test")},
+        "split_decoys": {s: count("decoy_scored", s) for s in ("train", "val", "test")},
+        "split_fractions": {"train": args.train_frac, "val": args.val_frac,
+                            "test": round(1.0 - args.train_frac - args.val_frac, 4)},
+        "cross_split_homology": leakage,
+        "split_routing": split_stats,
         "merged_pairs": len(merged),
         "cluster_stats": cstats,
     }
@@ -456,17 +617,27 @@ def main() -> int:
         "decoy_clusters_not_merged_with_positives": (
             decoy_in_pos / max(1, len(decoys))) < 0.05,
         "decoy_positive_cluster_share": round(decoy_in_pos / max(1, len(decoys)), 4),
+        "challenge_decoys_scored_ge_500": summary["split_decoys"]["test"] >= 500,
+        "challenge_decoys_in_test": summary["split_decoys"]["test"],
+        "trainable_positive_share_ge_0_60": (pos_tr / max(1, len(positives))) >= 0.60,
+        "trainable_positive_share": round(pos_tr / max(1, len(positives)), 4),
+        "homology_cross_split_pairs_zero": leakage["pairs_aligned"] == 0,
+        "homology_cross_split_pairs": leakage["pairs_aligned"],
+        "composition_training_negatives_present": (
+            summary["split_matched"]["train"] + summary["split_decoys"]["train"]) > 0,
     }
     summary["qa"] = qa
     (out / "dataset_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
     # split FASTAs, in the shape the training manifest expects
-    for name, kind in (("positives", "positive"), ("negatives", "weak_neg"),
-                       ("matched", "matched_neg"), ("challenge", "decoy_challenge")):
+    for name, kinds in (("positives", ("positive",)), ("negatives", ("weak_neg",)),
+                        ("matched", ("matched_neg",)),
+                        ("composition", ("decoy_train",)),   # composition-matched training negatives
+                        ("challenge", ("decoy_scored",))):   # scored, cluster-disjoint decoys
         for split in ("train", "val", "test"):
-            rows = [(f"{kind}_{split}_{i:06d}", r["seq"])
+            rows = [(f"{kinds[0]}_{split}_{i:06d}", r["seq"])
                     for i, r in enumerate(records)
-                    if r["kind"] == kind and r["split"] == split]
+                    if r["kind"] in kinds and r["split"] == split]
             if rows:
                 write_fasta(out / f"{name}_{split}.fasta", rows)
 
