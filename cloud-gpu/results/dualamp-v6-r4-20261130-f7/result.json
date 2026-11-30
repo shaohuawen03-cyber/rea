@@ -1,0 +1,9 @@
+{
+  "job_id": "dualamp-v6-r4-20261130-f7",
+  "provider": "kaggle",
+  "mode": "output",
+  "kernel_ref": "shaohuawen/dualamp-v6-r4-20261130",
+  "copied_files": [],
+  "cli_output": "",
+  "fetched_at_utc": "2026-11-30T16:31:59Z"
+}
