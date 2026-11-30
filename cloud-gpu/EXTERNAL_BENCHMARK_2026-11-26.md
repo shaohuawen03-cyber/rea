@@ -92,3 +92,27 @@ M1 短肽 0.8585 / 长肽 0.9895；M3 短肽 0.9110 / 长肽 0.9900。三个模�
    与 DBAASP 正例组成一个完全独立的测试集，重跑检查 1。
 2. **诱饵接受率压到 <10%**：v5 的 `matched_neg` 与 `scram_only` 两臂就是为此设计的。
 3. **CD-HIT 40% 去冗余后重做聚类切分**：修掉「测试集是否独立」这个根问题。
+
+## 补记（2026-11-30）：在 v4 编码器下复现，数字完全一致
+
+第一次跑外部基准时用的是 `dualamp_lite.features`，而权重是在 `dualamp_lite.v4.features`
+上训练出来的。这看起来像 train/serve skew，所以用 v4 编码器重跑了一遍
+（`results/amp-benchmark-v4i-20261130-fetch-2/`）。
+
+**结果：九项 AUROC 全部一致到小数点后四位。**
+
+原因查清楚了：两个编码器是同一个 ESM-2 模型（`esm2_t12_35M_UR50D`）、同一层（12）、
+同一池化方式，唯一差异是默认 `max_residues`（64 vs 512）——而它只在序列长度超过 64 时
+才起作用，本项目的肽都是 5–50 aa，所以两条路径在短肽上等价。
+
+这构成一次独立复现，而不是一次修正。同时也说明：**之前那批外部数字是可信的。**
+
+顺便记下三个在这条路上踩到的真实约束，供以后复用：
+
+| 约束 | 现象 | 正确做法 |
+|---|---|---|
+| `encode()` 返回顺序 | v4 返回 `(residue, mean, mask)`，lite 返回 `(residue, mask, mean)` | 混用会报 `(N,50,480) vs (N,480,1)` |
+| state_dict 归属 | 发布权重匹配 `dualamp_lite.models`（`MeanPoolMLP`/`ResidueCNN`/`ConcatDual`） | 用 v4 的 `models` 会报缺 `esm_proj.*` |
+| 精度提升 | bool mask × float32 → float64 | 掩码均值必须在 float32 下算，否则 `mat1/mat2` dtype 冲突 |
+
+**结论：特征与模型来自不同模块是正确的，不是 bug。** v4 只替换了特征层，模型主体沿用 lite。

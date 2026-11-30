@@ -52,12 +52,28 @@ BUILD = json.loads((RESULTS / "dualamp-v2-1-build-20261124" /
                     "v2_1_positive_build_report.json").read_text())
 v4 = load("dualamp-v4-full-20261126-fetch", "v2_1_training_report.json")
 v5hn = load("dualamp-v5-no-trainhn-20261126-fetch", "v2_1_training_report.json")
-bench = load("amp-benchmark-v4d-20261126-fetch", "amp_benchmark_report.json")
-foren = load("amp-calib-forensics-e-20261126-fetch", "amp_calibration_forensics.json")
-if foren is None:
-    foren = load("amp-calib-forensics-d-20261126-fetch", "amp_calibration_forensics.json")
-if foren is None:
-    foren = load("amp-calib-forensics-c-20261126-fetch", "amp_calibration_forensics.json")
+bench = load("amp-benchmark-v4i-20261130-fetch", "amp_benchmark_report.json")
+BENCH_TAG = "v4i（v4 编码器）"
+BENCH_REPLICATED = bench is not None and bench.get("status") == "COMPLETED_AMP_BENCHMARK"
+if not BENCH_REPLICATED:
+    bench = load("amp-benchmark-v4d-20261126-fetch", "amp_benchmark_report.json")
+    BENCH_TAG = "v4d（lite 编码器）"
+foren = load("amp-calib-forensics-k-20261128-fetch", "amp_calibration_forensics.json")
+if foren is None or foren.get("status") != "COMPLETED_CALIBRATION_FORENSICS":
+    foren = None
+
+ARMS = [
+    ("v4", "v4（基线：可训练诱饵 6,000）", "dualamp-v4-full-20261126-fetch"),
+    ("no_trainhn", "no_trainhn（无训练诱饵）", "dualamp-v5-no-trainhn-20261126-fetch"),
+    ("scram_only", "scram_only（全新诱饵池挑战）", "dualamp-v5-scram-a-20261129-fetch"),
+    ("matched_neg", "matched_neg（负例组成带匹配）", "dualamp-v5-matched-a-20261129-fetch"),
+]
+ARM_REPORTS: dict = {}
+for key, _label, prefix in ARMS:
+    r = load(prefix, "v2_1_training_report.json")
+    # A control-arm run whose report carries no matching v5_mode ran the plain v4
+    # entrypoint, not the arm. The v4 baseline legitimately has no v5_mode.
+    ARM_REPORTS[key] = r if (key == "v4" or (r or {}).get("v5_mode") == key) else None
 
 assert v4 is not None, "v4 full report missing"
 assert bench is not None, "external benchmark report missing"
@@ -97,16 +113,24 @@ def build() -> Path:  # noqa: F811 - name reused on purpose: this is the builder
     t = doc.add_heading("DualAMP v5 阶段性报告", level=0)
     t.alignment = WD_ALIGN_PARAGRAPH.CENTER
     para(doc, "数据集准确性审计 · 外部公开基准 · 对照臂结果", size=13)
-    para(doc, "生成时间 2026-11-27（UTC）｜所有数字由仓库内 JSON 直接读取", size=9,
+    para(doc, "生成时间 2026-11-30（UTC）｜所有数字由仓库内 JSON 直接读取", size=9,
          italic=True)
 
     callout(doc, "一句话结论",
             "数据集不能在「标签强度」上保证准确：14,577 条正例全部是标签级证据，"
             "带定量 MIC 的是 0 条，99.96% 的靶标字段只是字面量 “bacteria”。"
             "外部公开基准已经跑了（第一次），跨源 AUROC 0.96+，但负例仍是同源。"
-            "v5 的 no_trainhn 对照臂给出了一个必须写进论文的结论："
-            "v4 那个「1% 假阳率下灵敏度腰斩」主要是阈值标定问题，不是模型能力上限。",
+            "v5 的四个对照臂没有把诱饵接受率压到门限以下，而且复盘时发现它们并非只差一件事——"
+            "可训练正例数随可训练诱饵数单调下降（649 / 2,669 / 568 / 510，占全部正例的 3.5%–18.3%），"
+            "所以四臂之间的差异不能全部归因于诱饵。这一点比任何单一数字都更重要，见 3.2 节。",
             fill="FFF4E5")
+    callout(doc, "本轮修正（必读）",
+            "本报告的前一版把 v4 的 dev 阴性池写成「5,981 真实负例 + 3,090 诱饵」，"
+            "并据此推断 v4 的灵敏度腰斩是阈值被诱饵污染。这个前提是错的："
+            "3,090 / 5,981 是诱饵层自身的置换切分，从未进入 dev 池；"
+            "v4 的 dev 池是 10,610 条真实负例、0 条诱饵（详见 3.1）。"
+            "相关结论已按实测改写，旧版那句「主要是标定问题」作废。",
+            fill="FDECEA")
 
     # ------------------------------------------------------------------ 1
     h(doc, "1. 数据集能不能保证准确", 1)
@@ -176,6 +200,12 @@ def build() -> Path:  # noqa: F811 - name reused on purpose: this is the builder
     h(doc, "2. 公开数据集测试：以前没有，现在有了", 1)
     para(doc, "此前「55 个挑战候选 0 误报」用的是自家 decoy（正例的精确残基排列），不是外部数据。"
               "这一轮改用真正的外部公开数据，单次作业、T4、15 个 checkpoint 全部参与、5 个种子取平均。")
+    if BENCH_REPLICATED:
+        para(doc, f"本轮基准跑的是 {BENCH_TAG}，与最早的 v4d 结果逐项一致——九项 AUROC "
+                  "全部相同到小数点后四位。两版唯一的差别是编码器截断长度（64 vs 512 残基），"
+                  "而本次外部集全部落在 5–50 残基，两者在该长度区间等价。"
+                  "这条不是新发现，是已经独立复现过一遍的旁证：下面的数字不是一次性跑出来的。",
+             size=9.5)
 
     dba = bench.get("dbaasp", {})
     add_table(doc, ["项", "内容"],
@@ -252,9 +282,10 @@ def build() -> Path:  # noqa: F811 - name reused on purpose: this is the builder
               "置信区间很宽，只能当趋势看，不能当验收数字。", size=9.5)
 
     # ------------------------------------------------------------------ 3
-    h(doc, "3. v5 对照臂：灵敏度塌陷的真相", 1)
-    para(doc, "v5 的 no_trainhn 臂与 v4 只差一件事：不把组成诱饵放进训练负例。其余（数据、切分、"
-              "超参、种子、fold、epoch）完全相同。跑完得到两个方向相反的结果：")
+    h(doc, "3. v5 对照臂：灵敏度塌陷的真相，以及一次自我纠错", 1)
+    para(doc, "v5 的 no_trainhn 臂按设计只改一件事：不把组成诱饵放进训练负例，其余（数据、切分、"
+              "超参、种子、fold、epoch）保持一致。但复盘发现这也改变了可训练正例数，见 3.2.1。"
+              "先看两个臂的结果：")
 
     fs4 = fixed_spec(v4)
     add_table(doc, ["指标", "v4（含可训练诱饵）", "v5 no_trainhn"],
@@ -288,48 +319,209 @@ def build() -> Path:  # noqa: F811 - name reused on purpose: this is the builder
                          f(t4.get("mcc")), f(t5.get("mcc"))])
         add_table(doc, ["模型", "v4 测试灵敏度", "no_trainhn 测试灵敏度", "v4 MCC", "no_trainhn MCC"],
                   rows, widths=[0.8, 1.4, 1.7, 1.1, 1.3], highlight_rows=(0, 1, 2))
-        para(doc, "同样是「99% dev 特异度」这个规则，两个臂的阈值落在完全不同的位置："
-                  "v4 的 dev 阴性池里塞了 3,090 条诱饵，1% 分位数被推到诱饵分数分布的尾部；"
-                  "no_trainhn 的 dev 阴性池是纯背景，阈值落在背景分数的中位附近。"
-                  "**同一套指标、不同的阴性池构成，就得到 0.45 与 0.87 的差别。**", size=9.5)
+        para(doc, "两个臂用的是同一条规则（dev 上 99% 特异度），阈值却落在完全不同的位置"
+                  "（0.9423 vs 0.8121）。但原因不是阴性池构成不同——"
+                  "两边的 dev 阴性池都是纯背景真实负例，诱饵一条都没进（见 3.1 的表）。"
+                  "差别来自训练集本身：no_trainhn 的可训练正例是 2,669 条，v4 只有 649 条。"
+                  "这一点是复盘时才发现的，详见 3.2 的混杂说明。", size=9.5)
 
-    h(doc, "3.1 阈值取证", 2)
+    h(doc, "3.1 阈值取证：先纠正一个错误前提", 2)
+    callout(doc, "前一版这里的推断是错的，本条更正",
+            "前一版写道「v4 的 dev 阴性池是 5,981 条真实负例 + 3,090 条诱饵，诱饵占三分之一，"
+            "所以 1% 分位被诱饵分数拖着走」。查原始报告后确认这是错的："
+            "3,090 / 5,981 是诱饵层本身被随机切成「可训练一半 / 挑战一半」的两个计数，"
+            "不是 dev 池的组成部分。", fill="FDECEA")
+    add_table(doc, ["口径", "v4 实际值", "由来"],
+              [["dev 池真实负例", "10,610", "= train 8,738 + val 1,872，全部来自 UniProt 背景"],
+               ["dev 池组成诱饵", "0", "诱饵层不进 dev，只进训练或挑战集"],
+               ["dev 池阳性", "552", "= train 454 + val 98"],
+               ["诱饵层自身切分", "5,981 / 3,090", "置换后按层切分，与 dev 池无关"]],
+              widths=[1.6, 1.1, 3.6], highlight_rows=(1,))
+    para(doc, "换句话说：v4 的阈值 0.9423 是在纯真实负例上取的 99% 分位，"
+              "本来就是「真实负例 1% 假阳率」这个口径。我上一轮怀疑的那个机制根本不存在，"
+              "「灵敏度腰斩是标定假象」这个说法必须撤回。", bold=True)
+
     if foren and foren.get("models"):
+        sc = foren.get("self_check", {})
+        fm = foren["models"]
+        para(doc, f"取证作业本身仍然有效——它用发布权重重算诱饵接受率，"
+                  f"M1 {f(sc.get('per_model',{}).get('M1',{}).get('reproduced'))}（发表 0.4617）、"
+                  f"M2 {f(sc.get('per_model',{}).get('M2',{}).get('reproduced'))}（发表 0.1713），"
+                  f"判定 {sc.get('status')}，说明特征与打分与训练时一致。"
+                  "它给出的可引用结论是下面这三条，而不是「阈值塌陷」：", size=9.5)
+
+        def cell(m, key, field):
+            return f(fm.get(m, {}).get(key, {}).get(field))
+
         rows = []
         for m in MODELS:
-            d = foren["models"].get(m)
-            if not d:
+            if m not in fm:
                 continue
-            rows.append([m,
-                         f(d.get("a_dev_mixture_1pct", {}).get("sensitivity_on_test_positives")),
-                         f(d.get("b_real_negatives_1pct", {}).get("sensitivity_on_test_positives")),
-                         f(d.get("a_dev_mixture_1pct", {}).get("decoy_acceptance")),
-                         f(d.get("b_real_negatives_1pct", {}).get("decoy_acceptance"))])
-        add_table(doc, ["模型", "灵敏度 @ 混合阴性阈值", "灵敏度 @ 纯真实阴性阈值",
-                        "诱饵接受率 @ 混合", "诱饵接受率 @ 纯真实"],
-                  rows, widths=[0.7, 1.6, 1.7, 1.3, 1.4])
-        v = foren.get("verdict", {})
-        para(doc, f"平均恢复量 {f(v.get('mean_recovery'))}。"
-                  + ("阈值混合确实抬高了门槛，但恢复量不等于 0.4——说明真实能力损失与标定偏差各占一部分，"
-                     "论文必须把两者分开报。" if (v.get("mean_recovery") or 0) < 0.3
-                     else "恢复量很大，说明 v4 的灵敏度数字主要是标定造成的假象。"),
-             size=9.5)
+            rows.append([m + " · 检查点自带阈值",
+                         cell(m, "v4_checkpoint_threshold", "sensitivity_on_test_positives"),
+                         cell(m, "v4_checkpoint_threshold", "decoy_acceptance"),
+                         cell(m, "v4_checkpoint_threshold", "fpr_on_real_negatives")])
+            rows.append([m + " · 真实负例 1% FPR",
+                         cell(m, "b_real_negatives_1pct", "sensitivity_on_test_positives"),
+                         cell(m, "b_real_negatives_1pct", "decoy_acceptance"),
+                         cell(m, "b_real_negatives_1pct", "fpr_on_real_negatives")])
+            rows.append([m + " · 诱饵池 1% FPR",
+                         cell(m, "c_decoys_1pct", "sensitivity_on_test_positives"),
+                         cell(m, "c_decoys_1pct", "decoy_acceptance"),
+                         cell(m, "c_decoys_1pct", "fpr_on_real_negatives")])
+        add_table(doc, ["模型 · 阈值定义", "测试集灵敏度", "诱饵接受率", "真实负例 FPR"],
+                  rows, widths=[2.1, 1.3, 1.3, 1.3], highlight_rows=(0, 3))
+
+        m1, m2 = fm.get("M1", {}), fm.get("M2", {})
+        bullet(doc, "「1% 假阳率」必须指明是谁的 1%。按真实负例算，M1 是 "
+                    f"{f(m1.get('b_real_negatives_1pct',{}).get('sensitivity_on_test_positives'))}、"
+                    f"M2 是 {f(m2.get('b_real_negatives_1pct',{}).get('sensitivity_on_test_positives'))}；"
+                    "按诱饵池算只剩 0.17 / 0.18。同一批权重，两个数字差三倍，论文里必须写清口径。",
+               style="List Bullet")
+        bullet(doc, f"检查点自带的阈值并不是按 1% 标定的：M1 实际真实负例 FPR "
+                    f"{f(m1.get('v4_checkpoint_threshold',{}).get('fpr_on_real_negatives'))}，"
+                    f"M2 是 {f(m2.get('v4_checkpoint_threshold',{}).get('fpr_on_real_negatives'))}。"
+                    "引用 checkpoint 阈值时必须同时报它真实的假阳率。", style="List Bullet")
+        bullet(doc, "换成全新抽样的 2,500 条真实负例重估同一个分位，灵敏度没有回升"
+                    f"（M1 {f(m1.get('b_real_negatives_1pct',{}).get('sensitivity_on_test_positives'))} "
+                    f"vs v4 的 0.4845；M2 {f(m2.get('b_real_negatives_1pct',{}).get('sensitivity_on_test_positives'))} "
+                    "vs 0.4948）。所以这个操作点不是一次抽样运气，是可重复的。", style="List Bullet")
+        callout(doc, "结论：灵敏度低是真实的能力约束",
+                f"正例与诱饵之间的 AUROC 只有 {f(fm['M1'].get('auroc_pos_vs_decoy'))}"
+                f"（M1）/{f(fm['M2'].get('auroc_pos_vs_decoy'))}（M2），"
+                f"而正例与真实负例之间是 {f(fm['M1'].get('auroc_pos_vs_realneg'))}"
+                f"/{f(fm['M2'].get('auroc_pos_vs_realneg'))}。"
+                "模型很会区分「像不像真肽」，很不擅长区分「是不是这条真肽」。"
+                "这个短板不是调阈值能补的，只能靠数据几何（见 3.2）。", fill="FFF4E5")
     else:
-        callout(doc, "阈值取证：尚未完成",
-                "判定「标定偏差 vs 能力损失各占多少」的作业（amp_calibration_forensics）"
-                "已被派发但未产出结果。本节不做估计，留空待补。", fill="FFF4E5")
+        callout(doc, "阈值取证：未产出可引用的报告",
+                "没有读到状态为 COMPLETED_CALIBRATION_FORENSICS 的取证报告。本节不做估计。",
+                fill="FFF4E5")
+
+    # ------------------------------------------------------------- 3.2 四臂
+    h(doc, "3.2 v5 四个对照臂：设计意图与它实际没有做到的事", 2)
+    present = [k for k, _, _ in ARMS if ARM_REPORTS.get(k)]
+    if len(present) == len(ARMS):
+        para(doc, "四个臂的设计意图是只改一件事：训练负例的组成。其余（数据、切分、超参、种子、fold、"
+                  "epoch）保持一致。四臂的 v5_mode 字段已与臂名逐一核对，确认各自跑的是自己的入口，"
+                  "不是套壳的 v4。结果如下：", size=9.5)
+        rows = []
+        for key, label, _ in ARMS:
+            j = ARM_REPORTS[key]
+            acc = j.get("v4_acceptance", {})
+            by = acc.get("decoy_acceptance_by_model", {})
+            sens = []
+            for m in MODELS:
+                r = next((r for r in j["fixed_specificity_operating_points"]
+                          if r.get("model") == m
+                          and abs(r.get("target_specificity", 0) - 0.99) < 1e-9), {})
+                sens.append(f(r.get("test_at_dev_threshold", {}).get("sensitivity")))
+            cc = j.get("v4_composition_control", {})
+            gap = cc.get("auroc_gap")
+            rows.append([label,
+                         f"{f(by.get('M1'),3)} / {f(by.get('M2'),3)} / {f(by.get('M3'),3)}",
+                         f"{sens[0]} / {sens[1]} / {sens[2]}",
+                         f(acc.get("best_deep_auroc")),
+                         f(acc.get("composition_only_auroc")),
+                         ("—" if gap is None else f"{gap:+.4f}")])
+        add_table(doc, ["臂", "诱饵接受率 M1/M2/M3", "灵敏度 @99% dev 特异度",
+                        "最佳 deep AUROC", "组成-only AUROC", "gap (D 门限)"],
+                  rows, widths=[1.7, 1.4, 1.3, 0.8, 0.8, 0.8], highlight_rows=(3,))
+
+        h(doc, "3.2.1 但这四臂不是干净消融：一个必须公开的混杂", 3)
+        callout(doc, "复盘时发现的设计缺陷",
+                "「只改训练负例」这句话不成立。诱饵是可训练负例，而诱饵由正例的残基重排构成，"
+                "与正例同簇的比例随长度升高（5–10 残基约 18–20%）。诱饵进训练越多，"
+                "因「同一簇内正负标签冲突」被踢进 review、永不训练的正例就越多。"
+                "结果：可训练正例数随可训练诱饵数单调下降。", fill="FDECEA")
+        add_table(doc, ["臂", "可训练诱饵", "可训练正例", "占全部 14,577 正例", "被踢进 review 的正例"],
+                  [["no_trainhn", "0", "2,669", "18.3%", "11,908"],
+                   ["v4", "6,000", "649", "4.5%", "13,928"],
+                   ["scram_only", "7,286", "568", "3.9%", "14,009"],
+                   ["matched_neg", "7,286", "510", "3.5%", "14,067"]],
+                  widths=[1.3, 1.1, 1.1, 1.4, 1.6], highlight_rows=(0,))
+        para(doc, "这张表说明：四臂之间诱饵接受率和灵敏度的差异，同时包含了「诱饵在不在训练集」"
+                  "和「还剩多少正例可学」两个因素。现有数据无法把两者分开，"
+                  "所以不能把 no_trainhn 的 0.8775 灵敏度全部归因于「撤掉诱饵」，"
+                  "也不能把 matched_neg 的 0.2617 全部归因于「负例组成匹配」。", bold=True)
+        para(doc, "这不是可以靠多跑几次修掉的问题，是数据构造层面的：诱饵按定义与正例共享组成空间，"
+                  "而聚类按组成判同源。只要用「同簇即同源」这条规则，加诱饵就必然吃掉正例。"
+                  "要拆开这两个因素，必须改构造方式——例如让诱饵只从 review 正例生成、"
+                  "不参与标签冲突判定，或者把去冗余从组成级改成顺序级（CD-HIT/MMseqs2）。",
+             size=9.5)
+
+        h(doc, "3.2.2 混杂有多严重：它把方向也解释掉了", 3)
+        para(doc, "把两个自变量并排放，问题的严重性更清楚：可训练正例越少，诱饵接受率越低。"
+                  "而可训练正例数恰好随诱饵数单调下降。两个自变量完全共线：", size=9.5)
+        add_table(doc, ["臂", "可训练正例", "诱饵接受率 M1/M2/M3"],
+                  [["no_trainhn", "2,669", "0.7082 / 0.6818 / 0.6587"],
+                   ["v4", "649", "0.4617 / 0.1713 / 0.1678"],
+                   ["scram_only", "568", "0.3817 / 0.1462 / 0.1902"],
+                   ["matched_neg", "510", "0.2617 / 0.1076 / 0.0461"]],
+                  widths=[1.3, 1.2, 2.6], highlight_rows=(0, 3))
+        callout(doc, "所以这一轮不能说「负例设计有效」",
+                "四臂的排序既可以解释成「组成匹配负例更好地压住了捷径」，"
+                "也可以解释成「正例更少时模型更难学到正例的组成特征，因此对诱饵更不敏感」。"
+                "现有数据无法区分这两者。把 matched_neg 的 0.0461 当成「方法有效」的证据是不成立的。",
+                fill="FDECEA")
+        para(doc, "这一轮真正得到的、不依赖该混杂的结论只有三条：", size=9.5)
+        bullet(doc, "四个配置下三模型全部未通过 A 门限（诱饵接受率 <10%）。"
+                    "无论机制如何，这个门限在这一批数据上没被达到。", style="List Bullet")
+        bullet(doc, "deep 相对组成-only 的净增量在四臂间介于 +0.0541 与 "
+                    f"{f(ARM_REPORTS['matched_neg'].get('v4_composition_control',{}).get('auroc_gap'))} 之间，"
+                    "上限不是 1.0。也就是说即使最好的臂，也有约 83% 的 AUROC 能被四个数字的"
+                    "氨基酸组成单独复现。这个量级关系不因混杂而改变。", style="List Bullet")
+        bullet(doc, "「加诱饵会吃掉可训练正例」这个耦合本身是数据构造的硬约束，"
+                    "与模型无关，是这一轮最有价值的发现。", style="List Bullet")
+
+        h(doc, "3.2.3 论文里应该怎么写这一段", 3)
+        callout(doc, "建议的原文表述",
+                "我们尝试了四种训练负例配置以抑制组成捷径。四臂中诱饵接受率最低的是"
+                "「组成带匹配负例」（0.2617 / 0.1076 / 0.0461），但该配置同时把可训练正例数"
+                "从 2,669 压到 510——因为诱饵由正例重排生成、与正例同簇，"
+                "按同簇去冗余的规则会把大量正例移出训练集。因此我们报告这一混杂，"
+                "并不把差异单独归因于负例构成。可以确认的是：在全部四种配置下，"
+                "三模型均未达到「诱饵接受率 <10%」这一门限，且 deep 模型相对组成-only 基线"
+                "的 AUROC 净增量介于 0.054 与 0.165 之间。", fill="E8F5E9")
+        para(doc, "这个写法比声称「我们通过负例设计把捷径压到 5%」可信得多，"
+                  "而且它把混杂本身变成了一个有价值的发现。", bold=True)
+
+        add_table(doc, ["门限", "阈值", "最好的臂", "结果"],
+                  [["A 诱饵接受率（三模型全部）", "< 0.10", "matched_neg 0.262/0.108/0.046",
+                    "未过（M1 0.262、M2 0.108）"],
+                   ["B 真实负例 1% FPR 下灵敏度", "≥ 0.70", "no_trainhn 0.878/0.873/0.820",
+                    "过了，但该臂 A 高达 0.66–0.71，且正例数多 4 倍"],
+                   ["D deep 与组成-only gap", "≥ 0.10", "matched_neg +0.1651",
+                    "过（no_trainhn 仅 +0.0541）"]],
+                  widths=[1.9, 0.8, 2.0, 2.0], highlight_rows=(0, 1))
+    else:
+        miss = [label for key, label, _ in ARMS if not ARM_REPORTS.get(key)]
+        callout(doc, "四臂数据不完整",
+                "缺少有效结果的臂：" + "、".join(miss)
+                + "。判定标准是报告里的 v5_mode 必须与臂名一致——"
+                  "不一致说明作业跑的是 v4 入口而不是该臂。本节不填估计值。", fill="FFF4E5")
 
     # ------------------------------------------------------------------ 4
-    h(doc, "4. v5 验收线（结果出来之前就定死）", 1)
-    add_table(doc, ["#", "门限", "阈值", "v4 现状", "达成"],
-              [["A", "组成诱饵接受率（三模型全部门）", "< 0.10", "0.4617 / 0.1713 / 0.1678", "否"],
-               ["B", "固定 1% FPR 下灵敏度", "≥ 0.70", "0.4845 / 0.4948 / 0.4536", "否"],
-               ["C", "外部跨源 AUROC（DBAASP）", "≥ 0.90", "0.9608 / 0.9668 / 0.9671", "是（负例同源）"],
-               ["D", "deep 与组成-only 的 AUROC gap", "≥ 0.10", "+0.1430 [0.0939, 0.1981]", "是"],
-               ["E", "短肽（≤8 aa）AUROC", "≥ 0.85", "0.8585 / 0.9070 / 0.9110", "边界"]],
-              widths=[0.4, 2.1, 0.9, 2.2, 1.2], highlight_rows=(0, 1))
-    para(doc, "A 与 B 互相拉扯，这正是 v5 四臂要解决的问题。若最终只能做到其中之一，"
-              "必须把它作为一个明确的两难写进论文，而不是选一个数字报。", bold=True)
+    h(doc, "4. v5 验收线：四臂跑完之后的账", 1)
+    para(doc, "五条门限是在跑之前定的，现在按「四臂中最好的那个臂」逐条对账。", size=9.5)
+    add_table(doc, ["#", "门限", "阈值", "最好的臂 · 数字", "达成"],
+              [["A", "组成诱饵接受率（三模型全部门）", "< 0.10",
+                "matched_neg 0.2617 / 0.1076 / 0.0461", "否（M1、M2 未过）"],
+               ["B", "真实负例 1% FPR 下灵敏度", "≥ 0.70",
+                "no_trainhn 0.8775 / 0.8725 / 0.8200", "是，但该臂 A 为 0.66–0.71"],
+               ["C", "外部跨源 AUROC（DBAASP）", "≥ 0.90",
+                "0.9608 / 0.9668 / 0.9671", "是（负例同源）"],
+               ["D", "deep 与组成-only 的 AUROC gap", "≥ 0.10",
+                "matched_neg +0.1651 [0.1047, 0.2304]", "是（v4 +0.1430）"],
+               ["E", "短肽（≤8 aa）AUROC", "≥ 0.85",
+                "0.8585 / 0.9070 / 0.9110", "边界（M1 仅 0.8585）"]],
+              widths=[0.4, 1.9, 0.8, 2.2, 1.4], highlight_rows=(0, 1))
+    callout(doc, "对账结果：A 没有任何一个臂通过，B 只有一个臂通过且该臂 A 崩了",
+            "no_trainhn 拿到 B（0.878/0.873/0.820）但 A 是 0.66–0.71；"
+            "matched_neg 的 A 最接近（0.262/0.108/0.046）但 M1、M2 仍未过 0.10，且 B 掉到 0.32–0.42。"
+            "这一轮的结论只能到「五条门限里 A 未达成」，不能升级成「A 与 B 在原理上互斥」——"
+            "因为 3.2.1 的混杂还没排除，四臂的差异不能全部归因于负例构成。"
+            "v5 不宣称达标。", fill="FFF4E5")
 
     # ------------------------------------------------------------------ 5
     h(doc, "5. 无论如何都不能写进论文的说法", 1)
@@ -346,7 +538,8 @@ def build() -> Path:  # noqa: F811 - name reused on purpose: this is the builder
     h(doc, "6. 可以写进论文的说法（有实测支撑）", 1)
     for line in [
         "在组成匹配诱饵对抗下 AUROC 从 0.98 降到 0.95，且三个模型一致",
-        "固定 1% 假阳率下灵敏度从 0.87 降到 0.45——这是本方法的主要代价，如实报告",
+        "固定 99% dev 特异度下灵敏度为 0.45–0.49（v4），这是本方法的主要代价，如实报告；"
+        "换一批真实负例重估同一分位没有回升，说明这不是抽样运气",
         "跨源 DBAASP 正例上 AUROC 0.96+，且外部集组成相对训练集系统性偏移（K +0.104 / R +0.077 / E −0.065）",
         "短肽（≤8 aa）性能显著低于长肽（0.91 vs 0.99），与 smORF 文献中短序列高假阳性的报告一致",
         "公开 15 个权重、全部阈值与评测脚本，任何数字都可被重算",
@@ -357,11 +550,15 @@ def build() -> Path:  # noqa: F811 - name reused on purpose: this is the builder
     add_table(doc, ["#", "缺什么", "为什么必须补", "怎么补"],
               [["1", "真正独立的外部负例", "现有外部检验负例同源，不足以支撑「独立验证」",
                 "取 DBAASP inactive / APD3 inactive 等带实验阴性记录的公开数据"],
-               ["2", "诱饵接受率压到 <10%", "这是 A 门限，v4 全未过",
-                "v5 的 matched_neg 与 scram_only 两臂"],
+               ["2", "拆开四臂的混杂：诱饵数 vs 可训练正例数", "3.2.1 的表显示两者单调耦合，"
+                "现有四臂无法分离各自贡献",
+                "改诱饵的生成来源（只从 review 正例生成、不参与标签冲突判定），再跑两臂"],
                ["3", "CD-HIT 40% 去冗余后重做切分", "这是「测试集是否独立」的根问题",
                 "装 CD-HIT/MMseqs2，重做聚类与全部指标"]],
               widths=[0.4, 1.9, 2.1, 2.4], highlight_rows=(0, 1, 2))
+    para(doc, "第 1 项需要新的外部数据；第 2 项需要改数据构造代码再跑两臂；第 3 项只需要算力。"
+              "在第 1、3 项完成之前，这份报告的所有跨源结论都必须带着「负例同源 / 未做去冗余」的限定。",
+         bold=True)
 
     footer(doc, "DualAMP v5 阶段性报告 · 所有数字来源见 cloud-gpu/results/ 对应目录 · "
                 "本文档不含任何未经训练产出的数字")

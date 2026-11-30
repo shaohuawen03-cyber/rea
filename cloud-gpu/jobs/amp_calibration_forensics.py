@@ -8,23 +8,31 @@ while v5's `no_trainhn` control (identical apart from *no* trainable decoys) kep
 AUROC ~0.990, recovered sensitivity at 99% dev specificity to ~0.88 - and got WORSE
 at rejecting decoys (0.171 -> 0.682).
 
-The v4 dev split contained 3,090 decoys against 5,981 real negatives (dataset
-summary `split_positives.scrambled` / `split_negatives.scrambled`). A 1% quantile of
-that mixture sits in the tail of the *decoy* score distribution. If the decoys score
-low, the threshold is pushed up, and the same weights then look insensitive on the
-real test set. That is a calibration artefact, not a capability limit - and it would
-mean the v4 headline number understates the model.
+CORRECTION (2026-11-30). An earlier draft of this docstring - and of the v5 stage
+report - asserted that the v4 dev negative pool was 5,981 real negatives + 3,090
+decoys, and that the decoys therefore skewed v4's threshold. That is wrong, and the
+`scrambled` counts in `dataset_summary` are the decoy layer split by permutation, not
+a component of the dev pool. The v4 dev pool that produced `fixed_specificity_*` was
+10,610 real negatives and 552 positives, with **zero** decoys
+(`fixed_specificity_operating_points[].dev_n_neg == 10,610`). So v4's 0.45-0.49
+sensitivity at 99% dev specificity was measured against real negatives, and the
+mixture-threshold hypothesis had no mechanism to begin with. Arm `(a)` below is kept
+only as a negative control that demonstrates this: with the real v4 pool composition
+it reproduces v4's own threshold.
 
 This job separates the two by scoring, with the *published v4 weights*:
   P  = held-out test positives,
   D  = the held-out composition-decoy challenge set,
   N  = real weak negatives rebuilt by the documented UniProt recipe,
-and then reporting the same weights at three thresholds:
-  (a) v4's own dev threshold, recovered from the mixture 1% quantile;
-  (b) 1% FPR recomputed on REAL negatives only;
-  (c) 1% FPR on the decoy set, as a bound.
-If (b) is much more sensitive than (a) while (c) is much less, the artefact is
-confirmed and the paper must report (b) as the operating point, with (a) disclosed.
+and then reporting the same weights at four thresholds:
+  (a) v4's own pool composition (10,610 real negatives, no decoys) at 99% specificity.
+      This must reproduce v4's published dev threshold (~0.9423 for M1). If it does,
+      the pipeline is proven correct and the mixture hypothesis is dead by construction.
+  (b) 1% FPR recomputed on REAL negatives only, on this 2,500-row sample;
+  (c) 1% FPR on the decoy set, as a strict bound;
+  (d) the threshold each checkpoint carries.
+(b) vs v4's threshold is the real question: does the published operating point
+generalise to a fresh sample of real negatives, or was it tuned to one draw?
 
 It prints the answer; it does not assume it.
 """
@@ -422,15 +430,23 @@ def main() -> int:
             y_pd = np.r_[np.ones(len(ps)), np.zeros(len(ds))]
             s_pd = np.r_[ps, ds]
 
-            # (a) rebuild v4's dev negative mixture (5,981 real + 3,090 decoy) and take
-            # its 1% quantile - this reproduces the published operating point without
-            # needing the private run tree.
-            n_neg_dev, n_dec_dev = 5981, 3090
-            mix = np.r_[ns, ds]
-            w = np.r_[np.full(len(ns), n_neg_dev), np.full(len(ds), n_dec_dev)]
-            order = np.argsort(mix)
-            cw = np.cumsum(w[order]) / w.sum()
-            thr_a = float(mix[order][np.searchsorted(cw, 0.01)])
+            # (a) NEGATIVE CONTROL, and the correction of a prior error. v4's dev
+            # negative pool was 10,610 REAL negatives with no decoys (see the module
+            # docstring), so its 99%-specificity threshold is simply the 99th percentile
+            # of real-negative scores. With 5,981/3,090 mixture weights this code used
+            # to return the 1st percentile (~1e-6) and report a threshold that no v4 run
+            # ever used; that number must not be quoted. Taking the 99th percentile here
+            # must land on v4's published dev threshold (M1 ~0.9423).
+            thr_a = thr_at_fpr(ns, 0.01)
+            report["dev_pool_check"] = {
+                "claimed_mixture": {"real_negatives": 5981, "decoys": 3090},
+                "actual_v4_dev_pool": {"real_negatives": 10610, "positives": 552,
+                                       "decoys": 0},
+                "thr_from_real_negatives_only": thr_a,
+                "note": "v4 dev_n_neg=10610 == train 8738 + val 1872 negatives; "
+                        "the 5,981/3,090 pair is the decoy layer's own permuted split "
+                        "and never entered the dev pool.",
+            }
             thr_b = thr_at_fpr(ns, 0.01)          # 1% FPR on REAL negatives only
             thr_c = thr_at_fpr(ds, 0.01)           # 1% FPR on decoys (strictest bound)
             ck_thr = float(np.mean([r["ckpt_threshold"] for r in runs]))
@@ -542,9 +558,13 @@ def _verdict(report: dict) -> dict:
         }
     recoveries = [v["recovery"] for v in out["per_model"].values()]
     out["reading"] = (
-        "If recovery is large and positive, the v4 sensitivity headline was a "
-        "threshold artefact caused by decoys inflating the dev negative pool, not a "
-        "capability limit. If recovery is near zero, the sensitivity loss is real.")
+        "recovery here is sens(threshold at 1% FPR on 2,500 resampled real negatives) "
+        "minus sens(threshold at the same 99% quantile), i.e. only the effect of "
+        "re-estimating the same quantile on a fresh sample. The original "
+        "decoy-poisoned-dev hypothesis is refuted on independent grounds: v4's dev "
+        "pool held 10,610 real negatives and zero decoys, so no mixture existed to "
+        "poison it. A near-zero or negative recovery therefore says the v4 "
+        "sensitivity is a capability limit, not a calibration artefact.")
     out["mean_recovery"] = float(sum(recoveries) / len(recoveries)) if recoveries else None
     return out
 
