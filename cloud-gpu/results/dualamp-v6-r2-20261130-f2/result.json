@@ -1,0 +1,14 @@
+{
+  "job_id": "dualamp-v6-r2-20261130-f2",
+  "provider": "kaggle",
+  "mode": "output",
+  "kernel_ref": "shaohuawen/dualamp-v6-r2-20261130",
+  "copied_files": [
+    "dualamp-v6-r2-20261130.log",
+    "v6_progress.json",
+    "v6_report.json",
+    "v6_training.log"
+  ],
+  "cli_output": "Downloading v6_progress.json to /tmp/kag_out_k31yr9e7\n\nOutput file downloaded to /tmp/kag_out_k31yr9e7/v6_progress.json\nDownloading v6_report.json to /tmp/kag_out_k31yr9e7\n\nOutput file downloaded to /tmp/kag_out_k31yr9e7/v6_report.json\nDownloading v6_training.log to /tmp/kag_out_k31yr9e7\n\nOutput file downloaded to /tmp/kag_out_k31yr9e7/v6_training.log\nKernel log downloaded to /tmp/kag_out_k31yr9e7/dualamp-v6-r2-20261130.log",
+  "fetched_at_utc": "2026-11-30T12:31:03Z"
+}

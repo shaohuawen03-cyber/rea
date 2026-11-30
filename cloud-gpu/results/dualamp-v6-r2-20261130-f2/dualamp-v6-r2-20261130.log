@@ -1,0 +1,165 @@
+[{"stream_name":"stdout","time":6.089928991,"data":"[pip] gdown: rc=0\n"}
+,{"stream_name":"stdout","time":7.897728414,"data":"[pip] requests: rc=0\n"}
+,{"stream_name":"stdout","time":10.053134818,"data":"[pip] fair-esm: rc=0\n"}
+,{"stream_name":"stdout","time":11.838884227,"data":"[pip] pyyaml: rc=0\n"}
+,{"stream_name":"stdout","time":15.447287659,"data":"[pip] biopython: rc=0\n"}
+,{"stream_name":"stdout","time":17.13525305,"data":"[pip] pandas: rc=0\n"}
+,{"stream_name":"stdout","time":19.013859698,"data":"[pip] scikit-learn: rc=0\n"}
+,{"stream_name":"stdout","time":20.741299205,"data":"[pip] joblib: rc=0\n"}
+,{"stream_name":"stdout","time":22.948534952,"data":"[pip] edlib: rc=0\n"}
+,{"stream_name":"stdout","time":85.842498335,"data":"{\n"}
+,{"stream_name":"stdout","time":85.842527942,"data":"  \"method\": {\n"}
+,{"stream_name":"stdout","time":85.842532293,"data":"    \"cluster\": \"edlib NW global alignment, single linkage\",\n"}
+,{"stream_name":"stdout","time":85.842535813,"data":"    \"identity\": 0.9,\n"}
+,{"stream_name":"stdout","time":85.842538983,"data":"    \"min_len_ratio\": 0.9\n"}
+,{"stream_name":"stdout","time":85.842542336,"data":"  },\n"}
+,{"stream_name":"stdout","time":85.842545369,"data":"  \"n_sequences\": 63721,\n"}
+,{"stream_name":"stdout","time":85.842548401,"data":"  \"n_clusters\": 59969,\n"}
+,{"stream_name":"stdout","time":85.842551451,"data":"  \"layer_counts\": {\n"}
+,{"stream_name":"stdout","time":85.842554539,"data":"    \"positive\": 14577,\n"}
+,{"stream_name":"stdout","time":85.842557617,"data":"    \"decoy_train\": 8270,\n"}
+,{"stream_name":"stdout","time":85.842560607,"data":"    \"decoy_scored\": 6302,\n"}
+,{"stream_name":"stdout","time":85.842563595,"data":"    \"decoy_dropped\": 0,\n"}
+,{"stream_name":"stdout","time":85.842566601,"data":"    \"weak_neg\": 20000,\n"}
+,{"stream_name":"stdout","time":85.842569701,"data":"    \"matched_neg\": 14572\n"}
+,{"stream_name":"stdout","time":85.842572734,"data":"  },\n"}
+,{"stream_name":"stdout","time":85.842575678,"data":"  \"decoy_sharing_positive_cluster\": 1,\n"}
+,{"stream_name":"stdout","time":85.842578799,"data":"  \"dropped_homolog\": 0,\n"}
+,{"stream_name":"stdout","time":85.842582347,"data":"  \"paired_decoys\": 6302,\n"}
+,{"stream_name":"stdout","time":85.842585388,"data":"  \"matched_negatives\": {\n"}
+,{"stream_name":"stdout","time":85.842588411,"data":"    \"requested\": 14577,\n"}
+,{"stream_name":"stdout","time":85.8425914,"data":"    \"built\": 14572,\n"}
+,{"stream_name":"stdout","time":85.842594487,"data":"    \"rejected_too_similar\": 29,\n"}
+,{"stream_name":"stdout","time":85.842597562,"data":"    \"rejected_duplicate\": 19,\n"}
+,{"stream_name":"stdout","time":85.842600619,"data":"    \"rejected_no_valid_shuffle\": 5,\n"}
+,{"stream_name":"stdout","time":85.842603659,"data":"    \"identity_ceiling\": 0.75\n"}
+,{"stream_name":"stdout","time":85.842606748,"data":"  },\n"}
+,{"stream_name":"stdout","time":85.842609639,"data":"  \"matched_followed_parent\": 8145,\n"}
+,{"stream_name":"stdout","time":85.842612665,"data":"  \"split_positives\": {\n"}
+,{"stream_name":"stdout","time":85.842615607,"data":"    \"train\": 8275,\n"}
+,{"stream_name":"stdout","time":85.842618563,"data":"    \"val\": 1879,\n"}
+,{"stream_name":"stdout","time":85.842621978,"data":"    \"test\": 4423\n"}
+,{"stream_name":"stdout","time":85.842624948,"data":"  },\n"}
+,{"stream_name":"stdout","time":85.842628167,"data":"  \"split_negatives\": {\n"}
+,{"stream_name":"stdout","time":85.842631102,"data":"    \"train\": 11985,\n"}
+,{"stream_name":"stdout","time":85.842644963,"data":"    \"val\": 2382,\n"}
+,{"stream_name":"stdout","time":85.842647595,"data":"    \"test\": 5633\n"}
+,{"stream_name":"stdout","time":85.842650031,"data":"  },\n"}
+,{"stream_name":"stdout","time":85.842652319,"data":"  \"split_matched\": {\n"}
+,{"stream_name":"stdout","time":85.842654686,"data":"    \"train\": 8271,\n"}
+,{"stream_name":"stdout","time":85.842657039,"data":"    \"val\": 1879,\n"}
+,{"stream_name":"stdout","time":85.842659456,"data":"    \"test\": 4422\n"}
+,{"stream_name":"stdout","time":85.842661865,"data":"  },\n"}
+,{"stream_name":"stdout","time":85.842664144,"data":"  \"split_decoys\": {\n"}
+,{"stream_name":"stdout","time":85.842666518,"data":"    \"train\": 0,\n"}
+,{"stream_name":"stdout","time":85.842668893,"data":"    \"val\": 1879,\n"}
+,{"stream_name":"stdout","time":85.842671305,"data":"    \"test\": 4423\n"}
+,{"stream_name":"stdout","time":85.842673729,"data":"  },\n"}
+,{"stream_name":"stdout","time":85.842676027,"data":"  \"split_fractions\": {\n"}
+,{"stream_name":"stdout","time":85.842678421,"data":"    \"train\": 0.6,\n"}
+,{"stream_name":"stdout","time":85.842680851,"data":"    \"val\": 0.12,\n"}
+,{"stream_name":"stdout","time":85.842683181,"data":"    \"test\": 0.28\n"}
+,{"stream_name":"stdout","time":85.842685533,"data":"  },\n"}
+,{"stream_name":"stdout","time":85.842687823,"data":"  \"cross_split_homology\": {\n"}
+,{"stream_name":"stdout","time":85.842690224,"data":"    \"pairs_aligned\": 0,\n"}
+,{"stream_name":"stdout","time":85.842692653,"data":"    \"worst_identity\": null,\n"}
+,{"stream_name":"stdout","time":85.842695026,"data":"    \"checked\": 4940\n"}
+,{"stream_name":"stdout","time":85.842697423,"data":"  },\n"}
+,{"stream_name":"stdout","time":85.842699701,"data":"  \"split_routing\": {\n"}
+,{"stream_name":"stdout","time":85.842702057,"data":"    \"dropped_homolog\": 0,\n"}
+,{"stream_name":"stdout","time":85.842704445,"data":"    \"decoy_scored\": 6302,\n"}
+,{"stream_name":"stdout","time":85.842706803,"data":"    \"decoy_train\": 8270,\n"}
+,{"stream_name":"stdout","time":85.842710291,"data":"    \"matched_followed_parent\": 8145\n"}
+,{"stream_name":"stdout","time":85.842712798,"data":"  },\n"}
+,{"stream_name":"stdout","time":85.842715178,"data":"  \"merged_pairs\": 3752,\n"}
+,{"stream_name":"stdout","time":85.842717548,"data":"  \"cluster_stats\": {\n"}
+,{"stream_name":"stdout","time":85.842719914,"data":"    \"candidate_pairs\": 2428950,\n"}
+,{"stream_name":"stdout","time":85.842722345,"data":"    \"aligned\": 36148,\n"}
+,{"stream_name":"stdout","time":85.842724723,"data":"    \"above_threshold\": 3752\n"}
+,{"stream_name":"stdout","time":85.842727106,"data":"  },\n"}
+,{"stream_name":"stdout","time":85.842729391,"data":"  \"qa\": {\n"}
+,{"stream_name":"stdout","time":85.842731745,"data":"    \"test_positives_ge_200\": true,\n"}
+,{"stream_name":"stdout","time":85.842734225,"data":"    \"test_positives\": 4423,\n"}
+,{"stream_name":"stdout","time":85.842736623,"data":"    \"trainable_positives_ge_8000\": true,\n"}
+,{"stream_name":"stdout","time":85.842739073,"data":"    \"trainable_positives\": 10154,\n"}
+,{"stream_name":"stdout","time":85.842741501,"data":"    \"negatives_present\": true,\n"}
+,{"stream_name":"stdout","time":85.842743986,"data":"    \"decoy_clusters_not_merged_with_positives\": true,\n"}
+,{"stream_name":"stdout","time":85.842746475,"data":"    \"decoy_positive_cluster_share\": 0.0001,\n"}
+,{"stream_name":"stdout","time":85.842748935,"data":"    \"challenge_decoys_scored_ge_500\": true,\n"}
+,{"stream_name":"stdout","time":85.842754375,"data":"    \"challenge_decoys_in_test\": 4423,\n"}
+,{"stream_name":"stdout","time":85.842756922,"data":"    \"trainable_positive_share_ge_0_60\": true,\n"}
+,{"stream_name":"stdout","time":85.842759329,"data":"    \"trainable_positive_share\": 0.6966,\n"}
+,{"stream_name":"stdout","time":85.842761773,"data":"    \"homology_cross_split_pairs_zero\": true,\n"}
+,{"stream_name":"stdout","time":85.842764192,"data":"    \"homology_cross_split_pairs\": 0,\n"}
+,{"stream_name":"stdout","time":85.842766649,"data":"    \"composition_training_negatives_present\": true\n"}
+,{"stream_name":"stdout","time":85.842769177,"data":"  }\n"}
+,{"stream_name":"stdout","time":85.842771492,"data":"}\n"}
+,{"stream_name":"stdout","time":226.526933999,"data":"ayer=hard_negative        kept= 8270 (from 8270 rows)\n"}
+,{"stream_name":"stdout","time":226.526987599,"data":"[12:22:54] INFO      source v6_positive_holdout    layer=external             kept= 1879 (from 1879 rows)\n"}
+,{"stream_name":"stdout","time":226.526995344,"data":"[12:22:54] INFO      source v6_negative_holdout    layer=external             kept= 2382 (from 2382 rows)\n"}
+,{"stream_name":"stdout","time":226.527000402,"data":"[12:22:54] INFO    after length/alphabet filtering: 41062 records\n"}
+,{"stream_name":"stdout","time":226.527005157,"data":"[12:23:41] INFO      dedup: 41062 records -\u003e 41062 unique sequences\n"}
+,{"stream_name":"stdout","time":226.527010703,"data":"[12:23:41] INFO    clustering: precomputed at identity 0.40 / coverage 0.80 -\u003e 38701 clusters\n"}
+,{"stream_name":"stdout","time":226.527015821,"data":"[12:23:41] WARNING   1 homology clusters contain both labels - assigned to 'review' (never trained on)\n"}
+,{"stream_name":"stdout","time":226.527020685,"data":"[12:23:56] INFO      split sizes: {'train': 36799, 'external': 4261, 'review': 2}\n"}
+,{"stream_name":"stdout","time":226.527026058,"data":"[12:23:57] INFO    dataset written: 41062 sequences, 38701 clusters, test=0 (pos=0) - see /tmp/v6-yp7u8m3j/work/run/dataset/dataset_all.csv\n"}
+,{"stream_name":"stdout","time":226.527031431,"data":"[12:23:57] INFO    step1 build_dataset finished in 63.1s\n"}
+,{"stream_name":"stdout","time":226.527036135,"data":"sequences=41062 clusters=38701 test=0\n"}
+,{"stream_name":"stdout","time":226.527041243,"data":"$ /usr/bin/python3 -m dualamp_lite features --workdir /tmp/v6-yp7u8m3j/work/run --backend fair-esm --batch-size 64\n"}
+,{"stream_name":"stdout","time":226.527046652,"data":"[12:24:04] INFO    device: cuda\n"}
+,{"stream_name":"stdout","time":226.527051749,"data":"[12:24:06] INFO      biophys 5000/36799\n"}
+,{"stream_name":"stdout","time":226.527074552,"data":"[12:24:07] INFO      biophys 10000/36799\n"}
+,{"stream_name":"stdout","time":226.527079967,"data":"[12:24:07] INFO      biophys 15000/36799\n"}
+,{"stream_name":"stdout","time":226.527085386,"data":"[12:24:08] INFO      biophys 20000/36799\n"}
+,{"stream_name":"stdout","time":226.527090408,"data":"[12:24:09] INFO      biophys 25000/36799\n"}
+,{"stream_name":"stdout","time":226.527095329,"data":"[12:24:10] INFO      biophys 30000/36799\n"}
+,{"stream_name":"stdout","time":226.527100515,"data":"[12:24:11] INFO      biophys 35000/36799\n"}
+,{"stream_name":"stdout","time":226.527105584,"data":"[12:24:12] INFO    biophys: 35 features, 2 pairs with |r| \u003e= 0.85 (see biophys_correlation.csv)\n"}
+,{"stream_name":"stdout","time":226.527111408,"data":"[12:24:12] WARNING   estimated residue-tensor RAM ~40.4 GB for the train split; consider splitting the dataset or lowering --max-residues\n"}
+,{"stream_name":"stdout","time":226.527117028,"data":"[12:24:12] INFO    feature backend: fair-esm\n"}
+,{"stream_name":"stdout","time":226.527131823,"data":"Downloading: \"https://dl.fbaipublicfiles.com/fair-esm/models/esm2_t12_35M_UR50D.pt\" to /root/.cache/torch/hub/checkpoints/esm2_t12_35M_UR50D.pt\n"}
+,{"stream_name":"stdout","time":226.527137165,"data":"Downloading: \"https://dl.fbaipublicfiles.com/fair-esm/regression/esm2_t12_35M_UR50D-contact-regression.pt\" to /root/.cache/torch/hub/checkpoints/esm2_t12_35M_UR50D-contact-regression.pt\n"}
+,{"stream_name":"stdout","time":226.527144,"data":"[12:24:58] INFO      train: 36799 x 50 x 480 (1.7 GB) in 44.5s -\u003e train_feat.npz\n"}
+,{"stream_name":"stdout","time":226.527150532,"data":"[12:25:04] INFO      external: 4261 x 50 x 480 (204.9 MB) in 5.7s -\u003e external_feat.npz\n"}
+,{"stream_name":"stdout","time":226.527154683,"data":"[12:25:04] INFO    step2 extract_features finished in 66.4s\n"}
+,{"stream_name":"stdout","time":226.527158173,"data":"backend=fair-esm embed_dim=480 demo=False\n"}
+,{"stream_name":"stdout","time":226.527162553,"data":"$ /usr/bin/python3 -m dualamp_lite train --workdir /tmp/v6-yp7u8m3j/work/run --models M1,M2,M3 --seeds 1,2,3 --folds 5 --epochs 45 --loss bce\n"}
+,{"stream_name":"stdout","time":226.527166803,"data":"[12:25:12] INFO    step3 train_and_eval finished in 1.6s\n"}
+,{"stream_name":"stdout","time":226.527171404,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":226.527175579,"data":"  File \"\u003cfrozen runpy\u003e\", line 203, in _run_module_as_main\n"}
+,{"stream_name":"stdout","time":226.527180125,"data":"  File \"\u003cfrozen runpy\u003e\", line 88, in _run_code\n"}
+,{"stream_name":"stdout","time":226.527184539,"data":"  File \"/tmp/v6-yp7u8m3j/leanrea/dualamp-lite/dualamp_lite/__main__.py\", line 4, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":226.527189175,"data":"    raise SystemExit(main())\n"}
+,{"stream_name":"stdout","time":226.527193283,"data":"                     ~~~~^^\n"}
+,{"stream_name":"stdout","time":226.52719755,"data":"  File \"/tmp/v6-yp7u8m3j/leanrea/dualamp-lite/dualamp_lite/cli.py\", line 354, in main\n"}
+,{"stream_name":"stdout","time":226.527202093,"data":"    return args.func(args)\n"}
+,{"stream_name":"stdout","time":226.52720631,"data":"           ~~~~~~~~~^^^^^^\n"}
+,{"stream_name":"stdout","time":226.527210133,"data":"  File \"/tmp/v6-yp7u8m3j/leanrea/dualamp-lite/dualamp_lite/cli.py\", line 161, in cmd_train\n"}
+,{"stream_name":"stdout","time":226.527214027,"data":"    payload = run_training(_train_cfg(args), paths, logger=logger,\n"}
+,{"stream_name":"stdout","time":226.527217963,"data":"                           external=not args.no_external, force=args.force)\n"}
+,{"stream_name":"stdout","time":226.527221853,"data":"  File \"/tmp/v6-yp7u8m3j/leanrea/dualamp-lite/dualamp_lite/train.py\", line 554, in run_training\n"}
+,{"stream_name":"stdout","time":226.527225753,"data":"    train, val, test = (load_bundle(paths, split) for split in (\"train\", \"val\", \"test\"))\n"}
+,{"stream_name":"stdout","time":226.527230002,"data":"    ^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":226.527233654,"data":"  File \"/tmp/v6-yp7u8m3j/leanrea/dualamp-lite/dualamp_lite/train.py\", line 554, in \u003cgenexpr\u003e\n"}
+,{"stream_name":"stdout","time":226.527237704,"data":"    train, val, test = (load_bundle(paths, split) for split in (\"train\", \"val\", \"test\"))\n"}
+,{"stream_name":"stdout","time":226.527241866,"data":"                        ~~~~~~~~~~~^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":226.527245608,"data":"  File \"/tmp/v6-yp7u8m3j/leanrea/dualamp-lite/dualamp_lite/train.py\", line 85, in load_bundle\n"}
+,{"stream_name":"stdout","time":226.527249608,"data":"    data = load_split(paths, split)\n"}
+,{"stream_name":"stdout","time":226.527262966,"data":"  File \"/tmp/v6-yp7u8m3j/leanrea/dualamp-lite/dualamp_lite/features.py\", line 236, in load_split\n"}
+,{"stream_name":"stdout","time":226.527266025,"data":"    raise FileNotFoundError(\n"}
+,{"stream_name":"stdout","time":226.527268483,"data":"        f\"{path} missing - run `python -m dualamp_lite features` first (step 2)\"\n"}
+,{"stream_name":"stdout","time":226.527271174,"data":"    )\n"}
+,{"stream_name":"stdout","time":226.527273705,"data":"FileNotFoundError: /tmp/v6-yp7u8m3j/work/run/features/val_feat.npz missing - run `python -m dualamp_lite features` first (step 2)\n"}
+,{"stream_name":"stdout","time":226.527276515,"data":"\n"}
+,{"stream_name":"stdout","time":226.529136999,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":226.529153515,"data":"  File \"/tmp/_payload.py\", line 541, in main\n"}
+,{"stream_name":"stdout","time":226.529157857,"data":"    raise RuntimeError(f\"pipeline step failed: {c[3]} (rc={p.returncode})\")\n"}
+,{"stream_name":"stdout","time":226.529161741,"data":"RuntimeError: pipeline step failed: train (rc=1)\n"}
+,{"stream_name":"stdout","time":226.529165652,"data":"\n"}
+,{"stream_name":"stderr","time":228.991145908,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":228.991186859,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":229.300384757,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":229.300439054,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":230.180017526,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":231.421458998,"data":"[NbConvertApp] Writing 340747 bytes to __results__.html\n"}
+]
