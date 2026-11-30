@@ -1,0 +1,89 @@
+[{"stream_name":"stdout","time":4.306683137,"data":"[pip] gdown: rc=0\n"}
+,{"stream_name":"stdout","time":5.963346964,"data":"[pip] requests: rc=0\n"}
+,{"stream_name":"stdout","time":8.037673886,"data":"[pip] fair-esm: rc=0\n"}
+,{"stream_name":"stdout","time":9.702388354,"data":"[pip] pyyaml: rc=0\n"}
+,{"stream_name":"stdout","time":13.353414469,"data":"[pip] biopython: rc=0\n"}
+,{"stream_name":"stdout","time":14.989730789,"data":"[pip] pandas: rc=0\n"}
+,{"stream_name":"stdout","time":16.640451163,"data":"[pip] scikit-learn: rc=0\n"}
+,{"stream_name":"stdout","time":18.299881282,"data":"[pip] joblib: rc=0\n"}
+,{"stream_name":"stderr","time":53.935898999,"data":"/tmp/_payload.py:400: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":53.935957415,"data":"  tar.extractall(tmp / \"negds_x\")\n"}
+,{"stream_name":"stdout","time":61.04609613,"data":"Downloading: \"https://dl.fbaipublicfiles.com/fair-esm/models/esm2_t12_35M_UR50D.pt\" to /root/.cache/torch/hub/checkpoints/esm2_t12_35M_UR50D.pt\n"}
+,{"stream_name":"stdout","time":61.78127097,"data":"Downloading: \"https://dl.fbaipublicfiles.com/fair-esm/regression/esm2_t12_35M_UR50D-contact-regression.pt\" to /root/.cache/torch/hub/checkpoints/esm2_t12_35M_UR50D-contact-regression.pt\n"}
+,{"stream_name":"stderr","time":80.078598165,"data":"/tmp/_payload.py:495: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)\n"}
+,{"stream_name":"stderr","time":80.078644307,"data":"  mean = (residue * mask[..., None]).sum(1) / np.maximum(\n"}
+,{"stream_name":"stdout","time":80.147250921,"data":"{\n"}
+,{"stream_name":"stdout","time":80.147286583,"data":"  \"stage\": \"amp_benchmark_external\",\n"}
+,{"stream_name":"stdout","time":80.147291863,"data":"  \"status\": \"FAILED\",\n"}
+,{"stream_name":"stdout","time":80.147310538,"data":"  \"leanrea_commit\": \"f610dc00b1aec3ab948a5b77574af0e644259a13\",\n"}
+,{"stream_name":"stdout","time":80.147316943,"data":"  \"max_per_class\": 4000,\n"}
+,{"stream_name":"stdout","time":80.147322489,"data":"  \"cohort\": {\n"}
+,{"stream_name":"stdout","time":80.147328001,"data":"    \"positives\": 14577,\n"}
+,{"stream_name":"stdout","time":80.147333156,"data":"    \"decoys\": 14572,\n"}
+,{"stream_name":"stdout","time":80.14733784,"data":"    \"positive_sha256\": \"9ca0d4076f6d61c16ad31b920afc9029ae463d3df3510049c9b6ac4366a8e40c\",\n"}
+,{"stream_name":"stdout","time":80.147342733,"data":"    \"bundle_sha256\": \"d5dce04e7763dc1abe9cdcf2729de1701cccdf6c893a903e6aee2319058936bd\"\n"}
+,{"stream_name":"stdout","time":80.147347537,"data":"  },\n"}
+,{"stream_name":"stdout","time":80.147351787,"data":"  \"checkpoints\": [\n"}
+,{"stream_name":"stdout","time":80.14736192,"data":"    \"M1_seed1.pt\",\n"}
+,{"stream_name":"stdout","time":80.147365498,"data":"    \"M1_seed2.pt\",\n"}
+,{"stream_name":"stdout","time":80.147368516,"data":"    \"M1_seed3.pt\",\n"}
+,{"stream_name":"stdout","time":80.147371495,"data":"    \"M1_seed4.pt\",\n"}
+,{"stream_name":"stdout","time":80.147374544,"data":"    \"M1_seed5.pt\",\n"}
+,{"stream_name":"stdout","time":80.147377527,"data":"    \"M2_seed1.pt\",\n"}
+,{"stream_name":"stdout","time":80.147380529,"data":"    \"M2_seed2.pt\",\n"}
+,{"stream_name":"stdout","time":80.147383509,"data":"    \"M2_seed3.pt\",\n"}
+,{"stream_name":"stdout","time":80.147386481,"data":"    \"M2_seed4.pt\",\n"}
+,{"stream_name":"stdout","time":80.147389473,"data":"    \"M2_seed5.pt\",\n"}
+,{"stream_name":"stdout","time":80.147420089,"data":"    \"M3_seed1.pt\",\n"}
+,{"stream_name":"stdout","time":80.147425257,"data":"    \"M3_seed2.pt\",\n"}
+,{"stream_name":"stdout","time":80.147429183,"data":"    \"M3_seed3.pt\",\n"}
+,{"stream_name":"stdout","time":80.147432649,"data":"    \"M3_seed4.pt\",\n"}
+,{"stream_name":"stdout","time":80.147436065,"data":"    \"M3_seed5.pt\"\n"}
+,{"stream_name":"stdout","time":80.147439597,"data":"  ],\n"}
+,{"stream_name":"stdout","time":80.147442992,"data":"  \"checkpoint_source\": {\n"}
+,{"stream_name":"stdout","time":80.147446525,"data":"    \"loose_mounted\": 0,\n"}
+,{"stream_name":"stdout","time":80.147450086,"data":"    \"from_bundle\": 15,\n"}
+,{"stream_name":"stdout","time":80.147453645,"data":"    \"bundle\": \"dualamp_v2_1_model_bundle.zip\"\n"}
+,{"stream_name":"stdout","time":80.147457348,"data":"  },\n"}
+,{"stream_name":"stdout","time":80.147460641,"data":"  \"negatives\": {\n"}
+,{"stream_name":"stdout","time":80.14746407,"data":"    \"proteins_total\": 117172,\n"}
+,{"stream_name":"stdout","time":80.147467708,"data":"    \"keyword_excluded\": 18,\n"}
+,{"stream_name":"stdout","time":80.147471312,"data":"    \"fragments_raw\": 351462,\n"}
+,{"stream_name":"stdout","time":80.147480549,"data":"    \"fragments_standard_aa\": 351429,\n"}
+,{"stream_name":"stdout","time":80.147483289,"data":"    \"fragments_dedup\": 351119,\n"}
+,{"stream_name":"stdout","time":80.147485789,"data":"    \"fragments_hit_positive_4mer_gt08\": 31495,\n"}
+,{"stream_name":"stdout","time":80.147488275,"data":"    \"negatives_final\": 4000,\n"}
+,{"stream_name":"stdout","time":80.147490681,"data":"    \"seed\": 11,\n"}
+,{"stream_name":"stdout","time":80.147493777,"data":"    \"cap\": 4000,\n"}
+,{"stream_name":"stdout","time":80.147508805,"data":"    \"neg_mode\": \"standard\",\n"}
+,{"stream_name":"stdout","time":80.147513289,"data":"    \"seconds\": 10.9\n"}
+,{"stream_name":"stdout","time":80.147517711,"data":"  },\n"}
+,{"stream_name":"stdout","time":80.147521672,"data":"  \"dbaasp\": {\n"}
+,{"stream_name":"stdout","time":80.147525239,"data":"    \"n_raw\": 13404,\n"}
+,{"stream_name":"stdout","time":80.147528773,"data":"    \"n_usable\": 9534,\n"}
+,{"stream_name":"stdout","time":80.147532285,"data":"    \"source\": \"BioGenies/NegativeDatasets data/dbaasp.csv\"\n"}
+,{"stream_name":"stdout","time":80.147566793,"data":"  },\n"}
+,{"stream_name":"stdout","time":80.147571513,"data":"  \"encoder\": {\n"}
+,{"stream_name":"stdout","time":80.147575127,"data":"    \"name\": \"fair-esm\",\n"}
+,{"stream_name":"stdout","time":80.147578769,"data":"    \"module\": \"dualamp_lite.v4.features\",\n"}
+,{"stream_name":"stdout","time":80.147582153,"data":"    \"return_order\": \"residue, mean, mask\",\n"}
+,{"stream_name":"stdout","time":80.147585868,"data":"    \"esm_model\": \"esm2_t12_35M_UR50D\",\n"}
+,{"stream_name":"stdout","time":80.147589425,"data":"    \"repr_layer\": 12,\n"}
+,{"stream_name":"stdout","time":80.147592859,"data":"    \"max_residues\": 64,\n"}
+,{"stream_name":"stdout","time":80.147596369,"data":"    \"is_mock\": false\n"}
+,{"stream_name":"stdout","time":80.147599818,"data":"  },\n"}
+,{"stream_name":"stdout","time":80.147603127,"data":"  \"biophys_scaler\": {\n"}
+,{"stream_name":"stdout","time":80.147606617,"data":"    \"status\": \"ok\",\n"}
+,{"stream_name":"stdout","time":80.147610386,"data":"    \"source\": \"dualamp_v2_1_model_bundle.zip:features/biophys_scaler.joblib\",\n"}
+,{"stream_name":"stdout","time":80.147614159,"data":"    \"bytes\": 1439,\n"}
+,{"stream_name":"stdout","time":80.147624636,"data":"    \"provenance\": \"inside mounted bundle\"\n"}
+,{"stream_name":"stdout","time":80.147632892,"data":"  },\n"}
+,{"stream_name":"stdout","time":80.147653963,"data":"  \"error\": \"RuntimeError: mat1 and mat2 must have the same dtype, but got Double and Float\"\n"}
+,{"stream_name":"stdout","time":80.14765951,"data":"}\n"}
+,{"stream_name":"stderr","time":84.628102105,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":84.628149926,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":84.861416722,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":84.861444484,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":85.655069098,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":86.586539135,"data":"[NbConvertApp] Writing 330109 bytes to __results__.html\n"}
+]
