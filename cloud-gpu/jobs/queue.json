@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-11-30T15:48:12Z",
+  "updated_at_utc": "2026-11-30T15:53:25Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -7975,7 +7975,42 @@
       "created_at_utc": "2026-11-30T15:48:12Z",
       "workflow_run": null,
       "finished_at_utc": "2026-11-30T15:48:52Z"
+    },
+    {
+      "id": "dualamp-v6-r4-20261130",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "NvidiaTeslaT4",
+      "script_path": "cloud-gpu/jobs/dualamp_v6_train.py",
+      "script_args": [],
+      "extra_pip": [
+        "gdown",
+        "requests",
+        "fair-esm",
+        "pyyaml",
+        "biopython",
+        "pandas",
+        "scikit-learn",
+        "joblib",
+        "edlib"
+      ],
+      "serve_minutes": 20.0,
+      "wait": false,
+      "timeout_sec": 18000,
+      "kernel_slug": "dualamp-v6-r4-20261130",
+      "status": "pending",
+      "inline_json": {
+        "V21_INPUTS_JSON": "cloud-gpu/jobs/v21_inputs.json"
+      },
+      "note": "v6 run 4: identical configuration to r3 (which completed) but publishes the .pt checkpoints to the kernel output instead of dropping them with /tmp",
+      "env": {
+        "V6_SEEDS": "1,2,3",
+        "V6_FOLDS": "5",
+        "V6_EPOCHS": "45"
+      },
+      "created_at_utc": "2026-11-30T15:53:25Z",
+      "workflow_run": null
     }
   ],
-  "updated_at_ts_utc": "2026-11-30T15:48:12Z"
+  "updated_at_ts_utc": "2026-11-30T15:53:25Z"
 }
