@@ -453,6 +453,10 @@ def main() -> int:
             ("v6_composition_negatives", v6out / "composition_train.fasta", "hard_negative", 0),
             ("v6_positive_holdout", v6out / "positives_val.fasta", "external", None),
             ("v6_negative_holdout", v6out / "negatives_val.fasta", "external", 0),
+            # Filler, never trained on and never reported. leanrea's `train` loads val
+            # and test unconditionally, so they have to contain rows; this layer supplies
+            # them from records that are disjoint from the v6 test fold.
+            ("v6_filler", v6out / "filler_train.fasta", "bacterial_amp", 1),
         ]
         lines = ["sources:"]
         present = []
@@ -511,8 +515,15 @@ def main() -> int:
              # --no-scrambled keeps leanrea from manufacturing its own 500 decoys: the
              # challenge set is v6's, and a second, untracked one would both break the
              # cluster-table coverage assertion and muddy what "decoy" means here.
+             #
+             # test-frac/val-frac are NOT 0. `train` unconditionally loads the val and
+             # test splits, so a run with no rows there dies in step 3 with
+             # "val_feat.npz missing". leanrea is therefore given a real carve-out from
+             # the filler layer (see LEANREA_FILLER), which exists only so those splits
+             # are non-empty. The v6 holdout it actually reports from is `external`,
+             # which leanrea splits off verbatim and never trains on.
              "--cluster-table", str(v6out / "clusters_train.tsv"), "--no-scrambled",
-             "--test-frac", "0.0", "--val-frac", "0.0"],
+             "--test-frac", "0.05", "--val-frac", "0.03"],
             [sys.executable, "-m", "dualamp_lite", "features", "--workdir", str(wd),
              "--backend", "fair-esm", "--batch-size", "64"],
             [sys.executable, "-m", "dualamp_lite", "train", "--workdir", str(wd),

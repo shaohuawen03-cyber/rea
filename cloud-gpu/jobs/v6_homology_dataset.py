@@ -629,6 +629,16 @@ def main() -> int:
     summary["qa"] = qa
     (out / "dataset_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
+    # A filler layer for the downstream trainer. leanrea's `train` step loads its val
+    # and test splits unconditionally, so they cannot be empty; it carves them out of a
+    # layer it is told about. Drawing that layer from the train fold keeps it disjoint
+    # from the v6 test set, which is what the reported numbers are computed on.
+    filler = [(f"FILL_{i:06d}", r["seq"]) for i, r in enumerate(records)
+              if r["kind"] == "positive" and r["split"] == "train"]
+    rng_f = random.Random(20261130)
+    rng_f.shuffle(filler)
+    write_fasta(out / "filler_train.fasta", filler[: max(400, len(filler) // 5)])
+
     # split FASTAs, in the shape the training manifest expects
     for name, kinds in (("positives", ("positive",)), ("negatives", ("weak_neg",)),
                         ("matched", ("matched_neg",)),
