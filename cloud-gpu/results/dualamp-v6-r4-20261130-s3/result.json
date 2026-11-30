@@ -1,0 +1,8 @@
+{
+  "job_id": "dualamp-v6-r4-20261130-s3",
+  "provider": "kaggle",
+  "mode": "status",
+  "kernel_ref": "shaohuawen/dualamp-v6-r4-20261130",
+  "status_output": "shaohuawen/dualamp-v6-r4-20261130 has status \"KernelWorkerStatus.QUEUED\"",
+  "checked_at_utc": "2026-11-30T16:08:07Z"
+}
