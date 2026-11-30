@@ -27,6 +27,17 @@ now = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 if any(j['id'] == job['id'] for j in q['jobs']):
     raise SystemExit(f"job {job['id']} already in the queue - not re-adding")
 
+# A job that copies a template inherits its kernel_slug, and two jobs sharing a slug
+# means the second push *overwrites* the first kernel ("Kernel version 2"). That
+# happened: a quota probe cloned from dualamp-v6-r4 replaced the training kernel
+# mid-queue. The slug must always be either explicit or derived from the job id.
+slug = job.get('kernel_slug') or ''
+if slug and slug != job['id']:
+    raise SystemExit(
+        f"job {job['id']} declares kernel_slug={slug!r}. Two jobs sharing a slug "
+        f"overwrite each other's kernel; set kernel_slug={job['id']!r} or drop the field.")
+job['kernel_slug'] = job['id']
+
 job.setdefault('status', 'pending')
 job.setdefault('created_at_utc', now)
 job.setdefault('workflow_run', None)
