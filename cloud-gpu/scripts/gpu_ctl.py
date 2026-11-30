@@ -533,6 +533,36 @@ def execute_kaggle_job(job: dict[str, Any], run_dir: str) -> dict[str, Any]:
     slug = re.sub(r"[^a-z0-9-]", "-", job.get("kernel_slug") or f"gpu-job-{job['id']}".lower()).strip("-")
     kernel_ref = f"{username}/{slug}"
 
+    if mode == "cancel":
+        # Kaggle's batch GPU slots are held by sessions, not by queue entries, and a
+        # kernel that is QUEUED or RUNNING still counts against the two-slot limit.
+        # Without this mode, superseded runs block their own replacements for hours.
+        from kagglesdk.kernels.types.kernels_api_service import (  # noqa: PLC0415
+            ApiCancelKernelSessionRequest,
+        )
+        from kaggle.api.kaggle_api_extended import KaggleApi  # noqa: PLC0415
+
+        targets = job.get("kernel_slugs") or [slug]
+        results = []
+        for target in targets:
+            ref = target if "/" in target else f"{username}/{target}"
+            try:
+                api = KaggleApi()
+                api.authenticate()
+                resp = api.kernels_api.kernels_api_service.cancel_kernel_session(
+                    ApiCancelKernelSessionRequest(owner_slug=ref.split("/")[0],
+                                                  kernel_slug=ref.split("/")[1]))
+                results.append({"ref": ref, "ok": True, "response": str(resp)[:200]})
+            except Exception as exc:  # noqa: BLE001
+                results.append({"ref": ref, "ok": False,
+                                "error": f"{type(exc).__name__}: {exc}"[:300]})
+        payload = {"job_id": job["id"], "provider": "kaggle", "mode": "cancel",
+                   "cancelled": results, "checked_at_utc": utc_now()}
+        with open(os.path.join(run_dir, "result.json"), "w", encoding="utf-8") as rf:
+            json.dump(payload, rf, ensure_ascii=False, indent=2)
+            rf.write("\n")
+        return payload
+
     if mode == "status":
         st = run_cmd(["kaggle", "kernels", "status", kernel_ref], env=kaggle_env, timeout=45)
         payload = {
