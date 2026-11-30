@@ -422,8 +422,13 @@ def _score_models(pkg: Path, encoder, checkpoints: list[Path], seqs: list[str],
     """Run every checkpoint of every model over `seqs` and average per model."""
     import numpy as np
     import torch  # noqa: PLC0415
-    from dualamp_lite.v4.config import STANDARD_AA  # noqa: PLC0415
-    from dualamp_lite.v4.models import build_model  # noqa: PLC0415
+    # The released state_dicts match dualamp_lite.models (MeanPoolMLP / ResidueCNN /
+    # ConcatDual), NOT dualamp_lite.v4.models (global M1 with esm_proj): loading a v4
+    # module raises "Missing key(s) ... esm_proj.0.weight" and a head size mismatch.
+    # Features, however, must come from v4.features - that is what the checkpoints were
+    # trained on. Features and models therefore come from different modules on purpose.
+    from dualamp_lite.config import STANDARD_AA  # noqa: PLC0415
+    from dualamp_lite.models import build_model  # noqa: PLC0415
 
     # v4's encode() returns (residue, mean, mask) - the mask is THIRD. The lite module
     # returns (residue, mask, mean), and mixing the two is what produced a (N, 480)
@@ -456,7 +461,7 @@ def _score_models(pkg: Path, encoder, checkpoints: list[Path], seqs: list[str],
         # defaults to 32 - while the released checkpoints carry n_physio = 35, so the
         # checkpoint value must be passed through explicitly.
         net = build_model(name, embed_dim=blob["embed_dim"],
-                          n_phys=blob["n_physio"]).to(device).eval()
+                          n_physio=blob["n_physio"]).to(device).eval()
         net.load_state_dict(blob["state_dict"])
         p = _predict(net, residue, mask, physio, tokens, device)
         out.setdefault(name, []).append(p)
@@ -469,16 +474,20 @@ def _score_models(pkg: Path, encoder, checkpoints: list[Path], seqs: list[str],
 def _predict(net, residue, mask, physio, tokens, device) -> "object":
     """Score a batch of peptides with the v4 model contract.
 
-    v4's models take keyword tensors - forward(mean=, phys=, residue=, mask=) - and are
-    compiled with n_phys = 35, so the physicochemical block must always be supplied; a
-    zero-width physio tensor crashes in the first Linear layer rather than being ignored.
+    The lite models take positional tensors - forward(residue, mask, physio, mean=None) -
+    and M1/M2 were built with n_physio=0, so a zero-width physio block is legal for them
+    while M3 needs the real 35-dim block. Passing the wrong-width block is a size mismatch
+    in the first Linear layer, never a silent no-op.
     """
     import numpy as np
     import torch  # noqa: PLC0415
 
     n = len(tokens)
-    if physio is None:
-        raise RuntimeError("M3 needs the standardised physio block; no scaler available")
+    # MeanPoolMLP/ResidueCNN expose `use_physio` (a bool), ConcatDual exposes `n_physio`.
+    needs_phys = bool(getattr(net, "use_physio", False)) or \
+        int(getattr(net, "n_physio", 0) or 0) > 0
+    if needs_phys and physio is None:
+        raise RuntimeError(f"{type(net).__name__} needs the standardised physio block")
     residue = torch.from_numpy(np.asarray(residue, dtype=np.float32))
     mask = torch.from_numpy(np.asarray(mask).astype(bool))
     mean = (residue * mask[..., None]).sum(1) / np.maximum(
@@ -488,8 +497,8 @@ def _predict(net, residue, mask, physio, tokens, device) -> "object":
     with torch.no_grad():
         for start in range(0, n, 256):
             sl = slice(start, min(start + 256, n))
-            logits = net(mean=mean[sl].to(device), phys=phys[sl].to(device),
-                         residue=residue[sl].to(device), mask=mask[sl].to(device))
+            logits = net(residue[sl].to(device), mask[sl].to(device),
+                         phys[sl].to(device), mean=mean[sl].to(device))
             outs.append(torch.sigmoid(logits.float().reshape(-1)).cpu().numpy())
     return np.concatenate(outs)
 
