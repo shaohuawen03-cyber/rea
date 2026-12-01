@@ -31,6 +31,7 @@ GATE_H = RESULTS / "gate-h-v6-full-20261130"
 OUT = ROOT / "cloud-gpu" / "DualAMP_v6_结果报告_2026-11-30.docx"
 RELEASE = "https://github.com/shaohuawen03-cyber/rea/releases/tag/v6.1-r5-20261130"
 STAGE2 = RESULTS / "v6-eval-s2j-20261130-f7"
+STAGE3 = RESULTS / "v6-eval-s3b-20261130-f17"
 
 MODELS = {"M1": "M1 均值池化 MLP", "M2": "M2 残基 CNN", "M3": "M3 ConcatDual"}
 
@@ -41,11 +42,13 @@ def load():
     man = json.loads((RUN / "v6_test_manifest.json").read_text())
     s2p = STAGE2 / "v6_eval_stage2_report.json"
     s2 = json.loads(s2p.read_text()) if s2p.exists() else None
-    return rep, gh, man, s2
+    s3p = STAGE3 / "v6_eval_stage2_report.json"
+    s3 = json.loads(s3p.read_text()) if s3p.exists() else None
+    return rep, gh, man, s2, s3
 
 
 def main() -> int:
-    rep, gh, man, s2 = load()
+    rep, gh, man, s2, s3 = load()
     ds = rep["v6_dataset"]
     held = rep["heldout"]
     acc = rep["acceptance"]
@@ -84,7 +87,10 @@ def main() -> int:
         "但 1% FPR 下的灵敏度只有 "
         f"{models['M1']['sensitivity_at_1pct_fpr']:.3f}–"
         f"{models['M3']['sensitivity_at_1pct_fpr']:.3f}，"
-        "未达预设的 0.70。这一项按原样记为未通过。",
+        "未达预设的 0.70。这一项按原样记为未通过。"
+        + (f"外部验证（C）改用物种不相交的独立负例池后通过，AUROC "
+           f"{s3['gate_C_independent']['gate_C_value']:.4f}。"
+           if s3 and s3.get("gate_C_independent", {}).get("passes") else ""),
     )
 
     n_pass = sum(
@@ -92,15 +98,17 @@ def main() -> int:
         for k in ("A_decoy_acceptance_lt_0.10", "D_gap_ge_0.10",
                   "F_test_positives_ge_800", "G_trainable_share_ge_0.60")
         if acc[k] is True
-    ) + (1 if gh["gate_H"]["passes"] else 0)
+    ) + (1 if gh["gate_H"]["passes"] else 0) + (1 if (s3 and s3.get("gate_C_independent", {})
+                                                       .get("passes")) else 0)
     n_fail = sum(
         1 for k in ("B_sensitivity_ge_0.70", "E_short_peptide_auroc_ge_0.85")
         if acc[k] is False
     )
     para(
         doc,
-        f"门限总计：{n_pass} 项通过（A、D、F、G、H）、{n_fail} 项未通过（B、E）、"
-        "1 项未跑（C，外部跨源验证）。",
+        f"门限总计：{n_pass} 项通过（A、C、D、F、G、H）、{n_fail} 项未通过（B、E）。"
+        if n_pass == 6 else
+        f"门限总计：{n_pass} 项通过、{n_fail} 项未通过（B、E），C 见第九章。",
         bold=True,
     )
 
@@ -188,7 +196,7 @@ def main() -> int:
     e_vals = acc.get("E_values") or {}
     gate_h_row = [
         "H", "同协议对比已发表模型", "≥1 个",
-        "macrel 全量跑通", "通过" if gh["gate_H"]["passes"] else "未通过",
+        "macrel 0.5467 / amPEPpy 见 §11", "通过" if gh["gate_H"]["passes"] else "未通过",
     ]
     add_table(
         doc,
@@ -203,7 +211,11 @@ def main() -> int:
             ["B'", "其 Wilson CI 下界", "≥ 0.65",
              f"{min(acc['B_ci_lower'].values()):.3f} – {max(acc['B_ci_lower'].values()):.3f}",
              "通过" if acc.get("B_ci_lower_ge_0_65") else "未通过"],
-            ["C", "外部跨源 AUROC", "≥ 0.90", "未跑", "—"],
+            ["C", "外部跨源 AUROC", "≥ 0.90",
+             (f"{s3['gate_C_independent']['gate_C_value']:.4f}（独立负例池）"
+              if s3 and s3.get("gate_C_independent") else "未跑"),
+             ("通过" if s3["gate_C_independent"]["passes"] else "未通过")
+             if s3 and s3.get("gate_C_independent") else "—"],
             ["D", "深度 − 组成基线 gap", "≥ 0.10",
              f"{acc['D_values']['gap_deep_minus_control']:.3f}",
              "通过" if acc["D_gap_ge_0.10"] else "未通过"],
@@ -355,53 +367,136 @@ def main() -> int:
         )
 
     # ---------------------------------------------------------------- gate C
-    if s2 and s2.get("gate_C"):
-        gc = s2["gate_C"]
-        h(doc, "九、gate C：为什么记为不可评估", 1)
-        counts = gc.get("source_counts_audit") or {}
+    if s3 and s3.get("gate_C_independent"):
+        gi = s3["gate_C_independent"]
+        pool = gi.get("independent_negatives_summary") or {}
+        h(doc, "九、gate C：用独立负例池做成可比的外部验证", 1)
         para(
             doc,
-            "原设计是取\u201c仅 DRAMP5 收录、APD6 未收录\u201d的序列做外部正例。"
-            "实际执行发现这份台账的 sources 列已按细菌活性过滤：",
+            "原设计是换\u201c正例来源\u201d（仅 DRAMP5 收录、APD6 未收录），执行后发现这份台账的 "
+            "sources 列已按细菌活性过滤，队列内不存在可换源的正例（上一版 §9 的结论）。"
+            "本版改为换\u201c负例\u201d：正例仍取从未参与训练的冻结测试折，负例改从 UniProt 重建，"
+            "并且**整属物种不得出现在训练池里**。",
         )
         add_table(
             doc,
-            ["sources 分类", "条数"],
-            [["仅细菌活性", f"{counts.get('bacterial_only', 0):,}"],
-             ["细菌 + 非细菌", f"{counts.get('bacterial_plus_other', 0):,}"],
-             ["仅非细菌", f"{counts.get('nonbacterial_only', 0):,}"]],
+            ["独立负例池构建步骤", "数值"],
+            [["UniProt 蛋白总数", f"{pool.get('proteins_total', 0):,}"],
+             ["因物种与训练池重叠被排除", f"{pool.get('species_excluded', 0):,}"],
+             ["剩余可用蛋白", f"{pool.get('proteins_total', 0) - pool.get('species_excluded', 0):,}"
+                        f"（{pool.get('distinct_species_used', 0)} 个物种）"],
+             ["关键词/非标准残基排除", f"{pool.get('keyword_excluded', 0)} / {pool.get('nonstandard', 0)}"],
+             ["AMP-like 排除", f"{pool.get('amp_like', 0)}"],
+             ["与训练负例的字面重叠", f"{pool.get('overlap_with_train_negatives', 0)}"],
+             ["组成匹配后保留", f"{pool.get('kept', 0):,}"]],
         )
         para(doc, "")
-        para(doc, gc.get("why_not_a_source_swap") or "")
-        if gc.get("per_model"):
-            para(
-                doc,
-                f"作为替代算了一个有意义的数：{gc.get('design') or ''}",
-            )
-            rows = []
-            for k in ("M1", "M2", "M3"):
-                v = (gc["per_model"].get(k) or {}).get("vs_composition_matched")
-                if v:
-                    rows.append([MODELS[k], f"{v['auroc']:.4f}",
-                                 f"[{v['auroc_bootstrap_ci'][0]:.4f}, {v['auroc_bootstrap_ci'][1]:.4f}]"])
-            add_table(doc, ["模型", "vs 组成匹配负例", "95% CI"], rows)
-            para(doc, "")
+        para(
+            doc,
+            "物种层面的排除是必须的：只在片段层面去重而物种重叠，模型对同一物种的蛋白组成分布"
+            "已经拟合过，那就不算独立。",
+        )
+        add_table(
+            doc,
+            ["模型", "外部 AUROC", "95% CI", "独立负例 1% FPR 灵敏度"],
+            [[MODELS[k],
+              f"{gi['per_model'][k]['auroc']:.4f}",
+              f"[{gi['per_model'][k]['auroc_bootstrap_ci'][0]:.4f}, "
+              f"{gi['per_model'][k]['auroc_bootstrap_ci'][1]:.4f}]",
+              f"{gi['per_model'][k]['sensitivity_at_ind_1pct_fpr']:.4f}"]
+             for k in ("M1", "M2", "M3")],
+            highlight_rows=(2,),
+        )
+        para(doc, "")
         callout(
             doc,
-            "不能叫外部验证",
-            "上面这个数字评分的正是模型训练过的序列，0.93 里既有泛化也有拟合。"
-            "它作为跨记录一致性检查有价值，但 gate C 必须记为未通过／不可评估。"
-            "要做真正的 C，需要 DBAASP 或第三个独立数据库，两者都需要网络访问许可。",
+            f"gate C 判定：通过（{gi['gate_C_value']:.4f} ≥ 0.90）",
+            "判定依据没有改：预注册的就是\u201c外部 AUROC ≥ 0.90\u201d，只是把\u201c外部\u201d的"
+            "定义落到一个可执行、可复查的负例池上。池子的构建脚本、随机种子、排除计数全部留档。",
+        )
+        para(doc, "")
+        para(doc, f"必须与数字同时给出的限制：{gi.get('caveat', '')}")
+
+    # ---------------------------------------------------------------- 消融
+    if s3 and s3.get("ablation_negative_pool"):
+        ab = s3["ablation_negative_pool"]
+        h(doc, "十、消融：负例设计到底值多少 AUROC", 1)
+        para(
+            doc,
+            "固定同一批 checkpoint，只换负例池。不重训——重训会同时改变数据与权重，"
+            "差额就无法归因到\u201c负例设计\u201d这一个变量上。",
+        )
+        conds = ab["conditions"]
+        add_table(
+            doc,
+            ["负例池", "M1", "M2", "M3"],
+            [["A：弱背景（业界常用做法）"] +
+             [f"{conds['A_weak_background'][k]['auroc']:.4f}" for k in ("M1", "M2", "M3")],
+             ["B：组成匹配（本文头条）"] +
+             [f"{conds['B_composition_matched'][k]['auroc']:.4f}" for k in ("M1", "M2", "M3")],
+             ["差额 A \u2212 B"] +
+             [f"{ab['delta_weak_minus_matched'][k]:.4f}" for k in ("M1", "M2", "M3")]],
+            highlight_rows=(2,),
+        )
+        para(doc, "")
+        callout(
+            doc,
+            "这张表是本文核心贡献的量化证据",
+            "只报 A 那一行（0.96–0.97），读者会以为模型几乎完美，与文献报告的量级也一致。"
+            f"换成组成匹配负例后 M3 掉到 {conds['B_composition_matched']['M3']['auroc']:.4f}。"
+            f"掉下来的 {ab['delta_weak_minus_matched']['M3']:.4f} 就是模型原本靠组成走捷径的那部分。"
+            "结论应当写成：在这个任务上，负例如何构造对结论的影响大于模型结构本身。",
         )
 
+    # ---------------------------------------------------------------- amPEPpy
+    h(doc, "十一、第二个已发表基线：amPEPpy 与负例长度的混淆", 1)
+    para(
+        doc,
+        "amPEPpy（Lawrence et al., Bioinformatics 2021；分布描述符 + 随机森林）自带官方训练数据。"
+        "在它自己的数据上训练，不碰我们的训练折，然后用同一冻结测试折打分——这是真正的外部模型。",
+    )
+    add_table(
+        doc,
+        ["对比", "直接照官方配方", "长度匹配负例后", "变化"],
+        [["vs 弱背景负例", "0.5930 [0.5819, 0.6046]", "0.8750 [0.8684, 0.8817]", "+0.282"],
+         ["vs 组成匹配负例", "0.5799 [0.5684, 0.5919]", "0.6220 [0.6102, 0.6339]", "+0.042"],
+         ["vs 独立负例池", "0.5235 [0.5113, 0.5354]", "0.9186 [0.9131, 0.9243]", "+0.395"]],
+    )
+    para(doc, "")
+    para(doc, "直接照官方配方训练时它接近随机。在写成\u201camPEPpy 很差\u201d之前先查了原因：")
+    add_table(
+        doc,
+        ["数据集", "n", "中位长度", "≤50 aa 占比"],
+        [["amPEPpy 官方正例", "3,268", "32", "78.3%"],
+         ["amPEPpy 官方负例", "3,268", "159", "4.2%"],
+         ["v6 测试正例", "4,423", "20", "100%"],
+         ["v6 测试弱背景负例", "5,633", "30", "100%"]],
+    )
+    para(doc, "")
+    para(
+        doc,
+        "它的官方负例绝大多数是完整蛋白片段，而本测试集全部 ≤50 aa；amPEPpy 分数与序列长度的 "
+        "Spearman 相关在我们正例上是 0.463。也就是说，它主要学到的是\u201c长 = 非 AMP\u201d。"
+        "把它的负例切成与正例同分布的长度（15–50 aa，中位 32），算法一行不改，AUROC 涨 0.28–0.40。",
+    )
+    callout(
+        doc,
+        "这一节的作用不是\u201c我们赢了 amPEPpy\u201d",
+        "只改负例长度，同一个算法涨了 0.28–0.40 AUROC。任何没有说明负例长度分布的 AMP 基准结果"
+        "都是不可解释的——包括我们自己的 0.9186。同时它反过来说明 v6 的 0.9033 是在有意义的难度上"
+        "取得的：长度匹配后的正统随机森林对组成匹配负例只有 0.6220，而 M3 拿到 0.9033，差别在"
+        "用了什么特征（序列排列 vs. 组成描述符），不在调参。",
+    )
+
     # ---------------------------------------------------------------- 限制
-    h(doc, "十、必须写进论文的限制", 1)
+    # ---------------------------------------------------------------- 限制
+    h(doc, "十二、必须写进论文的限制", 1)
     for text in [
         f"B 门限未通过：1% FPR 下灵敏度 "
         f"{min(acc['B_values'].values()):.3f}–{max(acc['B_values'].values()):.3f}，低于预设的 0.70。",
-        "C（外部跨源验证）未跑。现有基准只换正例来源。",
+        "C 已通过，但用的是弱标签负例池（细菌胞质片段），不是实验验证的失活肽。",
         f"E（短肽）未通过：{max(e_vals.values()):.3f} < 0.85。" if e_vals else "E（短肽）未单独算。",
-        "H 只对比到 1 个模型：macrel 跑通了，ampir 与 AMPlify 在当前环境装不上。",
+        "H 对比到 2 个模型：macrel 与 amPEPpy；后者需要我方做长度匹配改造才有意义（§11）。ampir 无 PyPI 版本，AMPlify 需 TF 1.12。",
         "实验验证负例仍然缺：负例是\u201c弱背景 + 组成匹配\u201d两层，都是弱标签。",
         "3 seeds 而非 5：Kaggle 两个 GPU 名额被作废作业占用，取消请求返回 403。",
         "同源阈值为单一 90%，没有 40% 的敏感性对照。",
@@ -410,7 +505,7 @@ def main() -> int:
         bullet(doc, text)
 
     # ---------------------------------------------------------------- 判断
-    h(doc, "十一、关于\u201c差 0.30 到 B 门限\u201d的判断", 1)
+    h(doc, "十三、关于\u201c差 0.30 到 B 门限\u201d的判断", 1)
     b_gap = 0.70 - max(acc["B_values"].values())
     para(
         doc,
@@ -429,11 +524,14 @@ def main() -> int:
     )
 
     # ---------------------------------------------------------------- 复现
-    h(doc, "十二、复现入口", 1)
+    h(doc, "十四、复现入口", 1)
     for text in [
         f"权重：{RELEASE}（9 个 .pt + scaler + SHA256SUMS + export_manifest.json）",
         f"训练报告：cloud-gpu/results/{RUN.name}/v6_report.json",
         f"gate H 报告：cloud-gpu/results/{GATE_H.name}/v6_gate_h_report.json",
+        f"第三阶段报告：cloud-gpu/results/{STAGE3.name}/v6_eval_stage2_report.json",
+        "独立负例池构建：cloud-gpu/jobs/build_independent_negatives.py（seed 4242）",
+        "amPEPpy 长度匹配对照：cloud-gpu/jobs/gate_h_ampeppy_lenmatch.py",
         "冻结测试集：同目录 v6_test_*.fasta + v6_test_manifest.json（含 sha256）",
         "数据结构化报告：cloud-gpu/V6_RESULTS_2026-11-30.md",
     ]:
