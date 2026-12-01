@@ -1,0 +1,9 @@
+{
+  "job_id": "v7-train-ab5-20261201-f40",
+  "provider": "kaggle",
+  "mode": "output",
+  "kernel_ref": "shaohuawen/v7-train-ab5-20261201",
+  "copied_files": [],
+  "cli_output": "",
+  "fetched_at_utc": "2026-12-01T17:43:17Z"
+}
