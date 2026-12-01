@@ -5,7 +5,9 @@
 | 交付物 | 链接 |
 |---|---|
 | **模型权重**（9 个 `.pt` + **scaler** + SHA256SUMS + 清单） | https://github.com/shaohuawen03-cyber/rea/releases/tag/v6.1-r5-20261130 |
-| **结果报告 DOCX**（Google Drive，公开可读） | https://docs.google.com/document/d/16u4MPYwlAso0RaJZ_P_WeG_oANYSzUpZ/edit?usp=drivesdk&ouid=105839574869331792910&rtpof=true&sd=true |
+| **结果报告 DOCX v3**（Google Drive，公开可读，14 章） | https://docs.google.com/document/d/1i0gUDafCrHdyqxOOGMqnV-_fpnyGrtKzWEEqNWNWusE/edit |
+| 结果报告 DOCX v2（上一版，保留） | https://docs.google.com/document/d/16u4MPYwlAso0RaJZ_P_WeG_oANYSzUpZ/edit |
+| **结果版本 v6.2**（release，指向本 tag 的文档） | https://github.com/shaohuawen03-cyber/rea/releases/tag/v6.2-results-20261201 |
 | 结果报告 Markdown | `cloud-gpu/V6_RESULTS_2026-11-30.md` |
 | 论文差距清单 | `cloud-gpu/THESIS_GAP_2026-11-30.md` |
 | 运行日志 | `cloud-gpu/results/V6_RUN_LOG_2026-11-30.md` |
@@ -37,7 +39,12 @@ SHA256SUMS.txt           export_manifest.json
 | M3 | **0.9033** | 0.4018 | 1.85% | **0.1235** | 0.0777 |
 | 组成基线（逻辑回归） | 0.7152 | — | — | — | — |
 
-**门限：5 项通过（A、D、F、G、H）、2 项未通过（B、E）、1 项不可评估（C）。**
+**门限：6 项通过（A、C、D、F、G、H）、2 项未通过（B、E）。**
+
+C 通过靠的是换负例池（物种不相交的 UniProt 片段 6,000 条），不是换判据：
+M3 外部 AUROC 0.9907 [0.9893, 0.9922]。同批权重只换负例池的消融：
+M3 在弱背景负例上 0.9677、组成匹配负例上 0.8212，差 0.1465。
+详见 `V6_RESULTS_2026-11-30.md` §10。」。
 
 ### 一致性验证
 
@@ -50,3 +57,24 @@ SHA256SUMS.txt           export_manifest.json
 | M3 | 0.903263 | 0.9032631 | 0.0 |
 
 逐位相同 → 报告的每个数字都描述的就是这批发布的权重。
+
+## 版本管理
+
+| 版本 | 内容 | 链接 |
+|---|---|---|
+| `v6.1-r5-20261130` | 权重 9×`.pt` + scaler + SHA256SUMS + 清单（**未变**） | https://github.com/shaohuawen03-cyber/rea/releases/tag/v6.1-r5-20261130 |
+| `v6.2-results-20261201` | 结果文档：独立负例池 gate C、消融、amPEPpy 基线 | https://github.com/shaohuawen03-cyber/rea/releases/tag/v6.2-results-20261201 |
+| Drive DOCX v3 | 14 章，含 §9–§11 新增内容 | https://docs.google.com/document/d/1i0gUDafCrHdyqxOOGMqnV-_fpnyGrtKzWEEqNWNWusE/edit |
+
+已发布的 tag 不覆盖、不删除。权重与结果分开出版本，因为重跑评测不会改动任何一个 checkpoint。
+
+### 已知的发布通道限制
+
+`v6.2-results-20261201` 的 release 目前**只有 release notes，没有附件资产**：
+沙盒到 `uploads.github.com` 是 EOF（与本轮之前的记录一致），而
+`.github/workflows/results-release.yml` 是本次新加的文件，GitHub 没有为它建立
+`workflow_dispatch` 入口（`gh workflow list` 里看不到它，派发返回 404），所以
+Actions runner 那条路暂时也走不通。文档内容本身可由 tag 直接取：
+`https://github.com/shaohuawen03-cyber/rea/blob/v6.2-results-20261201/cloud-gpu/`
+（DOCX 与 Markdown 都已在该 tag 上，sha256 与本地一致）。
+要把 DOCX 变成 release 资产，需要在 GitHub UI 里手动上传一次，或等该 workflow 被索引后在 UI 里 Run workflow。
