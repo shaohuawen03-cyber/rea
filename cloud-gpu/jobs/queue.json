@@ -16019,7 +16019,7 @@
       "serve_minutes": 20.0,
       "wait": false,
       "timeout_sec": 18000,
-      "status": "pending",
+      "status": "pushed_async",
       "note": "v7 arms A+B, third attempt: runner path fixed, v6 data layer reused",
       "env": {
         "REA_BRANCH": "arena/85a1409e-rea",
@@ -16035,7 +16035,8 @@
       },
       "kernel_slug": "v7-train-ab3-20261201",
       "created_at_utc": "2026-12-01T13:38:40Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-01T13:39:17Z"
     },
     {
       "id": "v7-train-ab3-20261201-s1",
@@ -16044,7 +16045,7 @@
       "script_path": "cloud-gpu/jobs/v7_train.py",
       "script_args": [],
       "wait": false,
-      "status": "pending",
+      "status": "completed",
       "note": "poll 1",
       "env": {
         "REA_BRANCH": "arena/85a1409e-rea",
@@ -16060,7 +16061,8 @@
       },
       "kernel_slug": "v7-train-ab3-20261201",
       "created_at_utc": "2026-12-01T13:38:42Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-01T13:39:18Z"
     },
     {
       "id": "v7-train-ab3-20261201-f1",
@@ -16069,7 +16071,7 @@
       "script_path": "cloud-gpu/jobs/v7_train.py",
       "script_args": [],
       "wait": false,
-      "status": "pending",
+      "status": "completed",
       "note": "poll 1",
       "env": {
         "REA_BRANCH": "arena/85a1409e-rea",
@@ -16085,7 +16087,8 @@
       },
       "kernel_slug": "v7-train-ab3-20261201",
       "created_at_utc": "2026-12-01T13:38:42Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-01T13:39:20Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-01T13:38:42Z"

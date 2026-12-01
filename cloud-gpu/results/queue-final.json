@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-01T13:35:12Z",
+  "updated_at_utc": "2026-12-01T13:38:42Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -15996,7 +15996,100 @@
       "created_at_utc": "2026-12-01T13:35:12Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-01T13:35:47Z"
+    },
+    {
+      "id": "v7-train-ab3-20261201",
+      "provider": "kaggle",
+      "mode": "run",
+      "script_path": "cloud-gpu/jobs/v7_train.py",
+      "script_args": [],
+      "accelerator": "NvidiaTeslaT4",
+      "extra_pip": [
+        "gdown",
+        "requests",
+        "fair-esm",
+        "pyyaml",
+        "biopython",
+        "pandas",
+        "scikit-learn",
+        "joblib",
+        "edlib",
+        "pytest"
+      ],
+      "serve_minutes": 20.0,
+      "wait": false,
+      "timeout_sec": 18000,
+      "status": "pushed_async",
+      "note": "v7 arms A+B, third attempt: runner path fixed, v6 data layer reused",
+      "env": {
+        "REA_BRANCH": "arena/85a1409e-rea",
+        "V7_ARMS": "A,B",
+        "V7_EPOCHS": "60",
+        "V7_FOLDS": "5",
+        "V7_SEEDS": "1,2,3",
+        "V7_TARGET_FPR": "0.01",
+        "V7_OUT_DIR": "/kaggle/working",
+        "V7_PREBUILT_DATA": "/kaggle/working/v6data",
+        "EVIDENCE_AUDIT_ID": "1MWre9VE-emU1Ubxi838aLP8VskFWCtI9",
+        "V6_IDENTITY": "0.90"
+      },
+      "kernel_slug": "v7-train-ab3-20261201",
+      "created_at_utc": "2026-12-01T13:38:40Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-01T13:39:17Z"
+    },
+    {
+      "id": "v7-train-ab3-20261201-s1",
+      "provider": "kaggle",
+      "mode": "status",
+      "script_path": "cloud-gpu/jobs/v7_train.py",
+      "script_args": [],
+      "wait": false,
+      "status": "completed",
+      "note": "poll 1",
+      "env": {
+        "REA_BRANCH": "arena/85a1409e-rea",
+        "V7_ARMS": "A,B",
+        "V7_EPOCHS": "60",
+        "V7_FOLDS": "5",
+        "V7_SEEDS": "1,2,3",
+        "V7_TARGET_FPR": "0.01",
+        "V7_OUT_DIR": "/kaggle/working",
+        "V7_PREBUILT_DATA": "/kaggle/working/v6data",
+        "EVIDENCE_AUDIT_ID": "1MWre9VE-emU1Ubxi838aLP8VskFWCtI9",
+        "V6_IDENTITY": "0.90"
+      },
+      "kernel_slug": "v7-train-ab3-20261201",
+      "created_at_utc": "2026-12-01T13:38:42Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-01T13:39:18Z"
+    },
+    {
+      "id": "v7-train-ab3-20261201-f1",
+      "provider": "kaggle",
+      "mode": "output",
+      "script_path": "cloud-gpu/jobs/v7_train.py",
+      "script_args": [],
+      "wait": false,
+      "status": "completed",
+      "note": "poll 1",
+      "env": {
+        "REA_BRANCH": "arena/85a1409e-rea",
+        "V7_ARMS": "A,B",
+        "V7_EPOCHS": "60",
+        "V7_FOLDS": "5",
+        "V7_SEEDS": "1,2,3",
+        "V7_TARGET_FPR": "0.01",
+        "V7_OUT_DIR": "/kaggle/working",
+        "V7_PREBUILT_DATA": "/kaggle/working/v6data",
+        "EVIDENCE_AUDIT_ID": "1MWre9VE-emU1Ubxi838aLP8VskFWCtI9",
+        "V6_IDENTITY": "0.90"
+      },
+      "kernel_slug": "v7-train-ab3-20261201",
+      "created_at_utc": "2026-12-01T13:38:42Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-01T13:39:20Z"
     }
   ],
-  "updated_at_ts_utc": "2026-12-01T13:35:12Z"
+  "updated_at_ts_utc": "2026-12-01T13:38:42Z"
 }
