@@ -1,0 +1,8 @@
+{
+  "job_id": "v6-eval-s2h-20261130-s5",
+  "provider": "kaggle",
+  "mode": "status",
+  "kernel_ref": "shaohuawen/v6-eval-s2h-20261130",
+  "status_output": "shaohuawen/v6-eval-s2h-20261130 has status \"KernelWorkerStatus.COMPLETE\"",
+  "checked_at_utc": "2026-12-01T04:27:07Z"
+}
