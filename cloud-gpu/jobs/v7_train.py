@@ -196,7 +196,12 @@ def main() -> int:
                 "LEANREA_PKG": str(pkg),
                 "REA_REPO_DIR": str(repo),
             }
-            rc = run([sys.executable, str(Path(__file__).with_name("v7_arm_run.py"))],
+            # The kernel executes this file on its own, so __file__ points at /tmp and
+            # has no siblings. Resolve the per-arm runner from the cloned repository.
+            arm_py = repo / "cloud-gpu/jobs/v7_arm_run.py"
+            if not arm_py.exists():
+                raise RuntimeError(f"per-arm runner missing from the checkout: {arm_py}")
+            rc = run([sys.executable, str(arm_py)],
                      env=env, log_path=out / f"v7_arm_{arm}.log")
             arm_report = {}
             rp = arm_out / f"v7_arm_{arm}_report.json"
