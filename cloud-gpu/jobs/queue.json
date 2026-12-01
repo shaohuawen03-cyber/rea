@@ -14689,7 +14689,7 @@
       "script_path": "cloud-gpu/jobs/v7_train.py",
       "script_args": [],
       "wait": false,
-      "status": "pending",
+      "status": "pushed_async",
       "note": "v7 arms A+B: does head-of-curve checkpoint selection move gate B",
       "env": {
         "REA_BRANCH": "arena/85a1409e-rea",
@@ -14704,7 +14704,8 @@
       },
       "kernel_slug": "v7-train-ab-20261201",
       "created_at_utc": "2026-12-01T11:39:49Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-01T11:40:33Z"
     },
     {
       "id": "v7-train-ab-20261201-s1",
@@ -14713,7 +14714,7 @@
       "script_path": "cloud-gpu/jobs/v7_train.py",
       "script_args": [],
       "wait": false,
-      "status": "pending",
+      "status": "completed",
       "note": "poll 1",
       "env": {
         "REA_BRANCH": "arena/85a1409e-rea",
@@ -14728,7 +14729,8 @@
       },
       "kernel_slug": "v7-train-ab-20261201",
       "created_at_utc": "2026-12-01T11:39:54Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-01T11:40:35Z"
     },
     {
       "id": "v7-train-ab-20261201-f1",
@@ -14737,7 +14739,7 @@
       "script_path": "cloud-gpu/jobs/v7_train.py",
       "script_args": [],
       "wait": false,
-      "status": "pending",
+      "status": "completed",
       "note": "poll 1",
       "env": {
         "REA_BRANCH": "arena/85a1409e-rea",
@@ -14752,7 +14754,8 @@
       },
       "kernel_slug": "v7-train-ab-20261201",
       "created_at_utc": "2026-12-01T11:39:54Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-01T11:40:37Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-01T11:39:54Z"
