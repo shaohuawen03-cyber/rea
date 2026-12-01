@@ -1,0 +1,39 @@
+[{"stream_name":"stdout","time":6.00547172,"data":"[pip] gdown: rc=0\n"}
+,{"stream_name":"stdout","time":7.556302458,"data":"[pip] requests: rc=0\n"}
+,{"stream_name":"stdout","time":9.472316192,"data":"[pip] fair-esm: rc=0\n"}
+,{"stream_name":"stdout","time":11.016233804,"data":"[pip] pyyaml: rc=0\n"}
+,{"stream_name":"stdout","time":14.130412454,"data":"[pip] biopython: rc=0\n"}
+,{"stream_name":"stdout","time":15.682424038,"data":"[pip] pandas: rc=0\n"}
+,{"stream_name":"stdout","time":17.249655086,"data":"[pip] scikit-learn: rc=0\n"}
+,{"stream_name":"stdout","time":18.789337861,"data":"[pip] joblib: rc=0\n"}
+,{"stream_name":"stdout","time":53.775375351,"data":"{\n"}
+,{"stream_name":"stdout","time":53.775413838,"data":" \"stage\": \"v6_eval_stage2_job\",\n"}
+,{"stream_name":"stdout","time":53.775419088,"data":" \"status\": \"FAILED\",\n"}
+,{"stream_name":"stdout","time":53.775437808,"data":" \"release_tag\": \"v6.1-r5-20261130\",\n"}
+,{"stream_name":"stdout","time":53.775443073,"data":" \"code_commit\": \"677ab6bcd77ce17e2b2255b65bff1454cdad60e6\",\n"}
+,{"stream_name":"stdout","time":53.775448104,"data":" \"leanrea_commit\": \"f610dc00b1aec3ab948a5b77574af0e644259a13\",\n"}
+,{"stream_name":"stdout","time":53.775453364,"data":" \"weights\": {\n"}
+,{"stream_name":"stdout","time":53.775458319,"data":"  \"n\": 9,\n"}
+,{"stream_name":"stdout","time":53.77547164,"data":"  \"total_bytes\": 13556547,\n"}
+,{"stream_name":"stdout","time":53.775476076,"data":"  \"sha256\": {\n"}
+,{"stream_name":"stdout","time":53.775490009,"data":"   \"M1_seed1.pt\": \"f25d6e8ca5ffab7a51117f01edce26596233d5868b8be3945dba101223ab8741\",\n"}
+,{"stream_name":"stdout","time":53.775493623,"data":"   \"M1_seed2.pt\": \"eb513a4035ceb9c4ad0d8c273b69610592a30114e13ddbfe6d81213a2fac5b96\",\n"}
+,{"stream_name":"stdout","time":53.775496821,"data":"   \"M1_seed3.pt\": \"9a36b8dbae413e18b2ced5568ece7852582c0a729bbdae79cb0ffd621de4f844\",\n"}
+,{"stream_name":"stdout","time":53.775500042,"data":"   \"M2_seed1.pt\": \"eb728d1b5fbf6ded7633599d2e487aa31d4d358df7f944d851605a03334a3755\",\n"}
+,{"stream_name":"stdout","time":53.77550338,"data":"   \"M2_seed2.pt\": \"025dcec49397e279b45b846b0d97a31d2d0c9991d434b8f51778b7dc90f80a23\",\n"}
+,{"stream_name":"stdout","time":53.775506453,"data":"   \"M2_seed3.pt\": \"4730a773e4c3f756bcaf17b66ac113ccad71a2093f4d73ec6363af9713331dfd\",\n"}
+,{"stream_name":"stdout","time":53.775510222,"data":"   \"M3_seed1.pt\": \"80ca616b39c3eed846a6fab6ea548532242898cd145103e2e22475bbb41d9869\",\n"}
+,{"stream_name":"stdout","time":53.775513631,"data":"   \"M3_seed2.pt\": \"014bee2a9b7da0af9afd8ec456959781bcc4da843de6e70a641e21db2f600aa5\",\n"}
+,{"stream_name":"stdout","time":53.775516736,"data":"   \"M3_seed3.pt\": \"043afe5fe5e7d938490e45358600b81ebb0ddba0fb3b362e642444aabd3cea0c\"\n"}
+,{"stream_name":"stdout","time":53.775520673,"data":"  }\n"}
+,{"stream_name":"stdout","time":53.775536878,"data":" },\n"}
+,{"stream_name":"stdout","time":53.775541715,"data":" \"error\": \"'test_file_sha256'\",\n"}
+,{"stream_name":"stdout","time":53.775547544,"data":" \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/tmp/_payload.py\\\", line 134, in main\\n    if sha(f) != man[\\\"test_file_sha256\\\"][name]:\\n                 ~~~^^^^^^^^^^^^^^^^^^^^\\nKeyError: 'test_file_sha256'\\n\"\n"}
+,{"stream_name":"stdout","time":53.775555489,"data":"}\n"}
+,{"stream_name":"stderr","time":56.450300154,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":56.450348678,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":56.788204958,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":56.788262193,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":57.838666808,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":58.965110767,"data":"[NbConvertApp] Writing 301271 bytes to __results__.html\n"}
+]
