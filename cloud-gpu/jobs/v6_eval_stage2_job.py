@@ -220,8 +220,18 @@ def main() -> int:
             "V6_C_OUT_DIR": str(OUT),
             "V6_EVIDENCE_TSV": ev,
         })
-        run([sys.executable, str(repo / "cloud-gpu/jobs/v6_eval_stage2.py")],
-            env=env, cwd=str(repo))
+        # The eval script runs in its own process with the workdir env. Its output is
+        # captured and surfaced on failure: a bare CalledProcessError says nothing about
+        # which of the checks inside it fired, and this job has already burned two runs on
+        # errors that would have been one line of stderr.
+        proc = subprocess.run([sys.executable, str(repo / "cloud-gpu/jobs/v6_eval_stage2.py")],
+                              env=env, cwd=str(repo), text=True,
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        report["eval_stdout_tail"] = (proc.stdout or "")[-3000:]
+        if proc.returncode != 0:
+            raise RuntimeError(
+                "eval script exited "
+                f"{proc.returncode}; tail: {(proc.stdout or '')[-1500:]}")
 
         stage2 = json.loads((OUT / "v6_eval_stage2_report.json").read_text())
         report["eval_status"] = stage2.get("status")
