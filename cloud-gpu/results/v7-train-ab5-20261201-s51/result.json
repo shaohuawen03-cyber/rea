@@ -1,0 +1,8 @@
+{
+  "job_id": "v7-train-ab5-20261201-s51",
+  "provider": "kaggle",
+  "mode": "status",
+  "kernel_ref": "shaohuawen/v7-train-ab5-20261201",
+  "status_output": "shaohuawen/v7-train-ab5-20261201 has status \"KernelWorkerStatus.RUNNING\"",
+  "checked_at_utc": "2026-12-01T18:36:20Z"
+}
