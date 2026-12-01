@@ -1,0 +1,16 @@
+{
+  "job_id": "v7-train-ab-20261201-f19",
+  "provider": "kaggle",
+  "mode": "output",
+  "kernel_ref": "shaohuawen/v7-train-ab-20261201",
+  "copied_files": [
+    "v6_report.json",
+    "v7-train-ab-20261201.log",
+    "v7_data.log",
+    "v7_leanrea.log",
+    "v7_protocol.json",
+    "v7_report.json"
+  ],
+  "cli_output": "Downloading v6_report.json to /tmp/kag_out_rl73s_hu\n\nOutput file downloaded to /tmp/kag_out_rl73s_hu/v6_report.json\nDownloading v7_data.log to /tmp/kag_out_rl73s_hu\n\nOutput file downloaded to /tmp/kag_out_rl73s_hu/v7_data.log\nDownloading v7_leanrea.log to /tmp/kag_out_rl73s_hu\n\nOutput file downloaded to /tmp/kag_out_rl73s_hu/v7_leanrea.log\nDownloading v7_protocol.json to /tmp/kag_out_rl73s_hu\n\nOutput file downloaded to /tmp/kag_out_rl73s_hu/v7_protocol.json\nDownloading v7_report.json to /tmp/kag_out_rl73s_hu\n\nOutput file downloaded to /tmp/kag_out_rl73s_hu/v7_report.json\nKernel log downloaded ",
+  "fetched_at_utc": "2026-12-01T13:08:30Z"
+}

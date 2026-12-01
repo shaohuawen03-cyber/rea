@@ -1,0 +1,34 @@
+[{"stream_name":"stdout","time":1.229269787,"data":"[v7 13:00:02] $ git clone --depth 1 --branch arena/85a1409e-rea https://github.com/shaohuawen03-cyber/rea.git /tmp/v7-xio1ke65/rea\n"}
+,{"stream_name":"stderr","time":1.264094848,"data":"Cloning into '/tmp/v7-xio1ke65/rea'...\n"}
+,{"stream_name":"stdout","time":5.621471019,"data":"[v7 13:00:06] code commit a9e9a14d3ead45af1d7c29d0c1e432eb65793516\n"}
+,{"stream_name":"stdout","time":5.62149904,"data":"[v7 13:00:06] $ git clone --depth 1 -b main https://github.com/hukeying85-ux/leanrea /tmp/v7-xio1ke65/leanrea\n"}
+,{"stream_name":"stderr","time":5.623226532,"data":"Cloning into '/tmp/v7-xio1ke65/leanrea'...\n"}
+,{"stream_name":"stdout","time":12.610556363,"data":"[v7 13:00:13] $ git -C /tmp/v7-xio1ke65/leanrea fetch --depth 1 origin f610dc00b1aec3ab948a5b77574af0e644259a13\n"}
+,{"stream_name":"stderr","time":16.492444253,"data":"From https://github.com/hukeying85-ux/leanrea\n"}
+,{"stream_name":"stderr","time":16.492470486,"data":" * branch            f610dc00b1aec3ab948a5b77574af0e644259a13 -\u003e FETCH_HEAD\n"}
+,{"stream_name":"stdout","time":16.497696468,"data":"[v7 13:00:17] $ git -C /tmp/v7-xio1ke65/leanrea checkout --detach f610dc00b1aec3ab948a5b77574af0e644259a13\n"}
+,{"stream_name":"stderr","time":18.03174728,"data":"HEAD is now at f610dc0 docs: add AMP data and model Word summary\n"}
+,{"stream_name":"stdout","time":18.044458197,"data":"[v7 13:00:19] $ git apply --verbose /tmp/v7-xio1ke65/rea/cloud-gpu/jobs/leanrea_v7_head_selection.patch\n"}
+,{"stream_name":"stdout","time":18.047723869,"data":"[v7 13:00:19] $ /usr/bin/python3 -m pytest tests/test_headmetrics.py -q\n"}
+,{"stream_name":"stdout","time":30.146081718,"data":"[v7 13:00:31] $ /usr/bin/python3 /tmp/v7-xio1ke65/rea/cloud-gpu/jobs/dualamp_v6_train.py --data-only\n"}
+,{"stream_name":"stdout","time":62.095375539,"data":"[v7 13:01:03] FAILED_V7 RuntimeError: v6 data build failed\n"}
+,{"stream_name":"stderr","time":62.096326069,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":62.097149705,"data":"  File \"/kaggle/src/script.py\", line 6, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":62.097164393,"data":"    runpy.run_path('/tmp/_payload.py', run_name='__main__')\n"}
+,{"stream_name":"stderr","time":62.097171602,"data":"    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":62.097180233,"data":"  File \"\u003cfrozen runpy\u003e\", line 294, in run_path\n"}
+,{"stream_name":"stderr","time":62.09718376,"data":"  File \"\u003cfrozen runpy\u003e\", line 98, in _run_module_code\n"}
+,{"stream_name":"stderr","time":62.097187345,"data":"  File \"\u003cfrozen runpy\u003e\", line 88, in _run_code\n"}
+,{"stream_name":"stderr","time":62.09719061,"data":"  File \"/tmp/_payload.py\", line 284, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":62.097194271,"data":"    raise SystemExit(main())\n"}
+,{"stream_name":"stderr","time":62.097197508,"data":"                     ~~~~^^\n"}
+,{"stream_name":"stderr","time":62.097200714,"data":"  File \"/tmp/_payload.py\", line 175, in main\n"}
+,{"stream_name":"stderr","time":62.097203893,"data":"    raise RuntimeError(\"v6 data build failed\")\n"}
+,{"stream_name":"stderr","time":62.097207392,"data":"RuntimeError: v6 data build failed\n"}
+,{"stream_name":"stderr","time":64.098792161,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":64.098838263,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":64.343409896,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":64.343449798,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":65.16827528,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":66.162126013,"data":"[NbConvertApp] Writing 303221 bytes to __results__.html\n"}
+]

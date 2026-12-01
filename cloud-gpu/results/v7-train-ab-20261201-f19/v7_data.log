@@ -1,0 +1,7 @@
+
+$ /usr/bin/python3 /tmp/v7-xio1ke65/rea/cloud-gpu/jobs/dualamp_v6_train.py --data-only
+Traceback (most recent call last):
+  File "/tmp/v7-xio1ke65/rea/cloud-gpu/jobs/dualamp_v6_train.py", line 455, in main
+    raise RuntimeError("v6 homology dataset build failed")
+RuntimeError: v6 homology dataset build failed
+
