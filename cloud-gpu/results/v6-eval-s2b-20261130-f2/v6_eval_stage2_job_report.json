@@ -1,0 +1,9 @@
+{
+ "stage": "v6_eval_stage2_job",
+ "status": "FAILED",
+ "release_tag": "v6.0-r5-20261130",
+ "code_commit": "fed3db8992da757b60df1481ce9c1f25c40d308d",
+ "leanrea_commit": "f610dc00b1aec3ab948a5b77574af0e644259a13",
+ "error": "scaler missing from the release",
+ "traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 117, in main\n    raise RuntimeError(\"scaler missing from the release\")\nRuntimeError: scaler missing from the release\n"
+}
