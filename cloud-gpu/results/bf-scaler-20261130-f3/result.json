@@ -1,0 +1,12 @@
+{
+  "job_id": "bf-scaler-20261130-f3",
+  "provider": "kaggle",
+  "mode": "output",
+  "kernel_ref": "shaohuawen/bf-scaler-20261130",
+  "copied_files": [
+    "backfill_report.json",
+    "bf-scaler-20261130.log"
+  ],
+  "cli_output": "Downloading backfill_report.json to /tmp/kag_out_0kcw0_6e\n\nOutput file downloaded to /tmp/kag_out_0kcw0_6e/backfill_report.json\nKernel log downloaded to /tmp/kag_out_0kcw0_6e/bf-scaler-20261130.log",
+  "fetched_at_utc": "2026-12-01T01:38:18Z"
+}

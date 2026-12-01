@@ -1,0 +1,17 @@
+[{"stream_name":"stdout","time":6.879410311,"data":"{\n"}
+,{"stream_name":"stdout","time":6.879458516,"data":" \"stage\": \"backfill_release_scaler\",\n"}
+,{"stream_name":"stdout","time":6.879463993,"data":" \"tag\": \"v6.0-r5-20261130\",\n"}
+,{"stream_name":"stdout","time":6.879467303,"data":" \"scaler_sha256\": \"4f8cdf90acbc21bb65c46c95b7c6c57d0b0b688c66dc5119fd85f2d945220661\",\n"}
+,{"stream_name":"stdout","time":6.879470411,"data":" \"scaler_bytes\": 1439,\n"}
+,{"stream_name":"stdout","time":6.8794732750000005,"data":" \"upload_rc\": 4,\n"}
+,{"stream_name":"stdout","time":6.8794762,"data":" \"upload_out\": \"To get started with GitHub CLI, please run:  gh auth login\\nAlternatively, populate the GH_TOKEN environment variable with a GitHub API authentication token.\\n\",\n"}
+,{"stream_name":"stdout","time":6.879479662,"data":" \"status\": \"FAILED\",\n"}
+,{"stream_name":"stdout","time":6.879482543,"data":" \"error\": \"upload failed: To get started with GitHub CLI, please run:  gh auth login\\nAlternatively, populate the GH_TOKEN environment variable with a GitHub API authentication token.\\n\"\n"}
+,{"stream_name":"stdout","time":6.879486967,"data":"}\n"}
+,{"stream_name":"stderr","time":9.853469379,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":9.853522236,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":10.27104307,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":10.271072388,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":12.289242565,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":13.55932555,"data":"[NbConvertApp] Writing 281958 bytes to __results__.html\n"}
+]
