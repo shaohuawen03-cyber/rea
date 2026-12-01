@@ -1,0 +1,13 @@
+{
+  "job_id": "v6-eval-s2i-20261130-f7",
+  "provider": "kaggle",
+  "mode": "output",
+  "kernel_ref": "shaohuawen/v6-eval-s2i-20261130",
+  "copied_files": [
+    "gate_c_dramp5_only_positives.fasta",
+    "v6-eval-s2i-20261130.log",
+    "v6_eval_stage2_job_report.json"
+  ],
+  "cli_output": "Downloading gate_c_dramp5_only_positives.fasta to /tmp/kag_out_66smjv49\n\nOutput file downloaded to /tmp/kag_out_66smjv49/gate_c_dramp5_only_positives.fasta\nDownloading v6_eval_stage2_job_report.json to /tmp/kag_out_66smjv49\n\nOutput file downloaded to /tmp/kag_out_66smjv49/v6_eval_stage2_job_report.json\nKernel log downloaded to /tmp/kag_out_66smjv49/v6-eval-s2i-20261130.log",
+  "fetched_at_utc": "2026-12-01T05:08:12Z"
+}
