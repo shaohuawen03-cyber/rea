@@ -1,0 +1,37 @@
+[{"stream_name":"stdout","time":6.219459353,"data":"[pip] gdown: rc=0\n"}
+,{"stream_name":"stdout","time":7.759092685,"data":"[pip] requests: rc=0\n"}
+,{"stream_name":"stdout","time":9.720452573,"data":"[pip] fair-esm: rc=0\n"}
+,{"stream_name":"stdout","time":11.307392979,"data":"[pip] pyyaml: rc=0\n"}
+,{"stream_name":"stdout","time":14.529026018,"data":"[pip] biopython: rc=0\n"}
+,{"stream_name":"stdout","time":16.065679258,"data":"[pip] pandas: rc=0\n"}
+,{"stream_name":"stdout","time":17.601932902,"data":"[pip] scikit-learn: rc=0\n"}
+,{"stream_name":"stdout","time":19.155819801,"data":"[pip] joblib: rc=0\n"}
+,{"stream_name":"stdout","time":21.06795459,"data":"[pip] edlib: rc=0\n"}
+,{"stream_name":"stdout","time":22.649482835,"data":"[pip] pytest: rc=0\n"}
+,{"stream_name":"stdout","time":22.654953948,"data":"[v7 13:39:44] $ git clone --depth 1 --branch arena/85a1409e-rea https://github.com/shaohuawen03-cyber/rea.git /tmp/v7-3p2yf5yo/rea\n"}
+,{"stream_name":"stderr","time":22.693211277,"data":"Cloning into '/tmp/v7-3p2yf5yo/rea'...\n"}
+,{"stream_name":"stdout","time":27.692173429,"data":"[v7 13:39:49] code commit 0d1144d198b002a03144045ac857fbb619d13cf2\n"}
+,{"stream_name":"stdout","time":27.692200606,"data":"[v7 13:39:49] $ git clone --depth 1 -b main https://github.com/hukeying85-ux/leanrea /tmp/v7-3p2yf5yo/leanrea\n"}
+,{"stream_name":"stderr","time":27.694021583,"data":"Cloning into '/tmp/v7-3p2yf5yo/leanrea'...\n"}
+,{"stream_name":"stdout","time":35.477588381,"data":"[v7 13:39:57] $ git -C /tmp/v7-3p2yf5yo/leanrea fetch --depth 1 origin f610dc00b1aec3ab948a5b77574af0e644259a13\n"}
+,{"stream_name":"stderr","time":39.71580586,"data":"From https://github.com/hukeying85-ux/leanrea\n"}
+,{"stream_name":"stderr","time":39.715834393,"data":" * branch            f610dc00b1aec3ab948a5b77574af0e644259a13 -\u003e FETCH_HEAD\n"}
+,{"stream_name":"stdout","time":39.718480082,"data":"[v7 13:40:01] $ git -C /tmp/v7-3p2yf5yo/leanrea checkout --detach f610dc00b1aec3ab948a5b77574af0e644259a13\n"}
+,{"stream_name":"stderr","time":41.0439976,"data":"HEAD is now at f610dc0 docs: add AMP data and model Word summary\n"}
+,{"stream_name":"stdout","time":41.05531607,"data":"[v7 13:40:02] $ git apply --verbose /tmp/v7-3p2yf5yo/rea/cloud-gpu/jobs/leanrea_v7_head_selection.patch\n"}
+,{"stream_name":"stdout","time":41.058915186,"data":"[v7 13:40:02] $ /usr/bin/python3 -m pytest tests/test_headmetrics.py -q\n"}
+,{"stream_name":"stdout","time":52.862932966,"data":"[v7 13:40:14] $ /usr/bin/python3 /tmp/v7-3p2yf5yo/rea/cloud-gpu/jobs/dualamp_v6_train.py --data-only\n"}
+,{"stream_name":"stdout","time":118.438605255,"data":"[v7 13:41:20] $ /usr/bin/python3 /tmp/v7-3p2yf5yo/rea/cloud-gpu/jobs/v7_arm_run.py\n"}
+,{"stream_name":"stdout","time":131.603876214,"data":"[v7 13:41:33] $ /usr/bin/python3 /tmp/v7-3p2yf5yo/rea/cloud-gpu/jobs/v7_arm_run.py\n"}
+,{"stream_name":"stdout","time":135.937802574,"data":"[v7 13:41:37] COMPLETED_V7\n"}
+,{"stream_name":"stdout","time":135.937833222,"data":"{\n"}
+,{"stream_name":"stdout","time":135.937838602,"data":" \"status\": \"NOT_EVALUABLE\",\n"}
+,{"stream_name":"stdout","time":135.937849709,"data":" \"reason\": \"arm B did not produce an M3 sensitivity; see arm status\"\n"}
+,{"stream_name":"stdout","time":135.937853613,"data":"}\n"}
+,{"stream_name":"stderr","time":137.909301628,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":137.909330362,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":138.180460366,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":138.180504167,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":138.961497521,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":140.036004681,"data":"[NbConvertApp] Writing 309994 bytes to __results__.html\n"}
+]

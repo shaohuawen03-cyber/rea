@@ -1,0 +1,12 @@
+{
+ "stage": "v7_arm",
+ "arm": "B",
+ "label": "headsel",
+ "select_metric": "sens_at_fpr",
+ "loss": "bce",
+ "target_fpr": 0.01,
+ "started_utc": "2026-12-01T13:41:34.601801+00:00",
+ "train_rc": 1,
+ "status": "TRAIN_FAILED",
+ "tail": "[13:41:37] INFO    step3 train_and_eval finished in 0.0s\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/tmp/v7-3p2yf5yo/leanrea/dualamp-lite/dualamp_lite/__main__.py\", line 4, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/tmp/v7-3p2yf5yo/leanrea/dualamp-lite/dualamp_lite/cli.py\", line 365, in main\n    return args.func(args)\n           ~~~~~~~~~^^^^^^\n  File \"/tmp/v7-3p2yf5yo/leanrea/dualamp-lite/dualamp_lite/cli.py\", line 164, in cmd_train\n    payload = run_training(_train_cfg(args), paths, logger=logger,\n                           external=not args.no_external, force=args.force)\n  File \"/tmp/v7-3p2yf5yo/leanrea/dualamp-lite/dualamp_lite/train.py\", line 568, in run_training\n    train, val, test = (load_bundle(paths, split) for split in (\"train\", \"val\", \"test\"))\n    ^^^^^^^^^^^^^^^^\n  File \"/tmp/v7-3p2yf5yo/leanrea/dualamp-lite/dualamp_lite/train.py\", line 568, in <genexpr>\n    train, val, test = (load_bundle(paths, split) for split in (\"train\", \"val\", \"test\"))\n                        ~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/tmp/v7-3p2yf5yo/leanrea/dualamp-lite/dualamp_lite/train.py\", line 90, in load_bundle\n    data = load_split(paths, split)\n  File \"/tmp/v7-3p2yf5yo/leanrea/dualamp-lite/dualamp_lite/features.py\", line 236, in load_split\n    raise FileNotFoundError(\n        f\"{path} missing - run `python -m dualamp_lite features` first (step 2)\"\n    )\nFileNotFoundError: /kaggle/working/arm_B/work/features/train_feat.npz missing - run `python -m dualamp_lite features` first (step 2)\n"
+}
