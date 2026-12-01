@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-01T14:38:25Z",
+  "updated_at_utc": "2026-12-01T14:38:28Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -16778,7 +16778,55 @@
       "kernel_slug": "v7-train-ab5-20261201",
       "created_at_utc": "2026-12-01T14:38:25Z",
       "workflow_run": null
+    },
+    {
+      "id": "v7-train-ab5-20261201-s1",
+      "provider": "kaggle",
+      "mode": "status",
+      "script_path": "cloud-gpu/jobs/v7_train.py",
+      "script_args": [],
+      "wait": false,
+      "status": "pending",
+      "note": "poll 1",
+      "env": {
+        "REA_BRANCH": "arena/85a1409e-rea",
+        "V7_ARMS": "A,B",
+        "V7_EPOCHS": "60",
+        "V7_FOLDS": "5",
+        "V7_SEEDS": "1,2,3",
+        "V7_TARGET_FPR": "0.01",
+        "V7_OUT_DIR": "/kaggle/working",
+        "EVIDENCE_AUDIT_ID": "1MWre9VE-emU1Ubxi838aLP8VskFWCtI9",
+        "V6_IDENTITY": "0.90"
+      },
+      "kernel_slug": "v7-train-ab5-20261201",
+      "created_at_utc": "2026-12-01T14:38:28Z",
+      "workflow_run": null
+    },
+    {
+      "id": "v7-train-ab5-20261201-f1",
+      "provider": "kaggle",
+      "mode": "output",
+      "script_path": "cloud-gpu/jobs/v7_train.py",
+      "script_args": [],
+      "wait": false,
+      "status": "pending",
+      "note": "poll 1",
+      "env": {
+        "REA_BRANCH": "arena/85a1409e-rea",
+        "V7_ARMS": "A,B",
+        "V7_EPOCHS": "60",
+        "V7_FOLDS": "5",
+        "V7_SEEDS": "1,2,3",
+        "V7_TARGET_FPR": "0.01",
+        "V7_OUT_DIR": "/kaggle/working",
+        "EVIDENCE_AUDIT_ID": "1MWre9VE-emU1Ubxi838aLP8VskFWCtI9",
+        "V6_IDENTITY": "0.90"
+      },
+      "kernel_slug": "v7-train-ab5-20261201",
+      "created_at_utc": "2026-12-01T14:38:28Z",
+      "workflow_run": null
     }
   ],
-  "updated_at_ts_utc": "2026-12-01T14:38:25Z"
+  "updated_at_ts_utc": "2026-12-01T14:38:28Z"
 }
