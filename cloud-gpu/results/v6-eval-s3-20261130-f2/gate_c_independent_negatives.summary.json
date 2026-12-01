@@ -1,0 +1,18 @@
+{
+ "proteins_total": 117172,
+ "species_excluded": 94435,
+ "keyword_excluded": 11,
+ "fragments_raw": 45624,
+ "nonstandard": 8,
+ "amp_like": 165,
+ "collides_train_neg": 0,
+ "eligible": 45451,
+ "kept": 6000,
+ "seed": 4242,
+ "distinct_species_used": 298,
+ "train_pool_species": 1752,
+ "positives_n": 4423,
+ "overlap_with_train_negatives": 0,
+ "out_bytes": 342873,
+ "note": "species-disjoint from the training negative pool; composition-matched; still weak (non-activity) labels - not experimentally verified inactives"
+}
