@@ -11272,7 +11272,7 @@
       "wait": false,
       "timeout_sec": 1800,
       "kernel_slug": "bf-scaler-20261130",
-      "status": "pending",
+      "status": "pushed_async",
       "inline_json": {
         "V21_INPUTS_JSON": "cloud-gpu/jobs/v21_inputs.json"
       },
@@ -11281,7 +11281,8 @@
         "RELEASE_TAG": "v6.0-r5-20261130"
       },
       "created_at_utc": "2026-12-01T01:28:35Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-01T01:29:17Z"
     },
     {
       "id": "bf-scaler-20261130-s1",
@@ -11291,13 +11292,14 @@
       "script_args": [],
       "wait": false,
       "kernel_slug": "bf-scaler-20261130",
-      "status": "pending",
+      "status": "completed",
       "note": "poll 1",
       "env": {
         "RELEASE_TAG": "v6.0-r5-20261130"
       },
       "created_at_utc": "2026-12-01T01:28:39Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-01T01:29:18Z"
     },
     {
       "id": "bf-scaler-20261130-f1",
@@ -11307,13 +11309,14 @@
       "script_args": [],
       "wait": false,
       "kernel_slug": "bf-scaler-20261130",
-      "status": "pending",
+      "status": "completed",
       "note": "poll 1",
       "env": {
         "RELEASE_TAG": "v6.0-r5-20261130"
       },
       "created_at_utc": "2026-12-01T01:28:39Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-01T01:29:19Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-01T01:28:39Z"

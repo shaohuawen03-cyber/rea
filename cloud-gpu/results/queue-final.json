@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-01T01:23:47Z",
+  "updated_at_utc": "2026-12-01T01:28:39Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -11259,7 +11259,65 @@
       "created_at_utc": "2026-12-01T01:23:47Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-01T01:24:26Z"
+    },
+    {
+      "id": "bf-scaler-20261130",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "none",
+      "script_path": "cloud-gpu/jobs/backfill_release_scaler.py",
+      "script_args": [],
+      "extra_pip": [],
+      "serve_minutes": 5.0,
+      "wait": false,
+      "timeout_sec": 1800,
+      "kernel_slug": "bf-scaler-20261130",
+      "status": "pushed_async",
+      "inline_json": {
+        "V21_INPUTS_JSON": "cloud-gpu/jobs/v21_inputs.json"
+      },
+      "note": "backfill the scaler into the v6 release",
+      "env": {
+        "RELEASE_TAG": "v6.0-r5-20261130"
+      },
+      "created_at_utc": "2026-12-01T01:28:35Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-01T01:29:17Z"
+    },
+    {
+      "id": "bf-scaler-20261130-s1",
+      "provider": "kaggle",
+      "mode": "status",
+      "script_path": "cloud-gpu/jobs/backfill_release_scaler.py",
+      "script_args": [],
+      "wait": false,
+      "kernel_slug": "bf-scaler-20261130",
+      "status": "completed",
+      "note": "poll 1",
+      "env": {
+        "RELEASE_TAG": "v6.0-r5-20261130"
+      },
+      "created_at_utc": "2026-12-01T01:28:39Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-01T01:29:18Z"
+    },
+    {
+      "id": "bf-scaler-20261130-f1",
+      "provider": "kaggle",
+      "mode": "output",
+      "script_path": "cloud-gpu/jobs/backfill_release_scaler.py",
+      "script_args": [],
+      "wait": false,
+      "kernel_slug": "bf-scaler-20261130",
+      "status": "completed",
+      "note": "poll 1",
+      "env": {
+        "RELEASE_TAG": "v6.0-r5-20261130"
+      },
+      "created_at_utc": "2026-12-01T01:28:39Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-01T01:29:19Z"
     }
   ],
-  "updated_at_ts_utc": "2026-12-01T01:23:47Z"
+  "updated_at_ts_utc": "2026-12-01T01:28:39Z"
 }
