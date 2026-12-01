@@ -1,0 +1,79 @@
+[{"stream_name":"stdout","time":5.509832691,"data":"[pip] gdown: rc=0\n"}
+,{"stream_name":"stdout","time":7.299544389,"data":"[pip] requests: rc=0\n"}
+,{"stream_name":"stdout","time":9.88157095,"data":"[pip] fair-esm: rc=0\n"}
+,{"stream_name":"stdout","time":11.762430041,"data":"[pip] pyyaml: rc=0\n"}
+,{"stream_name":"stdout","time":15.695713578,"data":"[pip] biopython: rc=0\n"}
+,{"stream_name":"stdout","time":17.521727858,"data":"[pip] pandas: rc=0\n"}
+,{"stream_name":"stdout","time":19.233105218,"data":"[pip] scikit-learn: rc=0\n"}
+,{"stream_name":"stdout","time":20.931307084,"data":"[pip] joblib: rc=0\n"}
+,{"stream_name":"stdout","time":54.284030494,"data":"Downloading: \"https://dl.fbaipublicfiles.com/fair-esm/models/esm2_t12_35M_UR50D.pt\" to /root/.cache/torch/hub/checkpoints/esm2_t12_35M_UR50D.pt\n"}
+,{"stream_name":"stdout","time":55.032415654,"data":"Downloading: \"https://dl.fbaipublicfiles.com/fair-esm/regression/esm2_t12_35M_UR50D-contact-regression.pt\" to /root/.cache/torch/hub/checkpoints/esm2_t12_35M_UR50D-contact-regression.pt\n"}
+,{"stream_name":"stdout","time":153.91188638,"data":"{\n"}
+,{"stream_name":"stdout","time":153.911925904,"data":" \"stage\": \"v6_eval_stage2_job\",\n"}
+,{"stream_name":"stdout","time":153.911933735,"data":" \"status\": \"COMPLETED_V6_EVAL_STAGE2_JOB\",\n"}
+,{"stream_name":"stdout","time":153.911939762,"data":" \"release_tag\": \"v6.1-r5-20261130\",\n"}
+,{"stream_name":"stdout","time":153.911945702,"data":" \"code_commit\": \"aaa73ba9944b5970df7a37b842a87405e4e802c5\",\n"}
+,{"stream_name":"stdout","time":153.911952048,"data":" \"leanrea_commit\": \"f610dc00b1aec3ab948a5b77574af0e644259a13\",\n"}
+,{"stream_name":"stdout","time":153.911958276,"data":" \"weights\": {\n"}
+,{"stream_name":"stdout","time":153.911963984,"data":"  \"n\": 9,\n"}
+,{"stream_name":"stdout","time":153.911969868,"data":"  \"total_bytes\": 13556547,\n"}
+,{"stream_name":"stdout","time":153.91197558,"data":"  \"sha256\": {\n"}
+,{"stream_name":"stdout","time":153.911981414,"data":"   \"M1_seed1.pt\": \"f25d6e8ca5ffab7a51117f01edce26596233d5868b8be3945dba101223ab8741\",\n"}
+,{"stream_name":"stdout","time":153.911987865,"data":"   \"M1_seed2.pt\": \"eb513a4035ceb9c4ad0d8c273b69610592a30114e13ddbfe6d81213a2fac5b96\",\n"}
+,{"stream_name":"stdout","time":153.911993964,"data":"   \"M1_seed3.pt\": \"9a36b8dbae413e18b2ced5568ece7852582c0a729bbdae79cb0ffd621de4f844\",\n"}
+,{"stream_name":"stdout","time":153.911999965,"data":"   \"M2_seed1.pt\": \"eb728d1b5fbf6ded7633599d2e487aa31d4d358df7f944d851605a03334a3755\",\n"}
+,{"stream_name":"stdout","time":153.912005901,"data":"   \"M2_seed2.pt\": \"025dcec49397e279b45b846b0d97a31d2d0c9991d434b8f51778b7dc90f80a23\",\n"}
+,{"stream_name":"stdout","time":153.912011976,"data":"   \"M2_seed3.pt\": \"4730a773e4c3f756bcaf17b66ac113ccad71a2093f4d73ec6363af9713331dfd\",\n"}
+,{"stream_name":"stdout","time":153.912018242,"data":"   \"M3_seed1.pt\": \"80ca616b39c3eed846a6fab6ea548532242898cd145103e2e22475bbb41d9869\",\n"}
+,{"stream_name":"stdout","time":153.912024212,"data":"   \"M3_seed2.pt\": \"014bee2a9b7da0af9afd8ec456959781bcc4da843de6e70a641e21db2f600aa5\",\n"}
+,{"stream_name":"stdout","time":153.912030333,"data":"   \"M3_seed3.pt\": \"043afe5fe5e7d938490e45358600b81ebb0ddba0fb3b362e642444aabd3cea0c\"\n"}
+,{"stream_name":"stdout","time":153.912036235,"data":"  }\n"}
+,{"stream_name":"stdout","time":153.912041609,"data":" },\n"}
+,{"stream_name":"stdout","time":153.912047109,"data":" \"test_files_sha256\": {\n"}
+,{"stream_name":"stdout","time":153.912052844,"data":"  \"v6_test_challenge_test.fasta\": \"8fae53578a1aae6034731f7cc48b9ac3e8c53013126512d826346e62070d9ea2\",\n"}
+,{"stream_name":"stdout","time":153.912059124,"data":"  \"v6_test_matched_test.fasta\": \"5d3f9f1d6914cadf41dd19d493b27d64325f606665704568b8cc1a490477122d\",\n"}
+,{"stream_name":"stdout","time":153.912079073,"data":"  \"v6_test_negatives_test.fasta\": \"99b6122ee90cd69d3db9d630466388e6a636a5227fd4aebc7baf590a0ed057dc\",\n"}
+,{"stream_name":"stdout","time":153.912084314,"data":"  \"v6_test_positives_test.fasta\": \"97159f37249f98f8d60e146ebfe5863b9a303ab44557fb2d73eb60e0691d336e\"\n"}
+,{"stream_name":"stdout","time":153.912089374,"data":" },\n"}
+,{"stream_name":"stdout","time":153.912093565,"data":" \"test_rows\": {\n"}
+,{"stream_name":"stdout","time":153.912098081,"data":"  \"negative_background\": 5633,\n"}
+,{"stream_name":"stdout","time":153.912102728,"data":"  \"bacterial_amp\": 4423,\n"}
+,{"stream_name":"stdout","time":153.912107092,"data":"  \"hard_negative\": 4422\n"}
+,{"stream_name":"stdout","time":153.912111429,"data":" },\n"}
+,{"stream_name":"stdout","time":153.912115608,"data":" \"features\": {\n"}
+,{"stream_name":"stdout","time":153.912120156,"data":"  \"n\": 14478,\n"}
+,{"stream_name":"stdout","time":153.912124971,"data":"  \"embed_dim\": 480,\n"}
+,{"stream_name":"stdout","time":153.912129479,"data":"  \"n_physio\": 35\n"}
+,{"stream_name":"stdout","time":153.912133899,"data":" },\n"}
+,{"stream_name":"stdout","time":153.912138334,"data":" \"composition_control_available\": false,\n"}
+,{"stream_name":"stdout","time":153.912143181,"data":" \"evidence_audit_bytes\": 820190,\n"}
+,{"stream_name":"stdout","time":153.912148115,"data":" \"evidence_audit_sha256\": \"d5dce04e7763dc1abe9cdcf2729de1701cccdf6c893a903e6aee2319058936bd\",\n"}
+,{"stream_name":"stdout","time":153.91215287,"data":" \"evidence_audit_magic\": \"504b0304\",\n"}
+,{"stream_name":"stdout","time":153.912157596,"data":" \"evidence_audit_unpacked_from_zip\": \"frozen/positive_core_v2_1_ledger.tsv\",\n"}
+,{"stream_name":"stdout","time":153.912162631,"data":" \"evidence_audit_zip_members\": [\n"}
+,{"stream_name":"stdout","time":153.91216746,"data":"  \"frozen/positive_core_v2_1.fasta\",\n"}
+,{"stream_name":"stdout","time":153.91217525,"data":"  \"frozen/composition_decoys_v2_1.fasta\",\n"}
+,{"stream_name":"stdout","time":153.912179651,"data":"  \"frozen/positive_core_v2_1_ledger.tsv\",\n"}
+,{"stream_name":"stdout","time":153.912184283,"data":"  \"frozen/manifest.json\"\n"}
+,{"stream_name":"stdout","time":153.912188945,"data":" ],\n"}
+,{"stream_name":"stdout","time":153.912193223,"data":" \"evidence_columns\": [\n"}
+,{"stream_name":"stdout","time":153.912197596,"data":"  \"sequence_id\",\n"}
+,{"stream_name":"stdout","time":153.912201959,"data":"  \"sequence\",\n"}
+,{"stream_name":"stdout","time":153.912206545,"data":"  \"target_attribution\",\n"}
+,{"stream_name":"stdout","time":153.912210844,"data":"  \"activity\",\n"}
+,{"stream_name":"stdout","time":153.912215204,"data":"  \"tier\",\n"}
+,{"stream_name":"stdout","time":153.912224994,"data":"  \"pmids\",\n"}
+,{"stream_name":"stdout","time":153.912229168,"data":"  \"sources\",\n"}
+,{"stream_name":"stdout","time":153.91223349,"data":"  \"n_records\",\n"}
+,{"stream_name":"stdout","time":153.912237969,"data":"  \"dramp_id\",\n"}
+,{"stream_name":"stdout","time":153.912242326,"data":"  \"name\"\n"}
+,{"stream_name":"stdout","time":153.912246595,"data":" ],\n"}
+,{"stream_name":"stdout","time":153.912250991,"data":" \"evidence_first_row\": \"V21P00000\\tAAAAGSVWGAVNYTSDCNGECKRRGYKGGYCGSFANVNCWCET\\tbacteria (DRAMP antibacterial dataset attribution)\\tAntimicrobial, Antibacterial\\tTIER_B_LABEL\\t11580275\\tAntibacterial\\t1\\tDRAMP04257\\t4A\",\n"}
+,{"stream_name":"stdout","time":153.912258258,"data":" \"eval_stdout_tail\": \"\\n    },\\n    {\\n     \\\"bin\\\": \\\"0.4-0.5\\\",\\n     \\\"n\\\": 1170,\\n     \\\"mean_pred\\\": 0.4548,\\n     \\\"frac_pos\\\": 0.3444,\\n     \\\"gap\\\": 0.1104\\n    },\\n    {\\n     \\\"bin\\\": \\\"0.5-0.6\\\",\\n     \\\"n\\\": 2269,\\n     \\\"mean_pred\\\": 0.5554,\\n     \\\"frac_pos\\\": 0.4412,\\n     \\\"gap\\\": 0.1143\\n    },\\n    {\\n     \\\"bin\\\": \\\"0.6-0.7\\\",\\n     \\\"n\\\": 1759,\\n     \\\"mean_pred\\\": 0.64,\\n     \\\"frac_pos\\\": 0.5156,\\n     \\\"gap\\\": 0.1244\\n    },\\n    {\\n \n"}
+,{"stream_name":"stderr","time":157.104304317,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":157.104338452,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":157.409826653,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":157.409857544,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":158.312081741,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":159.553744278,"data":"[NbConvertApp] Writing 307074 bytes to __results__.html\n"}
+]

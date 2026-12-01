@@ -12591,7 +12591,7 @@
       "script_args": [],
       "wait": false,
       "kernel_slug": "v6-eval-s2g-20261130",
-      "status": "pending",
+      "status": "completed",
       "note": "poll 3",
       "env": {
         "V6_RELEASE_TAG": "v6.1-r5-20261130",
@@ -12600,7 +12600,7 @@
       },
       "created_at_utc": "2026-12-01T03:49:47Z",
       "workflow_run": null,
-      "finished_at_utc": "2026-12-01T03:40:45Z"
+      "finished_at_utc": "2026-12-01T03:50:21Z"
     },
     {
       "id": "v6-eval-s2g-20261130-f3",
@@ -12610,7 +12610,7 @@
       "script_args": [],
       "wait": false,
       "kernel_slug": "v6-eval-s2g-20261130",
-      "status": "pending",
+      "status": "completed",
       "note": "poll 3",
       "env": {
         "V6_RELEASE_TAG": "v6.1-r5-20261130",
@@ -12619,7 +12619,7 @@
       },
       "created_at_utc": "2026-12-01T03:49:47Z",
       "workflow_run": null,
-      "finished_at_utc": "2026-12-01T03:40:45Z"
+      "finished_at_utc": "2026-12-01T03:50:22Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-01T03:49:47Z"
