@@ -1,0 +1,37 @@
+[{"stream_name":"stdout","time":4.367419056,"data":"[pip] gdown: rc=0\n"}
+,{"stream_name":"stdout","time":5.970621884,"data":"[pip] requests: rc=0\n"}
+,{"stream_name":"stdout","time":8.358294706,"data":"[pip] fair-esm: rc=0\n"}
+,{"stream_name":"stdout","time":9.889450127,"data":"[pip] pyyaml: rc=0\n"}
+,{"stream_name":"stdout","time":13.454481473,"data":"[pip] biopython: rc=0\n"}
+,{"stream_name":"stdout","time":14.982295172,"data":"[pip] pandas: rc=0\n"}
+,{"stream_name":"stdout","time":16.552498372,"data":"[pip] scikit-learn: rc=0\n"}
+,{"stream_name":"stdout","time":18.078302044,"data":"[pip] joblib: rc=0\n"}
+,{"stream_name":"stdout","time":20.259450096,"data":"[pip] edlib: rc=0\n"}
+,{"stream_name":"stdout","time":21.833926442,"data":"[pip] pytest: rc=0\n"}
+,{"stream_name":"stdout","time":21.83859072,"data":"[v7 13:12:10] $ git clone --depth 1 --branch arena/85a1409e-rea https://github.com/shaohuawen03-cyber/rea.git /tmp/v7-cuujzmdv/rea\n"}
+,{"stream_name":"stderr","time":21.85975554,"data":"Cloning into '/tmp/v7-cuujzmdv/rea'...\n"}
+,{"stream_name":"stdout","time":27.033080553,"data":"[v7 13:12:15] code commit 5eae3320325fb0cf10a526cb3dcff4d17c329a7c\n"}
+,{"stream_name":"stdout","time":27.033123608,"data":"[v7 13:12:15] $ git clone --depth 1 -b main https://github.com/hukeying85-ux/leanrea /tmp/v7-cuujzmdv/leanrea\n"}
+,{"stream_name":"stderr","time":27.034654547,"data":"Cloning into '/tmp/v7-cuujzmdv/leanrea'...\n"}
+,{"stream_name":"stdout","time":39.77746139,"data":"[v7 13:12:28] $ git -C /tmp/v7-cuujzmdv/leanrea fetch --depth 1 origin f610dc00b1aec3ab948a5b77574af0e644259a13\n"}
+,{"stream_name":"stderr","time":45.929732859,"data":"From https://github.com/hukeying85-ux/leanrea\n"}
+,{"stream_name":"stderr","time":45.929760737,"data":" * branch            f610dc00b1aec3ab948a5b77574af0e644259a13 -\u003e FETCH_HEAD\n"}
+,{"stream_name":"stdout","time":45.932411989,"data":"[v7 13:12:34] $ git -C /tmp/v7-cuujzmdv/leanrea checkout --detach f610dc00b1aec3ab948a5b77574af0e644259a13\n"}
+,{"stream_name":"stderr","time":46.827281588,"data":"HEAD is now at f610dc0 docs: add AMP data and model Word summary\n"}
+,{"stream_name":"stdout","time":46.838437147,"data":"[v7 13:12:35] $ git apply --verbose /tmp/v7-cuujzmdv/rea/cloud-gpu/jobs/leanrea_v7_head_selection.patch\n"}
+,{"stream_name":"stdout","time":46.841310464,"data":"[v7 13:12:35] $ /usr/bin/python3 -m pytest tests/test_headmetrics.py -q\n"}
+,{"stream_name":"stdout","time":57.671872812,"data":"[v7 13:12:46] $ /usr/bin/python3 /tmp/v7-cuujzmdv/rea/cloud-gpu/jobs/dualamp_v6_train.py --data-only\n"}
+,{"stream_name":"stdout","time":123.029291186,"data":"[v7 13:13:51] $ /usr/bin/python3 /tmp/v7_arm_run.py\n"}
+,{"stream_name":"stdout","time":123.135232532,"data":"[v7 13:13:51] $ /usr/bin/python3 /tmp/v7_arm_run.py\n"}
+,{"stream_name":"stdout","time":123.240487946,"data":"[v7 13:13:51] COMPLETED_V7\n"}
+,{"stream_name":"stdout","time":123.240511103,"data":"{\n"}
+,{"stream_name":"stdout","time":123.240516616,"data":" \"status\": \"NOT_EVALUABLE\",\n"}
+,{"stream_name":"stdout","time":123.240521143,"data":" \"reason\": \"arm B did not produce an M3 sensitivity; see arm status\"\n"}
+,{"stream_name":"stdout","time":123.240525897,"data":"}\n"}
+,{"stream_name":"stderr","time":125.067037053,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":125.067066221,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":125.290462734,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":125.290504173,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":126.068462841,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":127.023296215,"data":"[NbConvertApp] Writing 306693 bytes to __results__.html\n"}
+]
