@@ -63,9 +63,14 @@ def sha(path: Path) -> str:
 
 
 def run(cmd, **kw):
-    return subprocess.run(cmd, check=True, text=True,
-                          stdout=kw.pop("stdout", subprocess.PIPE),
-                          stderr=kw.pop("stderr", subprocess.STDOUT), **kw)
+    # Defaults are pulled out of kw rather than passed positionally: callers legitimately
+    # override check=False for the best-effort fetch, and passing check=True positionally
+    # made that a duplicate-keyword TypeError instead of a no-op.
+    kw.setdefault("check", True)
+    kw.setdefault("text", True)
+    kw.setdefault("stdout", subprocess.PIPE)
+    kw.setdefault("stderr", subprocess.STDOUT)
+    return subprocess.run(cmd, **kw)
 
 
 def main() -> int:
