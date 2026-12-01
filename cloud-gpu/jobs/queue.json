@@ -10793,7 +10793,7 @@
       "wait": false,
       "timeout_sec": 7200,
       "kernel_slug": "v6-eval-s2-20261130",
-      "status": "pending",
+      "status": "pushed_async",
       "inline_json": {
         "V21_INPUTS_JSON": "cloud-gpu/jobs/v21_inputs.json"
       },
@@ -10804,7 +10804,8 @@
         "EVIDENCE_AUDIT_ID": "1MWre9VE-emU1Ubxi838aLP8VskFWCtI9"
       },
       "created_at_utc": "2026-12-01T00:33:16Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-01T00:33:50Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-01T00:33:16Z"
