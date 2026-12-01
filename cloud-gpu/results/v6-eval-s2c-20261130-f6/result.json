@@ -1,0 +1,12 @@
+{
+  "job_id": "v6-eval-s2c-20261130-f6",
+  "provider": "kaggle",
+  "mode": "output",
+  "kernel_ref": "shaohuawen/v6-eval-s2c-20261130",
+  "copied_files": [
+    "v6-eval-s2c-20261130.log",
+    "v6_eval_stage2_job_report.json"
+  ],
+  "cli_output": "Downloading v6_eval_stage2_job_report.json to /tmp/kag_out_tmdstk09\n\nOutput file downloaded to /tmp/kag_out_tmdstk09/v6_eval_stage2_job_report.json\nKernel log downloaded to /tmp/kag_out_tmdstk09/v6-eval-s2c-20261130.log",
+  "fetched_at_utc": "2026-12-01T02:11:03Z"
+}
