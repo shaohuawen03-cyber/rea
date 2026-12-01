@@ -1,0 +1,84 @@
+{
+ "stage": "v6_eval_stage2_job",
+ "status": "FAILED",
+ "release_tag": "v6.1-r5-20261130",
+ "code_commit": "14d223222fee3a56fe64166a839e6e6788e35ba7",
+ "leanrea_commit": "f610dc00b1aec3ab948a5b77574af0e644259a13",
+ "weights": {
+  "n": 9,
+  "total_bytes": 13556547,
+  "sha256": {
+   "M1_seed1.pt": "f25d6e8ca5ffab7a51117f01edce26596233d5868b8be3945dba101223ab8741",
+   "M1_seed2.pt": "eb513a4035ceb9c4ad0d8c273b69610592a30114e13ddbfe6d81213a2fac5b96",
+   "M1_seed3.pt": "9a36b8dbae413e18b2ced5568ece7852582c0a729bbdae79cb0ffd621de4f844",
+   "M2_seed1.pt": "eb728d1b5fbf6ded7633599d2e487aa31d4d358df7f944d851605a03334a3755",
+   "M2_seed2.pt": "025dcec49397e279b45b846b0d97a31d2d0c9991d434b8f51778b7dc90f80a23",
+   "M2_seed3.pt": "4730a773e4c3f756bcaf17b66ac113ccad71a2093f4d73ec6363af9713331dfd",
+   "M3_seed1.pt": "80ca616b39c3eed846a6fab6ea548532242898cd145103e2e22475bbb41d9869",
+   "M3_seed2.pt": "014bee2a9b7da0af9afd8ec456959781bcc4da843de6e70a641e21db2f600aa5",
+   "M3_seed3.pt": "043afe5fe5e7d938490e45358600b81ebb0ddba0fb3b362e642444aabd3cea0c"
+  }
+ },
+ "test_files_sha256": {
+  "v6_test_challenge_test.fasta": "8fae53578a1aae6034731f7cc48b9ac3e8c53013126512d826346e62070d9ea2",
+  "v6_test_matched_test.fasta": "5d3f9f1d6914cadf41dd19d493b27d64325f606665704568b8cc1a490477122d",
+  "v6_test_negatives_test.fasta": "99b6122ee90cd69d3db9d630466388e6a636a5227fd4aebc7baf590a0ed057dc",
+  "v6_test_positives_test.fasta": "97159f37249f98f8d60e146ebfe5863b9a303ab44557fb2d73eb60e0691d336e"
+ },
+ "test_rows": {
+  "negative_background": 5633,
+  "bacterial_amp": 4423,
+  "hard_negative": 4422
+ },
+ "features": {
+  "n": 14478,
+  "embed_dim": 480,
+  "n_physio": 35
+ },
+ "composition_control_available": false,
+ "evidence_audit_bytes": 820190,
+ "evidence_audit_sha256": "d5dce04e7763dc1abe9cdcf2729de1701cccdf6c893a903e6aee2319058936bd",
+ "evidence_audit_magic": "504b0304",
+ "evidence_audit_unpacked_from_zip": "frozen/positive_core_v2_1_ledger.tsv",
+ "evidence_audit_zip_members": [
+  "frozen/positive_core_v2_1.fasta",
+  "frozen/composition_decoys_v2_1.fasta",
+  "frozen/positive_core_v2_1_ledger.tsv",
+  "frozen/manifest.json"
+ ],
+ "evidence_columns": [
+  "sequence_id",
+  "sequence",
+  "target_attribution",
+  "activity",
+  "tier",
+  "pmids",
+  "sources",
+  "n_records",
+  "dramp_id",
+  "name"
+ ],
+ "evidence_first_row": "V21P00000\tAAAAGSVWGAVNYTSDCNGECKRRGYKGGYCGSFANVNCWCET\tbacteria (DRAMP antibacterial dataset attribution)\tAntimicrobial, Antibacterial\tTIER_B_LABEL\t11580275\tAntibacterial\t1\tDRAMP04257\t4A",
+ "independent_negatives_rc": 0,
+ "independent_negatives_summary": {
+  "proteins_total": 117172,
+  "species_excluded": 94435,
+  "keyword_excluded": 11,
+  "fragments_raw": 45624,
+  "nonstandard": 8,
+  "amp_like": 165,
+  "collides_train_neg": 0,
+  "eligible": 45451,
+  "kept": 6000,
+  "seed": 4242,
+  "distinct_species_used": 298,
+  "train_pool_species": 1752,
+  "positives_n": 4423,
+  "overlap_with_train_negatives": 0,
+  "out_bytes": 342873,
+  "note": "species-disjoint from the training negative pool; composition-matched; still weak (non-activity) labels - not experimentally verified inactives"
+ },
+ "eval_stdout_tail": "Traceback (most recent call last):\n  File \"/tmp/v6s2-lr6z6wpp/rea/cloud-gpu/jobs/v6_eval_stage2.py\", line 805, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/tmp/v6s2-lr6z6wpp/rea/cloud-gpu/jobs/v6_eval_stage2.py\", line 562, in main\n    gate_c.update(build_gate_c(Path(ev), paths, probs, labels, test.seqs.tolist(),\n                  ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                np, roc_auc_score))\n                                ^^^^^^^^^^^^^^^^^^\n  File \"/tmp/v6s2-lr6z6wpp/rea/cloud-gpu/jobs/v6_eval_stage2.py\", line 749, in build_gate_c\n    r = score_external(name)\n  File \"/tmp/v6s2-lr6z6wpp/rea/cloud-gpu/jobs/v6_eval_stage2.py\", line 727, in score_external\n    res = {\"n_pos\": len(hold), \"n_seeds\": len(ckpts)}\n                                              ^^^^^\nNameError: name 'ckpts' is not defined\n",
+ "error": "eval script exited 1; tail: Traceback (most recent call last):\n  File \"/tmp/v6s2-lr6z6wpp/rea/cloud-gpu/jobs/v6_eval_stage2.py\", line 805, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/tmp/v6s2-lr6z6wpp/rea/cloud-gpu/jobs/v6_eval_stage2.py\", line 562, in main\n    gate_c.update(build_gate_c(Path(ev), paths, probs, labels, test.seqs.tolist(),\n                  ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                np, roc_auc_score))\n                                ^^^^^^^^^^^^^^^^^^\n  File \"/tmp/v6s2-lr6z6wpp/rea/cloud-gp",
+ "traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 288, in main\n    raise RuntimeError(\n        \"eval script exited \"\n        f\"{proc.returncode}; tail: {(proc.stdout or '')[-1500:]}\")\nRuntimeError: eval script exited 1; tail: Traceback (most recent call last):\n  File \"/tmp/v6s2-lr6z6wpp/rea/cloud-gpu/jobs/v6_eval_stage2.py\", line 805, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/tmp/v6s2-lr6z6wpp/rea/cloud-gpu/jobs/v6_eval_stage2.py\", line 562, in main\n    gate_c.update(build_gate_c(Path(ev), paths, probs, labels, test.seqs.tolist(),\n                  ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                np, roc_auc_score))\n                                ^^^^^^^^^^^^^^^^^^\n  File \"/tmp/v6s2-lr6z6wpp/rea/cloud-gpu/jobs/v6_eval_stage2.py\", line 749, in build_gate_c\n    r = score_external(name)\n  File \"/tmp/v6s2-lr6z6wpp/rea/cloud-gpu/jobs/v6_eval_stage2.py\", line 727, in score_external\n    res = {\"n_pos\": len(hold), \"n_seeds\": len(ckpts)}\n                                              ^^^^^\nNameError: name 'ckpts' is not defined\n\n"
+}
