@@ -1,0 +1,37 @@
+[{"stream_name":"stdout","time":6.107691038,"data":"[pip] gdown: rc=0\n"}
+,{"stream_name":"stdout","time":7.626019266,"data":"[pip] requests: rc=0\n"}
+,{"stream_name":"stdout","time":9.60012843,"data":"[pip] fair-esm: rc=0\n"}
+,{"stream_name":"stdout","time":11.161906778,"data":"[pip] pyyaml: rc=0\n"}
+,{"stream_name":"stdout","time":14.349233207,"data":"[pip] biopython: rc=0\n"}
+,{"stream_name":"stdout","time":15.887788174,"data":"[pip] pandas: rc=0\n"}
+,{"stream_name":"stdout","time":17.436472039,"data":"[pip] scikit-learn: rc=0\n"}
+,{"stream_name":"stdout","time":18.966243126,"data":"[pip] joblib: rc=0\n"}
+,{"stream_name":"stdout","time":20.860432527,"data":"[pip] edlib: rc=0\n"}
+,{"stream_name":"stdout","time":22.441335739,"data":"[pip] pytest: rc=0\n"}
+,{"stream_name":"stdout","time":22.446462138,"data":"[v7 14:07:35] $ git clone --depth 1 --branch arena/85a1409e-rea https://github.com/shaohuawen03-cyber/rea.git /tmp/v7-28jew9s3/rea\n"}
+,{"stream_name":"stderr","time":22.472333058,"data":"Cloning into '/tmp/v7-28jew9s3/rea'...\n"}
+,{"stream_name":"stdout","time":26.961026124,"data":"[v7 14:07:40] code commit 200f392ed786ba4ba89e8565460cc464009f20ec\n"}
+,{"stream_name":"stdout","time":26.961053013,"data":"[v7 14:07:40] $ git clone --depth 1 -b main https://github.com/hukeying85-ux/leanrea /tmp/v7-28jew9s3/leanrea\n"}
+,{"stream_name":"stderr","time":26.96275742,"data":"Cloning into '/tmp/v7-28jew9s3/leanrea'...\n"}
+,{"stream_name":"stdout","time":36.542125891,"data":"[v7 14:07:49] $ git -C /tmp/v7-28jew9s3/leanrea fetch --depth 1 origin f610dc00b1aec3ab948a5b77574af0e644259a13\n"}
+,{"stream_name":"stderr","time":40.911258217,"data":"From https://github.com/hukeying85-ux/leanrea\n"}
+,{"stream_name":"stderr","time":40.911281571,"data":" * branch            f610dc00b1aec3ab948a5b77574af0e644259a13 -\u003e FETCH_HEAD\n"}
+,{"stream_name":"stdout","time":40.914562536,"data":"[v7 14:07:54] $ git -C /tmp/v7-28jew9s3/leanrea checkout --detach f610dc00b1aec3ab948a5b77574af0e644259a13\n"}
+,{"stream_name":"stderr","time":42.372263401,"data":"HEAD is now at f610dc0 docs: add AMP data and model Word summary\n"}
+,{"stream_name":"stdout","time":42.38342289,"data":"[v7 14:07:55] $ git apply --verbose /tmp/v7-28jew9s3/rea/cloud-gpu/jobs/leanrea_v7_head_selection.patch\n"}
+,{"stream_name":"stdout","time":42.386455031,"data":"[v7 14:07:55] $ /usr/bin/python3 -m pytest tests/test_headmetrics.py -q\n"}
+,{"stream_name":"stdout","time":54.496734629,"data":"[v7 14:08:07] $ /usr/bin/python3 /tmp/v7-28jew9s3/rea/cloud-gpu/jobs/dualamp_v6_train.py --data-only\n"}
+,{"stream_name":"stdout","time":111.404811775,"data":"[v7 14:09:04] $ /usr/bin/python3 /tmp/v7-28jew9s3/rea/cloud-gpu/jobs/v7_arm_run.py\n"}
+,{"stream_name":"stdout","time":113.248219203,"data":"[v7 14:09:06] $ /usr/bin/python3 /tmp/v7-28jew9s3/rea/cloud-gpu/jobs/v7_arm_run.py\n"}
+,{"stream_name":"stdout","time":115.124363745,"data":"[v7 14:09:08] COMPLETED_V7\n"}
+,{"stream_name":"stdout","time":115.124390524,"data":"{\n"}
+,{"stream_name":"stdout","time":115.12439538,"data":" \"status\": \"NOT_EVALUABLE\",\n"}
+,{"stream_name":"stdout","time":115.124399995,"data":" \"reason\": \"arm B did not produce an M3 sensitivity; see arm status\"\n"}
+,{"stream_name":"stdout","time":115.124404263,"data":"}\n"}
+,{"stream_name":"stderr","time":117.065272699,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":117.065302245,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":117.339960395,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":117.340002047,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":118.109894347,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":119.179957123,"data":"[NbConvertApp] Writing 309854 bytes to __results__.html\n"}
+]

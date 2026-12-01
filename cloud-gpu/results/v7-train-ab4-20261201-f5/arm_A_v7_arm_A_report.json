@@ -1,0 +1,18 @@
+{
+ "stage": "v7_arm",
+ "arm": "A",
+ "label": "repro",
+ "select_metric": "auroc",
+ "loss": "bce",
+ "target_fpr": 0.01,
+ "started_utc": "2026-12-01T14:09:05.840366+00:00",
+ "steps": {
+  "build": {
+   "rc": 1,
+   "seconds": 0.6
+  }
+ },
+ "status": "BUILD_FAILED",
+ "train_rc": 1,
+ "tail": "\n$ /usr/bin/python3 -m dualamp_lite build --workdir /kaggle/working/arm_A/work --manifest /kaggle/working/v6data/sources.yaml --cluster-method precomputed --cluster-table /kaggle/working/v6data/clusters_train.tsv --no-scrambled --test-frac 0.05 --val-frac 0.03\n[14:09:06] INFO    reading sources from /kaggle/working/v6data/sources.yaml\n[14:09:06] INFO    step1 build_dataset finished in 0.0s\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/tmp/v7-28jew9s3/leanrea/dualamp-lite/dualamp_lite/__main__.py\", line 4, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/tmp/v7-28jew9s3/leanrea/dualamp-lite/dualamp_lite/cli.py\", line 365, in main\n    return args.func(args)\n           ~~~~~~~~~^^^^^^\n  File \"/tmp/v7-28jew9s3/leanrea/dualamp-lite/dualamp_lite/cli.py\", line 141, in cmd_build\n    summary = build_dataset(_dataset_cfg(args), paths, manifest=manifest, logger=logger)\n  File \"/tmp/v7-28jew9s3/leanrea/dualamp-lite/dualamp_lite/dataset.py\", line 617, in build_dataset\n    raw, audit = read_sources(manifest, cfg.min_len, cfg.max_len, logger=logger)\n                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/v7-28jew9s3/leanrea/dualamp-lite/dualamp_lite/dataset.py\", line 238, in read_sources\n    raise FileNotFoundError(f\"source {spec.id}: {path} does not exist\")\nFileNotFoundError: source v6_positives_train: /tmp/v6-q_kejbmh/v6data/positives_train.fasta does not exist\n"
+}
