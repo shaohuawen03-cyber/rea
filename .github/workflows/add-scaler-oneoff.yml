@@ -1,0 +1,24 @@
+name: add-scaler-oneoff
+on:
+  workflow_dispatch:
+    inputs:
+      tag: {description: 'release tag', required: true}
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: 'arena/85a1409e-rea'}
+      - name: Upload scaler to the existing release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          SRC=cloud-gpu/results/dualamp-v6-r5-20261130-f56/features_biophys_scaler.joblib
+          test -f "$SRC" || { echo "::error::scaler not in repo"; exit 1; }
+          sha256sum "$SRC"
+          gh release upload "$TAG" "$SRC#biophys_scaler.joblib" --repo "$GITHUB_REPOSITORY" --clobber
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[]|"\(.name) \(.size)"'

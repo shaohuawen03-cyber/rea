@@ -153,6 +153,19 @@ jobs:
               gh release upload "$TAG" "/tmp/assets_name/$clean" --repo "$GITHUB_REPOSITORY" --clobber
               n=$((n + 1))
             done
+            # The scaler is part of the model, not an accessory: the 35 biophysical
+            # features are meaningless without the mean/scale they were fitted with, so a
+            # release of .pt files alone cannot be run. An earlier version of this job
+            # uploaded only model/*.pt and silently dropped features/, while the release
+            # notes claimed the scaler was included. It is now uploaded and checked.
+            if [ -f /tmp/pkg/features/biophys_scaler.joblib ]; then
+              gh release upload "$TAG" /tmp/pkg/features/biophys_scaler.joblib \
+                --repo "$GITHUB_REPOSITORY" --clobber
+              echo "uploaded biophys_scaler.joblib"
+            else
+              echo "::error::biophys_scaler.joblib missing from the package - the weights cannot be used without it"
+              exit 1
+            fi
             gh release upload "$TAG" /tmp/pkg/SHA256SUMS.txt /tmp/pkg/export_manifest.json \
               --repo "$GITHUB_REPOSITORY" --clobber
             echo "uploaded $n individual checkpoint asset(s)"
