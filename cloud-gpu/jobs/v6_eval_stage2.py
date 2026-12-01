@@ -548,6 +548,9 @@ def build_gate_c(evidence_tsv: Path, paths, probs: dict, test_labels, test_seqs,
 
     out["per_model"] = per_model
 
+    # Test-fold negatives, which are the pool the external scores are compared against.
+    neg_seqs = [s_.strip().upper() for s_, l in zip(test_seqs, test_labels) if int(l) == 0]
+
     # What this actually measures, stated plainly.
     #
     # The ledger's `sources` column is already restricted to bacterial-activity products:
