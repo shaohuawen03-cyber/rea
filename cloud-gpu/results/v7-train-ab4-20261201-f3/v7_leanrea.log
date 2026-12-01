@@ -1,0 +1,16 @@
+
+$ git apply --verbose /tmp/v7-28jew9s3/rea/cloud-gpu/jobs/leanrea_v7_head_selection.patch
+Checking patch dualamp-lite/dualamp_lite/cli.py...
+Checking patch dualamp-lite/dualamp_lite/config.py...
+Checking patch dualamp-lite/dualamp_lite/headmetrics.py...
+Checking patch dualamp-lite/dualamp_lite/train.py...
+Checking patch dualamp-lite/tests/test_headmetrics.py...
+Applied patch dualamp-lite/dualamp_lite/cli.py cleanly.
+Applied patch dualamp-lite/dualamp_lite/config.py cleanly.
+Applied patch dualamp-lite/dualamp_lite/headmetrics.py cleanly.
+Applied patch dualamp-lite/dualamp_lite/train.py cleanly.
+Applied patch dualamp-lite/tests/test_headmetrics.py cleanly.
+
+$ /usr/bin/python3 -m pytest tests/test_headmetrics.py -q
+........                                                                 [100%]
+8 passed in 9.31s
