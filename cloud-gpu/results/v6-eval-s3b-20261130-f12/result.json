@@ -1,0 +1,16 @@
+{
+  "job_id": "v6-eval-s3b-20261130-f12",
+  "provider": "kaggle",
+  "mode": "output",
+  "kernel_ref": "shaohuawen/v6-eval-s3b-20261130",
+  "copied_files": [
+    "gate_c_dramp5_only_positives.fasta",
+    "gate_c_independent_negatives.fasta",
+    "gate_c_independent_negatives.summary.json",
+    "v6-eval-s3b-20261130.log",
+    "v6_eval_stage2_job_report.json",
+    "v6_eval_stage2_report.json"
+  ],
+  "cli_output": "Downloading gate_c_dramp5_only_positives.fasta to /tmp/kag_out_nmz0d4ly\n\nOutput file downloaded to /tmp/kag_out_nmz0d4ly/gate_c_dramp5_only_positives.fasta\nDownloading gate_c_independent_negatives.fasta to /tmp/kag_out_nmz0d4ly\n\nOutput file downloaded to /tmp/kag_out_nmz0d4ly/gate_c_independent_negatives.fasta\nDownloading gate_c_independent_negatives.summary.json to /tmp/kag_out_nmz0d4ly\n\nOutput file downloaded to /tmp/kag_out_nmz0d4ly/gate_c_independent_negatives.summary.json\nDownloading v6_eval_stage2_job_report.json to /tmp/kag_out_nmz0d4ly\n\nOutput file downloaded to /tmp/kag_out_nmz0d4ly/v",
+  "fetched_at_utc": "2026-12-01T09:07:48Z"
+}
