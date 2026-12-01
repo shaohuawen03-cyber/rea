@@ -222,6 +222,7 @@ def main() -> int:
                         out_ev.write_bytes(z.read(names[0]))
                         ev = str(out_ev)
                         report["evidence_audit_unpacked_from_zip"] = names[0]
+                        report["evidence_audit_zip_members"] = z.namelist()[:20]
                 elif head[:2] == b"\x1f\x8b":
                     import gzip
                     out_ev = tmp / "evidence.tsv"
@@ -230,6 +231,10 @@ def main() -> int:
                     report["evidence_audit_unpacked_from_gzip"] = True
                 else:
                     ev = str(evp)
+                if ev:
+                    with open(ev, encoding="utf-8-sig", errors="replace") as fh:
+                        report["evidence_columns"] = fh.readline().rstrip("\n").split("\t")[:40]
+                        report["evidence_first_row"] = fh.readline().rstrip("\n")[:400]
             else:
                 report["gate_C_input"] = "download failed"
 
