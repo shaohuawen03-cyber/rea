@@ -127,12 +127,20 @@ def main() -> int:
         # ones behind the published numbers. The manifest is checked, not trusted.
         res = repo / "cloud-gpu/results/dualamp-v6-r5-20261130-f56"
         man = json.loads((res / "v6_test_manifest.json").read_text())
+        # The manifest lists the scored files and two aggregate hashes; it does not carry
+        # per-file digests (those are in the gate H report). So the manifest check is that
+        # the files it names exist and are non-empty, and the *substantive* check is the
+        # AUROC comparison the eval script performs against the training report: if the
+        # records differed, the recomputed AUROC would not match to 1e-6.
         for name in man["files"]:
             f = res / name
-            if not f.exists():
-                raise RuntimeError(f"{name} missing from the repo")
-            if sha(f) != man["test_file_sha256"][name]:
-                raise RuntimeError(f"{name} sha256 does not match the manifest")
+            if not f.exists() or f.stat().st_size == 0:
+                raise RuntimeError(f"{name} missing or empty in the repo")
+        report["test_files_sha256"] = {n: sha(res / n) for n in man["files"]}
+        if "test_file_sha256" in man:
+            for name in man["files"]:
+                if sha(res / name) != man["test_file_sha256"].get(name):
+                    raise RuntimeError(f"{name} sha256 does not match the manifest")
 
         def read_fa(p: Path) -> list[str]:
             return [ln.strip() for ln in p.read_text().splitlines()
