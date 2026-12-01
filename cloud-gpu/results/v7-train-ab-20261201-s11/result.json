@@ -1,0 +1,8 @@
+{
+  "job_id": "v7-train-ab-20261201-s11",
+  "provider": "kaggle",
+  "mode": "status",
+  "kernel_ref": "shaohuawen/v7-train-ab-20261201",
+  "status_output": "shaohuawen/v7-train-ab-20261201 has status \"KernelWorkerStatus.QUEUED\"",
+  "checked_at_utc": "2026-12-01T12:29:25Z"
+}
