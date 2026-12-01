@@ -29,7 +29,8 @@ RESULTS = ROOT / "cloud-gpu" / "results"
 RUN = RESULTS / "dualamp-v6-r5-20261130-f56"
 GATE_H = RESULTS / "gate-h-v6-full-20261130"
 OUT = ROOT / "cloud-gpu" / "DualAMP_v6_结果报告_2026-11-30.docx"
-RELEASE = "https://github.com/shaohuawen03-cyber/rea/releases/tag/v6.0-r5-20261130"
+RELEASE = "https://github.com/shaohuawen03-cyber/rea/releases/tag/v6.1-r5-20261130"
+STAGE2 = RESULTS / "v6-eval-s2j-20261130-f7"
 
 MODELS = {"M1": "M1 均值池化 MLP", "M2": "M2 残基 CNN", "M3": "M3 ConcatDual"}
 
@@ -38,11 +39,13 @@ def load():
     rep = json.loads((RUN / "v6_report.json").read_text())
     gh = json.loads((GATE_H / "v6_gate_h_report.json").read_text())
     man = json.loads((RUN / "v6_test_manifest.json").read_text())
-    return rep, gh, man
+    s2p = STAGE2 / "v6_eval_stage2_report.json"
+    s2 = json.loads(s2p.read_text()) if s2p.exists() else None
+    return rep, gh, man, s2
 
 
 def main() -> int:
-    rep, gh, man = load()
+    rep, gh, man, s2 = load()
     ds = rep["v6_dataset"]
     held = rep["heldout"]
     acc = rep["acceptance"]
@@ -301,8 +304,98 @@ def main() -> int:
         ],
     )
 
+    # ---------------------------------------------------------------- 校准
+    if s2 and s2.get("models"):
+        h(doc, "八、校准与作业点曲线", 1)
+        para(
+            doc,
+            "AUROC 只说明排序对，不说明 p=0.8 是否真是 80%。下表回答后者，"
+            "并且是在重建的工作目录上重算的——三个模型的测试 AUROC 与已发布值逐位相同，"
+            "这是\u201c这些数字描述的是发布的那批权重\u201d的证据。",
+        )
+        add_table(
+            doc,
+            ["模型", "Brier", "Brier 95% CI", "ECE", "pAUC@10%FPR", "AUROC 95% CI"],
+            [[MODELS[k],
+              f"{s2['models'][k]['brier']:.4f}",
+              f"[{s2['models'][k]['brier_bootstrap_ci'][0]:.4f}, {s2['models'][k]['brier_bootstrap_ci'][1]:.4f}]",
+              f"{s2['models'][k]['ece']:.4f}",
+              f"{s2['models'][k]['partial_auroc_at_10pct_fpr']:.4f}",
+              f"[{s2['models'][k]['auroc_bootstrap_ci'][0]:.4f}, {s2['models'][k]['auroc_bootstrap_ci'][1]:.4f}]"]
+             for k in ("M1", "M2", "M3")],
+            highlight_rows=(2,),
+        )
+        para(doc, "")
+        para(
+            doc,
+            f"ECE {s2['models']['M3']['ece']:.4f} 说明概率有轻微系统性偏差，"
+            "论文应附可靠性曲线并指出最大偏差所在的概率段。",
+        )
+        h(doc, "作业点曲线", 2)
+        para(
+            doc,
+            "gate B 预注册在 1% FPR。下面是完整曲线——它是未通过的直接证据，不是辩解。",
+        )
+        add_table(
+            doc,
+            ["名义 FPR", "灵敏度", "Wilson 95% CI"],
+            [[f"{o['nominal_fpr'] * 100:.1f}%" + ("（预注册）" if o["nominal_fpr"] == 0.01 else ""),
+              f"{o['sensitivity']:.4f}",
+              f"[{o['wilson_ci'][0]:.4f}, {o['wilson_ci'][1]:.4f}]"]
+             for o in s2["models"]["M3"]["operating_points"]],
+        )
+        para(doc, "")
+        callout(
+            doc,
+            "为什么这套曲线改变了结论",
+            "即使在 10% FPR 下，M3 的灵敏度也只有 "
+            f"{s2['models']['M3']['operating_points'][-1]['sensitivity']:.3f}，仍然低于 0.70。"
+            "所以\u201c换个阈值就通过\u201d不成立。原本打算补报一个 5% FPR 的补充门限，"
+            "看到这条曲线后放弃了这个做法——那只是让它看起来通过。",
+        )
+
+    # ---------------------------------------------------------------- gate C
+    if s2 and s2.get("gate_C"):
+        gc = s2["gate_C"]
+        h(doc, "九、gate C：为什么记为不可评估", 1)
+        counts = gc.get("source_counts_audit") or {}
+        para(
+            doc,
+            "原设计是取\u201c仅 DRAMP5 收录、APD6 未收录\u201d的序列做外部正例。"
+            "实际执行发现这份台账的 sources 列已按细菌活性过滤：",
+        )
+        add_table(
+            doc,
+            ["sources 分类", "条数"],
+            [["仅细菌活性", f"{counts.get('bacterial_only', 0):,}"],
+             ["细菌 + 非细菌", f"{counts.get('bacterial_plus_other', 0):,}"],
+             ["仅非细菌", f"{counts.get('nonbacterial_only', 0):,}"]],
+        )
+        para(doc, "")
+        para(doc, gc.get("why_not_a_source_swap") or "")
+        if gc.get("per_model"):
+            para(
+                doc,
+                f"作为替代算了一个有意义的数：{gc.get('design') or ''}",
+            )
+            rows = []
+            for k in ("M1", "M2", "M3"):
+                v = (gc["per_model"].get(k) or {}).get("vs_composition_matched")
+                if v:
+                    rows.append([MODELS[k], f"{v['auroc']:.4f}",
+                                 f"[{v['auroc_bootstrap_ci'][0]:.4f}, {v['auroc_bootstrap_ci'][1]:.4f}]"])
+            add_table(doc, ["模型", "vs 组成匹配负例", "95% CI"], rows)
+            para(doc, "")
+        callout(
+            doc,
+            "不能叫外部验证",
+            "上面这个数字评分的正是模型训练过的序列，0.93 里既有泛化也有拟合。"
+            "它作为跨记录一致性检查有价值，但 gate C 必须记为未通过／不可评估。"
+            "要做真正的 C，需要 DBAASP 或第三个独立数据库，两者都需要网络访问许可。",
+        )
+
     # ---------------------------------------------------------------- 限制
-    h(doc, "八、必须写进论文的限制", 1)
+    h(doc, "十、必须写进论文的限制", 1)
     for text in [
         f"B 门限未通过：1% FPR 下灵敏度 "
         f"{min(acc['B_values'].values()):.3f}–{max(acc['B_values'].values()):.3f}，低于预设的 0.70。",
@@ -317,7 +410,7 @@ def main() -> int:
         bullet(doc, text)
 
     # ---------------------------------------------------------------- 判断
-    h(doc, "九、关于\u201c差 0.30 到 B 门限\u201d的判断", 1)
+    h(doc, "十一、关于\u201c差 0.30 到 B 门限\u201d的判断", 1)
     b_gap = 0.70 - max(acc["B_values"].values())
     para(
         doc,
@@ -336,7 +429,7 @@ def main() -> int:
     )
 
     # ---------------------------------------------------------------- 复现
-    h(doc, "十、复现入口", 1)
+    h(doc, "十二、复现入口", 1)
     for text in [
         f"权重：{RELEASE}（9 个 .pt + scaler + SHA256SUMS + export_manifest.json）",
         f"训练报告：cloud-gpu/results/{RUN.name}/v6_report.json",
