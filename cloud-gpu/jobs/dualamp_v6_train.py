@@ -330,6 +330,10 @@ def acceptance_gates(dataset: dict, held: dict) -> dict:
 
 
 def main() -> int:
+    # --data-only builds the v6 data layer and stops. v7 reuses it rather than
+    # rebuilding: a rebuild would re-cluster and re-split, and then no v7 arm could be
+    # compared with the v6 numbers at all.
+    data_only = "--data-only" in sys.argv[1:]
     out = Path(OUT)
     out.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="v6-", dir="/tmp"))
@@ -452,6 +456,25 @@ def main() -> int:
         v6sum = json.loads((v6out / "dataset_summary.json").read_text())
         report["v6_dataset"] = v6sum
         print(json.dumps(v6sum, indent=2)[:3000], flush=True)
+
+        if data_only:
+            # Everything v7 needs, copied out of /tmp before the finally block deletes
+            # it. Clusters and the summary travel too, because the FPR denominators are
+            # defined by layer and a reviewer must be able to recount them.
+            (out / "v6data").mkdir(parents=True, exist_ok=True)
+            exported = []
+            for src in sorted(v6out.glob("*.fasta")) + sorted(v6out.glob("*.tsv")) \
+                    + sorted(v6out.glob("*.json")):
+                dest = out / "v6data" / src.name
+                shutil.copy2(src, dest)
+                exported.append({"name": src.name, "bytes": dest.stat().st_size,
+                                 "sha256": sha(dest)})
+            report["data_export"] = exported
+            report["status"] = "COMPLETED_V6_DATA_ONLY"
+            (out / "v6_report.json").write_text(
+                json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+            print(f"data-only: exported {len(exported)} files", flush=True)
+            return 0
 
         # leanrea's build always calls its own assign_splits(), so the v6 split cannot
         # be handed to it. The manifest is shaped so that its split reproduces ours:

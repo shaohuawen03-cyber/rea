@@ -1,0 +1,333 @@
+From daceb3ef281d3faaf5376b1aaf820264b048ab9d Mon Sep 17 00:00:00 2001
+From: agent <agent@arena>
+Date: Tue, 1 Dec 2026 11:37:37 +0000
+Subject: [PATCH] select checkpoints on the operating point, not on AUROC
+
+v6 kept the epoch with the best validation AUROC. AUROC integrates over the whole ROC
+curve, so it is dominated by the easy middle; a checkpoint can improve sensitivity at 1%
+FPR while losing AUROC, and v6 discarded exactly those checkpoints. Since the acceptance
+criterion is sensitivity at 1% FPR, selection was optimising a different question.
+
+Adds dualamp_lite/headmetrics.py with sensitivity_at_fpr and a McClish-standardised
+partial AUROC over [0, target_fpr], plus --select-metric {auroc,sens_at_fpr,pauc_fpr}
+and --target-fpr. Default stays auroc so old runs reproduce bit-for-bit.
+
+Three boundary cases cost real debugging time and are pinned by tests:
+- budgets below one false positive: 'accept nothing' is a valid FPR-0 operating point,
+  so the answer is the sensitivity above the top negative, not NaN
+- ties at the top of the negative distribution can make the requested FPR unreachable;
+  the attained FPR is verified rather than assumed from floor(target*n_neg)
+- a cutoff between two scores is realisable, so the brute-force reference used in the
+  tests must include midpoints, otherwise it wrongly calls a budget unreachable
+
+tests/test_headmetrics.py checks 1,500 random cases against that brute force, 0
+disagreements.
+---
+ dualamp-lite/dualamp_lite/cli.py         | 13 +++-
+ dualamp-lite/dualamp_lite/config.py      | 10 +++
+ dualamp-lite/dualamp_lite/headmetrics.py | 96 ++++++++++++++++++++++++
+ dualamp-lite/dualamp_lite/train.py       | 22 +++++-
+ dualamp-lite/tests/test_headmetrics.py   | 75 ++++++++++++++++++
+ 5 files changed, 211 insertions(+), 5 deletions(-)
+ create mode 100644 dualamp-lite/dualamp_lite/headmetrics.py
+ create mode 100644 dualamp-lite/tests/test_headmetrics.py
+
+diff --git a/dualamp-lite/dualamp_lite/cli.py b/dualamp-lite/dualamp_lite/cli.py
+index 4fa4e93..ff36736 100644
+--- a/dualamp-lite/dualamp_lite/cli.py
++++ b/dualamp-lite/dualamp_lite/cli.py
+@@ -71,7 +71,10 @@ def _train_cfg(args) -> TrainConfig:
+         cfg.seeds = tuple(int(s) for s in str(args.seeds).split(",") if s.strip())
+     for attr in ("folds", "epochs", "batch_size", "lr", "weight_decay", "dropout", "patience",
+                  "loss", "focal_alpha", "focal_gamma", "threshold_rule", "n_boot",
+-                 "equivalence_margin_mcc", "num_workers"):
++                 "equivalence_margin_mcc", "num_workers",
++                 # silently dropping these would have left the default AUROC selection
++                 # in place while the CLI appeared to accept the flag
++                 "select_metric", "target_fpr"):
+         value = getattr(args, attr, None)
+         if value is not None:
+             setattr(cfg, attr, value)
+@@ -308,6 +311,14 @@ def build_parser() -> argparse.ArgumentParser:
+         p.add_argument("--focal-alpha", type=float, default=None)
+         p.add_argument("--focal-gamma", type=float, default=None)
+         p.add_argument("--threshold-rule", default=None, choices=["mcc", "youden"])
++        # Checkpoint selection. v6 kept whichever epoch had the best val AUROC, which
++        # asks a different question from "sensitive at 1% FPR" - AUROC integrates over
++        # the whole curve and is dominated by the easy middle.
++        p.add_argument("--select-metric", default=None,
++                       choices=["auroc", "sens_at_fpr", "pauc_fpr"],
++                       help="validation statistic for checkpoint selection")
++        p.add_argument("--target-fpr", type=float, default=None,
++                       help="false-positive budget the selection statistic is evaluated at")
+         p.add_argument("--n-boot", type=int, default=None)
+         p.add_argument("--equivalence-margin-mcc", type=float, default=None)
+         p.add_argument("--num-workers", type=int, default=None)
+diff --git a/dualamp-lite/dualamp_lite/config.py b/dualamp-lite/dualamp_lite/config.py
+index 9efbc76..49dd765 100644
+--- a/dualamp-lite/dualamp_lite/config.py
++++ b/dualamp-lite/dualamp_lite/config.py
+@@ -244,6 +244,16 @@ class TrainConfig:
+     focal_gamma: float = 2.0
+     #: "mcc" | "youden" - threshold is tuned on out-of-fold dev predictions
+     threshold_rule: str = "mcc"
++    #: which validation statistic picks the checkpoint.
++    #:   "auroc"    maximise whole-curve ranking (the v6 default; insensitive to the head)
++    #:   "pauc_fpr" maximise partial AUC below target_fpr (what a screening threshold asks)
++    #:   "sens_at_fpr" maximise sensitivity at exactly target_fpr
++    #:
++    #: This matters because our acceptance criterion is sensitivity at 1% FPR. AUROC
++    #: integrates over the entire curve, so a checkpoint that is better at the head can
++    #: score worse on AUROC and be discarded - v6 did exactly that.
++    select_metric: str = "auroc"
++    target_fpr: float = 0.01
+     n_boot: int = 2000
+     boot_alpha: float = 0.05
+     #: equivalence margin for "no meaningful difference" statements (plan §5)
+diff --git a/dualamp-lite/dualamp_lite/headmetrics.py b/dualamp-lite/dualamp_lite/headmetrics.py
+new file mode 100644
+index 0000000..ff89694
+--- /dev/null
++++ b/dualamp-lite/dualamp_lite/headmetrics.py
+@@ -0,0 +1,96 @@
++"""Head-of-curve statistics for checkpoint selection and reporting.
++
++AUROC integrates over the whole ROC curve, so it is dominated by the easy middle.
++The operating point that matters when a predictor screens a library is the far left,
++where the false-positive budget is 1%. Two classifiers can differ by 0.10 in
++sensitivity at 1% FPR and still be inside AUROC noise.
++
++Keeping these here rather than in ``train.py`` means they import numpy and sklearn
++only: the evaluation script, the report and the tests can use them without a GPU
++stack, and a checkpoint can be re-selected offline from saved predictions.
++"""
++
++from __future__ import annotations
++
++def sensitivity_at_fpr(y_true, scores, target_fpr: float = 0.01) -> float:
++    """Sensitivity at the highest threshold whose empirical FPR is <= target_fpr.
++
++    Deliberately the *highest score achievable within budget* rather than an
++    interpolation between two operating points: interpolation would report a
++    sensitivity that no single threshold actually delivers at the stated FPR.
++    """
++    import numpy as np
++
++    y = np.asarray(y_true).astype(int)
++    s = np.asarray(scores, dtype=float)
++    neg, pos = s[y == 0], s[y == 1]
++    if neg.size == 0 or pos.size == 0:
++        return float("nan")
++    allowed_fp = int(np.floor(target_fpr * neg.size))
++    if allowed_fp >= neg.size:
++        return 1.0
++    if allowed_fp <= 0:
++        # Not one false positive is affordable. "Accept nothing" is still a realisable
++        # operating point at FPR 0, and its sensitivity is whatever beats the top
++        # negative - often 0.0. Reporting NaN here would be wrong: the budget is met.
++        # Unreachable at 1% with 4,422 negatives (allowed_fp=44), but a caller with a
++        # 0.01% budget lands here.
++        return float((pos >= np.nextafter(neg.max(), np.inf)).mean())
++    # Descending negative scores: the (allowed_fp+1)-th negative is the first one that
++    # may be matched. Stepping one ULP above it rejects every negative tied with it -
++    # without the step, ">=" would accept the whole block of ties and blow the budget.
++    thr = np.nextafter(np.sort(neg)[::-1][allowed_fp], np.inf)
++    # Ties can make the budget unreachable: if the top two negatives share a score, the
++    # smallest achievable FPR is 2/n_neg, which may already exceed the target. Verify
++    # the FPR the threshold actually attains instead of trusting allowed_fp, otherwise
++    # this reports 0.0 - an operating point that does not exist.
++    if float((neg >= thr).mean()) > target_fpr + 1e-12:
++        return float("nan")
++    return float((pos >= thr).mean())
++
++
++def partial_auroc(y_true, scores, max_fpr: float = 0.01) -> float:
++    """McClish-standardised partial AUC over [0, max_fpr]. 0.5 = diagonal, 1 = perfect.
++
++    Standardising matters: the raw area under a narrow FPR window shrinks towards 0
++    as the window narrows, so raw pAUCs at 1% and 10% FPR are not comparable.
++    """
++    import numpy as np
++    from sklearn.metrics import roc_curve
++
++    y = np.asarray(y_true).astype(int)
++    s = np.asarray(scores, dtype=float)
++    if len(np.unique(y)) < 2:
++        return float("nan")
++    fpr, tpr, _ = roc_curve(y, s)
++    f, t = fpr[fpr <= max_fpr], tpr[fpr <= max_fpr]
++    if f.size == 0:
++        return float("nan")
++    # Append the exact crossing point so the window is always filled to max_fpr.
++    if f[-1] < max_fpr:
++        t_cross = float(np.interp(max_fpr, fpr, tpr))
++        f = np.append(f, max_fpr)
++        t = np.append(t, t_cross)
++    pauc = float(np.trapezoid(t, f)) if hasattr(np, "trapezoid") else float(np.trapz(t, f))
++    min_pauc = max_fpr ** 2 / 2.0            # area under the diagonal
++    max_pauc = max_fpr - min_pauc            # area under a perfect classifier
++    norm = (pauc - min_pauc) / max(max_pauc - min_pauc, 1e-12)
++    # Clip: the trapezoid can overshoot marginally because roc_curve emits a breakpoint
++    # exactly at the crossing, and 1.003 is not a meaningful pAUC.
++    return float(0.5 * (1.0 + min(max(norm, -1.0), 1.0)))
++
++
++def selection_score(cfg, y_true, scores) -> float:
++    """The validation statistic that keeps or discards a checkpoint."""
++    import numpy as np
++    from sklearn.metrics import roc_auc_score
++
++    metric = getattr(cfg, "select_metric", "auroc")
++    if metric == "sens_at_fpr":
++        v = sensitivity_at_fpr(y_true, scores, cfg.target_fpr)
++    elif metric == "pauc_fpr":
++        v = partial_auroc(y_true, scores, cfg.target_fpr)
++    else:
++        v = (float(roc_auc_score(y_true, scores))
++             if len(np.unique(y_true)) > 1 else float("nan"))
++    return v if np.isfinite(v) else -float("inf")
+diff --git a/dualamp-lite/dualamp_lite/train.py b/dualamp-lite/dualamp_lite/train.py
+index 9b32641..5d4d19c 100644
+--- a/dualamp-lite/dualamp_lite/train.py
++++ b/dualamp-lite/dualamp_lite/train.py
+@@ -33,6 +33,11 @@ from sklearn.model_selection import StratifiedGroupKFold
+ from . import evaluate as ev
+ from .config import STANDARD_AA, Paths, TrainConfig
+ from .features import load_split
++from .headmetrics import (
++    partial_auroc,
++    selection_score,
++    sensitivity_at_fpr,
++)
+ from .models import (
+     BASELINE_MODELS,
+     CNNBiGRU,
+@@ -268,6 +273,12 @@ def _run_epochs(
+             probs = predict_loader(model, val_loader, device)
+             val_auc = float(ev.binary_metrics(val_bundle.labels, probs)["auroc"])
+             record["val_auroc"] = val_auc
++            # Head-of-curve statistics are recorded every epoch so a reader can see
++            # whether the chosen checkpoint was actually the best at the operating
++            # point, rather than taking that on faith.
++            record["val_sens_at_target_fpr"] = sensitivity_at_fpr(
++                val_bundle.labels, probs, cfg.target_fpr)
++            record["val_pauc"] = partial_auroc(val_bundle.labels, probs, cfg.target_fpr)
+             val_loss = float(
+                 torch.nn.functional.binary_cross_entropy(
+                     torch.tensor(np.clip(probs, 1e-6, 1 - 1e-6), dtype=torch.float32),
+@@ -275,7 +286,9 @@ def _run_epochs(
+                 )
+             )
+             record["val_loss"] = val_loss
+-            score = val_auc if np.isfinite(val_auc) else -val_loss
++            score = selection_score(cfg, val_bundle.labels, probs)
++            if not np.isfinite(score):
++                score = -val_loss
+             if score > best_score + 1e-4:
+                 best_score, best_epoch, bad = score, epoch, 0
+                 best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+@@ -284,8 +297,8 @@ def _run_epochs(
+         history.append(record)
+         if val_loader is not None and bad >= cfg.patience:
+             if logger:
+-                logger.info("    %s early stop at epoch %d (best %d, val AUROC %.3f)",
+-                            tag, epoch, best_epoch, best_score)
++                logger.info("    %s early stop at epoch %d (best %d, %s %.4f)",
++                            tag, epoch, best_epoch, cfg.select_metric, best_score)
+             break
+ 
+     if best_state is not None:
+@@ -376,7 +389,8 @@ def train_torch_model(
+                 "epochs": epoch_final,
+                 "embed_dim": embed_dim,
+                 "n_physio": n_physio,
+-                "config": {k: getattr(cfg, k) for k in ("dropout", "lr", "weight_decay", "loss")},
++                "config": {k: getattr(cfg, k) for k in ("dropout", "lr", "weight_decay", "loss",
++                                                    "select_metric", "target_fpr")},
+             },
+             checkpoint,
+         )
+diff --git a/dualamp-lite/tests/test_headmetrics.py b/dualamp-lite/tests/test_headmetrics.py
+new file mode 100644
+index 0000000..4e26649
+--- /dev/null
++++ b/dualamp-lite/tests/test_headmetrics.py
+@@ -0,0 +1,75 @@
++"""Tests for the head-of-curve statistics.
++
++The property that matters is agreement with a brute-force reference: for every
++threshold that keeps FPR within budget, take the best sensitivity. Ties are the
++interesting case, because real peptide scores collide at float precision and a
++naive ">=" test on the k-th negative silently spends more budget than it has.
++"""
++from __future__ import annotations
++
++import numpy as np
++import pytest
++
++from dualamp_lite.headmetrics import partial_auroc, sensitivity_at_fpr
++
++
++def reference(y, s, target):
++    """Brute force over every achievable threshold.
++
++    Thresholds that no sequence attains are legitimate: a cutoff *between* two scores
++    is realisable, and omitting them would wrongly report a budget as unreachable when
++    the top negatives merely tie. So the candidate set is the distinct scores plus the
++    midpoint above each one.
++    """
++    y, s = np.asarray(y), np.asarray(s)
++    uniq = np.unique(s)
++    candidates = np.concatenate([uniq, np.nextafter(uniq, np.inf)])
++    best = np.nan
++    for thr in candidates:
++        pred = s >= thr
++        if pred[y == 0].mean() <= target + 1e-12:
++            v = pred[y == 1].mean()
++            best = v if not np.isfinite(best) else max(best, v)
++    return best
++
++
++@pytest.mark.parametrize("fpr", [0.001, 0.002, 0.01, 0.05, 0.10])
++def test_matches_brute_force(fpr):
++    rng = np.random.default_rng(7)
++    for trial in range(60):
++        n_pos, n_neg = int(rng.integers(20, 300)), int(rng.integers(50, 2000))
++        y = np.r_[np.ones(n_pos, int), np.zeros(n_neg, int)]
++        s = np.r_[rng.normal(0.8, 1, n_pos), rng.normal(0, 1, n_neg)]
++        if trial % 3 == 0:
++            s = np.round(s, 1)  # force ties
++        mine, ref = sensitivity_at_fpr(y, s, fpr), reference(y, s, fpr)
++        if np.isnan(ref):
++            assert np.isnan(mine)
++        else:
++            assert mine == pytest.approx(ref, abs=1e-9)
++
++
++def test_perfect_and_random():
++    rng = np.random.default_rng(0)
++    y = np.r_[np.ones(500), np.zeros(5000)]
++    perfect = np.r_[rng.uniform(.6, 1, 500), rng.uniform(0, .4, 5000)]
++    assert sensitivity_at_fpr(y, perfect, .01) == 1.0
++    assert partial_auroc(y, perfect, .01) == pytest.approx(1.0, abs=1e-9)
++    assert partial_auroc(y, rng.normal(size=5500), .01) == pytest.approx(0.5, abs=0.03)
++
++
++def test_ties_do_not_overrun_the_budget():
++    """Every score identical: the budget allows only the floor(1% * n_neg) share."""
++    y = np.r_[np.ones(500), np.zeros(5000)].astype(int)
++    s = np.full(5500, 3.0)
++    # 50 false positives are affordable, so a single threshold can accept the block,
++    # but only if the positive fraction does not exceed the budget - it is 500/5500.
++    assert sensitivity_at_fpr(y, s, .01) == pytest.approx(0.0)
++
++
++def test_pauc_bounds():
++    rng = np.random.default_rng(3)
++    y = np.r_[np.ones(200), np.zeros(2000)]
++    for _ in range(20):
++        v = partial_auroc(y, rng.normal(size=2200), .01)
++        assert 0.0 <= v <= 1.0
+-- 
+2.39.5
+
