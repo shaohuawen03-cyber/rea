@@ -1,0 +1,92 @@
+name: results-release
+
+# Publish a results document (DOCX + the JSON/Markdown artefacts it was built from)
+# as a GitHub Release. Weights go through weights-release.yml; this is the other half
+# of the deliverable, and it moves independently because re-running an eval does not
+# change a single checkpoint.
+#
+# Everything is uploaded from the repository at the ref being tagged, so the release
+# assets are byte-identical to what is in git at that commit. The sandbox that drives
+# this cannot reach uploads.github.com, which is why this runs on a runner.
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release tag (must not already exist)'
+        required: true
+      release_title:
+        description: 'Release title'
+        required: true
+      docx_path:
+        description: 'Path to the DOCX in the repo'
+        required: false
+        default: 'cloud-gpu/DualAMP_v6_结果报告_2026-11-30.docx'
+      extra_files:
+        description: 'Space-separated additional repo paths to attach'
+        required: false
+        default: 'cloud-gpu/V6_RESULTS_2026-11-30.md cloud-gpu/DELIVERABLES_v6.md'
+      summary:
+        description: 'Markdown body appended to the release notes'
+        required: false
+        default: ''
+      prerelease:
+        description: 'Mark as prerelease (true/false)'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: results-release-${{ inputs.release_tag }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.release_tag || github.ref_name }}
+
+      - name: Verify the files exist before creating anything
+        env:
+          DOCX: ${{ inputs.docx_path }}
+          EXTRA: ${{ inputs.extra_files }}
+        run: |
+          set -euo pipefail
+          missing=0
+          for f in "$DOCX" $EXTRA; do
+            if [ ! -s "$f" ]; then echo "::error::missing or empty: $f"; missing=1; fi
+          done
+          [ "$missing" -eq 0 ]
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.release_tag }}
+          TITLE: ${{ inputs.release_title }}
+          DOCX: ${{ inputs.docx_path }}
+          EXTRA: ${{ inputs.extra_files }}
+          SUMMARY: ${{ inputs.summary }}
+          PRE: ${{ inputs.prerelease }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "::error::release tag $TAG already exists — refusing to overwrite a published version"
+            exit 1
+          fi
+          {
+            if [ -n "$SUMMARY" ]; then printf '%s\n\n' "$SUMMARY"; fi
+            echo '## 资产'
+            echo ''
+            echo '| 文件 | 字节 | sha256 |'
+            echo '| --- | --- | --- |'
+            for f in "$DOCX" $EXTRA; do
+              echo "| \`$(basename "$f")\` | $(stat -c%s "$f") | \`$(sha256sum "$f" | cut -c1-16)…\` |"
+            done
+          } > /tmp/notes.md
+          args=(--title "$TITLE" --notes-file /tmp/notes.md)
+          [ "$PRE" = "true" ] && args+=(--prerelease)
+          gh release create "$TAG" "${args[@]}" "$DOCX" $EXTRA
