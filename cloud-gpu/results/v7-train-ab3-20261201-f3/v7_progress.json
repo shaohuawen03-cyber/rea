@@ -1,0 +1,90 @@
+{
+ "stage": "dualamp_v7_training",
+ "started_utc": "2026-12-01T13:39:44.557895+00:00",
+ "protocol": {
+  "arms": {
+   "A": {
+    "label": "repro",
+    "select_metric": "auroc",
+    "loss": "bce",
+    "hypothesis": "control - must reproduce the v6 AUROC"
+   },
+   "B": {
+    "label": "headsel",
+    "select_metric": "sens_at_fpr",
+    "loss": "bce",
+    "hypothesis": "mechanism 1: selection criterion is the bottleneck"
+   },
+   "C": {
+    "label": "headsel_focal",
+    "select_metric": "sens_at_fpr",
+    "loss": "focal",
+    "hypothesis": "arm B plus a loss that up-weights hard positives"
+   }
+  },
+  "ran": [
+   "A",
+   "B"
+  ],
+  "target_fpr": 0.01,
+  "gate_b_threshold": 0.7,
+  "primary_denominator": "mixed (matches v6, for continuity)",
+  "pre_registered": true,
+  "note": "Judgements in section 4 of v7_training_protocol.md were written before this job started and are not adjusted afterwards."
+ },
+ "code_commit": "0d1144d198b002a03144045ac857fbb619d13cf2",
+ "leanrea": {
+  "pin": "f610dc00b1aec3ab948a5b77574af0e644259a13",
+  "patch_sha256": "bf03d02b4ad7021dcab95a926bba431c568508c9595378cd3e217dc033a8653b"
+ },
+ "headmetrics_selfcheck": "ok",
+ "data_source": {
+  "mode": "rebuilt"
+ },
+ "arms": {
+  "A": {
+   "spec": {
+    "label": "repro",
+    "select_metric": "auroc",
+    "loss": "bce",
+    "hypothesis": "control - must reproduce the v6 AUROC"
+   },
+   "status": "failed rc=1",
+   "seconds": 13.2,
+   "result": {
+    "stage": "v7_arm",
+    "arm": "A",
+    "label": "repro",
+    "select_metric": "auroc",
+    "loss": "bce",
+    "target_fpr": 0.01,
+    "started_utc": "2026-12-01T13:41:21.411980+00:00",
+    "train_rc": 1,
+    "status": "TRAIN_FAILED",
+    "tail": "[13:41:30] INFO    step3 train_and_eval finished in 0.0s\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/tmp/v7-3p2yf5yo/leanrea/dualamp-lite/dualamp_lite/__main__.py\", line 4, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/tmp/v7-3p2yf5yo/leanrea/dualamp-lite/dualamp_lite/cli.py\", line 365, in main\n    return args.func(args)\n           ~~~~~~~~~^^^^^^\n  File \"/tmp/v7-3p2yf5yo/leanrea/dualamp-lite/dualamp_lite/cli.py\", line 164, in cmd_train\n    payload = run_training(_train_cfg(args), paths, logger=logger,\n                           external=not args.no_external, force=args.force)\n  File \"/tmp/v7-3p2yf5yo/leanrea/dualamp-lite/dualamp_lite/train.py\", line 568, in run_training\n    train, val, test = (load_bundle(paths, split) for split in (\"train\", \"val\", \"test\"))\n    ^^^^^^^^^^^^^^^^\n  File \"/tmp/v7-3p2yf5yo/leanrea/dualamp-lite/dualamp_lite/train.py\", line 568, in <genexpr>\n    train, val, test = (load_bundle(paths, split) for split in (\"train\", \"val\", \"test\"))\n                        ~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/tmp/v7-3p2yf5yo/leanrea/dualamp-lite/dualamp_lite/train.py\", line 90, in load_bundle\n    data = load_split(paths, split)\n  File \"/tmp/v7-3p2yf5yo/leanrea/dualamp-lite/dualamp_lite/features.py\", line 236, in load_split\n    raise FileNotFoundError(\n        f\"{path} missing - run `python -m dualamp_lite features` first (step 2)\"\n    )\nFileNotFoundError: /kaggle/working/arm_A/work/features/train_feat.npz missing - run `python -m dualamp_lite features` first (step 2)\n"
+   }
+  },
+  "B": {
+   "spec": {
+    "label": "headsel",
+    "select_metric": "sens_at_fpr",
+    "loss": "bce",
+    "hypothesis": "mechanism 1: selection criterion is the bottleneck"
+   },
+   "status": "failed rc=1",
+   "seconds": 4.3,
+   "result": {
+    "stage": "v7_arm",
+    "arm": "B",
+    "label": "headsel",
+    "select_metric": "sens_at_fpr",
+    "loss": "bce",
+    "target_fpr": 0.01,
+    "started_utc": "2026-12-01T13:41:34.601801+00:00",
+    "train_rc": 1,
+    "status": "TRAIN_FAILED",
+    "tail": "[13:41:37] INFO    step3 train_and_eval finished in 0.0s\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/tmp/v7-3p2yf5yo/leanrea/dualamp-lite/dualamp_lite/__main__.py\", line 4, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/tmp/v7-3p2yf5yo/leanrea/dualamp-lite/dualamp_lite/cli.py\", line 365, in main\n    return args.func(args)\n           ~~~~~~~~~^^^^^^\n  File \"/tmp/v7-3p2yf5yo/leanrea/dualamp-lite/dualamp_lite/cli.py\", line 164, in cmd_train\n    payload = run_training(_train_cfg(args), paths, logger=logger,\n                           external=not args.no_external, force=args.force)\n  File \"/tmp/v7-3p2yf5yo/leanrea/dualamp-lite/dualamp_lite/train.py\", line 568, in run_training\n    train, val, test = (load_bundle(paths, split) for split in (\"train\", \"val\", \"test\"))\n    ^^^^^^^^^^^^^^^^\n  File \"/tmp/v7-3p2yf5yo/leanrea/dualamp-lite/dualamp_lite/train.py\", line 568, in <genexpr>\n    train, val, test = (load_bundle(paths, split) for split in (\"train\", \"val\", \"test\"))\n                        ~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/tmp/v7-3p2yf5yo/leanrea/dualamp-lite/dualamp_lite/train.py\", line 90, in load_bundle\n    data = load_split(paths, split)\n  File \"/tmp/v7-3p2yf5yo/leanrea/dualamp-lite/dualamp_lite/features.py\", line 236, in load_split\n    raise FileNotFoundError(\n        f\"{path} missing - run `python -m dualamp_lite features` first (step 2)\"\n    )\nFileNotFoundError: /kaggle/working/arm_B/work/features/train_feat.npz missing - run `python -m dualamp_lite features` first (step 2)\n"
+   }
+  }
+ }
+}
