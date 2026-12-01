@@ -1,0 +1,9 @@
+{
+  "job_id": "v6-eval-s3-20261130-f1",
+  "provider": "kaggle",
+  "mode": "output",
+  "kernel_ref": "shaohuawen/v6-eval-s3-20261130",
+  "copied_files": [],
+  "cli_output": "",
+  "fetched_at_utc": "2026-12-01T07:43:54Z"
+}

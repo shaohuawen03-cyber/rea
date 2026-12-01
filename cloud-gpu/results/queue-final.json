@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-01T05:40:11Z",
+  "updated_at_utc": "2026-12-01T07:43:24Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -13599,7 +13599,86 @@
       "created_at_utc": "2026-12-01T05:40:11Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-01T05:40:46Z"
+    },
+    {
+      "id": "v6-eval-s3-20261130",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "NvidiaTeslaT4",
+      "script_path": "cloud-gpu/jobs/v6_eval_stage2_job.py",
+      "script_args": [],
+      "extra_pip": [
+        "gdown",
+        "requests",
+        "fair-esm",
+        "pyyaml",
+        "biopython",
+        "pandas",
+        "scikit-learn",
+        "joblib"
+      ],
+      "serve_minutes": 15.0,
+      "wait": false,
+      "timeout_sec": 7200,
+      "kernel_slug": "v6-eval-s3-20261130",
+      "status": "pushed_async",
+      "inline_json": {
+        "V21_INPUTS_JSON": "cloud-gpu/jobs/v21_inputs.json"
+      },
+      "note": "v6 stage 3: independent-negatives gate C + negative-pool ablation",
+      "env": {
+        "V6_RELEASE_TAG": "v6.1-r5-20261130",
+        "V6_N_BOOT": "2000",
+        "EVIDENCE_AUDIT_ID": "1MWre9VE-emU1Ubxi838aLP8VskFWCtI9",
+        "V6_BUILD_INDEPENDENT_NEGATIVES": "1",
+        "V6_INDEP_N": "6000"
+      },
+      "created_at_utc": "2026-12-01T07:43:22Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-01T07:43:52Z"
+    },
+    {
+      "id": "v6-eval-s3-20261130-s1",
+      "provider": "kaggle",
+      "mode": "status",
+      "script_path": "cloud-gpu/jobs/v6_eval_stage2_job.py",
+      "script_args": [],
+      "wait": false,
+      "kernel_slug": "v6-eval-s3-20261130",
+      "status": "completed",
+      "note": "poll 1",
+      "env": {
+        "V6_RELEASE_TAG": "v6.1-r5-20261130",
+        "V6_N_BOOT": "2000",
+        "EVIDENCE_AUDIT_ID": "1MWre9VE-emU1Ubxi838aLP8VskFWCtI9",
+        "V6_BUILD_INDEPENDENT_NEGATIVES": "1",
+        "V6_INDEP_N": "6000"
+      },
+      "created_at_utc": "2026-12-01T07:43:24Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-01T07:43:53Z"
+    },
+    {
+      "id": "v6-eval-s3-20261130-f1",
+      "provider": "kaggle",
+      "mode": "output",
+      "script_path": "cloud-gpu/jobs/v6_eval_stage2_job.py",
+      "script_args": [],
+      "wait": false,
+      "kernel_slug": "v6-eval-s3-20261130",
+      "status": "completed",
+      "note": "poll 1",
+      "env": {
+        "V6_RELEASE_TAG": "v6.1-r5-20261130",
+        "V6_N_BOOT": "2000",
+        "EVIDENCE_AUDIT_ID": "1MWre9VE-emU1Ubxi838aLP8VskFWCtI9",
+        "V6_BUILD_INDEPENDENT_NEGATIVES": "1",
+        "V6_INDEP_N": "6000"
+      },
+      "created_at_utc": "2026-12-01T07:43:24Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-01T07:43:54Z"
     }
   ],
-  "updated_at_ts_utc": "2026-12-01T05:40:11Z"
+  "updated_at_ts_utc": "2026-12-01T07:43:24Z"
 }
