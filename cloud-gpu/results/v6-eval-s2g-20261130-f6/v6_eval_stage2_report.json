@@ -1,0 +1,507 @@
+{
+ "stage": "v6_eval_stage2",
+ "status": "COMPLETED_V6_EVAL_STAGE2",
+ "models": {
+  "M1": {
+   "n": 14478,
+   "n_pos": 4423,
+   "n_neg": 10055,
+   "brier": 0.1355,
+   "brier_bootstrap_ci": [
+    0.1328,
+    0.1384
+   ],
+   "auroc_bootstrap_ci": [
+    0.8678,
+    0.879
+   ],
+   "partial_auroc_at_10pct_fpr": 0.6962,
+   "threshold_at_1pct_fpr": 0.805281,
+   "sensitivity_at_1pct_fpr": 0.3222,
+   "specificity_at_1pct_fpr": 0.99,
+   "mean_prob_positive": 0.6765,
+   "mean_prob_negative": 0.2449,
+   "ece": 0.0712,
+   "bins": [
+    {
+     "bin": "0.0-0.1",
+     "n": 4705,
+     "mean_pred": 0.0219,
+     "frac_pos": 0.0189,
+     "gap": 0.003
+    },
+    {
+     "bin": "0.1-0.2",
+     "n": 983,
+     "mean_pred": 0.1473,
+     "frac_pos": 0.0661,
+     "gap": 0.0812
+    },
+    {
+     "bin": "0.2-0.3",
+     "n": 783,
+     "mean_pred": 0.2491,
+     "frac_pos": 0.1507,
+     "gap": 0.0984
+    },
+    {
+     "bin": "0.3-0.4",
+     "n": 878,
+     "mean_pred": 0.3518,
+     "frac_pos": 0.2221,
+     "gap": 0.1297
+    },
+    {
+     "bin": "0.4-0.5",
+     "n": 1170,
+     "mean_pred": 0.4548,
+     "frac_pos": 0.3444,
+     "gap": 0.1104
+    },
+    {
+     "bin": "0.5-0.6",
+     "n": 2269,
+     "mean_pred": 0.5554,
+     "frac_pos": 0.4412,
+     "gap": 0.1143
+    },
+    {
+     "bin": "0.6-0.7",
+     "n": 1759,
+     "mean_pred": 0.64,
+     "frac_pos": 0.5156,
+     "gap": 0.1244
+    },
+    {
+     "bin": "0.7-0.8",
+     "n": 394,
+     "mean_pred": 0.7422,
+     "frac_pos": 0.5482,
+     "gap": 0.194
+    },
+    {
+     "bin": "0.8-0.9",
+     "n": 196,
+     "mean_pred": 0.8491,
+     "frac_pos": 0.7041,
+     "gap": 0.1451
+    },
+    {
+     "bin": "0.9-1.0",
+     "n": 1341,
+     "mean_pred": 0.9884,
+     "frac_pos": 0.9627,
+     "gap": 0.0257
+    }
+   ],
+   "operating_points": [
+    {
+     "nominal_fpr": 0.005,
+     "achieved_fpr": 0.0051,
+     "threshold": 0.899195,
+     "sensitivity": 0.2921,
+     "wilson_ci": [
+      0.2789,
+      0.3057
+     ],
+     "tp": 1292,
+     "n_pos": 4423
+    },
+    {
+     "nominal_fpr": 0.01,
+     "achieved_fpr": 0.01,
+     "threshold": 0.805281,
+     "sensitivity": 0.3222,
+     "wilson_ci": [
+      0.3086,
+      0.3361
+     ],
+     "tp": 1425,
+     "n_pos": 4423
+    },
+    {
+     "nominal_fpr": 0.02,
+     "achieved_fpr": 0.0201,
+     "threshold": 0.73358,
+     "sensitivity": 0.3518,
+     "wilson_ci": [
+      0.3379,
+      0.366
+     ],
+     "tp": 1556,
+     "n_pos": 4423
+    },
+    {
+     "nominal_fpr": 0.05,
+     "achieved_fpr": 0.05,
+     "threshold": 0.658257,
+     "sensitivity": 0.4287,
+     "wilson_ci": [
+      0.4142,
+      0.4433
+     ],
+     "tp": 1896,
+     "n_pos": 4423
+    },
+    {
+     "nominal_fpr": 0.1,
+     "achieved_fpr": 0.1,
+     "threshold": 0.609768,
+     "sensitivity": 0.5478,
+     "wilson_ci": [
+      0.5331,
+      0.5624
+     ],
+     "tp": 2423,
+     "n_pos": 4423
+    }
+   ]
+  },
+  "M2": {
+   "n": 14478,
+   "n_pos": 4423,
+   "n_neg": 10055,
+   "brier": 0.1235,
+   "brier_bootstrap_ci": [
+    0.1194,
+    0.1276
+   ],
+   "auroc_bootstrap_ci": [
+    0.8942,
+    0.9044
+   ],
+   "partial_auroc_at_10pct_fpr": 0.7443,
+   "threshold_at_1pct_fpr": 0.900412,
+   "sensitivity_at_1pct_fpr": 0.3927,
+   "specificity_at_1pct_fpr": 0.99,
+   "mean_prob_positive": 0.6425,
+   "mean_prob_negative": 0.1198,
+   "ece": 0.0735,
+   "bins": [
+    {
+     "bin": "0.0-0.1",
+     "n": 7998,
+     "mean_pred": 0.0061,
+     "frac_pos": 0.0653,
+     "gap": 0.0591
+    },
+    {
+     "bin": "0.1-0.2",
+     "n": 611,
+     "mean_pred": 0.1489,
+     "frac_pos": 0.3421,
+     "gap": 0.1932
+    },
+    {
+     "bin": "0.2-0.3",
+     "n": 632,
+     "mean_pred": 0.2488,
+     "frac_pos": 0.3734,
+     "gap": 0.1246
+    },
+    {
+     "bin": "0.3-0.4",
+     "n": 702,
+     "mean_pred": 0.3481,
+     "frac_pos": 0.4202,
+     "gap": 0.0722
+    },
+    {
+     "bin": "0.4-0.5",
+     "n": 627,
+     "mean_pred": 0.4502,
+     "frac_pos": 0.4386,
+     "gap": 0.0116
+    },
+    {
+     "bin": "0.5-0.6",
+     "n": 640,
+     "mean_pred": 0.5499,
+     "frac_pos": 0.5,
+     "gap": 0.0499
+    },
+    {
+     "bin": "0.6-0.7",
+     "n": 574,
+     "mean_pred": 0.6492,
+     "frac_pos": 0.5557,
+     "gap": 0.0935
+    },
+    {
+     "bin": "0.7-0.8",
+     "n": 460,
+     "mean_pred": 0.7479,
+     "frac_pos": 0.5761,
+     "gap": 0.1718
+    },
+    {
+     "bin": "0.8-0.9",
+     "n": 396,
+     "mean_pred": 0.8498,
+     "frac_pos": 0.6187,
+     "gap": 0.2311
+    },
+    {
+     "bin": "0.9-1.0",
+     "n": 1838,
+     "mean_pred": 0.9889,
+     "frac_pos": 0.945,
+     "gap": 0.0438
+    }
+   ],
+   "operating_points": [
+    {
+     "nominal_fpr": 0.005,
+     "achieved_fpr": 0.0051,
+     "threshold": 0.948924,
+     "sensitivity": 0.3636,
+     "wilson_ci": [
+      0.3495,
+      0.3778
+     ],
+     "tp": 1608,
+     "n_pos": 4423
+    },
+    {
+     "nominal_fpr": 0.01,
+     "achieved_fpr": 0.01,
+     "threshold": 0.900412,
+     "sensitivity": 0.3927,
+     "wilson_ci": [
+      0.3784,
+      0.4072
+     ],
+     "tp": 1737,
+     "n_pos": 4423
+    },
+    {
+     "nominal_fpr": 0.02,
+     "achieved_fpr": 0.0201,
+     "threshold": 0.830051,
+     "sensitivity": 0.4323,
+     "wilson_ci": [
+      0.4178,
+      0.4469
+     ],
+     "tp": 1912,
+     "n_pos": 4423
+    },
+    {
+     "nominal_fpr": 0.05,
+     "achieved_fpr": 0.05,
+     "threshold": 0.673831,
+     "sensitivity": 0.527,
+     "wilson_ci": [
+      0.5123,
+      0.5417
+     ],
+     "tp": 2331,
+     "n_pos": 4423
+    },
+    {
+     "nominal_fpr": 0.1,
+     "achieved_fpr": 0.1,
+     "threshold": 0.506406,
+     "sensitivity": 0.6498,
+     "wilson_ci": [
+      0.6356,
+      0.6637
+     ],
+     "tp": 2874,
+     "n_pos": 4423
+    }
+   ]
+  },
+  "M3": {
+   "n": 14478,
+   "n_pos": 4423,
+   "n_neg": 10055,
+   "brier": 0.1235,
+   "brier_bootstrap_ci": [
+    0.1192,
+    0.1277
+   ],
+   "auroc_bootstrap_ci": [
+    0.8982,
+    0.9083
+   ],
+   "partial_auroc_at_10pct_fpr": 0.7486,
+   "threshold_at_1pct_fpr": 0.90957,
+   "sensitivity_at_1pct_fpr": 0.4018,
+   "specificity_at_1pct_fpr": 0.99,
+   "mean_prob_positive": 0.6416,
+   "mean_prob_negative": 0.1132,
+   "ece": 0.0777,
+   "bins": [
+    {
+     "bin": "0.0-0.1",
+     "n": 8202,
+     "mean_pred": 0.0058,
+     "frac_pos": 0.0712,
+     "gap": 0.0654
+    },
+    {
+     "bin": "0.1-0.2",
+     "n": 631,
+     "mean_pred": 0.1472,
+     "frac_pos": 0.3439,
+     "gap": 0.1967
+    },
+    {
+     "bin": "0.2-0.3",
+     "n": 589,
+     "mean_pred": 0.2516,
+     "frac_pos": 0.3854,
+     "gap": 0.1338
+    },
+    {
+     "bin": "0.3-0.4",
+     "n": 652,
+     "mean_pred": 0.3479,
+     "frac_pos": 0.4202,
+     "gap": 0.0723
+    },
+    {
+     "bin": "0.4-0.5",
+     "n": 545,
+     "mean_pred": 0.4524,
+     "frac_pos": 0.4495,
+     "gap": 0.0028
+    },
+    {
+     "bin": "0.5-0.6",
+     "n": 580,
+     "mean_pred": 0.5514,
+     "frac_pos": 0.4776,
+     "gap": 0.0738
+    },
+    {
+     "bin": "0.6-0.7",
+     "n": 570,
+     "mean_pred": 0.6499,
+     "frac_pos": 0.5386,
+     "gap": 0.1113
+    },
+    {
+     "bin": "0.7-0.8",
+     "n": 435,
+     "mean_pred": 0.7483,
+     "frac_pos": 0.5908,
+     "gap": 0.1575
+    },
+    {
+     "bin": "0.8-0.9",
+     "n": 360,
+     "mean_pred": 0.8474,
+     "frac_pos": 0.6583,
+     "gap": 0.189
+    },
+    {
+     "bin": "0.9-1.0",
+     "n": 1914,
+     "mean_pred": 0.9889,
+     "frac_pos": 0.9394,
+     "gap": 0.0495
+    }
+   ],
+   "operating_points": [
+    {
+     "nominal_fpr": 0.005,
+     "achieved_fpr": 0.0051,
+     "threshold": 0.961103,
+     "sensitivity": 0.3647,
+     "wilson_ci": [
+      0.3506,
+      0.379
+     ],
+     "tp": 1613,
+     "n_pos": 4423
+    },
+    {
+     "nominal_fpr": 0.01,
+     "achieved_fpr": 0.01,
+     "threshold": 0.90957,
+     "sensitivity": 0.4018,
+     "wilson_ci": [
+      0.3874,
+      0.4163
+     ],
+     "tp": 1777,
+     "n_pos": 4423
+    },
+    {
+     "nominal_fpr": 0.02,
+     "achieved_fpr": 0.0201,
+     "threshold": 0.822889,
+     "sensitivity": 0.4456,
+     "wilson_ci": [
+      0.431,
+      0.4603
+     ],
+     "tp": 1971,
+     "n_pos": 4423
+    },
+    {
+     "nominal_fpr": 0.05,
+     "achieved_fpr": 0.05,
+     "threshold": 0.66507,
+     "sensitivity": 0.544,
+     "wilson_ci": [
+      0.5293,
+      0.5586
+     ],
+     "tp": 2406,
+     "n_pos": 4423
+    },
+    {
+     "nominal_fpr": 0.1,
+     "achieved_fpr": 0.1,
+     "threshold": 0.492292,
+     "sensitivity": 0.6541,
+     "wilson_ci": [
+      0.6399,
+      0.668
+     ],
+     "tp": 2893,
+     "n_pos": 4423
+    }
+   ]
+  }
+ },
+ "consistency": {
+  "M1": {
+   "auroc_recomputed": 0.873505,
+   "auroc_published": 0.8735046437449556,
+   "abs_diff": 0.0
+  },
+  "M2": {
+   "auroc_recomputed": 0.899316,
+   "auroc_published": 0.8993160834942071,
+   "abs_diff": 0.0
+  },
+  "M3": {
+   "auroc_recomputed": 0.903263,
+   "auroc_published": 0.9032630615269647,
+   "abs_diff": 0.0
+  }
+ },
+ "consistent_with_training_report": true,
+ "composition_only_control": {
+  "status": "FAILED",
+  "error": "[Errno 2] No such file or directory: '/tmp/v6s2-b0mx23h0/work/dataset/splits/train.csv'",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/v6s2-b0mx23h0/rea/cloud-gpu/jobs/v6_eval_stage2.py\", line 290, in main\n    dev = pd.concat([pd.read_csv(paths.split_csv(\"train\")),\n                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/pandas/io/parsers/readers.py\", line 1026, in read_csv\n    return _read(filepath_or_buffer, kwds)\n  File \"/usr/local/lib/python3.13/dist-packages/pandas/io/parsers/readers.py\", line 620, in _read\n    parser = TextFileReader(filepath_or_buffer, **kwds)\n  File \"/usr/local/lib/python3.13/dist-packages/pandas/io/parsers/readers.py\", line 1620, in __init__\n    self._engine = self._make_engine(f, self.engine)\n                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/pandas/io/parsers/readers.py\", line 1880, in _make_engine\n    self.handles = get_handle(\n                   ~~~~~~~~~~^\n        f,\n        ^^\n    ...<6 lines>...\n        storage_options=self.options.get(\"storage_options\", None),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/pandas/io/common.py\", line 873, in get_handle\n    handle = open(\n        handle,\n    ...<3 lines>...\n        newline=\"\",\n    )\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/v6s2-b0mx23h0/work/dataset/splits/train.csv'\n"
+ },
+ "gate_C": {
+  "criterion": "external AUROC >= 0.90 on a source the model never saw",
+  "source_counts_audit": {
+   "dramp5_only": 0,
+   "dual_sourced": 0,
+   "apd6_only": 0
+  },
+  "dramp5_only_held_out": 0,
+  "dramp5_only_already_in_train": 0,
+  "dramp5_only_already_in_test": 0,
+  "status": "NOT_RUN",
+  "reason": "only 0 held-out DRAMP5-only positives; below the 50 needed for a meaningful interval"
+ }
+}
