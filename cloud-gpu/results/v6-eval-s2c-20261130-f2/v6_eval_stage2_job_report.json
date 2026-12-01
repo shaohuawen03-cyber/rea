@@ -1,0 +1,24 @@
+{
+ "stage": "v6_eval_stage2_job",
+ "status": "FAILED",
+ "release_tag": "v6.1-r5-20261130",
+ "code_commit": "677ab6bcd77ce17e2b2255b65bff1454cdad60e6",
+ "leanrea_commit": "f610dc00b1aec3ab948a5b77574af0e644259a13",
+ "weights": {
+  "n": 9,
+  "total_bytes": 13556547,
+  "sha256": {
+   "M1_seed1.pt": "f25d6e8ca5ffab7a51117f01edce26596233d5868b8be3945dba101223ab8741",
+   "M1_seed2.pt": "eb513a4035ceb9c4ad0d8c273b69610592a30114e13ddbfe6d81213a2fac5b96",
+   "M1_seed3.pt": "9a36b8dbae413e18b2ced5568ece7852582c0a729bbdae79cb0ffd621de4f844",
+   "M2_seed1.pt": "eb728d1b5fbf6ded7633599d2e487aa31d4d358df7f944d851605a03334a3755",
+   "M2_seed2.pt": "025dcec49397e279b45b846b0d97a31d2d0c9991d434b8f51778b7dc90f80a23",
+   "M2_seed3.pt": "4730a773e4c3f756bcaf17b66ac113ccad71a2093f4d73ec6363af9713331dfd",
+   "M3_seed1.pt": "80ca616b39c3eed846a6fab6ea548532242898cd145103e2e22475bbb41d9869",
+   "M3_seed2.pt": "014bee2a9b7da0af9afd8ec456959781bcc4da843de6e70a641e21db2f600aa5",
+   "M3_seed3.pt": "043afe5fe5e7d938490e45358600b81ebb0ddba0fb3b362e642444aabd3cea0c"
+  }
+ },
+ "error": "'test_file_sha256'",
+ "traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 134, in main\n    if sha(f) != man[\"test_file_sha256\"][name]:\n                 ~~~^^^^^^^^^^^^^^^^^^^^\nKeyError: 'test_file_sha256'\n"
+}
