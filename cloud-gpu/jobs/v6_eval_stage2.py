@@ -724,7 +724,9 @@ def build_gate_c(evidence_tsv: Path, paths, probs: dict, test_labels, test_seqs,
         if p_ext is None:
             return None
 
-        res = {"n_pos": len(hold), "n_seeds": len(ckpts)}
+        n_seeds = len([c for c in (paths.model / f"{model_name}_seed{k}.pt"
+                                   for k in (1, 2, 3, 4, 5)) if c.exists()])
+        res = {"n_pos": len(hold), "n_seeds": n_seeds}
         for tag, idx in (("vs_composition_matched", matched_idx),
                          ("vs_weak_background", weak_idx),
                          ("vs_all_test_negatives", np.concatenate([weak_idx, matched_idx]))):
