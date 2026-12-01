@@ -16372,7 +16372,7 @@
       "serve_minutes": 20.0,
       "wait": false,
       "timeout_sec": 18000,
-      "status": "pending",
+      "status": "pushed_async",
       "note": "v7 arms A+B, fourth attempt: full build/features/train pipeline, data-only export fixed",
       "env": {
         "REA_BRANCH": "arena/85a1409e-rea",
@@ -16387,7 +16387,8 @@
       },
       "kernel_slug": "v7-train-ab4-20261201",
       "created_at_utc": "2026-12-01T14:06:26Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-01T14:07:09Z"
     },
     {
       "id": "v7-train-ab4-20261201-s1",
@@ -16396,7 +16397,7 @@
       "script_path": "cloud-gpu/jobs/v7_train.py",
       "script_args": [],
       "wait": false,
-      "status": "pending",
+      "status": "completed",
       "note": "poll 1",
       "env": {
         "REA_BRANCH": "arena/85a1409e-rea",
@@ -16411,7 +16412,8 @@
       },
       "kernel_slug": "v7-train-ab4-20261201",
       "created_at_utc": "2026-12-01T14:06:29Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-01T14:07:10Z"
     },
     {
       "id": "v7-train-ab4-20261201-f1",
@@ -16420,7 +16422,7 @@
       "script_path": "cloud-gpu/jobs/v7_train.py",
       "script_args": [],
       "wait": false,
-      "status": "pending",
+      "status": "completed",
       "note": "poll 1",
       "env": {
         "REA_BRANCH": "arena/85a1409e-rea",
@@ -16435,7 +16437,8 @@
       },
       "kernel_slug": "v7-train-ab4-20261201",
       "created_at_utc": "2026-12-01T14:06:29Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-01T14:07:11Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-01T14:06:29Z"
