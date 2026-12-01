@@ -1,0 +1,113 @@
+{
+ "stage": "dualamp_v7_training",
+ "started_utc": "2026-12-01T13:12:10.310945+00:00",
+ "protocol": {
+  "arms": {
+   "A": {
+    "label": "repro",
+    "select_metric": "auroc",
+    "loss": "bce",
+    "hypothesis": "control - must reproduce the v6 AUROC"
+   },
+   "B": {
+    "label": "headsel",
+    "select_metric": "sens_at_fpr",
+    "loss": "bce",
+    "hypothesis": "mechanism 1: selection criterion is the bottleneck"
+   },
+   "C": {
+    "label": "headsel_focal",
+    "select_metric": "sens_at_fpr",
+    "loss": "focal",
+    "hypothesis": "arm B plus a loss that up-weights hard positives"
+   }
+  },
+  "ran": [
+   "A",
+   "B"
+  ],
+  "target_fpr": 0.01,
+  "gate_b_threshold": 0.7,
+  "primary_denominator": "mixed (matches v6, for continuity)",
+  "pre_registered": true,
+  "note": "Judgements in section 4 of v7_training_protocol.md were written before this job started and are not adjusted afterwards."
+ },
+ "code_commit": "5eae3320325fb0cf10a526cb3dcff4d17c329a7c",
+ "leanrea": {
+  "pin": "f610dc00b1aec3ab948a5b77574af0e644259a13",
+  "patch_sha256": "bf03d02b4ad7021dcab95a926bba431c568508c9595378cd3e217dc033a8653b"
+ },
+ "headmetrics_selfcheck": "ok",
+ "arms": {
+  "A": {
+   "spec": {
+    "label": "repro",
+    "select_metric": "auroc",
+    "loss": "bce",
+    "hypothesis": "control - must reproduce the v6 AUROC"
+   },
+   "status": "failed rc=2",
+   "seconds": 0.1,
+   "result": {}
+  },
+  "B": {
+   "spec": {
+    "label": "headsel",
+    "select_metric": "sens_at_fpr",
+    "loss": "bce",
+    "hypothesis": "mechanism 1: selection criterion is the bottleneck"
+   },
+   "status": "failed rc=2",
+   "seconds": 0.1,
+   "result": {}
+  }
+ },
+ "verdict_table": {
+  "A": {
+   "M1": {
+    "sens_mixed": null,
+    "sens_matched_only": null,
+    "auroc": null,
+    "delta_vs_A_sens_mixed": null
+   },
+   "M2": {
+    "sens_mixed": null,
+    "sens_matched_only": null,
+    "auroc": null,
+    "delta_vs_A_sens_mixed": null
+   },
+   "M3": {
+    "sens_mixed": null,
+    "sens_matched_only": null,
+    "auroc": null,
+    "delta_vs_A_sens_mixed": null
+   }
+  },
+  "B": {
+   "M1": {
+    "sens_mixed": null,
+    "sens_matched_only": null,
+    "auroc": null,
+    "delta_vs_A_sens_mixed": null
+   },
+   "M2": {
+    "sens_mixed": null,
+    "sens_matched_only": null,
+    "auroc": null,
+    "delta_vs_A_sens_mixed": null
+   },
+   "M3": {
+    "sens_mixed": null,
+    "sens_matched_only": null,
+    "auroc": null,
+    "delta_vs_A_sens_mixed": null
+   }
+  }
+ },
+ "gate_b_outcome": {
+  "status": "NOT_EVALUABLE",
+  "reason": "arm B did not produce an M3 sensitivity; see arm status"
+ },
+ "status": "COMPLETED_V7",
+ "completed_utc": "2026-12-01T13:13:51.713029+00:00"
+}
