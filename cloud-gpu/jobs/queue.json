@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-01T01:37:44Z",
+  "updated_at_utc": "2026-12-01T01:42:19Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -11385,7 +11385,41 @@
       "created_at_utc": "2026-12-01T01:37:44Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-01T01:38:18Z"
+    },
+    {
+      "id": "bf-scaler-20261130-s4",
+      "provider": "kaggle",
+      "mode": "status",
+      "script_path": "cloud-gpu/jobs/backfill_release_scaler.py",
+      "script_args": [],
+      "wait": false,
+      "kernel_slug": "bf-scaler-20261130",
+      "status": "pending",
+      "note": "poll 4",
+      "env": {
+        "RELEASE_TAG": "v6.0-r5-20261130"
+      },
+      "created_at_utc": "2026-12-01T01:42:19Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-01T01:29:17Z"
+    },
+    {
+      "id": "bf-scaler-20261130-f4",
+      "provider": "kaggle",
+      "mode": "output",
+      "script_path": "cloud-gpu/jobs/backfill_release_scaler.py",
+      "script_args": [],
+      "wait": false,
+      "kernel_slug": "bf-scaler-20261130",
+      "status": "pending",
+      "note": "poll 4",
+      "env": {
+        "RELEASE_TAG": "v6.0-r5-20261130"
+      },
+      "created_at_utc": "2026-12-01T01:42:19Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-01T01:29:17Z"
     }
   ],
-  "updated_at_ts_utc": "2026-12-01T01:37:44Z"
+  "updated_at_ts_utc": "2026-12-01T01:42:19Z"
 }
