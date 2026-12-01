@@ -1,0 +1,23 @@
+[{"stream_name":"stdout","time":4.576788467,"data":"[pip] gdown: rc=0\n"}
+,{"stream_name":"stdout","time":6.139319922,"data":"[pip] requests: rc=0\n"}
+,{"stream_name":"stdout","time":8.290185407,"data":"[pip] fair-esm: rc=0\n"}
+,{"stream_name":"stdout","time":9.873145974,"data":"[pip] pyyaml: rc=0\n"}
+,{"stream_name":"stdout","time":13.507860875,"data":"[pip] biopython: rc=0\n"}
+,{"stream_name":"stdout","time":15.043416691,"data":"[pip] pandas: rc=0\n"}
+,{"stream_name":"stdout","time":16.580545948,"data":"[pip] scikit-learn: rc=0\n"}
+,{"stream_name":"stdout","time":18.110061941,"data":"[pip] joblib: rc=0\n"}
+,{"stream_name":"stdout","time":29.648250308,"data":"{\n"}
+,{"stream_name":"stdout","time":29.648280558,"data":" \"stage\": \"v6_eval_stage2_job\",\n"}
+,{"stream_name":"stdout","time":29.648285255,"data":" \"status\": \"FAILED\",\n"}
+,{"stream_name":"stdout","time":29.64828907,"data":" \"release_tag\": \"v6.0-r5-20261130\",\n"}
+,{"stream_name":"stdout","time":29.648292986,"data":" \"code_commit\": \"7e7b0dc926b99e6547be38dfeac7a3a4e928692e\",\n"}
+,{"stream_name":"stdout","time":29.648296697,"data":" \"error\": \"subprocess.run() got multiple values for keyword argument 'check'\",\n"}
+,{"stream_name":"stdout","time":29.648314567,"data":" \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/tmp/_payload.py\\\", line 86, in main\\n    run([\\\"git\\\", \\\"-C\\\", str(leanrea), \\\"fetch\\\", \\\"--depth\\\", \\\"1\\\", \\\"origin\\\", LEANREA_REV],\\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n        check=False, stdout=subprocess.DEVNULL)\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/tmp/_payload.py\\\", line 66, in run\\n    return subprocess.run(cmd, check=True, text=True,\\n           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n                          stdout=kw.pop(\\\"stdout\\\", subprocess.PIPE),\\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n                          stderr=kw.pop(\\\"stderr\\\", subprocess.STDOUT), **kw)\\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nTypeError: subprocess.run() got multiple values for keyword argument 'check'\\n\"\n"}
+,{"stream_name":"stdout","time":29.64832866,"data":"}\n"}
+,{"stream_name":"stderr","time":32.046541775,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":32.04656573,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":32.303640649,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":32.303664912,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":33.23209354,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":34.206520631,"data":"[NbConvertApp] Writing 300784 bytes to __results__.html\n"}
+]
