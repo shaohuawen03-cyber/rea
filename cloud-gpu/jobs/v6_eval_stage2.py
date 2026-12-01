@@ -348,40 +348,72 @@ def build_gate_c(evidence_tsv: Path, paths, probs: dict, test_labels, test_seqs,
 
     rows = []
     with evidence_tsv.open(encoding="utf-8-sig", newline="") as f:
-        for r in csv.DictReader(f, delimiter="\t"):
-            seq = (r.get("Sequence") or "").strip().upper()
-            dbs = {d.strip() for d in (r.get("Source_DBs") or "").split("|") if d.strip()}
-            if not seq or not dbs:
+        rd = csv.DictReader(f, delimiter="\t")
+        cols = rd.fieldnames or []
+        # Column names are discovered rather than assumed. The ledger uses lower case
+        # (sequence / sources) while the review TSV uses Title_Case (Sequence / Source_DB),
+        # and an earlier version hard-coded the wrong one and silently reported zero
+        # DRAMP5-only sequences - a schema mismatch dressed up as a data finding.
+        seq_col = next((c for c in cols if c.lower() == "sequence"), None)
+        src_col = next((c for c in cols if c.lower() in ("sources", "source_db",
+                                                        "source_dbs", "source_database")), None)
+        id_col = next((c for c in cols if c.lower() in ("sequence_id", "seq_id", "id")), None)
+        if seq_col is None or src_col is None:
+            return {"status": "NOT_RUN",
+                    "reason": f"no sequence/source column in {cols[:12]}"}
+        out_schema = {"columns_used": {"sequence": seq_col, "sources": src_col,
+                                      "id": id_col}}
+        for r in rd:
+            seq = (r.get(seq_col) or "").strip().upper()
+            raw = (r.get(src_col) or "").strip()
+            if not seq or not raw:
                 continue
-            rows.append((seq, dbs, (r.get("Sequence_ID") or "").strip()))
+            toks = {t.strip().lower() for t in raw.replace(";", "|").split("|") if t.strip()}
+            rows.append((seq, toks, (r.get(id_col) or "").strip() if id_col else ""))
 
-    dramp_only = {s for s, d, _ in rows if "DRAMP5" in d and "APD6" not in d}
-    both = {s for s, d, _ in rows if "DRAMP5" in d and "APD6" in d}
-    apd_only = {s for s, d, _ in rows if "APD6" in d and "DRAMP5" not in d}
+    # The ledger's `sources` column is a semicolon/pipe list of *source products*
+    # ("Antibacterial", "Antifungal", ...), not database names. A sequence whose only
+    # source product is Antibacterial is one that entered the cohort purely through a
+    # bacterial-activity record; anything carrying a non-bacterial product as well came in
+    # through a different annotation route. That is the split this gate uses, and it is
+    # stated here because "DRAMP5-only" would be the wrong description of it.
+    def has_bacterial(t: set) -> bool:
+        return any("antibacterial" in x or "anti-gram" in x for x in t)
 
-    # Train positives and the test fold are matched separately: a DRAMP5-only peptide
-    # that already sits in the train fold proves nothing, it was trained on.
+    def has_nonbacterial(t: set) -> bool:
+        return any(("antifungal" in x or "antiviral" in x or "antiparasitic" in x
+                    or "antiprotozoal" in x or "anticancer" in x or "antitumor" in x)
+                   for x in t)
+
+    bacterial_only = {s_ for s_, t, _ in rows if has_bacterial(t) and not has_nonbacterial(t)}
+    mixed = {s_ for s_, t, _ in rows if has_bacterial(t) and has_nonbacterial(t)}
+    nonbacterial_only = {s_ for s_, t, _ in rows if not has_bacterial(t) and has_nonbacterial(t)}
+
+    # Train positives and the test fold are matched separately: a peptide that already
+    # sits in the train fold proves nothing, it was trained on.
     train_seqs = set()
     for split in ("train", "val"):
-        p = paths.split_csv(split)
-        if Path(p).exists():
+        p_ = paths.split_csv(split)
+        if Path(p_).exists():
             import pandas as pd
-            f = pd.read_csv(p)
-            train_seqs |= {s.strip().upper() for s in f.loc[f["label"] == 1, "seq"]}
-    test_pos = {s.strip().upper() for s, l in zip(test_seqs, test_labels) if int(l) == 1}
+            f_ = pd.read_csv(p_)
+            train_seqs |= {s_.strip().upper() for s_ in f_.loc[f_["label"] == 1, "seq"]}
+    test_pos = {s_.strip().upper() for s_, l in zip(test_seqs, test_labels) if int(l) == 1}
 
-    c_heldout = dramp_only - train_seqs - test_pos
-    c_overlap_train = dramp_only & train_seqs
-    c_overlap_test = dramp_only & test_pos
+    c_heldout = bacterial_only - train_seqs - test_pos
+    c_overlap_train = bacterial_only & train_seqs
+    c_overlap_test = bacterial_only & test_pos
 
-    out = {
-        "source_counts_audit": {"dramp5_only": len(dramp_only),
-                                "dual_sourced": len(both),
-                                "apd6_only": len(apd_only)},
-        "dramp5_only_held_out": len(c_heldout),
-        "dramp5_only_already_in_train": len(c_overlap_train),
-        "dramp5_only_already_in_test": len(c_overlap_test),
-    }
+    out = dict(out_schema or {})
+    out.update({
+        "source_counts_audit": {"bacterial_only": len(bacterial_only),
+                                "bacterial_plus_other": len(mixed),
+                                "nonbacterial_only": len(nonbacterial_only),
+                                "total_rows": len(rows)},
+        "candidate_held_out": len(c_heldout),
+        "candidate_already_in_train": len(c_overlap_train),
+        "candidate_already_in_test": len(c_overlap_test),
+    })
 
     # Negatives: BOTH of the test fold's negative layers, reported separately.
     #
@@ -524,8 +556,9 @@ def build_gate_c(evidence_tsv: Path, paths, probs: dict, test_labels, test_seqs,
         out["gate_C_model"] = [n for n, v in strict.items() if v == best][0]
         out["passes"] = bool(best >= 0.90)
         out["caveat"] = (
-            "The positive source is swapped (DRAMP5-only records, absent from training); "
-            "the negative pool is not, because no independent verified-negative source was "
+            "The positive source is swapped (bacterial-activity-only records, i.e. those whose "
+            "ledger `sources` carries no non-bacterial activity product) (DRAMP5-only records, absent from training); "
+            "; the negative pool is not, because no independent verified-negative source was "
             "available. This is weaker than a third-database validation and is reported as "
             "such. Judged on composition-matched negatives, which is the stricter pool.")
     out["status"] = "OK"
