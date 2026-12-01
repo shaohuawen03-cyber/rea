@@ -547,21 +547,39 @@ def build_gate_c(evidence_tsv: Path, paths, probs: dict, test_labels, test_seqs,
         return out
 
     out["per_model"] = per_model
-    # Gate C is judged on the strictest negative pool: composition-matched negatives.
+
+    # What this actually measures, stated plainly.
+    #
+    # The ledger's `sources` column is already restricted to bacterial-activity products:
+    # all cohort positives came back bacterial-only, none mixed. So this is NOT a database
+    # swap - there is no second source to swap to in the data available here. What it
+    # measures is generalisation across *records*: it scores the positives that were in
+    # train/val (never part of the headline test fold) against frozen test-fold negatives.
+    # That is a real number, but it is not external validation, and gate C stays open.
+    out["design"] = (
+        f"{len(c_heldout)} cohort positives from train/val (never part of the headline test "
+        f"fold) scored against {len(neg_seqs)} frozen test-fold negatives.")
+    out["measured_on"] = "train/val positives vs test negatives"
+    out["is_source_swap"] = False
+    out["why_not_a_source_swap"] = (
+        f"the ledger's sources column is bacterial-only for all {len(rows)} rows "
+        f"(bacterial_only={len(bacterial_only)}, mixed={len(mixed)}, "
+        f"nonbacterial_only={len(nonbacterial_only)}), so no positive entered through a "
+        "non-bacterial route. A third database (DBAASP) is unreachable from this "
+        "environment and was not used.")
     strict = {n: v["vs_composition_matched"]["auroc"]
               for n, v in per_model.items() if "vs_composition_matched" in v}
-    if strict:
-        best = max(strict.values())
-        out["gate_C_value"] = best
-        out["gate_C_model"] = [n for n, v in strict.items() if v == best][0]
-        out["passes"] = bool(best >= 0.90)
-        out["caveat"] = (
-            "The positive source is swapped (bacterial-activity-only records, i.e. those whose "
-            "ledger `sources` carries no non-bacterial activity product) (DRAMP5-only records, absent from training); "
-            "; the negative pool is not, because no independent verified-negative source was "
-            "available. This is weaker than a third-database validation and is reported as "
-            "such. Judged on composition-matched negatives, which is the stricter pool.")
-    out["status"] = "OK"
+    out["best_vs_composition_matched"] = max(strict.values()) if strict else None
+    out["gate_C_value"] = None
+    out["gate_C_verdict"] = "NOT_EVALUABLE_AS_EXTERNAL"
+    out["caveat"] = (
+        "Disjoint-record check only. It must not be read as external validation: the "
+        "positives were trained on, so the number reflects fit as well as generalisation, "
+        "and the negative pool is the model's own test fold. Gate C stays open until an "
+        "independent positive and negative source is scored.")
+    out["status"] = "OK_DISJOINT_RECORD_CHECK"
+    return out
+
     return out
 
 
