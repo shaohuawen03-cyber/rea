@@ -543,6 +543,23 @@ def main() -> int:
                 shutil.copy2(src, dest)
                 exported.append({"name": src.name, "bytes": dest.stat().st_size,
                                  "sha256": sha(dest)})
+            # sources.yaml carries absolute paths into /tmp/v6-xxxx/, which is deleted
+            # when this kernel exits. Rewrite them relative to the exported directory so
+            # the manifest stays usable - an exported manifest with dead paths is worse
+            # than none, because it fails later and looks like a data problem.
+            yml = out / "v6data" / "sources.yaml"
+            if yml.exists():
+                lines = []
+                for line in yml.read_text(encoding="utf-8").splitlines():
+                    stripped = line.strip()
+                    if stripped.startswith("path:"):
+                        name = Path(stripped.split("path:", 1)[1].strip()).name
+                        line = f"    path: {name}"
+                    lines.append(line)
+                yml.write_text("\n".join(lines) + "\n", encoding="utf-8")
+                exported = [e for e in exported if e["name"] != "sources.yaml"]
+                exported.append({"name": "sources.yaml", "bytes": yml.stat().st_size,
+                                 "sha256": sha(yml)})
             report["data_export"] = exported
             report["status"] = "COMPLETED_V6_DATA_ONLY"
             (out / "v6_report.json").write_text(
