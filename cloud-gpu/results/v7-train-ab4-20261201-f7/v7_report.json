@@ -1,0 +1,150 @@
+{
+ "stage": "dualamp_v7_training",
+ "started_utc": "2026-12-01T14:07:35.795486+00:00",
+ "protocol": {
+  "arms": {
+   "A": {
+    "label": "repro",
+    "select_metric": "auroc",
+    "loss": "bce",
+    "hypothesis": "control - must reproduce the v6 AUROC"
+   },
+   "B": {
+    "label": "headsel",
+    "select_metric": "sens_at_fpr",
+    "loss": "bce",
+    "hypothesis": "mechanism 1: selection criterion is the bottleneck"
+   },
+   "C": {
+    "label": "headsel_focal",
+    "select_metric": "sens_at_fpr",
+    "loss": "focal",
+    "hypothesis": "arm B plus a loss that up-weights hard positives"
+   }
+  },
+  "ran": [
+   "A",
+   "B"
+  ],
+  "target_fpr": 0.01,
+  "gate_b_threshold": 0.7,
+  "primary_denominator": "mixed (matches v6, for continuity)",
+  "pre_registered": true,
+  "note": "Judgements in section 4 of v7_training_protocol.md were written before this job started and are not adjusted afterwards."
+ },
+ "code_commit": "200f392ed786ba4ba89e8565460cc464009f20ec",
+ "leanrea": {
+  "pin": "f610dc00b1aec3ab948a5b77574af0e644259a13",
+  "patch_sha256": "bf03d02b4ad7021dcab95a926bba431c568508c9595378cd3e217dc033a8653b"
+ },
+ "headmetrics_selfcheck": "ok",
+ "data_source": {
+  "mode": "rebuilt"
+ },
+ "arms": {
+  "A": {
+   "spec": {
+    "label": "repro",
+    "select_metric": "auroc",
+    "loss": "bce",
+    "hypothesis": "control - must reproduce the v6 AUROC"
+   },
+   "status": "failed rc=1",
+   "seconds": 1.8,
+   "result": {
+    "stage": "v7_arm",
+    "arm": "A",
+    "label": "repro",
+    "select_metric": "auroc",
+    "loss": "bce",
+    "target_fpr": 0.01,
+    "started_utc": "2026-12-01T14:09:05.840366+00:00",
+    "steps": {
+     "build": {
+      "rc": 1,
+      "seconds": 0.6
+     }
+    },
+    "status": "BUILD_FAILED",
+    "train_rc": 1,
+    "tail": "\n$ /usr/bin/python3 -m dualamp_lite build --workdir /kaggle/working/arm_A/work --manifest /kaggle/working/v6data/sources.yaml --cluster-method precomputed --cluster-table /kaggle/working/v6data/clusters_train.tsv --no-scrambled --test-frac 0.05 --val-frac 0.03\n[14:09:06] INFO    reading sources from /kaggle/working/v6data/sources.yaml\n[14:09:06] INFO    step1 build_dataset finished in 0.0s\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/tmp/v7-28jew9s3/leanrea/dualamp-lite/dualamp_lite/__main__.py\", line 4, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/tmp/v7-28jew9s3/leanrea/dualamp-lite/dualamp_lite/cli.py\", line 365, in main\n    return args.func(args)\n           ~~~~~~~~~^^^^^^\n  File \"/tmp/v7-28jew9s3/leanrea/dualamp-lite/dualamp_lite/cli.py\", line 141, in cmd_build\n    summary = build_dataset(_dataset_cfg(args), paths, manifest=manifest, logger=logger)\n  File \"/tmp/v7-28jew9s3/leanrea/dualamp-lite/dualamp_lite/dataset.py\", line 617, in build_dataset\n    raw, audit = read_sources(manifest, cfg.min_len, cfg.max_len, logger=logger)\n                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/v7-28jew9s3/leanrea/dualamp-lite/dualamp_lite/dataset.py\", line 238, in read_sources\n    raise FileNotFoundError(f\"source {spec.id}: {path} does not exist\")\nFileNotFoundError: source v6_positives_train: /tmp/v6-q_kejbmh/v6data/positives_train.fasta does not exist\n"
+   }
+  },
+  "B": {
+   "spec": {
+    "label": "headsel",
+    "select_metric": "sens_at_fpr",
+    "loss": "bce",
+    "hypothesis": "mechanism 1: selection criterion is the bottleneck"
+   },
+   "status": "failed rc=1",
+   "seconds": 1.9,
+   "result": {
+    "stage": "v7_arm",
+    "arm": "B",
+    "label": "headsel",
+    "select_metric": "sens_at_fpr",
+    "loss": "bce",
+    "target_fpr": 0.01,
+    "started_utc": "2026-12-01T14:09:07.707457+00:00",
+    "steps": {
+     "build": {
+      "rc": 1,
+      "seconds": 0.6
+     }
+    },
+    "status": "BUILD_FAILED",
+    "train_rc": 1,
+    "tail": "\n$ /usr/bin/python3 -m dualamp_lite build --workdir /kaggle/working/arm_B/work --manifest /kaggle/working/v6data/sources.yaml --cluster-method precomputed --cluster-table /kaggle/working/v6data/clusters_train.tsv --no-scrambled --test-frac 0.05 --val-frac 0.03\n[14:09:08] INFO    reading sources from /kaggle/working/v6data/sources.yaml\n[14:09:08] INFO    step1 build_dataset finished in 0.0s\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/tmp/v7-28jew9s3/leanrea/dualamp-lite/dualamp_lite/__main__.py\", line 4, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/tmp/v7-28jew9s3/leanrea/dualamp-lite/dualamp_lite/cli.py\", line 365, in main\n    return args.func(args)\n           ~~~~~~~~~^^^^^^\n  File \"/tmp/v7-28jew9s3/leanrea/dualamp-lite/dualamp_lite/cli.py\", line 141, in cmd_build\n    summary = build_dataset(_dataset_cfg(args), paths, manifest=manifest, logger=logger)\n  File \"/tmp/v7-28jew9s3/leanrea/dualamp-lite/dualamp_lite/dataset.py\", line 617, in build_dataset\n    raw, audit = read_sources(manifest, cfg.min_len, cfg.max_len, logger=logger)\n                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/v7-28jew9s3/leanrea/dualamp-lite/dualamp_lite/dataset.py\", line 238, in read_sources\n    raise FileNotFoundError(f\"source {spec.id}: {path} does not exist\")\nFileNotFoundError: source v6_positives_train: /tmp/v6-q_kejbmh/v6data/positives_train.fasta does not exist\n"
+   }
+  }
+ },
+ "verdict_table": {
+  "A": {
+   "M1": {
+    "sens_mixed": null,
+    "sens_matched_only": null,
+    "auroc": null,
+    "delta_vs_A_sens_mixed": null
+   },
+   "M2": {
+    "sens_mixed": null,
+    "sens_matched_only": null,
+    "auroc": null,
+    "delta_vs_A_sens_mixed": null
+   },
+   "M3": {
+    "sens_mixed": null,
+    "sens_matched_only": null,
+    "auroc": null,
+    "delta_vs_A_sens_mixed": null
+   }
+  },
+  "B": {
+   "M1": {
+    "sens_mixed": null,
+    "sens_matched_only": null,
+    "auroc": null,
+    "delta_vs_A_sens_mixed": null
+   },
+   "M2": {
+    "sens_mixed": null,
+    "sens_matched_only": null,
+    "auroc": null,
+    "delta_vs_A_sens_mixed": null
+   },
+   "M3": {
+    "sens_mixed": null,
+    "sens_matched_only": null,
+    "auroc": null,
+    "delta_vs_A_sens_mixed": null
+   }
+  }
+ },
+ "gate_b_outcome": {
+  "status": "NOT_EVALUABLE",
+  "reason": "arm B did not produce an M3 sensitivity; see arm status"
+ },
+ "status": "COMPLETED_V7",
+ "completed_utc": "2026-12-01T14:09:08.473496+00:00"
+}

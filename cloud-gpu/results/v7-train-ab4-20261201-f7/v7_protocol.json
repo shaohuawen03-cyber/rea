@@ -1,0 +1,31 @@
+{
+  "arms": {
+    "A": {
+      "label": "repro",
+      "select_metric": "auroc",
+      "loss": "bce",
+      "hypothesis": "control - must reproduce the v6 AUROC"
+    },
+    "B": {
+      "label": "headsel",
+      "select_metric": "sens_at_fpr",
+      "loss": "bce",
+      "hypothesis": "mechanism 1: selection criterion is the bottleneck"
+    },
+    "C": {
+      "label": "headsel_focal",
+      "select_metric": "sens_at_fpr",
+      "loss": "focal",
+      "hypothesis": "arm B plus a loss that up-weights hard positives"
+    }
+  },
+  "ran": [
+    "A",
+    "B"
+  ],
+  "target_fpr": 0.01,
+  "gate_b_threshold": 0.7,
+  "primary_denominator": "mixed (matches v6, for continuity)",
+  "pre_registered": true,
+  "note": "Judgements in section 4 of v7_training_protocol.md were written before this job started and are not adjusted afterwards."
+}
