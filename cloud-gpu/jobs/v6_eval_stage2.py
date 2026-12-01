@@ -52,6 +52,24 @@ OUT = Path(os.environ.get("V6_OUT_DIR", "/kaggle/working"))
 BOOT = int(os.environ.get("V6_N_BOOT", "2000"))
 
 
+def _read_fasta(path: Path) -> list[tuple[str, str]]:
+    out, cur = [], None
+    with path.open(encoding="utf-8", errors="replace") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            if line.startswith(">"):
+                if cur:
+                    out.append(cur)
+                cur = [line[1:], ""]
+            elif cur:
+                cur[1] += line
+    if cur:
+        out.append(cur)
+    return [(h, s.upper()) for h, s in out]
+
+
 # --------------------------------------------------------------------------- utils
 def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
     if n == 0:
@@ -175,6 +193,207 @@ def partial_auc(y, p, max_fpr: float = 0.10):
     return round(0.5 * (1.0 + (area - min_area) / (max_area - min_area)), 4)
 
 
+
+
+def encode_split(paths, tag: str, seqs: list[str]):
+    """Encode an arbitrary sequence set into its own workdir and return the bundle."""
+    import joblib
+    import numpy as np
+    import pandas as pd
+
+    from dualamp_lite import biophys as dl_biophys
+    from dualamp_lite import config as dl_config
+    from dualamp_lite import features as dl_feat
+    from dualamp_lite import train as dl_train
+    from dualamp_lite import utils as dl_utils
+
+    ext_root = Path(os.environ.get("V6_C_WORKDIR", "/tmp/v6_ext")) / tag
+    ext_paths = dl_config.Paths(ext_root)
+    # Paths.__post_init__ creates SUBDIRS but *not* split_dir: a fresh workdir then
+    # fails at the first to_csv with "non-existent directory".
+    ext_paths.split_dir.mkdir(parents=True, exist_ok=True)
+    frame = pd.DataFrame([{"seq_id": f"{tag}{i:06d}", "seq": s_, "length": len(s_),
+                           "label": 1, "layer": "external", "sources": tag,
+                           "n_source_records": 1, "has_bacterial_origin": 0}
+                          for i, s_ in enumerate(seqs)])
+    frame["cluster"] = range(len(frame))
+    frame.to_csv(ext_paths.split_csv("ext"), index=False)
+
+    scaler = joblib.load(paths.scaler)
+    feat_cfg = dl_config.FeatureConfig()
+    encoder = dl_feat.build_encoder(feat_cfg, dl_utils.device_of(feat_cfg.device))
+    raw = dl_biophys.compute_features(list(seqs))
+    physio = scaler.transform(raw).astype(np.float32)
+    residue, mask, mean = encoder.encode(list(seqs), batch_size=64)
+    dl_feat._save_split(ext_paths.split_features("ext"), residue, mask, mean, physio,
+                        frame, feat_cfg.storage_dtype)
+    return dl_train.load_bundle(ext_paths, "ext")
+
+def predict_on(paths, model_name: str, bundle):
+    import numpy as np
+    import torch
+
+    from dualamp_lite import config as dl_config
+    from dualamp_lite import models as dl_models
+    from dualamp_lite import train as dl_train
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    ckpts = [paths.model / f"{model_name}_seed{s_}.pt" for s_ in (1, 2, 3, 4, 5)]
+    ckpts = [c for c in ckpts if c.exists()]
+    if not ckpts:
+        return None
+    ps = []
+    for c in ckpts:
+        blob = torch.load(c, map_location=device, weights_only=False)
+        m = dl_models.build_model(model_name, embed_dim=blob["embed_dim"],
+                                  n_physio=blob["n_physio"]).to(device)
+        m.load_state_dict(blob["state_dict"])
+        ps.append(dl_train.predict_bundle(m, bundle, dl_config.TrainConfig(), device))
+    return np.mean(ps, axis=0)
+
+
+
+def gate_c_independent(paths, probs, test_pos_list, np, roc_auc_score) -> dict:
+    """Gate C with an independent negative pool.
+
+    Split out of build_gate_c because that function returns early when the audit ledger
+    yields too few candidate positives, and the independent path has nothing to do with
+    the ledger - it needs only a FASTA of species-disjoint negatives, which
+    build_independent_negatives.py produces.
+
+    Positives are the frozen test fold, which training never saw; negatives are from
+    organisms the training pool excluded. Both sides are therefore unseen, which is the
+    only construction here that is not partly resubstitution.
+    """
+    import os
+    from pathlib import Path
+
+    import pandas as pd
+
+    ind = (os.environ.get("V6_INDEPENDENT_NEGATIVES") or "").strip()
+    if not ind or not Path(ind).exists():
+        return {"status": "NOT_RUN",
+                "reason": "V6_INDEPENDENT_NEGATIVES not supplied"}
+    ind_seqs_all = [s_ for _, s_ in _read_fasta(Path(ind))]
+    if not ind_seqs_all:
+        return {"status": "NOT_RUN", "reason": "independent negative FASTA is empty"}
+
+    # Nothing that appeared in training or the test fold may stand in as an external
+    # negative: those distributions are exactly what is being held out.
+    blocked = set()
+    for split in ("train", "val", "test"):
+        p_ = paths.split_csv(split)
+        if Path(p_).exists():
+            f_ = pd.read_csv(p_)
+            blocked |= {s_.strip().upper() for s_ in f_["seq"]}
+    ind_seqs = [s_ for s_ in ind_seqs_all if s_.strip().upper() not in blocked]
+
+    gc = {"independent_negatives_supplied": len(ind_seqs_all),
+          "independent_negatives_n": len(ind_seqs),
+          "negatives_dropped_as_seen": len(ind_seqs_all) - len(ind_seqs),
+          "positives_used": "frozen test-fold positives (absent from training)",
+          "negatives_used": "species-disjoint UniProt fragments, composition-matched",
+          "is_source_swap": True, "per_model": {}}
+    if len(ind_seqs) < 100 or len(test_pos_list) < 100:
+        gc.update({"status": "NOT_RUN",
+                   "reason": f"{len(ind_seqs)} negatives / {len(test_pos_list)} positives; "
+                             "need >=100 of each"})
+        return gc
+
+    neg_bundle = encode_split(paths, "gcneg", ind_seqs)
+    pos_bundle = encode_split(paths, "gcpos", test_pos_list)
+    for name in probs:
+        p_ind = predict_on(paths, name, neg_bundle)
+        p_pos = predict_on(paths, name, pos_bundle)
+        if p_ind is None or p_pos is None:
+            continue
+        y = np.concatenate([np.ones(len(p_pos), int), np.zeros(len(p_ind), int)])
+        sc = np.concatenate([p_pos, p_ind])
+        thr = float(np.quantile(p_ind, 0.99))
+        gc["per_model"][name] = {
+            "auroc": round(float(roc_auc_score(y, sc)), 4),
+            "auroc_bootstrap_ci": bootstrap_ci(
+                y, sc, lambda yy, ss: float(roc_auc_score(yy, ss))),
+            "n_pos": int(len(p_pos)), "n_neg": int(len(p_ind)),
+            "sensitivity_at_ind_1pct_fpr": round(float((p_pos >= thr).mean()), 4),
+        }
+    if not gc["per_model"]:
+        gc.update({"status": "NOT_RUN", "reason": "no checkpoints scored"})
+        return gc
+    best = max(v["auroc"] for v in gc["per_model"].values())
+    gc.update({
+        "status": "OK",
+        "criterion": "external AUROC >= 0.90 on positives and negatives the model never saw",
+        "gate_C_value": best,
+        "passes": bool(best >= 0.90),
+        "caveat": ("Positives are the frozen test fold (excluded from training) and "
+                   "negatives are species-disjoint from the training pool, so neither side "
+                   "was fitted. The negatives are still weak labels - bacterial cytoplasmic "
+                   "fragments, not experimentally verified inactives - so this measures a "
+                   "harder-than-random but not activity-verified negative distribution."),
+    })
+    return gc
+
+
+def run_ablation(paths, probs, labels, tframe, ind_seqs, np, roc_auc_score) -> dict:
+    """Ablation: swap the negative pool under a fixed model.
+
+    Why this and not retraining
+    ---------------------------
+    A retraining ablation changes two things at once (the data and the weights), so a
+    difference cannot be attributed. Holding the checkpoints fixed and swapping only the
+    negative pool isolates what the negative *design* contributes to the reported number,
+    which is exactly the claim under test: "the composition-matched negatives make the
+    evaluation harder, and a model that scores well here is not reading composition".
+
+    Three conditions, same model, same positives:
+      A  weak background only      - the easy pool the field usually reports on
+      B  composition-matched only  - the v6 headline
+      C  species-disjoint independent pool - gate C
+
+    The interesting quantity is A - B: how much of the headline difficulty comes from the
+    negative design rather than from the model. A model that collapses from A to B was
+    leaning on composition; one that holds up was not.
+    """
+    out: dict = {"design": "fixed checkpoints, swapped negative pool",
+                 "conditions": {}}
+    pos_idx = np.where(labels == 1)[0]
+    if pos_idx.size == 0:
+        return {"status": "SKIPPED", "reason": "no positives"}
+
+    layers = tframe["layer"].to_numpy()
+    pools = {
+        "A_weak_background": np.where(layers == "negative_background")[0],
+        "B_composition_matched": np.where(layers == "hard_negative")[0],
+    }
+    for cond, idx in pools.items():
+        if idx.size < 20:
+            continue
+        per = {}
+        for name, p in probs.items():
+            p_pos, p_neg = p[pos_idx], p[idx]
+            y = np.concatenate([np.ones(p_pos.size, int), np.zeros(p_neg.size, int)])
+            sc = np.concatenate([p_pos, p_neg])
+            thr = float(np.quantile(p_neg, 0.99))
+            per[name] = {
+                "auroc": round(float(roc_auc_score(y, sc)), 4),
+                "sensitivity_at_1pct_fpr": round(float((p_pos >= thr).mean()), 4),
+                "n_neg": int(idx.size),
+            }
+        out["conditions"][cond] = per
+
+    a = out["conditions"].get("A_weak_background", {})
+    b = out["conditions"].get("B_composition_matched", {})
+    out["delta_weak_minus_matched"] = {
+        k: round(a[k]["auroc"] - b[k]["auroc"], 4)
+        for k in a if k in b and a[k].get("auroc") is not None and b[k].get("auroc") is not None
+    }
+    out["delta_interpretation"] = (
+        "AUROC gained by scoring against the easy weak-background pool instead of the "
+        "composition-matched one. A large delta means the headline number is doing real "
+        "work: the model is being asked something the easy pool does not ask.")
+    return out
+
 # --------------------------------------------------------------------------- main
 def main() -> int:
     import numpy as np
@@ -199,6 +418,10 @@ def main() -> int:
     # make this job fail on a workdir that has the checkpoints but not that split.
     test = dl_train.load_bundle(paths, "test")
     labels = np.asarray(test.labels)
+    # The ordered positive sequences of the test fold, needed by gate C. Kept in main
+    # rather than recomputed inside build_gate_c, which may return before reaching it.
+    test_pos_list = [str(s_).strip().upper()
+                     for s_, l in zip(test.seqs.tolist(), labels) if int(l) == 1]
 
     def ensemble(name: str) -> np.ndarray:
         probs = []
@@ -314,6 +537,21 @@ def main() -> int:
             # and the one-line message pointed at the wrong place entirely.
             "traceback": traceback.format_exc(limit=6)}
 
+    # ------------------------------------------------------------------ ablation
+    # Same checkpoints, swapped negative pool. See run_ablation's docstring for why this
+    # isolates the negative design while a retraining ablation would not.
+    try:
+        # build_gate_c reads this frame too, but it is local to that function; the
+        # ablation needs the same row order as `probs`, which is the test CSV order.
+        report["ablation_negative_pool"] = run_ablation(
+            paths, probs, labels, pd.read_csv(paths.split_csv("test")), None,
+            np, roc_auc_score)
+    except Exception as exc:  # noqa: BLE001
+        import traceback
+        report["ablation_negative_pool"] = {
+            "status": "FAILED", "error": str(exc)[:300],
+            "traceback": traceback.format_exc(limit=5)}
+
     # ------------------------------------------------------------------ gate C
     gate_c: dict = {"criterion": "external AUROC >= 0.90 on a source the model never saw"}
     ev = (os.environ.get("V6_EVIDENCE_TSV") or "").strip()
@@ -324,6 +562,18 @@ def main() -> int:
         gate_c.update(build_gate_c(Path(ev), paths, probs, labels, test.seqs.tolist(),
                                     np, roc_auc_score))
     report["gate_C"] = gate_c
+
+    # The independent-negatives gate is called from here rather than from inside
+    # build_gate_c: that function returns early when the audit ledger yields too few
+    # candidates, and the independent path does not depend on the ledger at all.
+    try:
+        report["gate_C_independent"] = gate_c_independent(
+            paths, probs, test_pos_list, np, roc_auc_score)
+    except Exception as exc:  # noqa: BLE001
+        import traceback
+        report["gate_C_independent"] = {
+            "status": "FAILED", "error": str(exc)[:300],
+            "traceback": traceback.format_exc(limit=5)}
 
     report["status"] = "COMPLETED_V6_EVAL_STAGE2"
     (OUT / "v6_eval_stage2_report.json").write_text(
@@ -398,7 +648,8 @@ def build_gate_c(evidence_tsv: Path, paths, probs: dict, test_labels, test_seqs,
             import pandas as pd
             f_ = pd.read_csv(p_)
             train_seqs |= {s_.strip().upper() for s_ in f_.loc[f_["label"] == 1, "seq"]}
-    test_pos = {s_.strip().upper() for s_, l in zip(test_seqs, test_labels) if int(l) == 1}
+    test_pos_list = [s_.strip().upper() for s_, l in zip(test_seqs, test_labels) if int(l) == 1]
+    test_pos = set(test_pos_list)
 
     c_heldout = bacterial_only - train_seqs - test_pos
     c_overlap_train = bacterial_only & train_seqs
@@ -466,56 +717,12 @@ def build_gate_c(evidence_tsv: Path, paths, probs: dict, test_labels, test_seqs,
     out["positives_fasta_n"] = len(hold)
 
     def score_external(model_name: str) -> dict | None:
-        ckpt_dir = paths.model
-        import torch
-        from dualamp_lite import config as dl_config
-        from dualamp_lite import features as dl_feat
-        from dualamp_lite import models as dl_models
-        from dualamp_lite import train as dl_train
-        from dualamp_lite import biophys as dl_biophys
-        from dualamp_lite import utils as dl_utils
-        import joblib
-
-        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-        ckpts = [ckpt_dir / f"{model_name}_seed{s_}.pt" for s_ in (1, 2, 3, 4, 5)]
-        ckpts = [c for c in ckpts if c.exists()]
-        if not ckpts:
+        # Reuses the module-level encoder/predictor so the ledger path and the
+        # independent-negatives path cannot drift apart in how they featurise.
+        ext_bundle = encode_split(paths, "ledgerpos", hold)
+        p_ext = predict_on(paths, model_name, ext_bundle)
+        if p_ext is None:
             return None
-
-        # A separate workdir so these features cannot overwrite the frozen test fold.
-        ext_root = Path(os.environ.get("V6_C_WORKDIR", "/tmp/v6_ext"))
-        ext_paths = dl_config.Paths(ext_root)
-        # Paths.__post_init__ creates SUBDIRS but *not* split_dir, so a fresh workdir
-        # fails at the first to_csv with "non-existent directory". Creating it here
-        # rather than relying on the library is deliberate: this job must work against
-        # the pinned leanrea revision, which does not create it.
-        ext_paths.split_dir.mkdir(parents=True, exist_ok=True)
-        split = "external_dramp5"
-        frame = pd.DataFrame([{"seq_id": f"c{i:06d}", "seq": s, "length": len(s),
-                               "label": 1, "layer": "external", "sources": "DRAMP5",
-                               "n_source_records": 1, "has_bacterial_origin": 0}
-                              for i, s in enumerate(hold)])
-        frame["cluster"] = range(len(frame))
-        frame.to_csv(ext_paths.split_csv(split), index=False)
-
-        scaler = joblib.load(paths.scaler)
-        feat_cfg = dl_config.FeatureConfig()
-        encoder = dl_feat.build_encoder(feat_cfg, dl_utils.device_of(feat_cfg.device))
-        raw = dl_biophys.compute_features(list(hold))
-        physio = scaler.transform(raw).astype(np.float32)
-        residue, mask, mean = encoder.encode(list(hold), batch_size=64)
-        dl_feat._save_split(ext_paths.split_features(split), residue, mask, mean, physio,
-                            frame, feat_cfg.storage_dtype)
-        ext_bundle = dl_train.load_bundle(ext_paths, split)
-
-        ps = []
-        for c in ckpts:
-            blob = torch.load(c, map_location=device, weights_only=False)
-            m = dl_models.build_model(model_name, embed_dim=blob["embed_dim"],
-                                      n_physio=blob["n_physio"]).to(device)
-            m.load_state_dict(blob["state_dict"])
-            ps.append(dl_train.predict_bundle(m, ext_bundle, dl_config.TrainConfig(), device))
-        p_ext = np.mean(ps, axis=0)
 
         res = {"n_pos": len(hold), "n_seeds": len(ckpts)}
         for tag, idx in (("vs_composition_matched", matched_idx),
@@ -580,6 +787,14 @@ def build_gate_c(evidence_tsv: Path, paths, probs: dict, test_labels, test_seqs,
         "positives were trained on, so the number reflects fit as well as generalisation, "
         "and the negative pool is the model's own test fold. Gate C stays open until an "
         "independent positive and negative source is scored.")
+    # ------------------------------------------------------------------ real gate C
+    #
+    # With an independent negative pool the gate can finally be stated the way it was
+    # meant: positives from a source the model never saw (the 10,154 train/val positives
+    # are NOT that), against negatives from species the training pool excluded. The
+    # honest test-set version scores the *held-out test positives* against the independent
+    # negatives - positives and negatives are then both unseen as a pairing, which is the
+
     out["status"] = "OK_DISJOINT_RECORD_CHECK"
     return out
 

@@ -238,6 +238,32 @@ def main() -> int:
             else:
                 report["gate_C_input"] = "download failed"
 
+        # ---------------------------------------------------------------- gate C negatives
+        # Built inside the job rather than shipped as a file: the UniProt cache is in the
+        # repo, and the species exclusion has to run against the training TSV to be
+        # verifiable, so building it here keeps the provenance in one place.
+        ind_neg = ""
+        if os.environ.get("V6_BUILD_INDEPENDENT_NEGATIVES", "1") == "1":
+            src_fa = repo / "uniprot_bacteria_cytoplasm_reviewed.fasta.gz"
+            src_tsv = repo / "uniprot_bacteria_cytoplasm_reviewed.tsv.gz"
+            if src_fa.exists() and src_tsv.exists():
+                ind_out = OUT / "gate_c_independent_negatives.fasta"
+                r = subprocess.run([
+                    sys.executable, str(repo / "cloud-gpu/jobs/build_independent_negatives.py"),
+                    "--uniprot-fasta", str(src_fa), "--uniprot-tsv", str(src_tsv),
+                    "--positives", str(res / "v6_test_positives_test.fasta"),
+                    "--train-negatives", str(res / "v6_test_negatives_test.fasta"),
+                    "--out", str(ind_out), "--n", os.environ.get("V6_INDEP_N", "6000"),
+                    "--report", str(OUT / "gate_c_independent_negatives.summary.json"),
+                ], capture_output=True, text=True)
+                report["independent_negatives_rc"] = r.returncode
+                if r.returncode == 0:
+                    ind_neg = str(ind_out)
+                    report["independent_negatives_summary"] = json.loads(
+                        (OUT / "gate_c_independent_negatives.summary.json").read_text())
+                else:
+                    report["independent_negatives_error"] = (r.stderr or r.stdout)[-800:]
+
         # ---------------------------------------------------------------- eval
         env = dict(os.environ)
         env.update({
@@ -248,6 +274,7 @@ def main() -> int:
             "V6_N_BOOT": os.environ.get("V6_N_BOOT", "2000"),
             "V6_C_OUT_DIR": str(OUT),
             "V6_EVIDENCE_TSV": ev,
+            "V6_INDEPENDENT_NEGATIVES": ind_neg,
         })
         # The eval script runs in its own process with the workdir env. Its output is
         # captured and surfaced on failure: a bare CalledProcessError says nothing about
