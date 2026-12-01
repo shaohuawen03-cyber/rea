@@ -1,0 +1,24 @@
+[{"stream_name":"stdout","time":6.084752556,"data":"[pip] gdown: rc=0\n"}
+,{"stream_name":"stdout","time":7.6350825780000005,"data":"[pip] requests: rc=0\n"}
+,{"stream_name":"stdout","time":9.659394225,"data":"[pip] fair-esm: rc=0\n"}
+,{"stream_name":"stdout","time":11.206635466,"data":"[pip] pyyaml: rc=0\n"}
+,{"stream_name":"stdout","time":15.232796965,"data":"[pip] biopython: rc=0\n"}
+,{"stream_name":"stdout","time":16.774994483,"data":"[pip] pandas: rc=0\n"}
+,{"stream_name":"stdout","time":18.330301386,"data":"[pip] scikit-learn: rc=0\n"}
+,{"stream_name":"stdout","time":19.859657640000002,"data":"[pip] joblib: rc=0\n"}
+,{"stream_name":"stdout","time":42.300850804,"data":"{\n"}
+,{"stream_name":"stdout","time":42.300878153,"data":" \"stage\": \"v6_eval_stage2_job\",\n"}
+,{"stream_name":"stdout","time":42.3008843,"data":" \"status\": \"FAILED\",\n"}
+,{"stream_name":"stdout","time":42.300889646,"data":" \"release_tag\": \"v6.0-r5-20261130\",\n"}
+,{"stream_name":"stdout","time":42.300894817,"data":" \"code_commit\": \"fed3db8992da757b60df1481ce9c1f25c40d308d\",\n"}
+,{"stream_name":"stdout","time":42.300904937,"data":" \"leanrea_commit\": \"f610dc00b1aec3ab948a5b77574af0e644259a13\",\n"}
+,{"stream_name":"stdout","time":42.30090991,"data":" \"error\": \"scaler missing from the release\",\n"}
+,{"stream_name":"stdout","time":42.300914573,"data":" \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/tmp/_payload.py\\\", line 117, in main\\n    raise RuntimeError(\\\"scaler missing from the release\\\")\\nRuntimeError: scaler missing from the release\\n\"\n"}
+,{"stream_name":"stdout","time":42.300922648,"data":"}\n"}
+,{"stream_name":"stderr","time":44.801416979,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":44.801444656,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":45.11653072,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":45.116552922,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":46.094998633,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":47.168639011,"data":"[NbConvertApp] Writing 301271 bytes to __results__.html\n"}
+]
