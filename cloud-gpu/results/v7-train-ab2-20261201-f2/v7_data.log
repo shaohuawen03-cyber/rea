@@ -1,0 +1,90 @@
+
+$ /usr/bin/python3 /tmp/v7-cuujzmdv/rea/cloud-gpu/jobs/dualamp_v6_train.py --data-only
+{
+  "method": {
+    "cluster": "edlib NW global alignment, single linkage",
+    "identity": 0.9,
+    "min_len_ratio": 0.9
+  },
+  "n_sequences": 63721,
+  "n_clusters": 59969,
+  "layer_counts": {
+    "positive": 14577,
+    "decoy_train": 8270,
+    "decoy_scored": 6302,
+    "decoy_dropped": 0,
+    "weak_neg": 20000,
+    "matched_neg": 14572
+  },
+  "decoy_sharing_positive_cluster": 1,
+  "dropped_homolog": 0,
+  "paired_decoys": 6302,
+  "matched_negatives": {
+    "requested": 14577,
+    "built": 14572,
+    "rejected_too_similar": 29,
+    "rejected_duplicate": 19,
+    "rejected_no_valid_shuffle": 5,
+    "identity_ceiling": 0.75
+  },
+  "matched_followed_parent": 8145,
+  "split_positives": {
+    "train": 8275,
+    "val": 1879,
+    "test": 4423
+  },
+  "split_negatives": {
+    "train": 11985,
+    "val": 2382,
+    "test": 5633
+  },
+  "split_matched": {
+    "train": 8271,
+    "val": 1879,
+    "test": 4422
+  },
+  "split_decoys": {
+    "train": 0,
+    "val": 1879,
+    "test": 4423
+  },
+  "split_fractions": {
+    "train": 0.6,
+    "val": 0.12,
+    "test": 0.28
+  },
+  "cross_split_homology": {
+    "pairs_aligned": 0,
+    "worst_identity": null,
+    "checked": 4940
+  },
+  "split_routing": {
+    "dropped_homolog": 0,
+    "decoy_scored": 6302,
+    "decoy_train": 8270,
+    "matched_followed_parent": 8145
+  },
+  "merged_pairs": 3752,
+  "cluster_stats": {
+    "candidate_pairs": 2428950,
+    "aligned": 36145,
+    "above_threshold": 3752
+  },
+  "qa": {
+    "test_positives_ge_200": true,
+    "test_positives": 4423,
+    "trainable_positives_ge_8000": true,
+    "trainable_positives": 10154,
+    "negatives_present": true,
+    "decoy_clusters_not_merged_with_positives": true,
+    "decoy_positive_cluster_share": 0.0001,
+    "challenge_decoys_scored_ge_500": true,
+    "challenge_decoys_in_test": 4423,
+    "trainable_positive_share_ge_0_60": true,
+    "trainable_positive_share": 0.6966,
+    "homology_cross_split_pairs_zero": true,
+    "homology_cross_split_pairs": 0,
+    "composition_training_negatives_present": true
+  }
+}
+data-only: exported 15 files
