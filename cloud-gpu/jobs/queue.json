@@ -11441,7 +11441,7 @@
       "wait": false,
       "timeout_sec": 7200,
       "kernel_slug": "v6-eval-s2c-20261130",
-      "status": "pending",
+      "status": "pushed_async",
       "inline_json": {
         "V21_INPUTS_JSON": "cloud-gpu/jobs/v21_inputs.json"
       },
@@ -11452,7 +11452,8 @@
         "EVIDENCE_AUDIT_ID": "1MWre9VE-emU1Ubxi838aLP8VskFWCtI9"
       },
       "created_at_utc": "2026-12-01T01:46:22Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-01T01:47:01Z"
     },
     {
       "id": "v6-eval-s2c-20261130-s1",
@@ -11462,7 +11463,7 @@
       "script_args": [],
       "wait": false,
       "kernel_slug": "v6-eval-s2c-20261130",
-      "status": "pending",
+      "status": "completed",
       "note": "poll 1",
       "env": {
         "V6_RELEASE_TAG": "v6.1-r5-20261130",
@@ -11470,7 +11471,8 @@
         "EVIDENCE_AUDIT_ID": "1MWre9VE-emU1Ubxi838aLP8VskFWCtI9"
       },
       "created_at_utc": "2026-12-01T01:46:27Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-01T01:47:02Z"
     },
     {
       "id": "v6-eval-s2c-20261130-f1",
@@ -11480,7 +11482,7 @@
       "script_args": [],
       "wait": false,
       "kernel_slug": "v6-eval-s2c-20261130",
-      "status": "pending",
+      "status": "completed",
       "note": "poll 1",
       "env": {
         "V6_RELEASE_TAG": "v6.1-r5-20261130",
@@ -11488,7 +11490,8 @@
         "EVIDENCE_AUDIT_ID": "1MWre9VE-emU1Ubxi838aLP8VskFWCtI9"
       },
       "created_at_utc": "2026-12-01T01:46:27Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-01T01:47:03Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-01T01:46:27Z"
