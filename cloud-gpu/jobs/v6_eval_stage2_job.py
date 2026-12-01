@@ -204,8 +204,32 @@ def main() -> int:
             evp = tmp / "positive_evidence_audit.tsv"
             got_ = gdown.download(id=evid_id, output=str(evp), quiet=True)
             if got_ and evp.exists() and evp.stat().st_size > 0:
-                ev = str(evp)
+                report["evidence_audit_bytes"] = evp.stat().st_size
                 report["evidence_audit_sha256"] = sha(evp)
+                # gdown returns the file's bytes whatever they are: a Drive file shared as
+                # a zip (or a gzip) arrives compressed and then fails deep inside csv with
+                # a UnicodeDecodeError. Check the magic number and unpack, rather than
+                # assuming a .tsv is text.
+                head = evp.read_bytes()[:4]
+                report["evidence_audit_magic"] = head.hex()
+                if head[:2] == b"PK":
+                    import zipfile
+                    with zipfile.ZipFile(evp) as z:
+                        names = [n for n in z.namelist() if n.lower().endswith((".tsv", ".csv"))]
+                        if not names:
+                            raise RuntimeError(f"zip has no tsv/csv: {z.namelist()[:5]}")
+                        out_ev = tmp / "evidence.tsv"
+                        out_ev.write_bytes(z.read(names[0]))
+                        ev = str(out_ev)
+                        report["evidence_audit_unpacked_from_zip"] = names[0]
+                elif head[:2] == b"\x1f\x8b":
+                    import gzip
+                    out_ev = tmp / "evidence.tsv"
+                    out_ev.write_bytes(gzip.decompress(evp.read_bytes()))
+                    ev = str(out_ev)
+                    report["evidence_audit_unpacked_from_gzip"] = True
+                else:
+                    ev = str(evp)
             else:
                 report["gate_C_input"] = "download failed"
 
