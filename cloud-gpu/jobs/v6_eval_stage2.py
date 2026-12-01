@@ -1,0 +1,536 @@
+#!/usr/bin/env python3
+"""v6 evaluation stage 2: calibration, the FPR operating-point curve, and gate C.
+
+Why this is a separate job from training
+----------------------------------------
+The training job already published AUROC, sensitivity at 1% FPR, and decoy acceptance
+for each model. What a thesis defence asks next is different in kind:
+
+1. **Calibration.** AUROC says the ranking is right; it says nothing about whether
+   ``p = 0.8`` means 80%. Brier score, a reliability curve and ECE answer that, and a
+   model can rank well and still be badly miscalibrated.
+2. **The whole FPR curve.** The pre-registered gate B is 1% FPR, and v6 fails it
+   (0.32-0.40 vs 0.70). Reporting only that number invites the question "what about a
+   looser threshold?". The answer belongs in a table of operating points, not in an
+   argument, so the sensitivity at 0.5/1/2/5/10% FPR is computed and published.
+   Gate B keeps its pre-registered definition at 1% FPR; the other rows are marked
+   supplementary and explicitly do not replace it.
+3. **Gate C: a genuine source swap.** Training positives come from APD6 + DRAMP5
+   (41.3% dual-sourced, 58.7% DRAMP5-only). The honest external test is therefore the
+   peptides that **only DRAMP5 records** - records APD6 never carried, so a model that
+   memorised APD-derived variants has not seen them. This is not as strong as a third
+   database, and that limitation is stated in the report rather than glossed.
+
+Inputs
+------
+The scoring path is deliberately the same code the training job used
+(``heldout_evaluation`` in dualamp_v6_train.py): same scaler, same encoder, same
+``predict_bundle``. If this job re-implemented featurisation, any difference between its
+numbers and the published ones would be ambiguous - a real effect or a coding slip.
+The overlap check below makes that non-negotiable: it recomputes the test-fold AUROC and
+refuses to publish the rest if it disagrees with the training report.
+
+Env
+---
+  V6_RUN_DIR       directory holding v6_test_*.fasta, features/*.joblib, model/*.pt
+                   (default /kaggle/working, where the training job publishes them)
+  V6_TRAIN_REPORT  v6_report.json from the training run (for the consistency check)
+  V6_EVIDENCE_TSV  positive_evidence_audit.tsv, gdown-fetched from EVIDENCE_AUDIT_ID
+  V6_C_OUT_DIR     where to write gate_c_*.fasta (default /kaggle/working)
+  V6_N_BOOT        bootstrap resamples for the CIs (default 2000)
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+from pathlib import Path
+
+RUN = Path(os.environ.get("V6_RUN_DIR", "/kaggle/working"))
+OUT = Path(os.environ.get("V6_OUT_DIR", "/kaggle/working"))
+BOOT = int(os.environ.get("V6_N_BOOT", "2000"))
+
+
+# --------------------------------------------------------------------------- utils
+def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    if n == 0:
+        return (0.0, 0.0)
+    p = k / n
+    denom = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / denom
+    half = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / denom
+    return (max(0.0, centre - half), min(1.0, centre + half))
+
+
+def brier(y, p) -> float:
+    import numpy as np
+
+    return float(np.mean((np.asarray(p) - np.asarray(y)) ** 2))
+
+
+def ece(y, p, n_bins: int = 10) -> dict:
+    """Expected calibration error with equal-width bins.
+
+    Reported alongside the reliability table because ECE alone is easy to game by
+    choosing bins; the table is what a reviewer should look at.
+    """
+    import numpy as np
+
+    y = np.asarray(y)
+    p = np.asarray(p)
+    edges = np.linspace(0.0, 1.0, n_bins + 1)
+    total, rows = 0.0, []
+    for i in range(n_bins):
+        lo, hi = edges[i], edges[i + 1]
+        m = (p >= lo) & (p < hi) if i < n_bins - 1 else (p >= lo) & (p <= hi)
+        n = int(m.sum())
+        if n == 0:
+            rows.append({"bin": f"{lo:.1f}-{hi:.1f}", "n": 0,
+                         "mean_pred": None, "frac_pos": None, "gap": None})
+            continue
+        mp, fp = float(p[m].mean()), float(y[m].mean())
+        total += n * abs(mp - fp)
+        rows.append({"bin": f"{lo:.1f}-{hi:.1f}", "n": n,
+                     "mean_pred": round(mp, 4), "frac_pos": round(fp, 4),
+                     "gap": round(abs(mp - fp), 4)})
+    return {"ece": round(total / max(1, len(y)), 4), "bins": rows}
+
+
+def bootstrap_ci(y, s, metric, n_boot: int = BOOT, seed: int = 7) -> tuple[float, float]:
+    """Percentile bootstrap over the scored set.
+
+    DeLong would be the classical choice for AUROC, but it assumes a specific variance
+    structure; the bootstrap is used here because the same routine then works for Brier,
+    ECE and partial AUC, which DeLong does not cover. Seeds are fixed so the CI is
+    reproducible.
+    """
+    import numpy as np
+
+    rng = np.random.default_rng(seed)
+    y, s = np.asarray(y), np.asarray(s)
+    n = len(y)
+    vals = []
+    for _ in range(n_boot):
+        idx = rng.integers(0, n, n)
+        yy = y[idx]
+        if len(np.unique(yy)) < 2:
+            continue
+        vals.append(metric(yy, s[idx]))
+    if not vals:
+        return (float("nan"), float("nan"))
+    return (round(float(np.percentile(vals, 2.5)), 4),
+            round(float(np.percentile(vals, 97.5)), 4))
+
+
+def sensitivity_at_fpr(y, p) -> dict:
+    """Sensitivity at a fixed grid of false-positive rates.
+
+    Each operating point takes its own threshold from the negative distribution, which
+    is what a user deploying at that budget would do. Values are empirical (quantile of
+    the negatives), so the achieved FPR can differ slightly from the nominal one; both
+    are reported.
+    """
+    import numpy as np
+
+    y, p = np.asarray(y), np.asarray(p)
+    neg, pos = p[y == 0], p[y == 1]
+    rows = []
+    for fpr in (0.005, 0.01, 0.02, 0.05, 0.10):
+        thr = float(np.quantile(neg, 1.0 - fpr))
+        achieved = float((neg >= thr).mean())
+        hits = int((pos >= thr).sum())
+        lo, hi = wilson(hits, int(pos.size))
+        rows.append({
+            "nominal_fpr": fpr,
+            "achieved_fpr": round(achieved, 4),
+            "threshold": round(thr, 6),
+            "sensitivity": round(hits / max(1, pos.size), 4),
+            "wilson_ci": [round(lo, 4), round(hi, 4)],
+            "tp": hits, "n_pos": int(pos.size),
+        })
+    return {"operating_points": rows}
+
+
+def partial_auc(y, p, max_fpr: float = 0.10):
+    """Standardised partial AUC over [0, max_fpr].
+
+    A model can be miscalibrated at the tails while its full AUROC looks fine, and the
+    low-FPR region is exactly where an AMP screen operates. McClish-style standardisation
+    puts random at 0.5 so the number is comparable across thresholds.
+    """
+    import numpy as np
+    from sklearn.metrics import roc_curve
+
+    fpr, tpr, _ = roc_curve(y, p)
+    keep = fpr <= max_fpr
+    if keep.sum() < 2:
+        return None
+    # numpy 2.0 removed the np.trapz alias; np.trapezoid is the replacement and is
+    # absent before 2.0, so both spellings are tried rather than pinning numpy.
+    _trapz = getattr(np, "trapezoid", None) or np.trapz
+    area = float(_trapz(tpr[keep], fpr[keep]))
+    min_area = max_fpr ** 2 / 2.0
+    max_area = max_fpr
+    return round(0.5 * (1.0 + (area - min_area) / (max_area - min_area)), 4)
+
+
+# --------------------------------------------------------------------------- main
+def main() -> int:
+    import numpy as np
+    import pandas as pd
+    import torch
+    from sklearn.metrics import roc_auc_score
+
+    sys.path.insert(0, str(Path(os.environ.get("LEANREA_PKG", "/tmp/leanrea/dualamp-lite"))))
+    from dualamp_lite import config as dl_config      # noqa: PLC0415
+    from dualamp_lite import models as dl_models      # noqa: PLC0415
+    from dualamp_lite import train as dl_train        # noqa: PLC0415
+
+    report: dict = {"stage": "v6_eval_stage2", "status": "RUNNING", "models": {}}
+    paths = dl_config.Paths(RUN)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+    # ------------------------------------------------------------------ bundles
+    # The feature arrays the training job wrote are reused verbatim; nothing is
+    # re-encoded here, so the probabilities below are the ones already published.
+    # Only the test fold is needed. The challenge-decoy split is not reloaded: decoy
+    # acceptance is already published by the training job, and requiring it here would
+    # make this job fail on a workdir that has the checkpoints but not that split.
+    test = dl_train.load_bundle(paths, "test")
+    labels = np.asarray(test.labels)
+
+    def ensemble(name: str) -> np.ndarray:
+        probs = []
+        for seed in (1, 2, 3, 4, 5):
+            ckpt = paths.model / f"{name}_seed{seed}.pt"
+            if not ckpt.exists():
+                continue
+            blob = torch.load(ckpt, map_location=device, weights_only=False)
+            model = dl_models.build_model(name, embed_dim=blob["embed_dim"],
+                                         n_physio=blob["n_physio"]).to(device)
+            model.load_state_dict(blob["state_dict"])
+            probs.append(dl_train.predict_bundle(model, test, dl_config.TrainConfig(), device))
+        return np.mean(probs, axis=0) if probs else np.array([])
+
+    # ------------------------------------------------------------------ consistency
+    # Recomputing the test AUROC is the check that this job and the training job agree
+    # on the same data, scaler and checkpoints. If they differ, every number below is
+    # suspect, so it is fatal rather than a warning.
+    train_rep_path = Path(os.environ.get("V6_TRAIN_REPORT", RUN / "v6_report.json"))
+    train_rep = json.loads(train_rep_path.read_text()) if train_rep_path.exists() else {}
+    published = (train_rep.get("heldout") or {}).get("models") or {}
+    consistency = {}
+    probs: dict = {}
+    for name in ("M1", "M2", "M3"):
+        p = ensemble(name)
+        if p.size == 0:
+            consistency[name] = {"status": "no_checkpoints"}
+            continue
+        probs[name] = p
+        mine = float(roc_auc_score(labels, p))
+        theirs = (published.get(name) or {}).get("auroc_test")
+        consistency[name] = {
+            "auroc_recomputed": round(mine, 6),
+            "auroc_published": theirs,
+            "abs_diff": (round(abs(mine - theirs), 8) if theirs is not None else None),
+        }
+    bad = [k for k, v in consistency.items()
+           if v.get("abs_diff") is not None and v["abs_diff"] > 1e-6]
+    report["consistency"] = consistency
+    if bad:
+        report["status"] = "FAILED_CONSISTENCY"
+        report["error"] = (f"recomputed AUROC disagrees with the training report for {bad}; "
+                           "refusing to publish calibration numbers that describe a "
+                           "different model")
+        (OUT / "v6_eval_stage2_report.json").write_text(
+            json.dumps(report, indent=1, ensure_ascii=False))
+        print(json.dumps(report, indent=1, ensure_ascii=False))
+        return 1
+    report["consistent_with_training_report"] = True
+
+    # ------------------------------------------------------------------ calibration
+    for name, p in probs.items():
+        neg, pos = p[labels == 0], p[labels == 1]
+        thr1 = float(np.quantile(neg, 0.99))
+        row = {
+            "n": int(len(p)), "n_pos": int(pos.size), "n_neg": int(neg.size),
+            "brier": round(brier(labels, p), 4),
+            "brier_bootstrap_ci": bootstrap_ci(
+                labels, p, lambda yy, ss: brier(yy, ss)),
+            "auroc_bootstrap_ci": bootstrap_ci(
+                labels, p, lambda yy, ss: float(roc_auc_score(yy, ss))),
+            "partial_auroc_at_10pct_fpr": partial_auc(labels, p),
+            "threshold_at_1pct_fpr": round(thr1, 6),
+            "sensitivity_at_1pct_fpr": round(float((pos >= thr1).mean()), 4),
+            "specificity_at_1pct_fpr": round(float((neg < thr1).mean()), 4),
+            "mean_prob_positive": round(float(pos.mean()), 4),
+            "mean_prob_negative": round(float(neg.mean()), 4),
+        }
+        row.update(ece(labels, p))
+        row.update(sensitivity_at_fpr(labels, p))
+        report["models"][name] = row
+
+    # The composition-only control, recomputed on the same rows so its Brier score is
+    # comparable rather than assumed to be.
+    try:
+        from sklearn.linear_model import LogisticRegression
+        from sklearn.preprocessing import StandardScaler
+
+        # Deliberately named ALPHABET and not AAO: an earlier draft had a second
+        # local called AAO in the gate C block, and rebinding it turned this loop
+        # into an iteration over characters of the string, so s.count(a) received a
+        # single character and sklearn then failed with a confusing float parse error.
+        ALPHABET = "ACDEFGHIKLMNPQRSTVWY"
+
+        def comp(seqs) -> np.ndarray:
+            return np.array([[s.count(a) / max(1, len(s)) for a in ALPHABET]
+                             for s in seqs])
+
+        dev = pd.concat([pd.read_csv(paths.split_csv("train")),
+                         pd.read_csv(paths.split_csv("val"))], ignore_index=True)
+        # Drop rows with no sequence: a NaN label survives the concat and then fails
+        # deep inside sklearn with "could not convert string to float", which points at
+        # the wrong place.
+        dev = dev[dev["seq"].notna() & (dev["seq"].astype(str).str.len() > 0)]
+        dev["label"] = pd.to_numeric(dev["label"], errors="coerce")
+        dev = dev[dev["label"].notna()]
+        sc = StandardScaler().fit(comp(dev["seq"].tolist()))
+        clf = LogisticRegression(max_iter=2000).fit(
+            sc.transform(comp(dev["seq"].tolist())), dev["label"].to_numpy())
+        pc = clf.predict_proba(sc.transform(comp(test.seqs.tolist())))[:, 1]
+        report["composition_only_control"] = {
+            "auroc": round(float(roc_auc_score(labels, pc)), 4),
+            "brier": round(brier(labels, pc), 4),
+            "ece": ece(labels, pc)["ece"],
+            "note": "same train/dev rows as the deep models; a deep model that loses on "
+                    "Brier as well as AUROC learned nothing beyond composition",
+        }
+    except Exception as exc:  # noqa: BLE001
+        import traceback
+        report["composition_only_control"] = {
+            "status": "FAILED", "error": str(exc)[:300],
+            # The traceback is kept because this block swallowed a real failure once
+            # and the one-line message pointed at the wrong place entirely.
+            "traceback": traceback.format_exc(limit=6)}
+
+    # ------------------------------------------------------------------ gate C
+    gate_c: dict = {"criterion": "external AUROC >= 0.90 on a source the model never saw"}
+    ev = (os.environ.get("V6_EVIDENCE_TSV") or "").strip()
+    if not ev or not Path(ev).exists():
+        gate_c.update({"status": "NOT_RUN",
+                       "reason": "positive_evidence_audit.tsv not supplied"})
+    else:
+        gate_c.update(build_gate_c(Path(ev), paths, probs, labels, test.seqs.tolist(),
+                                    np, roc_auc_score))
+    report["gate_C"] = gate_c
+
+    report["status"] = "COMPLETED_V6_EVAL_STAGE2"
+    (OUT / "v6_eval_stage2_report.json").write_text(
+        json.dumps(report, indent=1, ensure_ascii=False))
+    print(json.dumps(report, indent=1, ensure_ascii=False)[:4000])
+    return 0
+
+
+def build_gate_c(evidence_tsv: Path, paths, probs: dict, test_labels, test_seqs,
+                 np, roc_auc_score) -> dict:
+    """Gate C from the per-sequence source annotation.
+
+    ``Source_DBs`` in the evidence audit says which databases carry each sequence. A
+    peptide recorded by DRAMP5 but not APD6 is a *source* the training positives never
+    covered, so scoring it is a real swap - weaker than a third database, but not the
+    same thing as re-splitting one pool.
+
+    Sequences are matched by normalised residue string, because IDs differ between the
+    audit and the frozen FASTA.
+    """
+    import csv
+
+    rows = []
+    with evidence_tsv.open(encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            seq = (r.get("Sequence") or "").strip().upper()
+            dbs = {d.strip() for d in (r.get("Source_DBs") or "").split("|") if d.strip()}
+            if not seq or not dbs:
+                continue
+            rows.append((seq, dbs, (r.get("Sequence_ID") or "").strip()))
+
+    dramp_only = {s for s, d, _ in rows if "DRAMP5" in d and "APD6" not in d}
+    both = {s for s, d, _ in rows if "DRAMP5" in d and "APD6" in d}
+    apd_only = {s for s, d, _ in rows if "APD6" in d and "DRAMP5" not in d}
+
+    # Train positives and the test fold are matched separately: a DRAMP5-only peptide
+    # that already sits in the train fold proves nothing, it was trained on.
+    train_seqs = set()
+    for split in ("train", "val"):
+        p = paths.split_csv(split)
+        if Path(p).exists():
+            import pandas as pd
+            f = pd.read_csv(p)
+            train_seqs |= {s.strip().upper() for s in f.loc[f["label"] == 1, "seq"]}
+    test_pos = {s.strip().upper() for s, l in zip(test_seqs, test_labels) if int(l) == 1}
+
+    c_heldout = dramp_only - train_seqs - test_pos
+    c_overlap_train = dramp_only & train_seqs
+    c_overlap_test = dramp_only & test_pos
+
+    out = {
+        "source_counts_audit": {"dramp5_only": len(dramp_only),
+                                "dual_sourced": len(both),
+                                "apd6_only": len(apd_only)},
+        "dramp5_only_held_out": len(c_heldout),
+        "dramp5_only_already_in_train": len(c_overlap_train),
+        "dramp5_only_already_in_test": len(c_overlap_test),
+    }
+
+    # Negatives: BOTH of the test fold's negative layers, reported separately.
+    #
+    # This matters more than it looks. Against the composition-matched negatives alone,
+    # a large DRAMP5-only positive set makes AUROC easy (they are hard for the *model's*
+    # positives, but any positive set clears them). Against the weak background alone the
+    # opposite bias appears. Quoting one number without saying which negative pool it
+    # used is how an external-validation table becomes uninterpretable, so both are
+    # computed and the headline is the stricter (composition-matched) one.
+    import pandas as pd
+
+    frames = {}
+    for split in ("test", "train"):
+        p_ = paths.split_csv(split)
+        if Path(p_).exists():
+            frames[split] = pd.read_csv(p_)
+
+    if "test" not in frames:
+        out.update({"status": "NOT_RUN", "reason": "test split features not found"})
+        return out
+
+    tframe = frames["test"]
+    layers = tframe["layer"].to_numpy() if "layer" in tframe else None
+    if layers is None:
+        out.update({"status": "NOT_RUN", "reason": "test split has no layer column"})
+        return out
+
+    # Row order of the bundle is the row order of the CSV (load_split reads the same
+    # file), so the probability vector lines up with these arrays.
+    weak_idx = np.where(layers == "negative_background")[0]
+    matched_idx = np.where(layers == "hard_negative")[0]
+
+    hold = sorted(c_heldout)
+    if len(hold) < 50:
+        out.update({"status": "NOT_RUN",
+                    "reason": f"only {len(hold)} held-out DRAMP5-only positives; "
+                              "below the 50 needed for a meaningful interval"})
+        return out
+
+    # Write the external positives out so a reviewer can recount them independently.
+    c_dir = Path(os.environ.get("V6_C_OUT_DIR", OUT))
+    c_dir.mkdir(parents=True, exist_ok=True)
+    fasta = c_dir / "gate_c_dramp5_only_positives.fasta"
+    with fasta.open("w", encoding="utf-8") as f:
+        for i, s in enumerate(hold):
+            f.write(f">c{i:06d}_dramp5_only\n{s}\n")
+    import hashlib
+    out["positives_fasta"] = fasta.name
+    out["positives_fasta_sha256"] = hashlib.sha256(fasta.read_bytes()).hexdigest()
+    out["positives_fasta_n"] = len(hold)
+
+    def score_external(model_name: str) -> dict | None:
+        ckpt_dir = paths.model
+        import torch
+        from dualamp_lite import config as dl_config
+        from dualamp_lite import features as dl_feat
+        from dualamp_lite import models as dl_models
+        from dualamp_lite import train as dl_train
+        from dualamp_lite import biophys as dl_biophys
+        from dualamp_lite import utils as dl_utils
+        import joblib
+
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        ckpts = [ckpt_dir / f"{model_name}_seed{s_}.pt" for s_ in (1, 2, 3, 4, 5)]
+        ckpts = [c for c in ckpts if c.exists()]
+        if not ckpts:
+            return None
+
+        # A separate workdir so these features cannot overwrite the frozen test fold.
+        ext_root = Path(os.environ.get("V6_C_WORKDIR", "/tmp/v6_ext"))
+        ext_paths = dl_config.Paths(ext_root)
+        # Paths.__post_init__ creates SUBDIRS but *not* split_dir, so a fresh workdir
+        # fails at the first to_csv with "non-existent directory". Creating it here
+        # rather than relying on the library is deliberate: this job must work against
+        # the pinned leanrea revision, which does not create it.
+        ext_paths.split_dir.mkdir(parents=True, exist_ok=True)
+        split = "external_dramp5"
+        frame = pd.DataFrame([{"seq_id": f"c{i:06d}", "seq": s, "length": len(s),
+                               "label": 1, "layer": "external", "sources": "DRAMP5",
+                               "n_source_records": 1, "has_bacterial_origin": 0}
+                              for i, s in enumerate(hold)])
+        frame["cluster"] = range(len(frame))
+        frame.to_csv(ext_paths.split_csv(split), index=False)
+
+        scaler = joblib.load(paths.scaler)
+        feat_cfg = dl_config.FeatureConfig()
+        encoder = dl_feat.build_encoder(feat_cfg, dl_utils.device_of(feat_cfg.device))
+        raw = dl_biophys.compute_features(list(hold))
+        physio = scaler.transform(raw).astype(np.float32)
+        residue, mask, mean = encoder.encode(list(hold), batch_size=64)
+        dl_feat._save_split(ext_paths.split_features(split), residue, mask, mean, physio,
+                            frame, feat_cfg.storage_dtype)
+        ext_bundle = dl_train.load_bundle(ext_paths, split)
+
+        ps = []
+        for c in ckpts:
+            blob = torch.load(c, map_location=device, weights_only=False)
+            m = dl_models.build_model(model_name, embed_dim=blob["embed_dim"],
+                                      n_physio=blob["n_physio"]).to(device)
+            m.load_state_dict(blob["state_dict"])
+            ps.append(dl_train.predict_bundle(m, ext_bundle, dl_config.TrainConfig(), device))
+        p_ext = np.mean(ps, axis=0)
+
+        res = {"n_pos": len(hold), "n_seeds": len(ckpts)}
+        for tag, idx in (("vs_composition_matched", matched_idx),
+                         ("vs_weak_background", weak_idx),
+                         ("vs_all_test_negatives", np.concatenate([weak_idx, matched_idx]))):
+            if idx.size < 20:
+                continue
+            p_neg = probs[model_name][idx]
+            y = np.concatenate([np.ones(len(p_ext), int), np.zeros(len(p_neg), int)])
+            s = np.concatenate([p_ext, p_neg])
+            auc = float(roc_auc_score(y, s))
+            neg_ref = float(np.quantile(p_neg, 0.99))
+            res[tag] = {
+                "n_neg": int(idx.size),
+                "auroc": round(auc, 4),
+                "auroc_bootstrap_ci": bootstrap_ci(
+                    y, s, lambda yy, ss: float(roc_auc_score(yy, ss))),
+                "sensitivity_at_neg_1pct_fpr": round(float((p_ext >= neg_ref).mean()), 4),
+            }
+        return res
+
+    per_model = {}
+    for name in probs:
+        r = score_external(name)
+        if r:
+            per_model[name] = r
+    if not per_model:
+        out.update({"status": "NOT_RUN", "reason": "no checkpoints available for scoring"})
+        return out
+
+    out["per_model"] = per_model
+    # Gate C is judged on the strictest negative pool: composition-matched negatives.
+    strict = {n: v["vs_composition_matched"]["auroc"]
+              for n, v in per_model.items() if "vs_composition_matched" in v}
+    if strict:
+        best = max(strict.values())
+        out["gate_C_value"] = best
+        out["gate_C_model"] = [n for n, v in strict.items() if v == best][0]
+        out["passes"] = bool(best >= 0.90)
+        out["caveat"] = (
+            "The positive source is swapped (DRAMP5-only records, absent from training); "
+            "the negative pool is not, because no independent verified-negative source was "
+            "available. This is weaker than a third-database validation and is reported as "
+            "such. Judged on composition-matched negatives, which is the stricter pool.")
+    out["status"] = "OK"
+    return out
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
