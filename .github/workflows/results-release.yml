@@ -1,14 +1,5 @@
 name: results-release
 
-# Publish a results document (DOCX + the JSON/Markdown artefacts it was built from)
-# as a GitHub Release. Weights go through weights-release.yml; this is the other half
-# of the deliverable, and it moves independently because re-running an eval does not
-# change a single checkpoint.
-#
-# Everything is uploaded from the repository at the ref being tagged, so the release
-# assets are byte-identical to what is in git at that commit. The sandbox that drives
-# this cannot reach uploads.github.com, which is why this runs on a runner.
-
 on:
   workflow_dispatch:
     inputs:
@@ -27,20 +18,16 @@ on:
         required: false
         default: 'cloud-gpu/V6_RESULTS_2026-11-30.md cloud-gpu/DELIVERABLES_v6.md'
       summary:
-        description: 'Markdown body appended to the release notes'
+        description: 'Markdown body'
         required: false
         default: ''
       prerelease:
-        description: 'Mark as prerelease (true/false)'
+        description: 'true/false'
         required: false
         default: 'false'
 
 permissions:
   contents: write
-
-concurrency:
-  group: results-release-${{ inputs.release_tag }}
-  cancel-in-progress: false
 
 jobs:
   publish:
@@ -50,7 +37,7 @@ jobs:
         with:
           ref: ${{ inputs.release_tag || github.ref_name }}
 
-      - name: Verify the files exist before creating anything
+      - name: Verify inputs exist before creating anything
         env:
           DOCX: ${{ inputs.docx_path }}
           EXTRA: ${{ inputs.extra_files }}
@@ -74,19 +61,18 @@ jobs:
         run: |
           set -euo pipefail
           if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "::error::release tag $TAG already exists — refusing to overwrite a published version"
-            exit 1
+            echo "::error::tag $TAG already exists - refusing to overwrite"; exit 1
           fi
           {
             if [ -n "$SUMMARY" ]; then printf '%s\n\n' "$SUMMARY"; fi
-            echo '## 资产'
+            echo '## Assets'
             echo ''
-            echo '| 文件 | 字节 | sha256 |'
+            echo '| file | bytes | sha256 |'
             echo '| --- | --- | --- |'
             for f in "$DOCX" $EXTRA; do
-              echo "| \`$(basename "$f")\` | $(stat -c%s "$f") | \`$(sha256sum "$f" | cut -c1-16)…\` |"
+              echo "| $(basename "$f") | $(stat -c%s "$f") | $(sha256sum "$f" | cut -c1-16) |"
             done
           } > /tmp/notes.md
           args=(--title "$TITLE" --notes-file /tmp/notes.md)
-          [ "$PRE" = "true" ] && args+=(--prerelease)
+          if [ "$PRE" = "true" ]; then args+=(--prerelease); fi
           gh release create "$TAG" "${args[@]}" "$DOCX" $EXTRA
