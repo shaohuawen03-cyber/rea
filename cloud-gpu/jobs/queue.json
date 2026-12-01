@@ -18487,7 +18487,7 @@
       "script_path": "cloud-gpu/jobs/v7_train.py",
       "script_args": [],
       "wait": false,
-      "status": "pending",
+      "status": "completed",
       "note": "poll 36",
       "env": {
         "REA_BRANCH": "arena/85a1409e-rea",
@@ -18503,7 +18503,7 @@
       "kernel_slug": "v7-train-ab5-20261201",
       "created_at_utc": "2026-12-01T17:23:16Z",
       "workflow_run": null,
-      "finished_at_utc": "2026-12-01T14:39:00Z"
+      "finished_at_utc": "2026-12-01T17:23:48Z"
     },
     {
       "id": "v7-train-ab5-20261201-f36",
@@ -18512,7 +18512,7 @@
       "script_path": "cloud-gpu/jobs/v7_train.py",
       "script_args": [],
       "wait": false,
-      "status": "pending",
+      "status": "completed",
       "note": "poll 36",
       "env": {
         "REA_BRANCH": "arena/85a1409e-rea",
@@ -18528,7 +18528,7 @@
       "kernel_slug": "v7-train-ab5-20261201",
       "created_at_utc": "2026-12-01T17:23:16Z",
       "workflow_run": null,
-      "finished_at_utc": "2026-12-01T14:39:00Z"
+      "finished_at_utc": "2026-12-01T17:23:49Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-01T17:23:16Z"
