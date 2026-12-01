@@ -168,11 +168,32 @@ def main() -> int:
         # clusters, and then no arm could be compared with v6 at all.
         v6out = out / "v6data"
         v6out.mkdir(exist_ok=True)
-        env_v6 = {**os.environ, "V6_OUT_DIR": str(v6out), "V6_REUSE_DATA": "1"}
-        rc = run([sys.executable, str(repo / "cloud-gpu/jobs/dualamp_v6_train.py"),
-                  "--data-only"], env=env_v6, log_path=out / "v7_data.log")
-        if rc != 0:
-            raise RuntimeError("v6 data build failed")
+        # Prefer the data layer that the v6 run actually used, if the caller pointed at
+        # one. Rebuilding is not forbidden, but every rebuild re-clusters and re-splits,
+        # so arms trained on a fresh build are only comparable with each other - not with
+        # the v6 numbers they are supposed to explain.
+        prebuilt = Path(os.environ.get("V7_PREBUILT_DATA", "") or v6out)
+        needed = ["positives_train.fasta", "negatives_train.fasta", "matched_train.fasta",
+                  "composition_train.fasta", "positives_val.fasta", "negatives_val.fasta",
+                  "filler_train.fasta", "clusters.tsv", "positives_test.fasta",
+                  "negatives_test.fasta", "matched_test.fasta"]
+        if prebuilt != v6out and all((prebuilt / n).exists() for n in needed):
+            log(f"reusing the v6 data layer from {prebuilt}")
+            for n in needed + ["challenge_test.fasta", "dataset_summary.json"]:
+                src = prebuilt / n
+                if src.exists() and not (v6out / n).exists():
+                    shutil.copy2(src, v6out / n)
+            report["data_source"] = {"mode": "prebuilt", "path": str(prebuilt)}
+        else:
+            env_v6 = {**os.environ, "V6_OUT_DIR": str(v6out), "V6_REUSE_DATA": "1"}
+            rc = run([sys.executable, str(repo / "cloud-gpu/jobs/dualamp_v6_train.py"),
+                      "--data-only"], env=env_v6, log_path=out / "v7_data.log")
+            if rc != 0:
+                raise RuntimeError("v6 data build failed")
+            report["data_source"] = {"mode": "rebuilt"}
+        missing = [n for n in needed if not (v6out / n).exists()]
+        if missing:
+            raise RuntimeError(f"data layer incomplete, missing {missing}")
 
         # ---------------------------------------------------------------- arms
         results = {}
