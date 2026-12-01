@@ -457,24 +457,6 @@ def main() -> int:
         report["v6_dataset"] = v6sum
         print(json.dumps(v6sum, indent=2)[:3000], flush=True)
 
-        if data_only:
-            # Everything v7 needs, copied out of /tmp before the finally block deletes
-            # it. Clusters and the summary travel too, because the FPR denominators are
-            # defined by layer and a reviewer must be able to recount them.
-            (out / "v6data").mkdir(parents=True, exist_ok=True)
-            exported = []
-            for src in sorted(v6out.glob("*.fasta")) + sorted(v6out.glob("*.tsv")) \
-                    + sorted(v6out.glob("*.json")):
-                dest = out / "v6data" / src.name
-                shutil.copy2(src, dest)
-                exported.append({"name": src.name, "bytes": dest.stat().st_size,
-                                 "sha256": sha(dest)})
-            report["data_export"] = exported
-            report["status"] = "COMPLETED_V6_DATA_ONLY"
-            (out / "v6_report.json").write_text(
-                json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
-            print(f"data-only: exported {len(exported)} files", flush=True)
-            return 0
 
         # leanrea's build always calls its own assign_splits(), so the v6 split cannot
         # be handed to it. The manifest is shaped so that its split reproduces ours:
@@ -532,6 +514,10 @@ def main() -> int:
                     dropped += 1
         (v6out / "clusters_train.tsv").write_text(
             "seq\tcluster\n" + "\n".join(kept) + "\n", encoding="utf-8")
+
+        # The coverage assertion must run before an export, not after it: handing v7 a
+        # cluster table with holes would let a cluster straddle the split it exists to
+        # prevent, and v7 would never see the error the v6 run raises here.
         covered = {k.split("\t")[0] for k in kept}
         missing = train_seqs - covered
         report["cluster_table"] = {"rows_in_manifest": len(train_seqs),
@@ -540,6 +526,29 @@ def main() -> int:
                                    "missing": len(missing)}
         if missing:
             raise RuntimeError(f"{len(missing)} manifest sequences have no cluster id")
+
+        if data_only:
+            # Placed after the build section because sources.yaml and
+            # clusters_train.tsv are produced there - exporting earlier wrote a layer
+            # that was missing exactly the two files v7 needs to reproduce the split.
+            (out / "v6data").mkdir(parents=True, exist_ok=True)
+            exported = []
+            extra = [manifest if manifest.exists() else None,
+                     (v6out / "clusters_train.tsv") if (v6out / "clusters_train.tsv").exists()
+                     else None]
+            candidates = (sorted(v6out.glob("*.fasta")) + sorted(v6out.glob("*.tsv"))
+                          + sorted(v6out.glob("*.json")) + [e for e in extra if e])
+            for src in candidates:
+                dest = out / "v6data" / src.name
+                shutil.copy2(src, dest)
+                exported.append({"name": src.name, "bytes": dest.stat().st_size,
+                                 "sha256": sha(dest)})
+            report["data_export"] = exported
+            report["status"] = "COMPLETED_V6_DATA_ONLY"
+            (out / "v6_report.json").write_text(
+                json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+            print(f"data-only: exported {len(exported)} files", flush=True)
+            return 0
 
         smoke = os.environ.get("V6_SMOKE") == "1"
         seeds = "1" if smoke else os.environ.get("V6_SEEDS", "1,2,3,4,5")

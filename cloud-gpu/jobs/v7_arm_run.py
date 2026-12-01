@@ -80,6 +80,27 @@ def main() -> int:
     epochs = "2" if smoke else os.environ.get("V7_EPOCHS", "60")
     folds = "2" if smoke else os.environ.get("V7_FOLDS", "5")
     seeds = "1" if smoke else os.environ.get("V7_SEEDS", "1,2,3")
+    import subprocess
+
+    # Step 1 (build) and step 2 (features) are identical for every arm - they carry no
+    # arm-specific setting - so they could be built once and shared. They are not,
+    # deliberately: a shared workdir would let a later arm resume from an earlier arm's
+    # checkpoints, and `train` treats an existing run as resumable. Rebuilding costs
+    # ~2 minutes and keeps each arm's directory self-contained.
+    build_cmd = [
+        sys.executable, "-m", "dualamp_lite", "build", "--workdir", str(work),
+        "--manifest", str(DATA / "sources.yaml"),
+        "--cluster-method", "precomputed",
+        "--cluster-table", str(DATA / "clusters_train.tsv"), "--no-scrambled",
+        # leanrea loads the val and test splits unconditionally, so they must contain
+        # rows. Its own carve-out from a filler layer supplies them; the numbers this
+        # arm reports come from the frozen v6 test fold scored below.
+        "--test-frac", "0.05", "--val-frac", "0.03",
+    ]
+    features_cmd = [
+        sys.executable, "-m", "dualamp_lite", "features", "--workdir", str(work),
+        "--backend", "fair-esm", "--batch-size", "64",
+    ]
     train_cmd = [
         sys.executable, "-m", "dualamp_lite", "train", "--workdir", str(work),
         "--models", "M1,M2,M3", "--seeds", seeds, "--folds", folds,
@@ -89,18 +110,27 @@ def main() -> int:
     if loss == "focal":
         train_cmd += ["--focal-gamma", os.environ.get("V7_FOCAL_GAMMA", "2.0"),
                       "--focal-alpha", os.environ.get("V7_FOCAL_ALPHA", "0.75")]
-    import subprocess
     log_path = OUT / f"v7_train_{arm}.log"
-    with log_path.open("w", encoding="utf-8") as fh:
-        p = subprocess.run(train_cmd, stdout=fh, stderr=subprocess.STDOUT,
-                           cwd=str(PKG), env={**os.environ, "PYTHONPATH": str(PKG)})
-    report["train_rc"] = p.returncode
-    if p.returncode != 0:
-        report["status"] = "TRAIN_FAILED"
-        report["tail"] = log_path.read_text(errors="replace")[-3000:]
-        (OUT / f"v7_arm_{arm}_report.json").write_text(
-            json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
-        return p.returncode
+    report["steps"] = {}
+    for step_name, cmd in (("build", build_cmd), ("features", features_cmd),
+                           ("train", train_cmd)):
+        import time as _t
+        t0 = _t.time()
+        with log_path.open("a", encoding="utf-8") as fh:
+            fh.write("\n$ " + " ".join(cmd) + "\n")
+            fh.flush()
+            p = subprocess.run(cmd, stdout=fh, stderr=subprocess.STDOUT,
+                               cwd=str(PKG), env={**os.environ, "PYTHONPATH": str(PKG)})
+        report["steps"][step_name] = {"rc": p.returncode,
+                                      "seconds": round(_t.time() - t0, 1)}
+        if p.returncode != 0:
+            report["status"] = f"{step_name.upper()}_FAILED"
+            report["train_rc"] = p.returncode
+            report["tail"] = log_path.read_text(errors="replace")[-3000:]
+            (OUT / f"v7_arm_{arm}_report.json").write_text(
+                json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
+            return p.returncode
+    log_path.unlink(missing_ok=True)
 
     # ---------------------------------------------------------------- score
     import pandas as pd
