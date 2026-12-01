@@ -1,0 +1,8 @@
+{
+ "stage": "v6_eval_stage2_job",
+ "status": "FAILED",
+ "release_tag": "v6.0-r5-20261130",
+ "code_commit": "7e7b0dc926b99e6547be38dfeac7a3a4e928692e",
+ "error": "subprocess.run() got multiple values for keyword argument 'check'",
+ "traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 86, in main\n    run([\"git\", \"-C\", str(leanrea), \"fetch\", \"--depth\", \"1\", \"origin\", LEANREA_REV],\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        check=False, stdout=subprocess.DEVNULL)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/_payload.py\", line 66, in run\n    return subprocess.run(cmd, check=True, text=True,\n           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          stdout=kw.pop(\"stdout\", subprocess.PIPE),\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          stderr=kw.pop(\"stderr\", subprocess.STDOUT), **kw)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: subprocess.run() got multiple values for keyword argument 'check'\n"
+}
