@@ -1,0 +1,29 @@
+{
+  "arms": {
+    "E1": {
+      "label": "esm2_650m_last",
+      "model_name": "esm2_t33_650M_UR50D",
+      "hf_model_id": "facebook/esm2_t33_650M_UR50D",
+      "repr_layer": 33,
+      "embed_dim": 1280,
+      "hypothesis": "the 35M representation is the limit; 18x more capacity fixes it"
+    },
+    "E2": {
+      "label": "esm2_650m_mid",
+      "model_name": "esm2_t33_650M_UR50D",
+      "hf_model_id": "facebook/esm2_t33_650M_UR50D",
+      "repr_layer": 24,
+      "embed_dim": 1280,
+      "hypothesis": "mid layers carry more signal than the last (Rives 2021); if E2 > E1 the layer, not the size, is what mattered"
+    }
+  },
+  "ran": [
+    "E2"
+  ],
+  "target_fpr": 0.01,
+  "gate_b_threshold": 0.55,
+  "primary_denominator": "matched_only",
+  "select_metric": "auroc",
+  "pre_registered": true,
+  "note": "v8_representation_protocol.md was written before this job started. The pass criterion is matched_only >= 0.55, not the mixed pool."
+}

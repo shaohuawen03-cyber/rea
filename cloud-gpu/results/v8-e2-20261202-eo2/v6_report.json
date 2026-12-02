@@ -1,0 +1,255 @@
+{
+  "stage": "dualamp_v6_training",
+  "started_utc": "2026-12-02T03:24:08.127367+00:00",
+  "training_started": false,
+  "v6_identity": 0.9,
+  "cohort_input": {
+    "positive_sha256": "9ca0d4076f6d61c16ad31b920afc9029ae463d3df3510049c9b6ac4366a8e40c",
+    "bundle_sha256": "d5dce04e7763dc1abe9cdcf2729de1701cccdf6c893a903e6aee2319058936bd"
+  },
+  "code_commit": "4ccdb2c7dc39a58508a4b04e0b1fc3a68ea475f5",
+  "leanrea_commit": "f610dc00b1aec3ab948a5b77574af0e644259a13",
+  "negatives": {
+    "proteins_total": 117172,
+    "keyword_excluded": 18,
+    "fragments_raw": 351462,
+    "fragments_standard_aa": 351429,
+    "fragments_dedup": 351119,
+    "fragments_hit_positive_4mer_gt08": 31495,
+    "negatives_final": 24000,
+    "seed": 11,
+    "cap": 24000,
+    "neg_mode": "standard",
+    "seconds": 10.0
+  },
+  "steps": {
+    "v6_homology_dataset": {
+      "returncode": 0,
+      "seconds": 25.4
+    }
+  },
+  "v6_dataset": {
+    "method": {
+      "cluster": "edlib NW global alignment, single linkage",
+      "identity": 0.9,
+      "min_len_ratio": 0.9
+    },
+    "n_sequences": 63721,
+    "n_clusters": 59969,
+    "layer_counts": {
+      "positive": 14577,
+      "decoy_train": 8270,
+      "decoy_scored": 6302,
+      "decoy_dropped": 0,
+      "weak_neg": 20000,
+      "matched_neg": 14572
+    },
+    "decoy_sharing_positive_cluster": 1,
+    "dropped_homolog": 0,
+    "paired_decoys": 6302,
+    "matched_negatives": {
+      "requested": 14577,
+      "built": 14572,
+      "rejected_too_similar": 29,
+      "rejected_duplicate": 19,
+      "rejected_no_valid_shuffle": 5,
+      "identity_ceiling": 0.75
+    },
+    "matched_followed_parent": 8145,
+    "split_positives": {
+      "train": 8275,
+      "val": 1879,
+      "test": 4423
+    },
+    "split_negatives": {
+      "train": 11985,
+      "val": 2382,
+      "test": 5633
+    },
+    "split_matched": {
+      "train": 8271,
+      "val": 1879,
+      "test": 4422
+    },
+    "split_decoys": {
+      "train": 0,
+      "val": 1879,
+      "test": 4423
+    },
+    "split_fractions": {
+      "train": 0.6,
+      "val": 0.12,
+      "test": 0.28
+    },
+    "cross_split_homology": {
+      "pairs_aligned": 0,
+      "worst_identity": null,
+      "checked": 4940
+    },
+    "split_routing": {
+      "dropped_homolog": 0,
+      "decoy_scored": 6302,
+      "decoy_train": 8270,
+      "matched_followed_parent": 8145
+    },
+    "merged_pairs": 3752,
+    "cluster_stats": {
+      "candidate_pairs": 2428950,
+      "aligned": 36108,
+      "above_threshold": 3752
+    },
+    "qa": {
+      "test_positives_ge_200": true,
+      "test_positives": 4423,
+      "trainable_positives_ge_8000": true,
+      "trainable_positives": 10154,
+      "negatives_present": true,
+      "decoy_clusters_not_merged_with_positives": true,
+      "decoy_positive_cluster_share": 0.0001,
+      "challenge_decoys_scored_ge_500": true,
+      "challenge_decoys_in_test": 4423,
+      "trainable_positive_share_ge_0_60": true,
+      "trainable_positive_share": 0.6966,
+      "homology_cross_split_pairs_zero": true,
+      "homology_cross_split_pairs": 0,
+      "composition_training_negatives_present": true
+    }
+  },
+  "manifest_sha256": "f4cb76ee4a3789063d0c65be4fd9271e7811043999c520fb2df6d0feae49a8fe",
+  "manifest_sources": [
+    {
+      "id": "v6_positives_train",
+      "layer": "bacterial_amp",
+      "n": 8275
+    },
+    {
+      "id": "v6_weak_negatives",
+      "layer": "negative_background",
+      "n": 11985
+    },
+    {
+      "id": "v6_matched_negatives",
+      "layer": "hard_negative",
+      "n": 8271
+    },
+    {
+      "id": "v6_composition_negatives",
+      "layer": "hard_negative",
+      "n": 8270
+    },
+    {
+      "id": "v6_positive_holdout",
+      "layer": "external",
+      "n": 1879
+    },
+    {
+      "id": "v6_negative_holdout",
+      "layer": "external",
+      "n": 2382
+    },
+    {
+      "id": "v6_filler",
+      "layer": "bacterial_amp",
+      "n": 1655
+    }
+  ],
+  "cluster_table": {
+    "rows_in_manifest": 41062,
+    "rows_written": 41062,
+    "dropped_other_splits": 22659,
+    "missing": 0
+  },
+  "data_export": [
+    {
+      "name": "challenge_test.fasta",
+      "bytes": 217458,
+      "sha256": "8fae53578a1aae6034731f7cc48b9ac3e8c53013126512d826346e62070d9ea2"
+    },
+    {
+      "name": "challenge_val.fasta",
+      "bytes": 84362,
+      "sha256": "9c15e568b6c3b24d6d3370119df451edd06f9d70cc0eabc7eed5dcc756ba003e"
+    },
+    {
+      "name": "composition_train.fasta",
+      "bytes": 391797,
+      "sha256": "4107f257dc41c7cde774c42ea578be4e5375eb8fd20f744577ce998772bd6cb0"
+    },
+    {
+      "name": "filler_train.fasta",
+      "bytes": 56789,
+      "sha256": "6ed2cecd2ea74f88c9b6a251557de855dcc7742af69343a8ef1f87ef33ce38aa"
+    },
+    {
+      "name": "matched_test.fasta",
+      "bytes": 212999,
+      "sha256": "5d3f9f1d6914cadf41dd19d493b27d64325f606665704568b8cc1a490477122d"
+    },
+    {
+      "name": "matched_train.fasta",
+      "bytes": 391834,
+      "sha256": "beb7c92bf6718144d15cc13fc76b0629c3bea07e5e166a88ae3e7c17a8ab1482"
+    },
+    {
+      "name": "matched_val.fasta",
+      "bytes": 82483,
+      "sha256": "69d0eb56fcca9342be07a47fa09658db462de98b88bc96459419e2dfa4a41085"
+    },
+    {
+      "name": "negatives_test.fasta",
+      "bytes": 298064,
+      "sha256": "99b6122ee90cd69d3db9d630466388e6a636a5227fd4aebc7baf590a0ed057dc"
+    },
+    {
+      "name": "negatives_train.fasta",
+      "bytes": 644592,
+      "sha256": "960884a4b3a1a67b7eb0a65df878cb3c862bc481cd0dd12d1097966fdc66e54f"
+    },
+    {
+      "name": "negatives_val.fasta",
+      "bytes": 123063,
+      "sha256": "c14bd0e39c5c38f81e5f5ced08f6e174c10f1d7c69ac710be8237d1fc314585a"
+    },
+    {
+      "name": "positives_test.fasta",
+      "bytes": 199766,
+      "sha256": "97159f37249f98f8d60e146ebfe5863b9a303ab44557fb2d73eb60e0691d336e"
+    },
+    {
+      "name": "positives_train.fasta",
+      "bytes": 367152,
+      "sha256": "59e39fa0d893e71ba9325e310a0c201f7fbb7ca2269da7b7e5adf496e1d668fb"
+    },
+    {
+      "name": "positives_val.fasta",
+      "bytes": 76846,
+      "sha256": "8ea27ed91e2af31790db1b3e8c0f6f12a5b9381a8b8ba382386325cc9f29eb85"
+    },
+    {
+      "name": "clusters.tsv",
+      "bytes": 1931985,
+      "sha256": "75fc05c42c04d3cefa1af950ef3f3780437bfe847c2f617b0a2eebe37487ec5f"
+    },
+    {
+      "name": "clusters_train.tsv",
+      "bytes": 1244847,
+      "sha256": "f9b2a4753fceadaa9ec7cd7207cf34ae819aa2b00625602e43610b14fbba0c55"
+    },
+    {
+      "name": "dataset_summary.json",
+      "bytes": 2025,
+      "sha256": "65822fd1d6d260792aba0ea45fe10b2d1e4133cb6b04b77518c3f14e656efce3"
+    },
+    {
+      "name": "clusters_train.tsv",
+      "bytes": 1244847,
+      "sha256": "f9b2a4753fceadaa9ec7cd7207cf34ae819aa2b00625602e43610b14fbba0c55"
+    },
+    {
+      "name": "sources.yaml",
+      "bytes": 1007,
+      "sha256": "ac8bc29e3e6adcb518fdfadee3aabc74f40e54b092bb5a68002b0d77b5004e6a"
+    }
+  ],
+  "status": "COMPLETED_V6_DATA_ONLY"
+}
