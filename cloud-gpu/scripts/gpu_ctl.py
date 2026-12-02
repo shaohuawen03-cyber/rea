@@ -544,10 +544,13 @@ def execute_kaggle_job(job: dict[str, Any], run_dir: str) -> dict[str, Any]:
                 "target_kernel_slug is only for status/output/cancel jobs - a run job "
                 "pushes its own kernel, and pointing it elsewhere is how one job "
                 "overwrote another's kernel")
-        slug = re.sub(r"[^a-z0-9-]", "-", target.lower()).strip("-")
+        # .lower() must come first. The character class is [a-z0-9-], so sub() on a name
+        # that still has capitals or underscores *deletes* those characters rather than
+        # downcasing them: "V8_E1.Weird" became "8--1--eird", a kernel that cannot exist.
+        slug = re.sub(r"[^a-z0-9-]", "-", str(target).lower()).strip("-")
     else:
         slug = re.sub(r"[^a-z0-9-]", "-",
-                      job.get("kernel_slug") or f"gpu-job-{job['id']}".lower()).strip("-")
+                      str(job.get("kernel_slug") or f"gpu-job-{job['id']}").lower()).strip("-")
     kernel_ref = f"{username}/{slug}"
 
     if mode == "cancel":
