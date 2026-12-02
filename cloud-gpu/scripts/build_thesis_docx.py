@@ -56,13 +56,22 @@ def set_cjk_font(doc, name="宋体", size=10.5):
     rfonts.set(qn("w:hAnsi"), "Times New Roman")
 
 
+ESCAPES = (("\\_", "_"), ("\\*", "*"), ("\\#", "#"), ("\\|", "|"))
+
+
+def _unescape(text: str) -> str:
+    for src, dst in ESCAPES:
+        text = text.replace(src, dst)
+    return text
+
+
 def add_runs(paragraph, text: str) -> None:
     """Emit inline spans with formatting; strip the markers from the output."""
     for chunk in INLINE.split(text):
         if not chunk:
             continue
         if chunk.startswith("**") and chunk.endswith("**") and len(chunk) > 4:
-            run = paragraph.add_run(chunk[2:-2])
+            run = paragraph.add_run(_unescape(chunk[2:-2]))
             run.bold = True
         elif chunk.startswith("`") and chunk.endswith("`") and len(chunk) > 2:
             run = paragraph.add_run(chunk[1:-1])
@@ -72,10 +81,10 @@ def add_runs(paragraph, text: str) -> None:
             run = paragraph.add_run(chunk[1:-1])
             run.italic = True
         elif chunk.startswith("*") and chunk.endswith("*") and len(chunk) > 2:
-            run = paragraph.add_run(chunk[1:-1])
+            run = paragraph.add_run(_unescape(chunk[1:-1]))
             run.italic = True
         else:
-            paragraph.add_run(chunk)
+            paragraph.add_run(_unescape(chunk))
 
 
 def flush_table(doc, rows: list[list[str]]) -> None:
