@@ -1,5 +1,6 @@
 {
-  "label": "v21-pre-smoke",
-  "requested_at_utc": "2026-11-24T11:51:39+00:00",
-  "run_smoke": false
+  "label": "v8-quota-check",
+  "run_smoke": false,
+  "requested_at_utc": "2026-12-02T08:30:00Z",
+  "reason": "weekly GPU quota reported exhausted after v8 E1/E2; need the reset window before queueing control arm C1"
 }
