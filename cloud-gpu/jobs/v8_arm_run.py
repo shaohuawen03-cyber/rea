@@ -343,7 +343,24 @@ def main() -> int:
 
     # Per-sequence scores, so v8's arm comparison can be a paired bootstrap. v7 did not
     # keep these and the thesis had to record the missing test as a limitation.
+    #
+    # Two files on purpose: the npz stays local to the kernel, and a compact CSV is what
+    # travels home. The relay's collector skips anything matching "_scores.npz" (it is
+    # excluded from git), so the CSV is the transport - ~250 KB gzipped for 14k peptides,
+    # comfortably under the 2 MiB per-file cap.
     if scores_out:
+        import gzip
+
+        cols = ["seq_id", "label", "layer", "length"] + sorted(scores_out)
+        with gzip.open(OUT / f"v8_scores_{arm}.csv.gz", "wt", encoding="utf-8") as fh:
+            fh.write(",".join(cols) + "\n")
+            for i in range(len(labels)):
+                row = [str(frame["seq_id"].iloc[i]), str(int(labels[i])), str(layers[i]),
+                       str(int(frame["length"].iloc[i]))]
+                row += [f"{scores_out[m][i]:.6f}" for m in sorted(scores_out)]
+                fh.write(",".join(row) + "\n")
+        report["scores_csv"] = f"v8_scores_{arm}.csv.gz"
+
         # Fixed-width unicode, not object arrays: pandas hands back object dtype, which
         # would force every reader to pass allow_pickle=True.
         np.savez_compressed(OUT / "v8_scores.npz",
