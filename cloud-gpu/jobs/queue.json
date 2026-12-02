@@ -20766,9 +20766,10 @@
         "V6_IDENTITY": "0.90"
       },
       "kernel_slug": "v8-e1-20261202",
-      "status": "pending",
+      "status": "pushed_async",
       "created_at_utc": "2026-12-02T03:09:41Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-02T03:10:27Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:09:41Z"
