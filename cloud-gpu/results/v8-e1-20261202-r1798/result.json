@@ -1,0 +1,8 @@
+{
+  "job_id": "v8-e1-20261202-r1798",
+  "provider": "kaggle",
+  "mode": "status",
+  "kernel_ref": "shaohuawen/v8-e1-20261202",
+  "status_output": "shaohuawen/v8-e1-20261202 has status \"KernelWorkerStatus.RUNNING\"",
+  "checked_at_utc": "2026-12-02T06:10:36Z"
+}
