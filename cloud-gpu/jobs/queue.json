@@ -21372,9 +21372,10 @@
         "V6_IDENTITY": "0.90"
       },
       "kernel_slug": "v8-e1-20261202-f4518",
-      "status": "pending",
+      "status": "completed",
       "created_at_utc": "2026-12-02T04:08:39Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-02T04:09:16Z"
     },
     {
       "id": "v8-e2-20261202-f4518",
@@ -21392,9 +21393,10 @@
         "V6_IDENTITY": "0.90"
       },
       "kernel_slug": "v8-e2-20261202-f4518",
-      "status": "pending",
+      "status": "completed",
       "created_at_utc": "2026-12-02T04:08:39Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-02T04:09:17Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
