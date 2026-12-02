@@ -530,7 +530,24 @@ def execute_kaggle_job(job: dict[str, Any], run_dir: str) -> dict[str, Any]:
 
     mode = job.get("mode", "run")
     username = get_kaggle_username(kaggle_env)
-    slug = re.sub(r"[^a-z0-9-]", "-", job.get("kernel_slug") or f"gpu-job-{job['id']}".lower()).strip("-")
+
+    # Which kernel to act on. For a run job that is its own kernel_slug. For
+    # status/output/cancel it is often a *different* kernel: relay_submit.sh forces
+    # kernel_slug == job id (two jobs sharing a slug overwrite each other's kernel), so a
+    # poll job called <run-id>-s1 can only reach <run-id> through target_kernel_slug.
+    # Without this, every status job reported on a kernel that never existed, and the
+    # poll loop would have waited out the full timeout for a job it could not see.
+    target = str(job.get("target_kernel_slug") or "").strip()
+    if target:
+        if mode == "run":
+            raise RuntimeError(
+                "target_kernel_slug is only for status/output/cancel jobs - a run job "
+                "pushes its own kernel, and pointing it elsewhere is how one job "
+                "overwrote another's kernel")
+        slug = re.sub(r"[^a-z0-9-]", "-", target.lower()).strip("-")
+    else:
+        slug = re.sub(r"[^a-z0-9-]", "-",
+                      job.get("kernel_slug") or f"gpu-job-{job['id']}".lower()).strip("-")
     kernel_ref = f"{username}/{slug}"
 
     if mode == "cancel":
@@ -567,6 +584,12 @@ def execute_kaggle_job(job: dict[str, Any], run_dir: str) -> dict[str, Any]:
             json.dump(payload, rf, ensure_ascii=False, indent=2)
             rf.write("\n")
         return payload
+
+    # status/output/cancel act on a kernel that already exists, so they must be dispatchable
+    # without a local script. Requiring script_path here forced poll jobs to carry a
+    # meaningless copy of the training script just to get past the file read below.
+    if mode in ("status", "output", "cancel") and not job.get("script_path"):
+        job = {**job, "script_path": "__none__"}
 
     if mode == "status":
         st = run_cmd(["kaggle", "kernels", "status", kernel_ref], env=kaggle_env, timeout=45)
@@ -610,8 +633,12 @@ def execute_kaggle_job(job: dict[str, Any], run_dir: str) -> dict[str, Any]:
     script_args = job.get("script_args", [])
     extra_pip = job.get("extra_pip", [])
 
-    with open(script_path, "r", encoding="utf-8") as sf:
-        script_src = sf.read()
+    if os.path.exists(script_path):
+        with open(script_path, "r", encoding="utf-8") as sf:
+            script_src = sf.read()
+    else:
+        # only a run job reaches this line with a real file
+        script_src = ""
 
     injected_env: dict[str, str] = {}
     # Per-job environment (e.g. V21_SMOKE=1) comes straight from the queue entry.
