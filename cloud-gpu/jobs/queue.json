@@ -20880,7 +20880,7 @@
       "script_path": "cloud-gpu/jobs/v8_train.py",
       "script_args": [],
       "wait": false,
-      "status": "pending",
+      "status": "completed",
       "created_at_utc": "2026-12-02T03:24:22Z",
       "workflow_run": null,
       "target_kernel_slug": "v8-e1-20261202",
@@ -20891,7 +20891,8 @@
         "EVIDENCE_AUDIT_ID": "1MWre9VE-emU1Ubxi838aLP8VskFWCtI9",
         "V6_IDENTITY": "0.90"
       },
-      "kernel_slug": "v8-e1-20261202-p1"
+      "kernel_slug": "v8-e1-20261202-p1",
+      "finished_at_utc": "2026-12-02T03:25:04Z"
     },
     {
       "id": "v8-e2-20261202-p1",
@@ -20900,7 +20901,7 @@
       "script_path": "cloud-gpu/jobs/v8_train.py",
       "script_args": [],
       "wait": false,
-      "status": "pending",
+      "status": "completed",
       "created_at_utc": "2026-12-02T03:24:22Z",
       "workflow_run": null,
       "target_kernel_slug": "v8-e2-20261202",
@@ -20911,7 +20912,8 @@
         "EVIDENCE_AUDIT_ID": "1MWre9VE-emU1Ubxi838aLP8VskFWCtI9",
         "V6_IDENTITY": "0.90"
       },
-      "kernel_slug": "v8-e2-20261202-p1"
+      "kernel_slug": "v8-e2-20261202-p1",
+      "finished_at_utc": "2026-12-02T03:25:05Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
