@@ -1,0 +1,124 @@
+{
+ "stage": "v7_arm",
+ "arm": "A",
+ "label": "repro",
+ "select_metric": "auroc",
+ "loss": "bce",
+ "target_fpr": 0.01,
+ "started_utc": "2026-12-01T16:55:03.048741+00:00",
+ "steps": {
+  "build": {
+   "rc": 0,
+   "seconds": 63.4
+  },
+  "features": {
+   "rc": 0,
+   "seconds": 67.1
+  },
+  "train": {
+   "rc": 0,
+   "seconds": 11041.9
+  }
+ },
+ "n": {
+  "total": 14478,
+  "pos": 4423,
+  "mixed": 10055,
+  "matched_only": 4422,
+  "weak_only": 5633
+ },
+ "models": {
+  "M1": {
+   "auroc": 0.873676,
+   "auroc_ci": [
+    0.8681,
+    0.8792
+   ],
+   "sensitivity": {
+    "mixed": 0.3213,
+    "matched_only": 0.2964,
+    "weak_only": 0.4079
+   },
+   "fpr_actually_attained": {
+    "mixed": 0.01,
+    "matched_only": 0.0102,
+    "weak_only": 0.0101
+   },
+   "pauc_at_target_fpr": 0.6413,
+   "fpr_budget_overrun": [
+    {
+     "pool": "matched_only",
+     "target": 0.01,
+     "attained": 0.0102
+    },
+    {
+     "pool": "weak_only",
+     "target": 0.01,
+     "attained": 0.0101
+    }
+   ]
+  },
+  "M2": {
+   "auroc": 0.905625,
+   "auroc_ci": [
+    0.9009,
+    0.9103
+   ],
+   "sensitivity": {
+    "mixed": 0.4088,
+    "matched_only": 0.3758,
+    "weak_only": 0.6068
+   },
+   "fpr_actually_attained": {
+    "mixed": 0.01,
+    "matched_only": 0.0102,
+    "weak_only": 0.0101
+   },
+   "pauc_at_target_fpr": 0.678,
+   "fpr_budget_overrun": [
+    {
+     "pool": "matched_only",
+     "target": 0.01,
+     "attained": 0.0102
+    },
+    {
+     "pool": "weak_only",
+     "target": 0.01,
+     "attained": 0.0101
+    }
+   ]
+  },
+  "M3": {
+   "auroc": 0.903773,
+   "auroc_ci": [
+    0.8993,
+    0.9087
+   ],
+   "sensitivity": {
+    "mixed": 0.4072,
+    "matched_only": 0.3746,
+    "weak_only": 0.5566
+   },
+   "fpr_actually_attained": {
+    "mixed": 0.01,
+    "matched_only": 0.0102,
+    "weak_only": 0.0101
+   },
+   "pauc_at_target_fpr": 0.6775,
+   "fpr_budget_overrun": [
+    {
+     "pool": "matched_only",
+     "target": 0.01,
+     "attained": 0.0102
+    },
+    {
+     "pool": "weak_only",
+     "target": 0.01,
+     "attained": 0.0101
+    }
+   ]
+  }
+ },
+ "status": "OK",
+ "completed_utc": "2026-12-01T20:02:20.842445+00:00"
+}

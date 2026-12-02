@@ -1,0 +1,19 @@
+
+$ /usr/bin/python3 /tmp/v7-wr19koid/rea/cloud-gpu/jobs/v7_arm_run.py
+{
+ "M1": {
+  "mixed": 0.3238,
+  "matched_only": 0.2991,
+  "weak_only": 0.414
+ },
+ "M2": {
+  "mixed": 0.3943,
+  "matched_only": 0.3688,
+  "weak_only": 0.5955
+ },
+ "M3": {
+  "mixed": 0.4018,
+  "matched_only": 0.3715,
+  "weak_only": 0.5912
+ }
+}

@@ -97,6 +97,6 @@
     "v7_protocol.json",
     "v7_report.json"
   ],
-  "cli_output": "Downloading v7_arm_A_report.json to /tmp/kag_out_fcgsch2r/arm_A\n\nOutput file downloaded to /tmp/kag_out_fcgsch2r/arm_A/v7_arm_A_report.json\nDownloading D9_ablation.csv to /tmp/kag_out_fcgsch2r/arm_A/work/ablation\n\nOutput file downloaded to /tmp/kag_out_fcgsch2r/arm_A/work/ablation/D9_ablation.csv\nDownloading D1_sample_metadata.csv to /tmp/kag_out_fcgsch2r/arm_A/work/dataset\n\nOutput file downloaded to /tmp/kag_out_fcgsch2r/arm_A/work/dataset/D1_sample_metadata.csv\nDownloading clusters.tsv to /tmp/kag_out_fcgsch2r/arm_A/work/dataset\n\nOutput file downloaded to /tmp/kag_out_fcgsch2r/arm_A/work/dat",
-  "fetched_at_utc": "2026-12-02T01:33:22Z"
+  "cli_output": "Downloading v7_arm_A_report.json to /tmp/kag_out_pctcevc1/arm_A\n\nOutput file downloaded to /tmp/kag_out_pctcevc1/arm_A/v7_arm_A_report.json\nDownloading D9_ablation.csv to /tmp/kag_out_pctcevc1/arm_A/work/ablation\n\nOutput file downloaded to /tmp/kag_out_pctcevc1/arm_A/work/ablation/D9_ablation.csv\nDownloading D1_sample_metadata.csv to /tmp/kag_out_pctcevc1/arm_A/work/dataset\n\nOutput file downloaded to /tmp/kag_out_pctcevc1/arm_A/work/dataset/D1_sample_metadata.csv\nDownloading clusters.tsv to /tmp/kag_out_pctcevc1/arm_A/work/dataset\n\nOutput file downloaded to /tmp/kag_out_pctcevc1/arm_A/work/dat",
+  "fetched_at_utc": "2026-12-02T01:50:16Z"
 }

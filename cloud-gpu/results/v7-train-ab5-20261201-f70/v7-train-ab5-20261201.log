@@ -1,0 +1,43 @@
+[{"stream_name":"stdout","time":4.565143472,"data":"[pip] gdown: rc=0\n"}
+,{"stream_name":"stdout","time":6.211200318,"data":"[pip] requests: rc=0\n"}
+,{"stream_name":"stdout","time":8.271679061,"data":"[pip] fair-esm: rc=0\n"}
+,{"stream_name":"stdout","time":9.947037201,"data":"[pip] pyyaml: rc=0\n"}
+,{"stream_name":"stdout","time":13.520667006,"data":"[pip] biopython: rc=0\n"}
+,{"stream_name":"stdout","time":15.252105022,"data":"[pip] pandas: rc=0\n"}
+,{"stream_name":"stdout","time":16.987820056,"data":"[pip] scikit-learn: rc=0\n"}
+,{"stream_name":"stdout","time":18.671902831,"data":"[pip] joblib: rc=0\n"}
+,{"stream_name":"stdout","time":20.722914786,"data":"[pip] edlib: rc=0\n"}
+,{"stream_name":"stdout","time":22.455075402,"data":"[pip] pytest: rc=0\n"}
+,{"stream_name":"stdout","time":22.461366886,"data":"[v7 16:53:32] $ git clone --depth 1 --branch arena/85a1409e-rea https://github.com/shaohuawen03-cyber/rea.git /tmp/v7-wr19koid/rea\n"}
+,{"stream_name":"stderr","time":22.480887308,"data":"Cloning into '/tmp/v7-wr19koid/rea'...\n"}
+,{"stream_name":"stderr","time":27.596364922,"data":"Updating files:  88% (5638/6376)\rUpdating files:  89% (5675/6376)\rUpdating files:  90% (5739/6376)\rUpdating files:  91% (5803/6376)\rUpdating files:  92% (5866/6376)\rUpdating files:  93% (5930/6376)\rUpdating files:  94% (5994/6376)\rUpdating files:  95% (6058/6376)\rUpdating files:  96% (6121/6376)\rUpdating files:  97% (6185/6376)\rUpdating files:  98% (6249/6376)\rUpdating files:  99% (6313/6376)\rUpdating files: 100% (6376/6376)\rUpdating files: 100% (6376/6376), done.\n"}
+,{"stream_name":"stdout","time":27.612717722,"data":"[v7 16:53:37] code commit 28995e48549a8ae2b952d2d688742e11daa2ac0f\n"}
+,{"stream_name":"stdout","time":27.612743907,"data":"[v7 16:53:37] $ git clone --depth 1 -b main https://github.com/hukeying85-ux/leanrea /tmp/v7-wr19koid/leanrea\n"}
+,{"stream_name":"stderr","time":27.6146991,"data":"Cloning into '/tmp/v7-wr19koid/leanrea'...\n"}
+,{"stream_name":"stdout","time":34.57612449,"data":"[v7 16:53:44] $ git -C /tmp/v7-wr19koid/leanrea fetch --depth 1 origin f610dc00b1aec3ab948a5b77574af0e644259a13\n"}
+,{"stream_name":"stderr","time":38.628350764,"data":"From https://github.com/hukeying85-ux/leanrea\n"}
+,{"stream_name":"stderr","time":38.628390194,"data":" * branch            f610dc00b1aec3ab948a5b77574af0e644259a13 -\u003e FETCH_HEAD\n"}
+,{"stream_name":"stdout","time":38.631513224,"data":"[v7 16:53:48] $ git -C /tmp/v7-wr19koid/leanrea checkout --detach f610dc00b1aec3ab948a5b77574af0e644259a13\n"}
+,{"stream_name":"stderr","time":39.752080626,"data":"HEAD is now at f610dc0 docs: add AMP data and model Word summary\n"}
+,{"stream_name":"stdout","time":39.765687706,"data":"[v7 16:53:49] $ git apply --verbose /tmp/v7-wr19koid/rea/cloud-gpu/jobs/leanrea_v7_head_selection.patch\n"}
+,{"stream_name":"stdout","time":39.76927054,"data":"[v7 16:53:49] $ /usr/bin/python3 -m pytest tests/test_headmetrics.py -q\n"}
+,{"stream_name":"stdout","time":50.955357949,"data":"[v7 16:54:00] $ /usr/bin/python3 /tmp/v7-wr19koid/rea/cloud-gpu/jobs/dualamp_v6_train.py --data-only\n"}
+,{"stream_name":"stdout","time":112.082228578,"data":"[v7 16:55:01] $ /usr/bin/python3 /tmp/v7-wr19koid/rea/cloud-gpu/jobs/v7_arm_run.py\n"}
+,{"stream_name":"stdout","time":11352.083448832,"data":"[v7 20:02:21] $ /usr/bin/python3 /tmp/v7-wr19koid/rea/cloud-gpu/jobs/v7_arm_run.py\n"}
+,{"stream_name":"stdout","time":22598.904459917,"data":"[v7 23:09:48] COMPLETED_V7\n"}
+,{"stream_name":"stdout","time":22598.904528686,"data":"{\n"}
+,{"stream_name":"stdout","time":22598.904533223,"data":" \"status\": \"FAIL\",\n"}
+,{"stream_name":"stdout","time":22598.904536587,"data":" \"arm\": \"B\",\n"}
+,{"stream_name":"stdout","time":22598.904539984,"data":" \"sensitivity_mixed\": 0.4018,\n"}
+,{"stream_name":"stdout","time":22598.904555389,"data":" \"threshold\": 0.7,\n"}
+,{"stream_name":"stdout","time":22598.904558204,"data":" \"sensitivity_matched_only\": 0.3715,\n"}
+,{"stream_name":"stdout","time":22598.904560703,"data":" \"pre_registered_reading\": 3,\n"}
+,{"stream_name":"stdout","time":22598.904563303,"data":" \"text\": \"Selection is not the bottleneck. The representation is the limit at 1% FPR and the thesis conclusion must say so.\"\n"}
+,{"stream_name":"stdout","time":22598.904565933,"data":"}\n"}
+,{"stream_name":"stderr","time":22600.83372479,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":22600.83375232,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":22601.056907134,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":22601.056940634,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":22601.870022798,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":22602.801546,"data":"[NbConvertApp] Writing 309854 bytes to __results__.html\n"}
+]

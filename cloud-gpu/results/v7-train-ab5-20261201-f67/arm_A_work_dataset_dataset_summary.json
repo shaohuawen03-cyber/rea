@@ -1,0 +1,51 @@
+{
+  "cluster_method": "precomputed",
+  "cluster_identity": 0.4,
+  "cluster_coverage": 0.8,
+  "n_clusters": 38701,
+  "n_sequences": 41062,
+  "layer_counts": {
+    "hard_negative": 16541,
+    "negative_background": 11985,
+    "bacterial_amp": 8275,
+    "external": 4261
+  },
+  "split_counts": {
+    "train": 33855,
+    "external": 4261,
+    "test": 1840,
+    "val": 1104,
+    "review": 2,
+    "dev": 34959
+  },
+  "split_positives": {
+    "train": 7612,
+    "val": 248,
+    "test": 414,
+    "dev": 0,
+    "external": 1753,
+    "external_homolog": 0,
+    "scrambled": 0,
+    "review": 1
+  },
+  "split_negatives": {
+    "train": 26243,
+    "val": 856,
+    "test": 1426,
+    "dev": 0,
+    "external": 2508,
+    "external_homolog": 0,
+    "scrambled": 0,
+    "review": 1
+  },
+  "external_homolog_overlap": 0,
+  "dropped_records": 0,
+  "drop_reasons": {},
+  "inputs": {
+    "manifest": "/kaggle/working/v6data/sources.yaml",
+    "sha256": "ac8bc29e3e6adcb518fdfadee3aabc74f40e54b092bb5a68002b0d77b5004e6a"
+  },
+  "min_len": 5,
+  "max_len": 50,
+  "demo_mode": false
+}
