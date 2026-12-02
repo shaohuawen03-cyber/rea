@@ -7,11 +7,11 @@
 
 | 项 | 位置 |
 |---|---|
-| DOCX（Google Docs 版） | https://docs.google.com/document/d/1htPxm2OV-8mQerFQlCSQpcIz5yJ5K9QPmKKgcA9NMbo/edit |
-| DOCX 源文件 | `cloud-gpu/DualAMP_硕士论文_2026-12-02.docx`（280 KB，含 5 图 17 表） |
+| DOCX（Google Docs 版） | https://docs.google.com/document/d/10Nr4HcsN88tlXrAaVBHe6UImDahXKbtgpi4YutVVWqw/edit |
+| DOCX 源文件 | `cloud-gpu/DualAMP_硕士论文_2026-12-02.docx`（283 KB，含 5 图 18 表） |
 | 生成脚本 | `cloud-gpu/scripts/build_thesis_docx.py` |
-| 正文 | `cloud-gpu/thesis/ch1_intro.md` … `ch6_conclusion.md`、`refs.md` |
-| Git tag | `v7.1-thesis-draft`（commit `c39274d`） |
+| 正文 | `cloud-gpu/thesis/ch1_intro.md` … `ch6_conclusion.md`、`refs.md`、`appendix.md` |
+| Git tag | `v7.1-thesis-draft`（commit `5cc3661`，标签为首次成稿；后续提交均在本分支上） |
 
 DOCX 由 Markdown 逐段渲染生成，正文是唯一可复核的源文件；改内容改 Markdown，
 然后 `python cloud-gpu/scripts/build_thesis_docx.py --out ...` 重出。
