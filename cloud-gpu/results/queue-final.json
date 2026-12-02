@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-02T03:14:04Z",
+  "updated_at_utc": "2026-12-02T03:22:25Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -20752,7 +20752,7 @@
       "serve_minutes": 20.0,
       "wait": false,
       "timeout_sec": 19800,
-      "note": "superseded: kernel_slug forced to the job id pointed status at the wrong kernel; replaced by a poll job that inherits the run kernel",
+      "note": "v8 arm E1 (650M, layer 33). Kernel confirmed RUNNING at 03:14:43Z. Record restored to pushed_async: the earlier \"superseded\" was a mistake in the slug-cleanup sweep and did not affect the kernel.",
       "env": {
         "REA_BRANCH": "arena/85a1409e-rea",
         "V8_ARMS": "E1",
@@ -20766,7 +20766,7 @@
         "V6_IDENTITY": "0.90"
       },
       "kernel_slug": "v8-e1-20261202",
-      "status": "superseded",
+      "status": "pushed_async",
       "created_at_utc": "2026-12-02T03:09:41Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-02T03:10:27Z"
@@ -20810,6 +20810,68 @@
       "created_at_utc": "2026-12-02T03:14:04Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-02T03:14:43Z"
+    },
+    {
+      "id": "v8-e2-20261202",
+      "provider": "kaggle",
+      "mode": "run",
+      "script_path": "cloud-gpu/jobs/v8_train.py",
+      "script_args": [],
+      "accelerator": "NvidiaTeslaT4",
+      "extra_pip": [
+        "gdown",
+        "requests",
+        "fair-esm",
+        "pyyaml",
+        "biopython",
+        "pandas",
+        "scikit-learn",
+        "joblib",
+        "edlib",
+        "pytest"
+      ],
+      "serve_minutes": 20.0,
+      "wait": false,
+      "timeout_sec": 19800,
+      "status": "pushed_async",
+      "created_at_utc": "2026-12-02T03:22:25Z",
+      "workflow_run": null,
+      "note": "v8 arm E2: esm2_t33_650M_UR50D layer 24, frozen. Tests the mid-layer claim (Rives 2021) against E1 layer 33. Separate kernel so E1 is unaffected.",
+      "env": {
+        "REA_BRANCH": "arena/85a1409e-rea",
+        "V8_ARMS": "E2",
+        "V8_EPOCHS": "60",
+        "V8_FOLDS": "5",
+        "V8_SEEDS": "1,2,3",
+        "V8_TARGET_FPR": "0.01",
+        "V8_OUT_DIR": "/kaggle/working",
+        "V8_FEATURE_BATCH": "8",
+        "EVIDENCE_AUDIT_ID": "1MWre9VE-emU1Ubxi838aLP8VskFWCtI9",
+        "V6_IDENTITY": "0.90"
+      },
+      "kernel_slug": "v8-e2-20261202",
+      "finished_at_utc": "2026-12-02T03:23:13Z"
+    },
+    {
+      "id": "v8-e1-20261202-s3",
+      "provider": "kaggle",
+      "mode": "status",
+      "script_path": "cloud-gpu/jobs/v8_train.py",
+      "script_args": [],
+      "wait": false,
+      "status": "completed",
+      "created_at_utc": "2026-12-02T03:22:25Z",
+      "workflow_run": null,
+      "target_kernel_slug": "v8-e1-20261202",
+      "note": "status poll 3 for the E1 run kernel",
+      "env": {
+        "REA_BRANCH": "arena/85a1409e-rea",
+        "V8_ARMS": "E1",
+        "EVIDENCE_AUDIT_ID": "1MWre9VE-emU1Ubxi838aLP8VskFWCtI9",
+        "V6_IDENTITY": "0.90"
+      },
+      "kernel_slug": "v8-e1-20261202-s3",
+      "finished_at_utc": "2026-12-02T03:23:14Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"

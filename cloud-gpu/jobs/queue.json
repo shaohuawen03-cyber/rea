@@ -20833,7 +20833,7 @@
       "serve_minutes": 20.0,
       "wait": false,
       "timeout_sec": 19800,
-      "status": "pending",
+      "status": "pushed_async",
       "created_at_utc": "2026-12-02T03:22:25Z",
       "workflow_run": null,
       "note": "v8 arm E2: esm2_t33_650M_UR50D layer 24, frozen. Tests the mid-layer claim (Rives 2021) against E1 layer 33. Separate kernel so E1 is unaffected.",
@@ -20849,7 +20849,8 @@
         "EVIDENCE_AUDIT_ID": "1MWre9VE-emU1Ubxi838aLP8VskFWCtI9",
         "V6_IDENTITY": "0.90"
       },
-      "kernel_slug": "v8-e2-20261202"
+      "kernel_slug": "v8-e2-20261202",
+      "finished_at_utc": "2026-12-02T03:23:13Z"
     },
     {
       "id": "v8-e1-20261202-s3",
@@ -20858,7 +20859,7 @@
       "script_path": "cloud-gpu/jobs/v8_train.py",
       "script_args": [],
       "wait": false,
-      "status": "pending",
+      "status": "completed",
       "created_at_utc": "2026-12-02T03:22:25Z",
       "workflow_run": null,
       "target_kernel_slug": "v8-e1-20261202",
@@ -20869,7 +20870,8 @@
         "EVIDENCE_AUDIT_ID": "1MWre9VE-emU1Ubxi838aLP8VskFWCtI9",
         "V6_IDENTITY": "0.90"
       },
-      "kernel_slug": "v8-e1-20261202-s3"
+      "kernel_slug": "v8-e1-20261202-s3",
+      "finished_at_utc": "2026-12-02T03:23:14Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
