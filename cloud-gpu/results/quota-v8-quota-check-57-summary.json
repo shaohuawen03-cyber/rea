@@ -1,0 +1,47 @@
+{
+  "label": "v8-quota-check-after",
+  "captured_at_utc": "2026-12-02T08:18:03Z",
+  "refresh_at": "2026-12-05T00:00:00Z",
+  "source": "api.kaggle.com (exact seconds)",
+  "gpu": {
+    "used_seconds": 114689.69,
+    "used_hours": 31.8582,
+    "reserved_seconds": 0.0,
+    "total_seconds": 108000.0,
+    "total_hours": 30.0,
+    "remaining_seconds": 0.0,
+    "remaining_hours": 0.0
+  },
+  "tpu": {
+    "used_seconds": 0.0,
+    "used_hours": 0.0,
+    "reserved_seconds": 0.0,
+    "total_seconds": 72000.0,
+    "total_hours": 20.0,
+    "remaining_seconds": 72000.0,
+    "remaining_hours": 20.0
+  },
+  "delta": {
+    "from": "2026-12-02T08:18:02Z",
+    "to": "2026-12-02T08:18:03Z",
+    "accelerators": {
+      "gpu": {
+        "used_seconds_delta": 0.183,
+        "used_hours_delta": 0.0001,
+        "used_seconds_before": 114689.507,
+        "used_seconds_after": 114689.69,
+        "remaining_hours_before": 0.0,
+        "remaining_hours_after": 0.0
+      },
+      "tpu": {
+        "used_seconds_delta": 0.0,
+        "used_hours_delta": 0.0,
+        "used_seconds_before": 0.0,
+        "used_seconds_after": 0.0,
+        "remaining_hours_before": 20.0,
+        "remaining_hours_after": 20.0
+      }
+    }
+  },
+  "errors": null
+}
