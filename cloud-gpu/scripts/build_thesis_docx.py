@@ -37,6 +37,7 @@ CHAPTERS = [
     ("ch5_discussion.md", "第 5 章"),
     ("ch6_conclusion.md", "第 6 章"),
     ("refs.md", "参考文献"),
+    ("appendix.md", "附录"),
 ]
 
 INLINE = re.compile(r"(\*\*.+?\*\*|\*[^*]+?\*|`[^`]+?`|\$[^$]+?\$)")
