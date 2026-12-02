@@ -62,6 +62,14 @@ BACKBONE = {
            "embed_dim": 1280,
            "hypothesis": "mid layers carry more signal than the last (Rives 2021); "
                          "if E2 > E1 the layer, not the size, is what mattered"},
+    # Control, added after E1 finished. Not a new question: v6's 0.4018 came from the
+    # mixed pool, so without a matched_only number on the same fold - and per-peptide
+    # scores - neither of the treatment arms can be paired against anything. Same recipe
+    # as v7 arm A, which is what makes this the control rather than a re-run.
+    "C1": {"label": "esm2_35m_last", "model_name": "esm2_t12_35M_UR50D",
+           "hf_model_id": "facebook/esm2_t12_35M_UR50D", "repr_layer": 12,
+           "embed_dim": 480,
+           "hypothesis": "control: the v6/v7 representation through the identical pipeline"},
 }
 
 #: Gate B, master's level, fixed before the run. Judged on the strict denominator.

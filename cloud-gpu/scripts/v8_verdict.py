@@ -178,10 +178,23 @@ def main() -> int:
     else:
         out["verdict"] = "FAIL"
         out["reading"] = 3
+        # The excluded explanations depend on how many arms actually reported. Claiming
+        # "two layers" when only one arm finished is the kind of quiet over-claim this
+        # whole file exists to prevent, so build the sentence from what is present.
+        layers_tested = sorted({str(PROTOCOL_ARMS[a]["repr_layer"]) for a in arms
+                                if a in PROTOCOL_ARMS})
+        parts = ["at the representation scales tested"]
+        if len(layers_tested) > 1:
+            parts.append(f"at layers {', '.join(layers_tested)}")
+        else:
+            parts.append(f"at layer {layers_tested[0]} only" if layers_tested
+                         else "at one layer")
+        parts.append("with two pre-registered selection rules")
         out["may_claim"] = [
-            "at 35M and 650M, at two layers, with two selection rules, sensitivity at 1% "
-            "FPR stays below 0.45 on the strict denominator",
+            " ".join(parts) + ", sensitivity at 1% FPR stays below 0.45 on the strict "
+            "denominator",
         ]
+        out["layers_evaluated"] = layers_tested
         out["may_not_claim"] = [
             "that representation scale has been excluded as a factor",
             "that a trainable backbone would not help - it was never tested",

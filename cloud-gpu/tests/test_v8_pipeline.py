@@ -323,3 +323,27 @@ def test_verdict_reports_the_layer_effect(tmp_path):
         _verdict_report("E2", 24, 0.53, 0.57),
     ])
     assert verdict["layer_effect_E2_minus_E1"] == pytest.approx(0.07, abs=1e-6)
+
+
+def test_verdict_does_not_claim_a_layer_it_did_not_test(tmp_path):
+    """A one-arm result must not be summarised as 'at two layers'.
+
+    This is a wording bug that survived the first pass: the branch-3 text was fixed in
+    advance and said 'two layers, two scales' regardless of how many arms reported. The
+    sentence is now built from the arms actually present.
+    """
+    _, verdict = _run_verdict(tmp_path, [_verdict_report("E1", 33, 0.40, 0.44)])
+    claim = " ".join(verdict["may_claim"])
+    assert "layer 33 only" in claim
+    assert "layers 33, 24" not in claim
+    assert verdict["layers_evaluated"] == ["33"]
+
+
+def test_verdict_mentions_both_layers_when_both_ran(tmp_path):
+    _, verdict = _run_verdict(tmp_path, [
+        _verdict_report("E1", 33, 0.40, 0.44),
+        _verdict_report("E2", 24, 0.41, 0.45),
+    ])
+    claim = " ".join(verdict["may_claim"])
+    assert "layers 24, 33" in claim
+    assert verdict["layers_evaluated"] == ["24", "33"]

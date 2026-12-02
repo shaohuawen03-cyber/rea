@@ -1,0 +1,54 @@
+{
+ "criterion": "B: M3 sensitivity at 1% FPR, matched_only denominator",
+ "threshold_master": 0.55,
+ "threshold_sci": 0.7,
+ "rows": {
+  "E1/M1": {
+   "auroc": 0.884296,
+   "auroc_ci": [
+    0.8788,
+    0.8895
+   ],
+   "matched_only": 0.3312,
+   "mixed": 0.3466,
+   "weak_only": 0.4314,
+   "pauc": 0.6613
+  },
+  "E1/M2": {
+   "auroc": 0.913156,
+   "auroc_ci": [
+    0.9088,
+    0.9177
+   ],
+   "matched_only": 0.3758,
+   "mixed": 0.4013,
+   "weak_only": 0.6322,
+   "pauc": 0.6834
+  },
+  "E1/M3": {
+   "auroc": 0.90791,
+   "auroc_ci": [
+    0.9031,
+    0.9128
+   ],
+   "matched_only": 0.3819,
+   "mixed": 0.4067,
+   "weak_only": 0.5996,
+   "pauc": 0.6849
+  }
+ },
+ "problems": [],
+ "best_arm": "E1",
+ "best_matched_only": 0.3819,
+ "margin_master": -0.1681,
+ "margin_sci": -0.3181,
+ "verdict": "FAIL",
+ "reading": 3,
+ "may_claim": [
+  "at 35M and 650M, at two layers, with two selection rules, sensitivity at 1% FPR stays below 0.45 on the strict denominator"
+ ],
+ "may_not_claim": [
+  "that representation scale has been excluded as a factor",
+  "that a trainable backbone would not help - it was never tested"
+ ]
+}
