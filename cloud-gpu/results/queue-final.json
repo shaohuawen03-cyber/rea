@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-02T08:19:02Z",
+  "updated_at_utc": "2026-12-02T08:50:00Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -20752,7 +20752,7 @@
       "serve_minutes": 20.0,
       "wait": false,
       "timeout_sec": 19800,
-      "note": "v8 arm E1 (650M, layer 33). Kernel confirmed RUNNING at 03:14:43Z. Record restored to pushed_async: the earlier \"superseded\" was a mistake in the slug-cleanup sweep and did not affect the kernel.",
+      "note": "v8 arm E1 (650M, layer 33). Kernel COMPLETE; output fetched and recorded in cloud-gpu/results/v8-*-o2/.",
       "env": {
         "REA_BRANCH": "arena/85a1409e-rea",
         "V8_ARMS": "E1",
@@ -20766,7 +20766,7 @@
         "V6_IDENTITY": "0.90"
       },
       "kernel_slug": "v8-e1-20261202",
-      "status": "pushed_async",
+      "status": "completed",
       "created_at_utc": "2026-12-02T03:09:41Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-02T03:10:27Z"
@@ -20833,10 +20833,10 @@
       "serve_minutes": 20.0,
       "wait": false,
       "timeout_sec": 19800,
-      "status": "pushed_async",
+      "status": "completed",
       "created_at_utc": "2026-12-02T03:22:25Z",
       "workflow_run": null,
-      "note": "v8 arm E2: esm2_t33_650M_UR50D layer 24, frozen. Tests the mid-layer claim (Rives 2021) against E1 layer 33. Separate kernel so E1 is unaffected.",
+      "note": "v8 arm E2: esm2_t33_650M_UR50D layer 24, frozen. Kernel COMPLETE; output fetched and recorded in cloud-gpu/results/v8-*-o2/.",
       "env": {
         "REA_BRANCH": "arena/85a1409e-rea",
         "V8_ARMS": "E2",
@@ -22071,7 +22071,7 @@
       "serve_minutes": 20.0,
       "wait": false,
       "timeout_sec": 19800,
-      "note": "v8 control C1: the 35M / layer-12 representation, scored through the identical v8 pipeline. Not a new experiment - it is the missing baseline that makes E1 and E2 interpretable. v6's 0.4018 was measured on the mixed pool, so there is no matched_only number and no per-peptide scores to pair against until this arm exists.",
+      "note": "BLOCKED: Kaggle weekly GPU quota exhausted - 114,689.69s used of 108,000s (31.86 of 30 h), remaining 0.0, refresh 2026-12-05T00:00:00Z. Recorded as blocked, not failed: nothing about the arm was tried and rejected. Re-queue after the reset.",
       "env": {
         "REA_BRANCH": "arena/85a1409e-rea",
         "V8_ARMS": "C1",
@@ -22085,7 +22085,7 @@
         "V6_IDENTITY": "0.90"
       },
       "kernel_slug": "v8-c1-20261202",
-      "status": "pushed_async",
+      "status": "blocked_quota",
       "created_at_utc": "2026-12-02T08:14:47Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-02T08:15:38Z"
