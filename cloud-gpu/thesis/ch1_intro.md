@@ -13,10 +13,11 @@ AUROC 从 0.9588–0.9677（弱背景负例）降至 0.7648–0.8212（组成匹
 差值 0.1465–0.1940。这一差额即是"模型原本依赖组成捷径"的量化度量。
 
 第二，**单一假阳性率口径会掩盖真实的假阳性率**。常用做法是在混合负例池上取 99 分位
-作为 1% 假阳性率的阈值，但弱背景负例的分数分布显著偏低，会占据该分位数。本文用真实
-负例池规模验证：由混合池得出的阈值施加于组成匹配负例时，实际假阳性率为 1.70%，
-而非所声称的 1%。本文因此提出并强制实施三口径（mixed / matched_only / weak_only）
-并列报告规范。
+作为 1% 假阳性率的阈值，但弱背景负例的分数分布显著偏低，会占据该分位数。用真实负例池
+规模校准的模拟显示：由混合池得出的阈值施加于组成匹配负例时，实际假阳性率约为 1.70%，
+而非所声称的 1%。v7 的三口径实测从另一侧支持这一点——同一批权重在混合口径下灵敏度
+为 0.4072，在仅以组成匹配负例为分母的口径下为 0.3746，两者都声称 1% 假阳性率。
+本文因此提出并强制实施三口径（mixed / matched_only / weak_only）并列报告规范。
 
 第三，**负例长度构成一个普遍存在的混淆变量**。以已发表模型 amPEPpy 为例，其官方负例
 中位长度为 159 个残基，而本文测试序列全部不超过 50 个残基；其打分与序列长度的
@@ -55,9 +56,12 @@ That difference is a direct measurement of the composition shortcut.
 Second, **a single false-positive-rate denominator conceals the real false-positive rate**.
 The common practice of taking the 99th percentile of a mixed negative pool as the 1% FPR
 threshold is undermined by the weak-background layer, whose scores are low enough to occupy
-that percentile. Verified against the real pool sizes: a threshold derived from the mixture
-runs at 1.70% FPR on the composition-matched negatives while being labelled 1%. The thesis
-therefore enforces reporting three denominators (mixed / matched\_only / weak\_only).
+that percentile. A simulation calibrated to the real pool sizes puts the mixture's threshold
+at about 1.70% FPR on the composition-matched negatives while it is labelled 1%, and the v7
+measurement corroborates this from the other side: the same weights score 0.4072 under the
+mixed denominator but 0.3746 when the denominator is the composition-matched pool alone,
+although both are called "1% FPR". The thesis therefore enforces reporting three
+denominators (mixed / matched\_only / weak\_only).
 
 Third, **negative length is a widespread confounder**. The published model amPEPpy has
 official negatives with a median length of 159 residues, while every sequence here is at
@@ -125,8 +129,9 @@ BATTLE-AMP 基准（*Briefings in Bioinformatics*, 2026）对 10 个模型家族
    同时以 edlib 全局比对在 90% 同一性下做单链接聚类，保证同源簇不跨训练/验证/测试折。
 
 2. **提出三口径假阳性率报告规范。** 分别以混合负例池、仅组成匹配负例、仅弱背景负例
-   定义假阳性率，三者并列报告。本文用真实池规模证明：由混合池得出的 1% 阈值，
-   在组成匹配负例上实际运行于 1.70%。
+   定义假阳性率，三者并列报告。用真实池规模校准的模拟给出：由混合池得出的 1% 阈值，
+   在组成匹配负例上实际运行于约 1.70%；v7 的三口径实测（0.4072 / 0.3746 / 0.5566）
+   从另一侧确认了该口径差异的量级。
 
 3. **量化负例设计的价值。** 固定模型权重、只替换负例池，测得的 AUROC 差值
    （0.1465–0.1940）即为组成捷径的贡献。

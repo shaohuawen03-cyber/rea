@@ -1,0 +1,86 @@
+{
+ "source": "cloud-gpu/results/v7-train-ab5-20261201-f65",
+ "n_pos": 4423,
+ "n_neg_mixed": 10055,
+ "note": "fold-level paired test on validation AUROC; test-set sensitivities carry Wilson intervals but no paired test, because per-sequence scores were not persisted",
+ "models": {
+  "M1": {
+   "paired_units": 15,
+   "unit": "seed x fold",
+   "val_auroc_mean_arm_A": 0.814667,
+   "val_auroc_mean_arm_B": 0.813221,
+   "mean_diff_B_minus_A": -0.001446,
+   "diff_bootstrap_ci95": [
+    -0.002702,
+    -0.000237
+   ],
+   "signflip_p_two_sided_exact": 0.0435,
+   "units_favouring_B": 5,
+   "units_favouring_A": 10,
+   "test_sensitivity_mixed_A": 0.3213,
+   "test_sensitivity_mixed_B": 0.3238,
+   "test_sensitivity_delta_B_minus_A": 0.0025,
+   "wilson_arm_A": [
+    0.3077,
+    0.3352
+   ],
+   "wilson_arm_B": [
+    0.3101,
+    0.3377
+   ],
+   "delta_vs_wilson_halfwidth": 0.182
+  },
+  "M2": {
+   "paired_units": 15,
+   "unit": "seed x fold",
+   "val_auroc_mean_arm_A": 0.855325,
+   "val_auroc_mean_arm_B": 0.854166,
+   "mean_diff_B_minus_A": -0.001159,
+   "diff_bootstrap_ci95": [
+    -0.003467,
+    0.001165
+   ],
+   "signflip_p_two_sided_exact": 0.3612,
+   "units_favouring_B": 6,
+   "units_favouring_A": 9,
+   "test_sensitivity_mixed_A": 0.4088,
+   "test_sensitivity_mixed_B": 0.3943,
+   "test_sensitivity_delta_B_minus_A": -0.0145,
+   "wilson_arm_A": [
+    0.3944,
+    0.4233
+   ],
+   "wilson_arm_B": [
+    0.38,
+    0.4088
+   ],
+   "delta_vs_wilson_halfwidth": 1.003
+  },
+  "M3": {
+   "paired_units": 15,
+   "unit": "seed x fold",
+   "val_auroc_mean_arm_A": 0.854497,
+   "val_auroc_mean_arm_B": 0.851876,
+   "mean_diff_B_minus_A": -0.002622,
+   "diff_bootstrap_ci95": [
+    -0.005977,
+    0.000511
+   ],
+   "signflip_p_two_sided_exact": 0.1508,
+   "units_favouring_B": 4,
+   "units_favouring_A": 11,
+   "test_sensitivity_mixed_A": 0.4072,
+   "test_sensitivity_mixed_B": 0.4018,
+   "test_sensitivity_delta_B_minus_A": -0.0054,
+   "wilson_arm_A": [
+    0.3928,
+    0.4217
+   ],
+   "wilson_arm_B": [
+    0.3874,
+    0.4163
+   ],
+   "delta_vs_wilson_halfwidth": 0.374
+  }
+ }
+}

@@ -85,9 +85,12 @@
 `[数据源: build_independent_negatives.py, V6_RESULTS §10.1]`
 
 ### 3.2 模型
-- M1：ESM-2 masked-mean + MLP（诚实基线，123K 参数）
-- M2：ESM-2 residue states + 多尺度 CNN（1.99M）
-- M3：M2 的 CNN 分支 + 35 维生物物理特征双分支（2.03M，主模型）
+- M1：ESM-2 masked-mean + MLP（诚实基线，123,393 参数）
+- M2：ESM-2 residue states + 多尺度 CNN（494,401）
+- M3：M2 的 CNN 分支 + 35 维生物物理特征双分支（505,031，主模型）
+
+> 更正（2026-12-02）：早先把 checkpoint 的**字节数**（1,988,851 / 2,033,511）误当作参数量。
+> 参数量取自 `meta_train_summary.json → models[*].n_params`。
 - ESM-2 主干：esm2_t12_35M，冻结
 `[数据源: cloud-gpu/jobs/dualamp_v6_train.py, leanrea models.py]`
 
