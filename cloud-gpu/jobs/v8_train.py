@@ -65,7 +65,13 @@ BACKBONE = {
 }
 
 #: Gate B, master's level, fixed before the run. Judged on the strict denominator.
+#:
+#: 0.55 is the master's number from THESIS_STANDARD_MASTER_2026-12-01.md section 1. The
+#: SCI number is 0.70, and v6's own gate_h used 0.70 - importing that here would have
+#: silently applied the wrong standard and failed v8 on a bar this thesis never had to
+#: clear. Both are reported so the reading cannot be gamed either way.
 GATE_B_THRESHOLD = 0.55
+GATE_B_THRESHOLD_SCI = 0.70
 PRIMARY_DENOMINATOR = "matched_only"
 
 
@@ -101,6 +107,7 @@ def main() -> int:
             "ran": arms,
             "target_fpr": target_fpr,
             "gate_b_threshold": GATE_B_THRESHOLD,
+            "gate_b_threshold_sci": GATE_B_THRESHOLD_SCI,
             "primary_denominator": PRIMARY_DENOMINATOR,
             "select_metric": "auroc",
             "pre_registered": True,
@@ -260,12 +267,23 @@ def main() -> int:
                                        "parameters the strict-denominator sensitivity is still "
                                        "below 0.45. Report as FAILED; the exclusion chain now "
                                        "has a third link.")
+            # The master's document says B may fail *provided it is explained*, but A, C,
+            # D, F, G, H, I, J must all pass. So gate B's verdict is recorded alongside the
+            # criterion it is, and the thesis-level consequence is spelled out rather than
+            # left for the reader to infer.
             report["gate_b_outcome"] = {
                 "status": "PASS" if passed else "FAIL",
                 "best_arm": best_arm,
                 "sensitivity": best_val,
                 "denominator": PRIMARY_DENOMINATOR,
                 "threshold": GATE_B_THRESHOLD,
+                "threshold_sci_reference": GATE_B_THRESHOLD_SCI,
+                "margin_to_threshold": round(float(best_val - GATE_B_THRESHOLD), 4)
+                if best_val is not None else None,
+                "criterion": "B (1% FPR sensitivity, matched_only denominator)",
+                "master_thesis_rule": ("B may be reported as not met provided it is "
+                                       "explained; A, C, D, F, G, H, I, J must all pass"),
+                "also_report": ["mixed", "weak_only"],
                 "pre_registered_reading": reading,
                 "text": verdict,
             }

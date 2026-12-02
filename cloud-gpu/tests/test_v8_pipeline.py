@@ -232,3 +232,94 @@ def test_compare_refuses_arms_that_disagree_on_pools(tmp_path):
 
     sys.argv = ["v8_arm_compare.py", str(a), str(b), "--n-boot", "10"]
     assert mod.main() == 3
+
+
+# --------------------------------------------------------------------------- #
+# 4. the verdict reader: pre-registered branches must actually be reachable
+# --------------------------------------------------------------------------- #
+
+VERDICT = REPO / "cloud-gpu/scripts/v8_verdict.py"
+
+
+def _verdict_report(arm, layer, matched, mixed, auroc=0.90, backend="fair-esm", dim=1280):
+    return {
+        "stage": "dualamp_v8_representation",
+        "protocol": {"ran": [arm]},
+        "arms": {arm: {
+            "spec": {"label": "x", "repr_layer": layer, "embed_dim": dim},
+            "status": "ok",
+            "result": {
+                "status": "OK",
+                "feature_meta": {"backend": backend, "repr_layer": layer, "embed_dim": dim},
+                "models": {m: {"auroc": auroc, "auroc_ci": [auroc - 0.01, auroc + 0.01],
+                               "sensitivity": {"mixed": mixed, "matched_only": matched,
+                                               "weak_only": 0.6},
+                               "pauc_at_target_fpr": 0.7}
+                           for m in ("M1", "M2", "M3")},
+            },
+        }},
+    }
+
+
+def _run_verdict(tmp_path, reports):
+    import subprocess
+
+    paths = []
+    for i, rep in enumerate(reports):
+        p = tmp_path / f"rep{i}.json"
+        p.write_text(json.dumps(rep), encoding="utf-8")
+        paths.append(str(p))
+    out = tmp_path / "verdict.json"
+    proc = subprocess.run([sys.executable, str(VERDICT), *paths, "--json", str(out)],
+                          capture_output=True, text=True)
+    return proc, json.loads(out.read_text()) if out.exists() else {}
+
+
+def test_verdict_reads_the_nested_arm_path(tmp_path):
+    """report['arms'][arm]['result']['models'] - dropping a level made every arm unevaluable.
+
+    This is not hypothetical: the first draft of v8_verdict.py did exactly that and the
+    verdict silently collapsed to NOT_EVALUABLE with no error.
+    """
+    proc, verdict = _run_verdict(tmp_path, [_verdict_report("E1", 33, 0.58, 0.62)])
+    assert "NOT EVALUABLE" not in proc.stdout
+    assert verdict["best_matched_only"] == pytest.approx(0.58)
+
+
+@pytest.mark.parametrize("matched,expected", [
+    (0.58, "PASS"),
+    (0.49, "FAIL_BUT_IMPROVED"),
+    (0.42, "FAIL"),
+])
+def test_verdict_reaches_every_pre_registered_branch(tmp_path, matched, expected):
+    """All three written-down outcomes must be reachable, or the pre-registration is empty."""
+    _, verdict = _run_verdict(tmp_path, [_verdict_report("E1", 33, matched, matched + 0.04)])
+    assert verdict["verdict"] == expected
+
+
+def test_verdict_judges_matched_only_not_mixed(tmp_path):
+    """A run that only clears the bar in the mixed pool must still fail gate B."""
+    _, verdict = _run_verdict(tmp_path, [_verdict_report("E1", 33, matched=0.50, mixed=0.80)])
+    assert verdict["verdict"] == "FAIL_BUT_IMPROVED"
+    assert verdict["best_matched_only"] == pytest.approx(0.50)
+
+
+def test_verdict_flags_a_wrong_layer(tmp_path):
+    proc, verdict = _run_verdict(tmp_path, [_verdict_report("E1", 12, 0.60, 0.64)])
+    assert proc.returncode == 4
+    assert any("layer 12" in p for p in verdict["problems"])
+
+
+def test_verdict_flags_a_mock_backend(tmp_path):
+    proc, verdict = _run_verdict(
+        tmp_path, [_verdict_report("E1", 33, 0.60, 0.64, backend="mock")])
+    assert proc.returncode == 4
+    assert any("mock" in p for p in verdict["problems"])
+
+
+def test_verdict_reports_the_layer_effect(tmp_path):
+    _, verdict = _run_verdict(tmp_path, [
+        _verdict_report("E1", 33, 0.46, 0.50),
+        _verdict_report("E2", 24, 0.53, 0.57),
+    ])
+    assert verdict["layer_effect_E2_minus_E1"] == pytest.approx(0.07, abs=1e-6)
