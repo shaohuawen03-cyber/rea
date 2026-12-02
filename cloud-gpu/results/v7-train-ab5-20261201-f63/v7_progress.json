@@ -1,0 +1,314 @@
+{
+ "stage": "dualamp_v7_training",
+ "started_utc": "2026-12-01T16:53:32.213021+00:00",
+ "protocol": {
+  "arms": {
+   "A": {
+    "label": "repro",
+    "select_metric": "auroc",
+    "loss": "bce",
+    "hypothesis": "control - must reproduce the v6 AUROC"
+   },
+   "B": {
+    "label": "headsel",
+    "select_metric": "sens_at_fpr",
+    "loss": "bce",
+    "hypothesis": "mechanism 1: selection criterion is the bottleneck"
+   },
+   "C": {
+    "label": "headsel_focal",
+    "select_metric": "sens_at_fpr",
+    "loss": "focal",
+    "hypothesis": "arm B plus a loss that up-weights hard positives"
+   }
+  },
+  "ran": [
+   "A",
+   "B"
+  ],
+  "target_fpr": 0.01,
+  "gate_b_threshold": 0.7,
+  "primary_denominator": "mixed (matches v6, for continuity)",
+  "pre_registered": true,
+  "note": "Judgements in section 4 of v7_training_protocol.md were written before this job started and are not adjusted afterwards."
+ },
+ "code_commit": "28995e48549a8ae2b952d2d688742e11daa2ac0f",
+ "leanrea": {
+  "pin": "f610dc00b1aec3ab948a5b77574af0e644259a13",
+  "patch_sha256": "bf03d02b4ad7021dcab95a926bba431c568508c9595378cd3e217dc033a8653b"
+ },
+ "headmetrics_selfcheck": "ok",
+ "data_source": {
+  "mode": "rebuilt"
+ },
+ "arms": {
+  "A": {
+   "spec": {
+    "label": "repro",
+    "select_metric": "auroc",
+    "loss": "bce",
+    "hypothesis": "control - must reproduce the v6 AUROC"
+   },
+   "status": "ok",
+   "seconds": 11240.0,
+   "result": {
+    "stage": "v7_arm",
+    "arm": "A",
+    "label": "repro",
+    "select_metric": "auroc",
+    "loss": "bce",
+    "target_fpr": 0.01,
+    "started_utc": "2026-12-01T16:55:03.048741+00:00",
+    "steps": {
+     "build": {
+      "rc": 0,
+      "seconds": 63.4
+     },
+     "features": {
+      "rc": 0,
+      "seconds": 67.1
+     },
+     "train": {
+      "rc": 0,
+      "seconds": 11041.9
+     }
+    },
+    "n": {
+     "total": 14478,
+     "pos": 4423,
+     "mixed": 10055,
+     "matched_only": 4422,
+     "weak_only": 5633
+    },
+    "models": {
+     "M1": {
+      "auroc": 0.873676,
+      "auroc_ci": [
+       0.8681,
+       0.8792
+      ],
+      "sensitivity": {
+       "mixed": 0.3213,
+       "matched_only": 0.2964,
+       "weak_only": 0.4079
+      },
+      "fpr_actually_attained": {
+       "mixed": 0.01,
+       "matched_only": 0.0102,
+       "weak_only": 0.0101
+      },
+      "pauc_at_target_fpr": 0.6413,
+      "fpr_budget_overrun": [
+       {
+        "pool": "matched_only",
+        "target": 0.01,
+        "attained": 0.0102
+       },
+       {
+        "pool": "weak_only",
+        "target": 0.01,
+        "attained": 0.0101
+       }
+      ]
+     },
+     "M2": {
+      "auroc": 0.905625,
+      "auroc_ci": [
+       0.9009,
+       0.9103
+      ],
+      "sensitivity": {
+       "mixed": 0.4088,
+       "matched_only": 0.3758,
+       "weak_only": 0.6068
+      },
+      "fpr_actually_attained": {
+       "mixed": 0.01,
+       "matched_only": 0.0102,
+       "weak_only": 0.0101
+      },
+      "pauc_at_target_fpr": 0.678,
+      "fpr_budget_overrun": [
+       {
+        "pool": "matched_only",
+        "target": 0.01,
+        "attained": 0.0102
+       },
+       {
+        "pool": "weak_only",
+        "target": 0.01,
+        "attained": 0.0101
+       }
+      ]
+     },
+     "M3": {
+      "auroc": 0.903773,
+      "auroc_ci": [
+       0.8993,
+       0.9087
+      ],
+      "sensitivity": {
+       "mixed": 0.4072,
+       "matched_only": 0.3746,
+       "weak_only": 0.5566
+      },
+      "fpr_actually_attained": {
+       "mixed": 0.01,
+       "matched_only": 0.0102,
+       "weak_only": 0.0101
+      },
+      "pauc_at_target_fpr": 0.6775,
+      "fpr_budget_overrun": [
+       {
+        "pool": "matched_only",
+        "target": 0.01,
+        "attained": 0.0102
+       },
+       {
+        "pool": "weak_only",
+        "target": 0.01,
+        "attained": 0.0101
+       }
+      ]
+     }
+    },
+    "status": "OK",
+    "completed_utc": "2026-12-01T20:02:20.842445+00:00"
+   }
+  },
+  "B": {
+   "spec": {
+    "label": "headsel",
+    "select_metric": "sens_at_fpr",
+    "loss": "bce",
+    "hypothesis": "mechanism 1: selection criterion is the bottleneck"
+   },
+   "status": "ok",
+   "seconds": 11246.8,
+   "result": {
+    "stage": "v7_arm",
+    "arm": "B",
+    "label": "headsel",
+    "select_metric": "sens_at_fpr",
+    "loss": "bce",
+    "target_fpr": 0.01,
+    "started_utc": "2026-12-01T20:02:22.998032+00:00",
+    "steps": {
+     "build": {
+      "rc": 0,
+      "seconds": 63.1
+     },
+     "features": {
+      "rc": 0,
+      "seconds": 61.4
+     },
+     "train": {
+      "rc": 0,
+      "seconds": 11054.3
+     }
+    },
+    "n": {
+     "total": 14478,
+     "pos": 4423,
+     "mixed": 10055,
+     "matched_only": 4422,
+     "weak_only": 5633
+    },
+    "models": {
+     "M1": {
+      "auroc": 0.873687,
+      "auroc_ci": [
+       0.8681,
+       0.8792
+      ],
+      "sensitivity": {
+       "mixed": 0.3238,
+       "matched_only": 0.2991,
+       "weak_only": 0.414
+      },
+      "fpr_actually_attained": {
+       "mixed": 0.01,
+       "matched_only": 0.0102,
+       "weak_only": 0.0101
+      },
+      "pauc_at_target_fpr": 0.6411,
+      "fpr_budget_overrun": [
+       {
+        "pool": "matched_only",
+        "target": 0.01,
+        "attained": 0.0102
+       },
+       {
+        "pool": "weak_only",
+        "target": 0.01,
+        "attained": 0.0101
+       }
+      ]
+     },
+     "M2": {
+      "auroc": 0.90407,
+      "auroc_ci": [
+       0.8995,
+       0.9089
+      ],
+      "sensitivity": {
+       "mixed": 0.3943,
+       "matched_only": 0.3688,
+       "weak_only": 0.5955
+      },
+      "fpr_actually_attained": {
+       "mixed": 0.01,
+       "matched_only": 0.0102,
+       "weak_only": 0.0101
+      },
+      "pauc_at_target_fpr": 0.6777,
+      "fpr_budget_overrun": [
+       {
+        "pool": "matched_only",
+        "target": 0.01,
+        "attained": 0.0102
+       },
+       {
+        "pool": "weak_only",
+        "target": 0.01,
+        "attained": 0.0101
+       }
+      ]
+     },
+     "M3": {
+      "auroc": 0.903768,
+      "auroc_ci": [
+       0.8992,
+       0.9084
+      ],
+      "sensitivity": {
+       "mixed": 0.4018,
+       "matched_only": 0.3715,
+       "weak_only": 0.5912
+      },
+      "fpr_actually_attained": {
+       "mixed": 0.01,
+       "matched_only": 0.0102,
+       "weak_only": 0.0101
+      },
+      "pauc_at_target_fpr": 0.6782,
+      "fpr_budget_overrun": [
+       {
+        "pool": "matched_only",
+        "target": 0.01,
+        "attained": 0.0102
+       },
+       {
+        "pool": "weak_only",
+        "target": 0.01,
+        "attained": 0.0101
+       }
+      ]
+     }
+    },
+    "status": "OK",
+    "completed_utc": "2026-12-01T23:09:47.714272+00:00"
+   }
+  }
+ }
+}
