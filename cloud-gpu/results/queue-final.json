@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-02T03:09:41Z",
+  "updated_at_utc": "2026-12-02T03:14:00Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -20752,7 +20752,7 @@
       "serve_minutes": 20.0,
       "wait": false,
       "timeout_sec": 19800,
-      "note": "v8 arm E1: esm2_t33_650M_UR50D layer 33, frozen; gate B judged on matched_only >= 0.55. One arm only - v7's four failures came from bundling arms.",
+      "note": "superseded: kernel_slug forced to the job id pointed status at the wrong kernel; replaced by a poll job that inherits the run kernel",
       "env": {
         "REA_BRANCH": "arena/85a1409e-rea",
         "V8_ARMS": "E1",
@@ -20766,11 +20766,30 @@
         "V6_IDENTITY": "0.90"
       },
       "kernel_slug": "v8-e1-20261202",
-      "status": "pushed_async",
+      "status": "superseded",
       "created_at_utc": "2026-12-02T03:09:41Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-02T03:10:27Z"
+    },
+    {
+      "id": "v8-e1-20261202-s1",
+      "provider": "kaggle",
+      "mode": "status",
+      "script_path": "cloud-gpu/jobs/v8_train.py",
+      "script_args": [],
+      "wait": false,
+      "note": "superseded: kernel_slug forced to the job id pointed status at the wrong kernel; replaced by a poll job that inherits the run kernel",
+      "env": {
+        "REA_BRANCH": "arena/85a1409e-rea",
+        "V8_ARMS": "E1",
+        "EVIDENCE_AUDIT_ID": "1MWre9VE-emU1Ubxi838aLP8VskFWCtI9",
+        "V6_IDENTITY": "0.90"
+      },
+      "kernel_slug": "v8-e1-20261202-s1",
+      "status": "superseded",
+      "created_at_utc": "2026-12-02T03:11:07Z",
+      "workflow_run": null
     }
   ],
-  "updated_at_ts_utc": "2026-12-02T03:09:41Z"
+  "updated_at_ts_utc": "2026-12-02T03:11:07Z"
 }
