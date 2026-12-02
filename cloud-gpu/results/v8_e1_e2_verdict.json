@@ -1,0 +1,93 @@
+{
+ "criterion": "B: M3 sensitivity at 1% FPR, matched_only denominator",
+ "threshold_master": 0.55,
+ "threshold_sci": 0.7,
+ "rows": {
+  "E1/M1": {
+   "auroc": 0.884296,
+   "auroc_ci": [
+    0.8788,
+    0.8895
+   ],
+   "matched_only": 0.3312,
+   "mixed": 0.3466,
+   "weak_only": 0.4314,
+   "pauc": 0.6613
+  },
+  "E1/M2": {
+   "auroc": 0.913156,
+   "auroc_ci": [
+    0.9088,
+    0.9177
+   ],
+   "matched_only": 0.3758,
+   "mixed": 0.4013,
+   "weak_only": 0.6322,
+   "pauc": 0.6834
+  },
+  "E1/M3": {
+   "auroc": 0.90791,
+   "auroc_ci": [
+    0.9031,
+    0.9128
+   ],
+   "matched_only": 0.3819,
+   "mixed": 0.4067,
+   "weak_only": 0.5996,
+   "pauc": 0.6849
+  },
+  "E2/M1": {
+   "auroc": 0.878013,
+   "auroc_ci": [
+    0.8727,
+    0.8838
+   ],
+   "matched_only": 0.3283,
+   "mixed": 0.3459,
+   "weak_only": 0.4341,
+   "pauc": 0.6578
+  },
+  "E2/M2": {
+   "auroc": 0.896525,
+   "auroc_ci": [
+    0.8918,
+    0.9017
+   ],
+   "matched_only": 0.3428,
+   "mixed": 0.371,
+   "weak_only": 0.5483,
+   "pauc": 0.6679
+  },
+  "E2/M3": {
+   "auroc": 0.894776,
+   "auroc_ci": [
+    0.89,
+    0.8998
+   ],
+   "matched_only": 0.3498,
+   "mixed": 0.378,
+   "weak_only": 0.5254,
+   "pauc": 0.6705
+  }
+ },
+ "problems": [],
+ "best_arm": "E1",
+ "best_matched_only": 0.3819,
+ "margin_master": -0.1681,
+ "margin_sci": -0.3181,
+ "verdict": "FAIL",
+ "reading": 3,
+ "may_claim": [
+  "at the representation scales tested at layers 24, 33 with two pre-registered selection rules, sensitivity at 1% FPR stays below 0.45 on the strict denominator"
+ ],
+ "layers_evaluated": [
+  "24",
+  "33"
+ ],
+ "may_not_claim": [
+  "that representation scale has been excluded as a factor",
+  "that a trainable backbone would not help - it was never tested"
+ ],
+ "layer_effect_E2_minus_E1": -0.0321,
+ "layer_reading": "the last layer is better here; the mid-layer claim does not transfer to AMP activity"
+}
