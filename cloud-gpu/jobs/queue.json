@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-02T03:50:19Z",
+  "updated_at_utc": "2026-12-02T03:58:29Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -21313,6 +21313,46 @@
       "created_at_utc": "2026-12-02T03:50:19Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-02T03:51:00Z"
+    },
+    {
+      "id": "v8-e1-20261202-e3908",
+      "provider": "kaggle",
+      "mode": "status",
+      "script_path": "cloud-gpu/jobs/v8_train.py",
+      "script_args": [],
+      "wait": false,
+      "target_kernel_slug": "v8-e1-20261202",
+      "note": "status poll for v8-e1-20261202",
+      "env": {
+        "REA_BRANCH": "arena/85a1409e-rea",
+        "V8_ARMS": "E1",
+        "EVIDENCE_AUDIT_ID": "1MWre9VE-emU1Ubxi838aLP8VskFWCtI9",
+        "V6_IDENTITY": "0.90"
+      },
+      "kernel_slug": "v8-e1-20261202-e3908",
+      "status": "pending",
+      "created_at_utc": "2026-12-02T03:58:29Z",
+      "workflow_run": null
+    },
+    {
+      "id": "v8-e2-20261202-e3908",
+      "provider": "kaggle",
+      "mode": "status",
+      "script_path": "cloud-gpu/jobs/v8_train.py",
+      "script_args": [],
+      "wait": false,
+      "target_kernel_slug": "v8-e2-20261202",
+      "note": "status poll for v8-e2-20261202",
+      "env": {
+        "REA_BRANCH": "arena/85a1409e-rea",
+        "V8_ARMS": "E2",
+        "EVIDENCE_AUDIT_ID": "1MWre9VE-emU1Ubxi838aLP8VskFWCtI9",
+        "V6_IDENTITY": "0.90"
+      },
+      "kernel_slug": "v8-e2-20261202-e3908",
+      "status": "pending",
+      "created_at_utc": "2026-12-02T03:58:29Z",
+      "workflow_run": null
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
