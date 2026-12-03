@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-03T01:56:06Z",
+  "updated_at_utc": "2026-12-03T01:58:33Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -22823,6 +22823,46 @@
       "created_at_utc": "2026-12-03T01:56:06Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-03T01:56:47Z"
+    },
+    {
+      "id": "v9-m6-20261203-st12",
+      "provider": "kaggle",
+      "mode": "status",
+      "script_path": "",
+      "script_args": [],
+      "accelerator": "none",
+      "extra_pip": [],
+      "serve_minutes": 5.0,
+      "wait": false,
+      "timeout_sec": 900,
+      "env": {},
+      "status": "completed",
+      "target_kernel_slug": "v9-m6-20261203",
+      "note": "status poll 12 for v9 M6",
+      "kernel_slug": "v9-m6-20261203-st12",
+      "created_at_utc": "2026-12-03T01:58:33Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T01:59:16Z"
+    },
+    {
+      "id": "v8-c1b-20261203-st13",
+      "provider": "kaggle",
+      "mode": "status",
+      "script_path": "",
+      "script_args": [],
+      "accelerator": "none",
+      "extra_pip": [],
+      "serve_minutes": 5.0,
+      "wait": false,
+      "timeout_sec": 900,
+      "env": {},
+      "status": "completed",
+      "target_kernel_slug": "v8-c1b-20261203",
+      "note": "status poll 13 for C1",
+      "kernel_slug": "v8-c1b-20261203-st13",
+      "created_at_utc": "2026-12-03T01:58:33Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T01:59:17Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
