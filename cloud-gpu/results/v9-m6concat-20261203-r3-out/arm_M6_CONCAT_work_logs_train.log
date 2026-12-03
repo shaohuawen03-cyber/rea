@@ -1,0 +1,24 @@
+[2026-12-03 03:05:57] INFO    dev: 34959 peptides (7860 pos) in 33179 clusters | test: 1840 peptides (414 pos) in 1840 clusters
+[2026-12-03 03:05:57] INFO    training M6_CONCAT ...
+[2026-12-03 03:10:07] INFO        M6_CONCAT/s1/f0 early stop at epoch 28 (best 16, auroc 0.8439)
+[2026-12-03 03:13:11] INFO        M6_CONCAT/s1/f1 early stop at epoch 22 (best 10, auroc 0.8715)
+[2026-12-03 03:16:49] INFO        M6_CONCAT/s1/f2 early stop at epoch 26 (best 14, auroc 0.8654)
+[2026-12-03 03:19:22] INFO        M6_CONCAT/s1/f3 early stop at epoch 18 (best 6, auroc 0.8469)
+[2026-12-03 03:21:46] INFO        M6_CONCAT/s1/f4 early stop at epoch 17 (best 5, auroc 0.8537)
+[2026-12-03 03:24:14] INFO      M6_CONCAT seed 1: dev OOF AUROC 0.843, test AUROC 0.823 MCC 0.355 (epochs=10)
+[2026-12-03 03:27:10] INFO        M6_CONCAT/s2/f0 early stop at epoch 20 (best 8, auroc 0.8546)
+[2026-12-03 03:29:42] INFO        M6_CONCAT/s2/f1 early stop at epoch 18 (best 6, auroc 0.8552)
+[2026-12-03 03:33:06] INFO        M6_CONCAT/s2/f2 early stop at epoch 24 (best 12, auroc 0.8638)
+[2026-12-03 03:35:57] INFO        M6_CONCAT/s2/f3 early stop at epoch 20 (best 8, auroc 0.8616)
+[2026-12-03 03:38:46] INFO        M6_CONCAT/s2/f4 early stop at epoch 20 (best 8, auroc 0.8652)
+[2026-12-03 03:41:03] INFO      M6_CONCAT seed 2: dev OOF AUROC 0.857, test AUROC 0.824 MCC 0.344 (epochs=8)
+[2026-12-03 03:44:27] INFO        M6_CONCAT/s3/f0 early stop at epoch 23 (best 11, auroc 0.8391)
+[2026-12-03 03:47:34] INFO        M6_CONCAT/s3/f1 early stop at epoch 22 (best 10, auroc 0.8621)
+[2026-12-03 03:51:24] INFO        M6_CONCAT/s3/f2 early stop at epoch 27 (best 15, auroc 0.8635)
+[2026-12-03 03:54:38] INFO        M6_CONCAT/s3/f3 early stop at epoch 23 (best 11, auroc 0.8463)
+[2026-12-03 03:57:43] INFO        M6_CONCAT/s3/f4 early stop at epoch 22 (best 10, auroc 0.8657)
+[2026-12-03 04:00:20] INFO      M6_CONCAT seed 3: dev OOF AUROC 0.850, test AUROC 0.824 MCC 0.395 (epochs=11)
+[2026-12-03 04:02:20] INFO      comparisons: 0 (BH-FDR controlled at 0.05)
+[2026-12-03 04:02:23] INFO      external[external] M6_CONCAT: {'threshold': 0.929555, 'n': 4261, 'n_pos': 1753, 'auroc': 0.5473960792662567, 'auprc': 0.43149209358372403, 'mcc': -0.035661774640299244, 'f1': 0.2474147836078131, 'precision': 0.3764568764568765, 'sensitivity': 0.1842555618938962, 'specificity': 0.7866826156299841, 'accuracy': 0.5388406477352734, 'tp': 323, 'fp': 535, 'tn': 1973, 'fn': 1430, 'mean_score': 0.33087495382798426, 'frac_predicted_positive': 0.20136118282093404}
+[2026-12-03 04:02:23] INFO    wrote D10_test_metrics.csv and D9_ablation.csv
+[2026-12-03 04:02:23] INFO    step3 train_and_eval finished in 3387.7s

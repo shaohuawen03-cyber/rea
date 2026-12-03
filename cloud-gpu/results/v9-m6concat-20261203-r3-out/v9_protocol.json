@@ -1,0 +1,24 @@
+{
+  "arms": {
+    "M6": {
+      "label": "attn_fusion",
+      "model": "M6",
+      "hypothesis": "a residue-level interface is what lets the model read order, not the representation"
+    },
+    "M6_CONCAT": {
+      "label": "concat_twin",
+      "model": "M6_CONCAT",
+      "hypothesis": "same fusion width, no attention - the attribution control"
+    }
+  },
+  "ran": [
+    "M6_CONCAT"
+  ],
+  "target_fpr": 0.01,
+  "gate_b_threshold": 0.55,
+  "gate_b_threshold_sci": 0.7,
+  "primary_denominator": "matched_only",
+  "select_metric": "auroc",
+  "pre_registered": true,
+  "note": "v8_representation_protocol.md was written before this job started. The pass criterion is matched_only >= 0.55, not the mixed pool."
+}

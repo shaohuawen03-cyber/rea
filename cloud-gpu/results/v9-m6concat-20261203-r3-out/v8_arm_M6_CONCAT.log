@@ -1,0 +1,7 @@
+
+$ /usr/bin/python3 /tmp/v8-f15kx2ts/rea/cloud-gpu/jobs/v9_arm_run.py
+{
+ "mixed": 0.4024,
+ "matched_only": 0.3694,
+ "weak_only": 0.5661
+}

@@ -23960,12 +23960,13 @@
       "wait": true,
       "timeout_sec": 1800,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "target_kernel_slug": "v9-m6concat-20261203-r3",
       "note": "twin COMPLETE - pull it",
       "kernel_slug": "v9-m6concat-20261203-r3-out",
       "created_at_utc": "2026-12-03T07:13:26Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T07:15:42Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
