@@ -60,9 +60,11 @@ for spec in "v9-m6-20261203:v9_report.json" "v9-m6concat-20261203:v9_report.json
 done
 
 SCORED=()
+# v9 writes one file per arm; v8's control arm writes one file with M1/M2/M3 as columns, so
+# the column has to be named explicitly or the pairing would be refused for looking ambiguous
 for spec in "M6:v9-m6-20261203:v9_scores_M6.csv.gz" \
             "M6_CONCAT:v9-m6concat-20261203:v9_scores_M6_CONCAT.csv.gz" \
-            "C1:v8-c1b-20261203:v8_scores_C1.csv.gz"; do
+            "C1:v8-c1b-20261203:v8_scores_C1.csv.gz:M3"; do
   arm="${spec%%:*}"; rest="${spec#*:}"; slug="${rest%%:*}"; name="${rest##*:}"
   hit="$(find "$RES/$slug" -maxdepth 3 -name "$name" 2>/dev/null | head -1)"
   if [ -n "$hit" ]; then SCORED+=("$arm=$hit"); echo "scores: $arm -> $hit"; else echo "MISSING scores: $slug/$name"; fi

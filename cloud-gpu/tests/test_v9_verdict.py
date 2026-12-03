@@ -244,3 +244,34 @@ def test_sensitivity_matches_the_audited_helper_when_it_is_available(tmp_path):
         pytest.skip("leanrea is not on the path in this environment")
     assert local == pytest.approx(float(sensitivity_at_fpr(labels[keep], s[keep], 0.01)),
                                   abs=1e-9)
+
+
+# --------------------------------------------------------------------------- #
+# score-file shapes: v9 writes one arm per file, v8 wrote three models per file
+# --------------------------------------------------------------------------- #
+
+
+def test_multi_column_file_needs_the_column_named(tmp_path):
+    """A three-model file must be refused rather than silently paired on the wrong column."""
+    mod = load_verdict()
+    ids, labels, layers, rng = _score_pack(n_pos=40, n_hard=60, n_weak=40)
+    path = tmp_path / "v8.csv.gz"
+    import gzip
+    with gzip.open(path, "wt", encoding="utf-8") as fh:
+        fh.write("seq_id,label,layer,length,M1,M2,M3\n")
+        for i, sid in enumerate(ids):
+            fh.write(f"{sid},{labels[i]},{layers[i]},20,0.1,0.2,0.3\n")
+    with pytest.raises(ValueError, match="name one"):
+        mod.read_scores(str(path))
+    got = mod.read_scores(str(path), "M3")
+    assert got["column"] == "M3"
+    assert got["score"][0] == pytest.approx(0.3)
+
+
+def test_single_column_file_still_works_without_a_name(tmp_path):
+    mod = load_verdict()
+    ids, labels, layers, rng = _score_pack(n_pos=40, n_hard=60, n_weak=40)
+    path = write_scores(tmp_path / "v9.csv.gz", ids, labels, layers, rng.normal(size=ids.size),
+                        column="M6")
+    got = mod.read_scores(str(path))
+    assert got["column"] == "M6"

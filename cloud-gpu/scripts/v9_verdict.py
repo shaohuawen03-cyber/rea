@@ -112,17 +112,30 @@ def protocol_problems(reports: list[dict]) -> list[str]:
     return problems
 
 
-def read_scores(path: str) -> dict:
-    """Per-peptide score file to arrays, keyed by seq_id so the pairing is explicit."""
+def read_scores(path: str, column: str | None = None) -> dict:
+    """Per-peptide score file to arrays, keyed by seq_id so the pairing is explicit.
+
+    Two shapes exist and both must be accepted, or a comparison silently goes missing:
+    v9 writes one arm per file (``...,M6``), while v8 wrote all three models as columns in
+    one file (``...,M1,M2,M3``). ``column`` picks the latter; when it is omitted a file with
+    exactly one score column uses that column and a wider file is refused rather than
+    guessed at.
+    """
     with gzip.open(path, "rt", encoding="utf-8") as fh:
         reader = csv.DictReader(fh)
         rows = list(reader)
     if not rows:
         raise ValueError(f"{path}: no rows")
     score_col = [c for c in rows[0] if c not in ("seq_id", "label", "layer", "length")]
-    if len(score_col) != 1:
-        raise ValueError(f"{path}: expected exactly one score column, got {score_col}")
-    col = score_col[0]
+    if column:
+        if column not in score_col:
+            raise ValueError(f"{path}: no column {column!r}; has {score_col}")
+        col = column
+    elif len(score_col) == 1:
+        col = score_col[0]
+    else:
+        raise ValueError(f"{path}: {len(score_col)} score columns {score_col}; "
+                         f"name one with NAME=path:column")
     return {
         "column": col,
         "seq_id": np.array([r["seq_id"] for r in rows]),
@@ -327,9 +340,17 @@ def main() -> int:
         for item in args.scores:
             name, _, path = item.partition("=")
             if not path:
-                problems.append(f"--scores {item!r} is not NAME=path")
+                problems.append(f"--scores {item!r} is not NAME=path[:column]")
                 continue
-            loaded[name.strip()] = read_scores(path)
+            # NAME=path or NAME=path:COLUMN, the latter for v8's multi-model files
+            column = None
+            if ":" in path and not path.endswith(":"):
+                path, _, column = path.rpartition(":")
+            try:
+                loaded[name.strip()] = read_scores(path, column)
+            except ValueError as exc:
+                problems.append(f"--scores {item!r}: {exc}")
+                continue
         out["scores_loaded"] = {k: v["column"] for k, v in loaded.items()}
         pairs = [("M6", "M6_CONCAT"), ("M6", "C1"), ("M6", "M3")]
         out["paired"] = {}
