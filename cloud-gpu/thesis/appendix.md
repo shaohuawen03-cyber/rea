@@ -54,8 +54,16 @@
 | 4.11 一致性 | 同上 `→ consistency` |
 | 4.12 表征规模（v8） | `v8-e1-20261202-o2/arm_E1_v8_arm_E1_report.json`、`v8-e2-20261202-eo2/arm_E2_v8_arm_E2_report.json`；35M 同口径基线取 4.5 行的 f73 报告 |
 | 4.12 取层配对检验 | `results/v8_e1_vs_e2.json`（生成器 `scripts/v8_arm_compare.py`，2000 次配对 bootstrap，输入为两臂的 `v8_scores_*.csv.gz`） |
-| 4.13 残基级融合（v9） | 待 `v9_report.json`；判定器 `scripts/v9_verdict.py`，协议 `jobs/v9_fusion_protocol.md` |
+| 4.13 残基级融合（v9 M6） | `v9-m6-20261203-out/v9_report.json → arms.M6.result.models.M6`；判定器 `scripts/v9_verdict.py`，协议 `jobs/v9_fusion_protocol.md` |
+| 4.13 注意力转储 | 同目录 `arm_M6_v9_attention_M6.npz`（形状 `[24,35,50]`）；汇总量在报告的 `attention_dump` 段 |
+| 4.13 配对检验（M6 vs v8 E1/M3） | `results/v9_m6_vs_e1_m3.json`（生成器 `scripts/v8_arm_compare.py` 的 `paired_bootstrap`，2000 次，逐肽对齐） |
+| 4.13 等宽对照（M6_CONCAT） | 待 `v9-m6concat-20261203-r3`；**该臂完成前，4.13 不主张注意力优于等宽拼接** |
 | 图 4.6 | 由 `scripts/build_thesis_figures.py::fig_v8_scale` 从上述两份报告生成，无手写数值 |
+
+**复核入口。** `scripts/audit_thesis_numbers.py` 把正文引用的每个数字与产生它的报告
+JSON 绑在一起（书目路径 + 所属口径 + 允许引用它的章节），任一报告移位或正文漂移即失败。
+当前 **24 条全部通过**；`tests/test_thesis_audit.py` 另有 5 条测试保证审计本身可证伪。
+这不是装饰：0.4018 曾被当作 `matched_only` 基线引用于四处，正是这类错误的目标。
 
 ### 附录 E　复现路径
 
