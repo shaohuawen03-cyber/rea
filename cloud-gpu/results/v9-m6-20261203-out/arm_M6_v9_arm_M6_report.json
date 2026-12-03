@@ -1,0 +1,90 @@
+{
+ "stage": "v9_arm",
+ "arm": "M6",
+ "label": "M6",
+ "backbone": {
+  "model_name": "esm2_t12_35M_UR50D",
+  "hf_model_id": "facebook/esm2_t12_35M_UR50D",
+  "repr_layer": 12,
+  "embed_dim": 480,
+  "frozen": true
+ },
+ "select_metric": "auroc",
+ "loss": "bce",
+ "target_fpr": 0.01,
+ "max_residues": 512,
+ "started_utc": "2026-12-03T01:28:03.362531+00:00",
+ "steps": {
+  "build": {
+   "rc": 0,
+   "seconds": 58.1
+  },
+  "features": {
+   "rc": 0,
+   "seconds": 55.1
+  },
+  "train": {
+   "rc": 0,
+   "seconds": 4276.1
+  }
+ },
+ "feature_meta": {
+  "backend": "fair-esm",
+  "model_name": "esm2_t12_35M_UR50D",
+  "repr_layer": 12,
+  "embed_dim": 480
+ },
+ "model": {
+  "class": "BiophysAttendsResidues",
+  "fusion_dim": 320,
+  "use_attention": true,
+  "n_params": 609096
+ },
+ "feature_extraction": {
+  "seconds": 28.8,
+  "max_len": 50,
+  "dim": 480,
+  "n": 14478
+ },
+ "n": {
+  "total": 14478,
+  "pos": 4423,
+  "mixed": 10055,
+  "matched_only": 4422,
+  "weak_only": 5633
+ },
+ "models": {
+  "M6": {
+   "auroc": 0.900998,
+   "auroc_ci": [
+    0.8961,
+    0.9058
+   ],
+   "sensitivity": {
+    "mixed": 0.4027,
+    "matched_only": 0.3697,
+    "weak_only": 0.5603
+   },
+   "pauc_at_target_fpr": 0.6756
+  }
+ },
+ "scores_csv": "v9_scores_M6.csv.gz",
+ "scores_file": "v9_scores_M6.npz",
+ "attention_dump": {
+  "file": "v9_attention_M6.npz",
+  "shape": [
+   24,
+   35,
+   50
+  ],
+  "n_examples": 24,
+  "n_descriptors": 35,
+  "max_weight_mean": 0.3969,
+  "effective_positions_mean": 4.64,
+  "rows_repaired_from_all_padded": 0,
+  "row_sum_min": 1.0,
+  "row_sum_max": 1.0
+ },
+ "status": "OK",
+ "completed_utc": "2026-12-03T02:42:02.134419+00:00"
+}

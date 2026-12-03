@@ -1,0 +1,23 @@
+{
+  "job_id": "quota-probe-20261203-a",
+  "provider": "probe",
+  "timestamp_utc": "2026-12-03T02:48:59Z",
+  "python_version": "3.12.16",
+  "tools": {
+    "colab_cli": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/colab",
+    "kaggle_cli": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/kaggle"
+  },
+  "colab": {
+    "configured": false,
+    "credential_source": null,
+    "authenticated": false
+  },
+  "kaggle": {
+    "configured": true,
+    "credential_source": "env:KAGGLE_API_TOKEN",
+    "authenticated": true,
+    "username": "wsh1hky",
+    "recent_kernels_csv": "ref,title,author,lastRunTime,totalVotes\nwsh1hky/r9-tom-jerry-and-d4-gpu-replica,r9 tom jerry and d4 gpu replica,keying hu,2026-12-01 09:30:23.047000,0\nwsh1hky/d4-bubu-gpu-dual-t4-replica,d4 bubu gpu dual t4 replica,keying hu,2026-12-01 07:26:44.917000,0\nwsh1hky/dog-walk-0yf-dual-v2,dog walk 0yf dual v2,keying hu,2026-11-26 03:06:49.807000,0\nwsh1hky/d4-worker-shot-b,d4 worker shot b,keying hu,2026-11-26 10:58:08.067000,0\nwsh1hky/d4-worker-shot-a,d4 worker shot a,keying hu,2026-11-26 10:58:05.937000,0"
+  },
+  "status": "completed"
+}

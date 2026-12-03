@@ -23416,11 +23416,12 @@
       "wait": false,
       "timeout_sec": 300,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "note": "which credential is live, and what does the account list look like",
       "kernel_slug": "quota-probe-20261203-a",
       "created_at_utc": "2026-12-03T02:48:22Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T02:49:00Z"
     },
     {
       "id": "v8-c1b-20261203-out",
@@ -23434,12 +23435,13 @@
       "wait": true,
       "timeout_sec": 1200,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "target_kernel_slug": "v8-c1b-20261203",
       "note": "pull C1 results if the kernel has finished",
       "kernel_slug": "v8-c1b-20261203-out",
       "created_at_utc": "2026-12-03T02:48:22Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T02:49:01Z"
     },
     {
       "id": "v9-m6-20261203-out",
@@ -23453,12 +23455,13 @@
       "wait": true,
       "timeout_sec": 1200,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "target_kernel_slug": "v9-m6-20261203",
       "note": "pull M6 results if the kernel has finished",
       "kernel_slug": "v9-m6-20261203-out",
       "created_at_utc": "2026-12-03T02:48:22Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T02:49:48Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"

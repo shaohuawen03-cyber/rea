@@ -1,0 +1,52 @@
+[{"stream_name":"stdout","time":4.976793623,"data":"[pip] gdown: rc=0\n"}
+,{"stream_name":"stdout","time":6.524498306,"data":"[pip] requests: rc=0\n"}
+,{"stream_name":"stdout","time":8.532418228000001,"data":"[pip] fair-esm: rc=0\n"}
+,{"stream_name":"stdout","time":10.051940684,"data":"[pip] pyyaml: rc=0\n"}
+,{"stream_name":"stdout","time":13.915313121,"data":"[pip] biopython: rc=0\n"}
+,{"stream_name":"stdout","time":15.456632749,"data":"[pip] pandas: rc=0\n"}
+,{"stream_name":"stdout","time":16.990918064,"data":"[pip] scikit-learn: rc=0\n"}
+,{"stream_name":"stdout","time":18.500572087,"data":"[pip] joblib: rc=0\n"}
+,{"stream_name":"stdout","time":20.557923477,"data":"[pip] edlib: rc=0\n"}
+,{"stream_name":"stdout","time":22.140869923,"data":"[pip] pytest: rc=0\n"}
+,{"stream_name":"stdout","time":22.146425932,"data":"[v8 01:26:19] $ git clone --depth 1 --branch arena/85a1409e-rea https://github.com/shaohuawen03-cyber/rea.git /tmp/v8-a1phr_yc/rea\n"}
+,{"stream_name":"stderr","time":22.16967345,"data":"Cloning into '/tmp/v8-a1phr_yc/rea'...\n"}
+,{"stream_name":"stderr","time":28.057580883,"data":"Updating files:  42% (3162/7498)\rUpdating files:  43% (3225/7498)\rUpdating files:  44% (3300/7498)\rUpdating files:  45% (3375/7498)\rUpdating files:  46% (3450/7498)\rUpdating files:  47% (3525/7498)\rUpdating files:  48% (3600/7498)\rUpdating files:  49% (3675/7498)\rUpdating files:  50% (3749/7498)\rUpdating files:  51% (3824/7498)\rUpdating files:  52% (3899/7498)\rUpdating files:  53% (3974/7498)\rUpdating files:  54% (4049/7498)\rUpdating files:  55% (4124/7498)\rUpdating files:  56% (4199/7498)\rUpdating files:  57% (4274/7498)\rUpdating files:  58% (4349/7498)\rUpdating files:  59% (4424/7498)\rUpdating files:  60% (4499/7498)\rUpdating files:  61% (4574/7498)\rUpdating files:  62% (4649/7498)\rUpdating files:  63% (4724/7498)\rUpdating files:  64% (4799/7498)\rUpdating files:  65% (4874/7498)\rUpdating files:  66% (4949/7498)\rUpdating files:  67% (5024/7498)\rUpdating files:  68% (5099/7498)\rUpdating files:  69% (5174/7498)\rUpdating files:  70% (5249/7498)\rUpdating files:  71% (5324/7498)\rUpdating files:  72% (5399/7498)\rUpdating files:  73% (5474/7498)\rUpdating files:  74% (5549/7498)\rUpdating files:  75% (5624/7498)\rUpdating files:  76% (5699/7498)\rUpdating files:  77% (5774/7498)\rUpdating files:  78% (5849/7498)\rUpdating files:  79% (5924/7498)\rUpdating files:  80% (5999/7498)\rUpdating files:  81% (6074/7498)\rUpdating files:  82% (6149/7498)\rUpdating files:  83% (6224/7498)\rUpdating files:  84% (6299/7498)\rUpdating files:  85% (6374/7498)\rUpdating files:  86% (6449/7498)\rUpdating files:  87% (6524/7498)\rUpdating files:  88% (6599/7498)\rUpdating files:  89% (6674/7498)\rUpdating files:  90% (6749/7498)\rUpdating files:  91% (6824/7498)\rUpdating files:  92% (6899/7498)\rUpdating files:  93% (6974/7498)\rUpdating files:  94% (7049/7498)\rUpdating files:  95% (7124/7498)\rUpdating files:  96% (7199/7498)\rUpdating files:  97% (7274/7498)\rUpdating files:  98% (7349/7498)\rUpdating files:  99% (7424/7498)\rUpdating files: 100% (7498/7498)\rUpdating files: 100% (7498/7498), done.\n"}
+,{"stream_name":"stdout","time":28.074985971,"data":"[v8 01:26:25] code commit 9939643aae4ded4011269ce7347c4f533f1dd50f\n"}
+,{"stream_name":"stdout","time":28.075004707,"data":"[v8 01:26:25] $ git clone --depth 1 -b main https://github.com/hukeying85-ux/leanrea /tmp/v8-a1phr_yc/leanrea\n"}
+,{"stream_name":"stderr","time":28.076784094,"data":"Cloning into '/tmp/v8-a1phr_yc/leanrea'...\n"}
+,{"stream_name":"stdout","time":36.36732298,"data":"[v8 01:26:34] $ git -C /tmp/v8-a1phr_yc/leanrea fetch --depth 1 origin f610dc00b1aec3ab948a5b77574af0e644259a13\n"}
+,{"stream_name":"stderr","time":40.709225364,"data":"From https://github.com/hukeying85-ux/leanrea\n"}
+,{"stream_name":"stderr","time":40.709249183,"data":" * branch            f610dc00b1aec3ab948a5b77574af0e644259a13 -\u003e FETCH_HEAD\n"}
+,{"stream_name":"stdout","time":40.711936717,"data":"[v8 01:26:38] $ git -C /tmp/v8-a1phr_yc/leanrea checkout --detach f610dc00b1aec3ab948a5b77574af0e644259a13\n"}
+,{"stream_name":"stderr","time":41.037487011,"data":"HEAD is now at f610dc0 docs: add AMP data and model Word summary\n"}
+,{"stream_name":"stdout","time":41.048496087,"data":"[v8 01:26:38] $ git apply --verbose /tmp/v8-a1phr_yc/rea/cloud-gpu/jobs/leanrea_v7_head_selection.patch\n"}
+,{"stream_name":"stdout","time":41.05142405,"data":"[v8 01:26:38] $ git apply --verbose /tmp/v8-a1phr_yc/rea/cloud-gpu/jobs/leanrea_v8_dtype.patch\n"}
+,{"stream_name":"stdout","time":41.053843387,"data":"[v8 01:26:38] $ git apply --verbose /tmp/v8-a1phr_yc/rea/cloud-gpu/jobs/leanrea_v9_attention.patch\n"}
+,{"stream_name":"stdout","time":41.056082422,"data":"[v8 01:26:38] $ /usr/bin/python3 -m pytest tests/test_headmetrics.py tests/test_encode_dtype.py tests/test_attention_fusion.py -q\n"}
+,{"stream_name":"stdout","time":66.965985294,"data":"[v8 01:27:04] $ /usr/bin/python3 /tmp/v8-a1phr_yc/rea/cloud-gpu/jobs/dualamp_v6_train.py --data-only\n"}
+,{"stream_name":"stdout","time":124.617357109,"data":"[v8 01:28:02] $ /usr/bin/python3 /tmp/v8-a1phr_yc/rea/cloud-gpu/jobs/v9_arm_run.py\n"}
+,{"stream_name":"stdout","time":4565.512817481,"data":"[v8 02:42:03] COMPLETED dualamp_v9_fusion\n"}
+,{"stream_name":"stdout","time":4565.512888009,"data":"{\n"}
+,{"stream_name":"stdout","time":4565.512988032,"data":" \"status\": \"FAIL\",\n"}
+,{"stream_name":"stdout","time":4565.512992149,"data":" \"best_arm\": \"M6\",\n"}
+,{"stream_name":"stdout","time":4565.512995335,"data":" \"sensitivity\": 0.3697,\n"}
+,{"stream_name":"stdout","time":4565.512998517,"data":" \"denominator\": \"matched_only\",\n"}
+,{"stream_name":"stdout","time":4565.513013113,"data":" \"threshold\": 0.55,\n"}
+,{"stream_name":"stdout","time":4565.513018916,"data":" \"threshold_sci_reference\": 0.7,\n"}
+,{"stream_name":"stdout","time":4565.513024347,"data":" \"margin_to_threshold\": -0.1803,\n"}
+,{"stream_name":"stdout","time":4565.513029763,"data":" \"criterion\": \"B (1% FPR sensitivity, matched_only denominator)\",\n"}
+,{"stream_name":"stdout","time":4565.513034983,"data":" \"master_thesis_rule\": \"B may be reported as not met provided it is explained; A, C, D, F, G, H, I, J must all pass\",\n"}
+,{"stream_name":"stdout","time":4565.513039861,"data":" \"also_report\": [\n"}
+,{"stream_name":"stdout","time":4565.513044173,"data":"  \"mixed\",\n"}
+,{"stream_name":"stdout","time":4565.513048446,"data":"  \"weak_only\"\n"}
+,{"stream_name":"stdout","time":4565.51305277,"data":" ],\n"}
+,{"stream_name":"stdout","time":4565.513057003,"data":" \"pre_registered_reading\": 4,\n"}
+,{"stream_name":"stdout","time":4565.513061645,"data":" \"text\": \"The fusion is not the main factor: a residue-level interface with attention still lands below 0.45 on the strict denominator. Report as FAILED; the exclusion chain gains a further link.\"\n"}
+,{"stream_name":"stdout","time":4565.513067763,"data":"}\n"}
+,{"stream_name":"stderr","time":4567.539950089,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4567.539980806,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4567.815711598,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4567.815749851,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4568.633649397,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4569.67401971,"data":"[NbConvertApp] Writing 319917 bytes to __results__.html\n"}
+]

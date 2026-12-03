@@ -1,0 +1,24 @@
+[2026-12-03 01:30:01] INFO    dev: 34959 peptides (7860 pos) in 33179 clusters | test: 1840 peptides (414 pos) in 1840 clusters
+[2026-12-03 01:30:01] INFO    training M6 ...
+[2026-12-03 01:34:22] INFO        M6/s1/f0 early stop at epoch 24 (best 12, auroc 0.8349)
+[2026-12-03 01:38:17] INFO        M6/s1/f1 early stop at epoch 23 (best 11, auroc 0.8637)
+[2026-12-03 01:41:20] INFO        M6/s1/f2 early stop at epoch 18 (best 6, auroc 0.8661)
+[2026-12-03 01:46:48] INFO        M6/s1/f3 early stop at epoch 31 (best 19, auroc 0.8438)
+[2026-12-03 01:51:26] INFO        M6/s1/f4 early stop at epoch 26 (best 14, auroc 0.8576)
+[2026-12-03 01:54:41] INFO      M6 seed 1: dev OOF AUROC 0.841, test AUROC 0.816 MCC 0.341 (epochs=12)
+[2026-12-03 01:58:43] INFO        M6/s2/f0 early stop at epoch 23 (best 11, auroc 0.8568)
+[2026-12-03 02:02:07] INFO        M6/s2/f1 early stop at epoch 20 (best 8, auroc 0.8468)
+[2026-12-03 02:06:22] INFO        M6/s2/f2 early stop at epoch 24 (best 12, auroc 0.8645)
+[2026-12-03 02:10:13] INFO        M6/s2/f3 early stop at epoch 22 (best 10, auroc 0.8632)
+[2026-12-03 02:13:59] INFO        M6/s2/f4 early stop at epoch 22 (best 10, auroc 0.8596)
+[2026-12-03 02:16:54] INFO      M6 seed 2: dev OOF AUROC 0.855, test AUROC 0.818 MCC 0.331 (epochs=10)
+[2026-12-03 02:20:17] INFO        M6/s3/f0 early stop at epoch 19 (best 7, auroc 0.8473)
+[2026-12-03 02:23:51] INFO        M6/s3/f1 early stop at epoch 21 (best 9, auroc 0.8629)
+[2026-12-03 02:27:05] INFO        M6/s3/f2 early stop at epoch 19 (best 7, auroc 0.8596)
+[2026-12-03 02:30:50] INFO        M6/s3/f3 early stop at epoch 22 (best 10, auroc 0.8436)
+[2026-12-03 02:36:05] INFO        M6/s3/f4 early stop at epoch 31 (best 19, auroc 0.8619)
+[2026-12-03 02:38:51] INFO      M6 seed 3: dev OOF AUROC 0.850, test AUROC 0.836 MCC 0.359 (epochs=9)
+[2026-12-03 02:41:06] INFO      comparisons: 0 (BH-FDR controlled at 0.05)
+[2026-12-03 02:41:09] INFO      external[external] M6: {'threshold': 0.9394293333333333, 'n': 4261, 'n_pos': 1753, 'auroc': 0.547633880765805, 'auprc': 0.4306218919192577, 'mcc': -0.0408811368185998, 'f1': 0.23400936037441497, 'precision': 0.36991368680641185, 'sensitivity': 0.17113519680547631, 'specificity': 0.7962519936204147, 'accuracy': 0.5390753344285379, 'tp': 300, 'fp': 511, 'tn': 1997, 'fn': 1453, 'mean_score': 0.3228170249075001, 'frac_predicted_positive': 0.19033090823750293}
+[2026-12-03 02:41:09] INFO    wrote D10_test_metrics.csv and D9_ablation.csv
+[2026-12-03 02:41:09] INFO    step3 train_and_eval finished in 4270.5s
