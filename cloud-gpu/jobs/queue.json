@@ -23336,12 +23336,13 @@
       "wait": false,
       "timeout_sec": 900,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "target_kernel_slug": "v9-m6-20261203",
       "note": "status poll 24 for v9 M6",
       "kernel_slug": "v9-m6-20261203-st24",
       "created_at_utc": "2026-12-03T02:33:00Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T02:33:32Z"
     },
     {
       "id": "v8-c1b-20261203-st25",
@@ -23355,12 +23356,13 @@
       "wait": false,
       "timeout_sec": 900,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "target_kernel_slug": "v8-c1b-20261203",
       "note": "status poll 25 for C1",
       "kernel_slug": "v8-c1b-20261203-st25",
       "created_at_utc": "2026-12-03T02:33:00Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T02:33:33Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
