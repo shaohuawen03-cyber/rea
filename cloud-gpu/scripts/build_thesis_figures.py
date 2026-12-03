@@ -349,6 +349,102 @@ def fig_v8_scale(out: Path) -> str | None:
     return path.name
 
 
+def fig_v9_fusion(out: Path) -> str | None:
+    """v9: four fusion configurations, and the one number the gate reads.
+
+    The figure exists because the result is an *absence*: attention, the wider head and the
+    plain head all land inside 0.005 of each other on the strict denominator. A bar chart of
+    matched_only with the paired intervals drawn on it is the only way to show that three
+    different architectures are the same number rather than three numbers that happen to be
+    close.
+    """
+    import matplotlib.pyplot as plt
+    import numpy as np
+
+    c1 = _load(RES / "v8-c1b-20261203-out2" / "arm_C1_v8_arm_C1_report.json")
+    e1 = _load(RES / "v8-e1-20261202-o2" / "arm_E1_v8_arm_E1_report.json")
+    m6 = _load(RES / "v9-m6-20261203-out" / "arm_M6_v9_arm_M6_report.json")
+    cat = _load(RES / "v9-m6concat-20261203-r3-out" / "arm_M6_CONCAT_v9_arm_M6_CONCAT_report.json")
+    paired = _load(RES / "v9_final_paired.json")
+    if not (c1 and m6 and cat):
+        return None
+
+    def sens(rep, *path):
+        cur = rep
+        for k in path:
+            cur = (cur or {}).get(k)
+        return cur
+
+    rows = [
+        ("M3\nplain head\n192 wide", sens(c1, "models", "M3", "sensitivity", "matched_only")),
+        ("M6_CONCAT\nconcat, residue path\n320 wide", sens(cat, "models", "M6_CONCAT",
+                                                          "sensitivity", "matched_only")),
+        ("M6\nattention\n320 wide", sens(m6, "models", "M6", "sensitivity", "matched_only")),
+        ("M3 650M\nplain head", sens(e1, "models", "M3", "sensitivity", "matched_only")),
+    ]
+    labels = [r[0] for r in rows]
+    vals = [np.nan if r[1] is None else r[1] for r in rows]
+
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.0), dpi=200,
+                             gridspec_kw={"width_ratios": [1.35, 1]})
+
+    ax = axes[0]
+    colours = ["#9a9a9a", "#3b7dd8", "#c8402f", "#6aa84f"]
+    xs = np.arange(len(vals))
+    ax.bar(xs, vals, 0.62, color=colours, alpha=0.9, edgecolor="white", linewidth=0.5)
+    for x, v in zip(xs, vals):
+        if np.isfinite(v):
+            ax.text(x, v + 0.006, f"{v:.4f}", ha="center", fontsize=6.5)
+    ax.axhline(0.55, color="#c8402f", linestyle=":", linewidth=0.9)
+    ax.text(-0.45, 0.558, "gate B 0.55", fontsize=5.5, color="#c8402f", va="bottom")
+    ax.set_xticks(xs)
+    ax.set_xticklabels(labels, fontsize=5.8)
+    ax.set_ylim(0, 0.62)
+    _style(ax, "sensitivity at 1% FPR (matched_only)", "", "")
+
+    # right panel: the paired differences, which is where the argument actually lives
+    ax = axes[1]
+    if paired:
+        want = [
+            ("attention\nvs concat", "M6", "CAT"),
+            ("concat\nvs plain head", "CAT", "C1_M3"),
+            ("650M vs 35M\n(plain head)", "E1_M3", "C1_M3"),
+        ]
+        recs = {(c["a"], c["b"]): c for c in paired.get("comparisons", [])}
+        ys, ds, los, his, names = [], [], [], [], []
+        for i, (name, a, b) in enumerate(want):
+            rec = recs.get((a, b))
+            if not rec:
+                continue
+            met = rec["metrics"]["matched_only"]
+            names.append(name)
+            ys.append(i)
+            ds.append(met["delta"])
+            los.append(met["delta"] - met["ci"][0])
+            his.append(met["ci"][1] - met["delta"])
+        ys = np.arange(len(names))
+        ax.errorbar(ds, ys, xerr=[los, his], fmt="o", color="#333333", markersize=4,
+                    capsize=2.5, linewidth=0.9)
+        ax.axvline(0.0, color="#c8402f", linestyle="-", linewidth=0.8)
+        ax.set_yticks(ys)
+        ax.set_yticklabels(names, fontsize=5.8)
+        ax.invert_yaxis()
+        ax.set_xlabel("paired difference in sensitivity (95% CI)", fontsize=6.5)
+        _style(ax, "every interval contains zero", "", "")
+        ax.tick_params(axis="x", labelsize=6)
+        # the default locator produced overlapping labels at this width
+        ax.set_xticks([-0.02, -0.01, 0.0, 0.01, 0.02])
+
+    fig.suptitle("v9: three fusion designs land on one number (n=14,478, same test fold)",
+                 fontsize=8.5, x=0.01, ha="left", y=0.995)
+    fig.tight_layout(rect=(0, 0.02, 1, 0.92))
+    path = out / "fig8_v9_fusion.pdf"
+    fig.savefig(path)
+    fig.savefig(path.with_suffix(".png"))
+    plt.close(fig)
+    return path.name
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="/home/user/rea/cloud-gpu/figures")
@@ -357,7 +453,7 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     made, skipped = [], []
     for fn in (fig_roc_head, fig_ablation, fig_calibration, fig_length, fig_negpool,
-               fig_selection, fig_v8_scale):
+               fig_selection, fig_v8_scale, fig_v9_fusion):
         try:
             got = fn(out)
         except Exception as exc:  # noqa: BLE001 - a missing figure must not block the rest

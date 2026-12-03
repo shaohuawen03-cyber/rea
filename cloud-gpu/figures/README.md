@@ -9,6 +9,7 @@
 | `fig5_negpool.pdf` | 独立负例池的排除漏斗 | gate C 的 independent_negatives_summary |
 | `fig6_selection.pdf` | v7：两种选优指标挑中不同 epoch 的次数 | v7 arm B 报告；**逐 epoch 历史未持久化，该图跳过**（第 4.8 节已说明） |
 | `fig7_v8_scale.pdf` | v8：18 倍参数在三个口径上各买到多少，三个模型各有 35M 与两个 650M 柱并列 | `v8-e1-20261202-o2`、`v8-e2-20261202-eo2` 的 `arm_*_report.json`；35M 柱取 v7 arm A（f73）的 `models.*.sensitivity` 与 `auroc` |
+| `fig8_v9_fusion.pdf` | v9：三种融合设计（普通头 / 等宽拼接 / 注意力）在严格口径上落在同一个数上；右栏为三个配对差的 95% CI，全部跨零 | `v9-m6-20261203-out`、`v9-m6concat-20261203-r3-out`、`v8-c1b-20261203-out2` 的报告，配对来自 `results/v9_final_paired.json` |
 
 **每个数字都从 JSON 读，脚本里没有手写数值。** 数据源缺失时图会跳过并在 stdout 说明，
 不会画一张空图冒充结果（fig3 若 per-bin 可靠性表未持久化，会在图内标注这一点）。

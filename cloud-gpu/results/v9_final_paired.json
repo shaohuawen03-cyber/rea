@@ -1,0 +1,198 @@
+{
+ "n": {
+  "mixed": 10055,
+  "matched_only": 4422,
+  "weak_only": 5633,
+  "pos": 4423
+ },
+ "comparisons": [
+  {
+   "a": "M6",
+   "b": "CAT",
+   "desc": "attention vs same-width concat",
+   "metrics": {
+    "mixed": {
+     "delta": 0.0002,
+     "ci": [
+      -0.0146,
+      0.0118
+     ],
+     "p_two_sided": 0.882,
+     "p_resolution": 0.0005,
+     "n_ok": 2000
+    },
+    "matched_only": {
+     "delta": 0.0002,
+     "ci": [
+      -0.0187,
+      0.0138
+     ],
+     "p_two_sided": 0.911,
+     "p_resolution": 0.0005,
+     "n_ok": 2000
+    },
+    "weak_only": {
+     "delta": -0.0059,
+     "ci": [
+      -0.0589,
+      0.0193
+     ],
+     "p_two_sided": 0.436,
+     "p_resolution": 0.0005,
+     "n_ok": 2000
+    },
+    "auroc": {
+     "delta": -0.002,
+     "ci": [
+      -0.0041,
+      0.0001
+     ],
+     "p_two_sided": 0.056,
+     "p_resolution": 0.0005,
+     "n_ok": 2000
+    }
+   }
+  },
+  {
+   "a": "CAT",
+   "b": "C1_M3",
+   "desc": "wider head + residue path vs plain head (same 35M)",
+   "metrics": {
+    "mixed": {
+     "delta": -0.0043,
+     "ci": [
+      -0.0161,
+      0.0106
+     ],
+     "p_two_sided": 0.669,
+     "p_resolution": 0.0005,
+     "n_ok": 2000
+    },
+    "matched_only": {
+     "delta": -0.0052,
+     "ci": [
+      -0.0162,
+      0.0085
+     ],
+     "p_two_sided": 0.484,
+     "p_resolution": 0.0005,
+     "n_ok": 2000
+    },
+    "weak_only": {
+     "delta": 0.0097,
+     "ci": [
+      -0.0192,
+      0.0485
+     ],
+     "p_two_sided": 0.464,
+     "p_resolution": 0.0005,
+     "n_ok": 2000
+    },
+    "auroc": {
+     "delta": -0.0005,
+     "ci": [
+      -0.0024,
+      0.0015
+     ],
+     "p_two_sided": 0.636,
+     "p_resolution": 0.0005,
+     "n_ok": 2000
+    }
+   }
+  },
+  {
+   "a": "M6",
+   "b": "C1_M3",
+   "desc": "attention head vs plain head (same 35M)",
+   "metrics": {
+    "mixed": {
+     "delta": -0.0041,
+     "ci": [
+      -0.0187,
+      0.01
+     ],
+     "p_two_sided": 0.559,
+     "p_resolution": 0.0005,
+     "n_ok": 2000
+    },
+    "matched_only": {
+     "delta": -0.005,
+     "ci": [
+      -0.0238,
+      0.0088
+     ],
+     "p_two_sided": 0.523,
+     "p_resolution": 0.0005,
+     "n_ok": 2000
+    },
+    "weak_only": {
+     "delta": 0.0038,
+     "ci": [
+      -0.0474,
+      0.0294
+     ],
+     "p_two_sided": 0.864,
+     "p_resolution": 0.0005,
+     "n_ok": 2000
+    },
+    "auroc": {
+     "delta": -0.0025,
+     "ci": [
+      -0.0047,
+      -0.0003
+     ],
+     "p_two_sided": 0.029,
+     "p_resolution": 0.0005,
+     "n_ok": 2000
+    }
+   }
+  },
+  {
+   "a": "E1_M3",
+   "b": "C1_M3",
+   "desc": "650M vs 35M, plain head (paired control)",
+   "metrics": {
+    "mixed": {
+     "delta": 0.0,
+     "ci": [
+      -0.0133,
+      0.0169
+     ],
+     "p_two_sided": 0.887,
+     "p_resolution": 0.0005,
+     "n_ok": 2000
+    },
+    "matched_only": {
+     "delta": 0.0072,
+     "ci": [
+      -0.0096,
+      0.02
+     ],
+     "p_two_sided": 0.442,
+     "p_resolution": 0.0005,
+     "n_ok": 2000
+    },
+    "weak_only": {
+     "delta": 0.0432,
+     "ci": [
+      -0.0148,
+      0.0791
+     ],
+     "p_two_sided": 0.13,
+     "p_resolution": 0.0005,
+     "n_ok": 2000
+    },
+    "auroc": {
+     "delta": 0.005,
+     "ci": [
+      0.0022,
+      0.0081
+     ],
+     "p_two_sided": 0.001,
+     "p_resolution": 0.0005,
+     "n_ok": 2000
+    }
+   }
+  }
+ ]
+}

@@ -36,8 +36,10 @@ Spearman 相关系数在本文正例上达 0.463，说明模型主要在识别"�
 只换来 `matched_only` 灵敏度 +0.0073（0.3746 → 0.3819），门限 0.55 仍未通过；
 取层从末层换到第 24 层反而更低（配对差 +0.0321，95% CI 不跨零）。
 因此本文明确声明：**在冻结表征与当前负例难度下，该边界不随头部容量、选优规则、
-表征规模或取层而移动**；尚未检验的是主干可训练性与残基级融合方式——后者由带有等宽度
-拼接对照臂的 v9 实验专门检验，且本文规定：**对照臂缺失时不得主张注意力有效**。
+表征规模、取层或残基级融合方式而移动**。第五项由 v9 实验检验，并配有等宽拼接对照臂：
+注意力相对等宽拼接的增量是 **−0.0002（95% CI [−0.0187, +0.0138]，p = 0.911）**，
+即该机制在本任务上是冗余的。尚未检验的只剩主干可训练性（LoRA 或部分解冻），
+这是结论射程的明确终点。
 
 本文的主要贡献不在于绝对性能，而在于提供了一套可复核的评测框架，使"模型是否真的在读
 序列"成为一个可度量、可比较的问题。
@@ -94,10 +96,12 @@ parameters) moves the strict-denominator sensitivity by +0.0073 (0.3746 → 0.38
 misses the 0.55 gate; selecting layer 24 instead of the last layer is worse (paired
 difference +0.0321, CI excluding zero). The thesis therefore states its range explicitly:
 **with a frozen representation and these negatives, the boundary does not move with head
-capacity, selection rule, representation size or layer.** Two things remain untested — a
-trainable backbone and the residue-level fusion — and the latter is examined by a v9
-experiment whose same-width concatenation twin is what makes attribution possible; where the
-twin is absent, the thesis forbids claiming that attention helped.
+capacity, selection rule, representation size, layer, or the residue-level fusion.** The
+last of these was tested with a same-width concatenation twin, and the attention mechanism
+contributes -0.0002 (95% CI [-0.0187, +0.0138], p = 0.911): the interval is narrow enough to
+rule out the pre-registered 0.03 effect, so attention is redundant here rather than merely
+undetected. One thing remains untested — a trainable backbone — and that is where the claim
+stops.
 
 The contribution is not absolute performance. It is a re-derivable evaluation framework
 that makes "is the model actually reading sequence?" a measurable and comparable question.
@@ -166,9 +170,9 @@ BATTLE-AMP 基准（*Briefings in Bioinformatics*, 2026）对 10 个模型家族
 
 6. **用三组预注册对照实验逐项排除"灵敏度低是因为没调好"这一解释，并如实报告
    未通过的门限。** 依次检验 checkpoint 选优规则（v7）、表征规模与取层（v8）、
-   残基级融合方式（v9，带等宽度拼接对照臂）。其中前两组已完成，第三组的结果以
-   第 4.13 节为准；无论通过与否，排除链与未检验项都写在正文里，不用"接近达标"
-   这类措辞。
+   残基级融合方式（v9，带等宽度拼接对照臂）。三组全部完成为负结果：门限 B（0.55）
+   在五条替代路径下均未通过，最好的严格口径数字仍是 0.3819。排除链与未检验项
+   （主干可训练性）都写在正文里，不用"接近达标"这类措辞。
 
 ### 1.4 论文贡献的边界
 

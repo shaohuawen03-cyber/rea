@@ -36,6 +36,8 @@ V8_E1 = RES / "v8-e1-20261202-o2" / "arm_E1_v8_arm_E1_report.json"
 V8_E2 = RES / "v8-e2-20261202-eo2" / "arm_E2_v8_arm_E2_report.json"
 V6 = RES / "dualamp-v6-r5-20261130-f55" / "v6_report.json"
 V9_M6 = RES / "v9-m6-20261203-out" / "arm_M6_v9_arm_M6_report.json"
+V9_CAT = RES / "v9-m6concat-20261203-r3-out" / "arm_M6_CONCAT_v9_arm_M6_CONCAT_report.json"
+C1 = RES / "v8-c1b-20261203-out2" / "arm_C1_v8_arm_C1_report.json"
 
 # (claim id, file, json path, expected value, tolerance, files allowed to quote it)
 # The "allowed to quote" list is deliberately short: a value that shows up in a chapter it
@@ -96,6 +98,19 @@ CLAIMS: list[tuple[str, Path, tuple[str, ...], float, float, tuple[str, ...]]] =
      ("ch4_results.md",)),
     ("M6 attention effective pos", V9_M6, ("attention_dump", "effective_positions_mean"),
      4.64, 5e-3, ("ch4_results.md",)),
+    # --- the same-width twin. Its matched_only is deliberately almost identical to M6's:
+    # that equality IS the result, so it gets its own claim rather than being folded in.
+    ("M6_CONCAT auroc", V9_CAT, ("models", "M6_CONCAT", "auroc"), 0.903699, 5e-5,
+     ("ch4_results.md",)),
+    ("M6_CONCAT matched_only", V9_CAT,
+     ("models", "M6_CONCAT", "sensitivity", "matched_only"), 0.3694, 5e-5, ("ch4_results.md",)),
+    ("M6_CONCAT params", V9_CAT, ("model", "n_params"), 537927, 0.5, ("ch4_results.md",)),
+    # --- C1: the paired 35M control, and the proof that two runs are bit-identical.
+    ("C1 M3 auroc", C1, ("models", "M3", "auroc"), 0.903773, 5e-6, ("ch4_results.md",)),
+    ("C1 M3 matched_only", C1, ("models", "M3", "sensitivity", "matched_only"), 0.3746, 5e-5,
+     ("ch4_results.md",)),
+    ("C1 M1 matched_only", C1, ("models", "M1", "sensitivity", "matched_only"), 0.2964, 5e-5,
+     ("ch4_results.md",)),
 ]
 
 
@@ -153,7 +168,11 @@ def run() -> tuple[list[str], int]:
         if abs(float(got) - expected) > tol:
             problems.append(f"{claim}: report says {got}, audit expects {expected}")
             continue
+        # Integers (parameter counts) are written with a thousands separator in the
+        # thesis, so the plain %d form would never match. Both spellings are accepted.
         text = f"{expected:.4f}".rstrip("0").rstrip(".")
+        if float(expected).is_integer():
+            text = f"{int(round(expected)):,}"
         for name in quoters:
             md = THESIS / name
             if not md.exists():
@@ -164,7 +183,31 @@ def run() -> tuple[list[str], int]:
                 problems.append(f"{claim}: {name} never quotes {text}")
 
     check_v6_has_no_matched_only(problems)
+    check_c1_reproduces_v7(problems)
     return problems, checked
+
+
+def check_c1_reproduces_v7(problems: list[str]) -> None:
+    """C1 and v7 arm A are the same configuration run two days apart.
+
+    Chapter 4.12 states they agree bit for bit and uses that to argue the training is
+    deterministic and arm comparisons are not polluted by run-to-run noise. If a future
+    rerun makes them disagree, that paragraph becomes a false claim, so assert it here.
+    """
+    a, b = load(C1), load(V7_A)
+    if a is None or b is None:
+        return
+    for model in ("M1", "M2", "M3"):
+        x = dig(a, ("models", model, "auroc"))
+        y = dig(b, ("models", model, "auroc"))
+        if x is None or y is None:
+            problems.append(f"C1/v7 reproducibility: {model} auroc missing")
+            continue
+        if abs(float(x) - float(y)) > 1e-9:
+            problems.append(
+                f"C1/v7 reproducibility broken for {model}: {x} vs {y} - 4.12 claims "
+                f"they are identical, so either the run is no longer deterministic or the "
+                f"paragraph must be rewritten")
 
 
 def main(argv: list[str] | None = None) -> int:

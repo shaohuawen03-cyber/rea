@@ -7,6 +7,7 @@ so that its green result is worth something.
 from __future__ import annotations
 
 import importlib.util
+import json
 from pathlib import Path
 
 import pytest
@@ -80,3 +81,33 @@ def test_v6_must_not_silently_grow_a_matched_only_field(monkeypatch):
     problems: list[str] = []
     mod.check_v6_has_no_matched_only(problems)
     assert any("matched_only" in p for p in problems)
+
+
+def test_c1_reproducibility_guard_fires_when_v7_drifts(monkeypatch):
+    """4.12 claims C1 and v7 arm A agree bit for bit.
+
+    That is a strong claim about determinism, and it is only true because the two runs are
+    the same configuration. If a later report changes, the paragraph silently becomes false;
+    this guard is what makes it fail loudly instead.
+    """
+    mod = _load()
+    real_load = mod.load
+
+    def fake_load(path):
+        rep = real_load(path)
+        if Path(path).name == "arm_A_v7_arm_A_report.json" and isinstance(rep, dict):
+            rep = json.loads(json.dumps(rep))
+            rep["models"]["M3"]["auroc"] = 0.9
+        return rep
+
+    monkeypatch.setattr(mod, "load", fake_load)
+    problems: list[str] = []
+    mod.check_c1_reproduces_v7(problems)
+    assert any("reproducibility broken for M3" in p for p in problems)
+
+
+def test_integer_claims_match_thousands_separators():
+    """Parameter counts appear as 537,927 in prose; the audit must look for that form."""
+    mod = _load()
+    problems, _checked = mod.run()
+    assert not any("M6_CONCAT params" in p for p in problems)
