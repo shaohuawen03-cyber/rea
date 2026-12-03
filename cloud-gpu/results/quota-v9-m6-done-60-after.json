@@ -1,0 +1,65 @@
+{
+  "label": "v9-m6-done-after",
+  "captured_at_utc": "2026-12-03T03:06:19Z",
+  "source": "api.kaggle.com (exact seconds)",
+  "refresh_at": "2026-12-05T00:00:00Z",
+  "accelerators": {
+    "gpu": {
+      "used_seconds": 32237.358,
+      "used_hours": 8.9548,
+      "reserved_seconds": 42940.672,
+      "total_seconds": 108000.0,
+      "total_hours": 30.0,
+      "remaining_seconds": 32821.97,
+      "remaining_hours": 9.1172
+    },
+    "tpu": {
+      "used_seconds": 435.384,
+      "used_hours": 0.1209,
+      "reserved_seconds": 0.0,
+      "total_seconds": 72000.0,
+      "total_hours": 20.0,
+      "remaining_seconds": 71564.616,
+      "remaining_hours": 19.8791
+    }
+  },
+  "raw": {
+    "quotaRefreshTime": "2026-12-05T00:00:00Z",
+    "gpuQuota": {
+      "timeUsed": "32237.358337400s",
+      "timeReserved": "42940.671831300s",
+      "totalTimeAllowed": "108000s",
+      "minimumTimeAllowed": "108000s",
+      "hasEverRun": true
+    },
+    "tpuQuota": {
+      "timeUsed": "435.384s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "72000s",
+      "minimumTimeAllowed": "72000s",
+      "hasEverRun": true
+    }
+  },
+  "delta": {
+    "from": "2026-12-03T03:06:19Z",
+    "to": "2026-12-03T03:06:19Z",
+    "accelerators": {
+      "gpu": {
+        "used_seconds_delta": 0.723,
+        "used_hours_delta": 0.0002,
+        "used_seconds_before": 32236.635,
+        "used_seconds_after": 32237.358,
+        "remaining_hours_before": 9.1173,
+        "remaining_hours_after": 9.1172
+      },
+      "tpu": {
+        "used_seconds_delta": 0.0,
+        "used_hours_delta": 0.0,
+        "used_seconds_before": 435.384,
+        "used_seconds_after": 435.384,
+        "remaining_hours_before": 19.8791,
+        "remaining_hours_after": 19.8791
+      }
+    }
+  }
+}

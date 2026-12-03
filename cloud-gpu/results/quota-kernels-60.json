@@ -1,0 +1,93 @@
+{
+  "kernels": {},
+  "mine": [
+    {
+      "ref": "wsh1hky/r9-tom-jerry-and-d4-gpu-replica",
+      "lastRunTime": "2026-12-01T09:30:23.047000",
+      "totalVotes": 0
+    },
+    {
+      "ref": "wsh1hky/d4-bubu-gpu-dual-t4-replica",
+      "lastRunTime": "2026-12-01T07:26:44.917000",
+      "totalVotes": 0
+    },
+    {
+      "ref": "wsh1hky/dog-walk-0yf-dual-v2",
+      "lastRunTime": "2026-11-26T03:06:49.807000",
+      "totalVotes": 0
+    },
+    {
+      "ref": "wsh1hky/d4-worker-shot-b",
+      "lastRunTime": "2026-11-26T10:58:08.067000",
+      "totalVotes": 0
+    },
+    {
+      "ref": "wsh1hky/d4-worker-shot-a",
+      "lastRunTime": "2026-11-26T10:58:05.937000",
+      "totalVotes": 0
+    },
+    {
+      "ref": "wsh1hky/notebook73580538c9",
+      "lastRunTime": "2026-07-23T09:17:37.830000",
+      "totalVotes": 0
+    },
+    {
+      "ref": "wsh1hky/v9-m6concat-20261203-r3",
+      "lastRunTime": "2026-12-03T03:02:00.343000",
+      "totalVotes": 0
+    },
+    {
+      "ref": "wsh1hky/v9-m6concat-20261203-r2",
+      "lastRunTime": "2026-12-03T02:52:23.970000",
+      "totalVotes": 0
+    },
+    {
+      "ref": "wsh1hky/catmouse-4k-beads-tpu",
+      "lastRunTime": "2026-12-03T01:46:47.660000",
+      "totalVotes": 0
+    },
+    {
+      "ref": "",
+      "lastRunTime": "2010-04-01T00:00:00",
+      "totalVotes": 0
+    },
+    {
+      "ref": "wsh1hky/v9-m6-20261203",
+      "lastRunTime": "2026-12-03T01:25:56.123000",
+      "totalVotes": 0
+    },
+    {
+      "ref": "wsh1hky/v8-c1b-20261203",
+      "lastRunTime": "2026-12-03T00:47:20.527000",
+      "totalVotes": 0
+    },
+    {
+      "ref": "",
+      "lastRunTime": "2010-04-01T00:00:00",
+      "totalVotes": 0
+    },
+    {
+      "ref": "wsh1hky/tom-jerry-gpu-sdxl-video-demo",
+      "lastRunTime": "2026-12-01T08:40:36.757000",
+      "totalVotes": 0
+    },
+    {
+      "ref": "wsh1hky/bubu-v5-multimethod-gpu",
+      "lastRunTime": "2026-12-01T04:04:30.107000",
+      "totalVotes": 0
+    }
+  ],
+  "raw_session_status": {},
+  "statuses": {
+    "wsh1hky/r9-tom-jerry-and-d4-gpu-replica": "wsh1hky/r9-tom-jerry-and-d4-gpu-replica has status \"KernelWorkerStatus.COMPLETE\"",
+    "wsh1hky/d4-bubu-gpu-dual-t4-replica": "wsh1hky/d4-bubu-gpu-dual-t4-replica has status \"KernelWorkerStatus.COMPLETE\"",
+    "wsh1hky/dog-walk-0yf-dual-v2": "wsh1hky/dog-walk-0yf-dual-v2 has status \"KernelWorkerStatus.COMPLETE\"",
+    "wsh1hky/d4-worker-shot-b": "wsh1hky/d4-worker-shot-b has status \"KernelWorkerStatus.COMPLETE\"",
+    "wsh1hky/d4-worker-shot-a": "wsh1hky/d4-worker-shot-a has status \"KernelWorkerStatus.COMPLETE\"",
+    "wsh1hky/notebook73580538c9": "wsh1hky/notebook73580538c9 has status \"KernelWorkerStatus.COMPLETE\"",
+    "wsh1hky/v9-m6concat-20261203-r3": "wsh1hky/v9-m6concat-20261203-r3 has status \"KernelWorkerStatus.RUNNING\"",
+    "wsh1hky/v9-m6concat-20261203-r2": "wsh1hky/v9-m6concat-20261203-r2 has status \"KernelWorkerStatus.ERROR\"",
+    "wsh1hky/catmouse-4k-beads-tpu": "wsh1hky/catmouse-4k-beads-tpu has status \"KernelWorkerStatus.QUEUED\"",
+    "wsh1hky/v9-m6-20261203": "wsh1hky/v9-m6-20261203 has status \"KernelWorkerStatus.COMPLETE\""
+  }
+}
