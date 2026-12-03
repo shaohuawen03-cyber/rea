@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-03T07:28:11Z",
+  "updated_at_utc": "2026-12-03T11:42:18Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -24026,6 +24026,48 @@
       "created_at_utc": "2026-12-03T07:28:11Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-03T07:28:51Z"
+    },
+    {
+      "id": "v10-lora-20261203",
+      "provider": "kaggle",
+      "mode": "run",
+      "script_path": "cloud-gpu/jobs/v10_lora_arm.py",
+      "script_args": [],
+      "accelerator": "nvidiaTeslaT4",
+      "extra_pip": [
+        "gdown",
+        "requests",
+        "fair-esm",
+        "pyyaml",
+        "biopython",
+        "pandas",
+        "scikit-learn",
+        "joblib",
+        "edlib",
+        "pytest",
+        "transformers"
+      ],
+      "serve_minutes": 0,
+      "wait": false,
+      "timeout_sec": 19800,
+      "env": {
+        "REA_BRANCH": "arena/85a1409e-rea",
+        "V10_EPOCHS": "60",
+        "V10_FOLDS": "5",
+        "V10_SEEDS": "1,2,3",
+        "V10_LORA_RANK": "8",
+        "V10_LORA_ALPHA": "16",
+        "V10_LR": "0.001",
+        "V10_TARGET_FPR": "0.01",
+        "V10_OUT_DIR": "/kaggle/working",
+        "V10_FEATURE_BATCH": "64",
+        "V6_IDENTITY": "0.90"
+      },
+      "status": "pending",
+      "note": "v10: the last untested explanation - let the backbone train via LoRA (rank 8, alpha 16) on q_proj/v_proj, head and evaluation path unchanged. Same 35M/layer12 as C1 and v7-A so the comparison is like-for-like. If this also fails, the exclusion chain is complete and the thesis says so.",
+      "kernel_slug": "v10-lora-20261203",
+      "created_at_utc": "2026-12-03T11:42:18Z",
+      "workflow_run": null
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
