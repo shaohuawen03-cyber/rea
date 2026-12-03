@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-03T02:59:35Z",
+  "updated_at_utc": "2026-12-03T03:01:23Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -23585,6 +23585,48 @@
       "created_at_utc": "2026-12-03T02:59:35Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-03T03:00:24Z"
+    },
+    {
+      "id": "v9-m6concat-20261203-r3",
+      "provider": "kaggle",
+      "mode": "run",
+      "script_path": "cloud-gpu/jobs/v8_train.py",
+      "script_args": [],
+      "accelerator": "NvidiaTeslaT4",
+      "extra_pip": [
+        "gdown",
+        "requests",
+        "fair-esm",
+        "pyyaml",
+        "biopython",
+        "pandas",
+        "scikit-learn",
+        "joblib",
+        "edlib",
+        "pytest"
+      ],
+      "serve_minutes": 20.0,
+      "wait": false,
+      "timeout_sec": 19800,
+      "note": "v9 attribution control, third attempt. r2 died in 75 s: I built it by hand and left extra_pip empty, so the data rebuild hit ModuleNotFoundError: edlib. It also had none of the V9_EPOCHS/FOLDS/SEEDS vars. This one is a verbatim copy of the M6 job (which ran to completion) with only V8_ARMS changed.",
+      "env": {
+        "REA_BRANCH": "arena/85a1409e-rea",
+        "V9_STAGE": "v9",
+        "V9_EPOCHS": "60",
+        "V9_FOLDS": "5",
+        "V9_SEEDS": "1,2,3",
+        "V9_TARGET_FPR": "0.01",
+        "V9_OUT_DIR": "/kaggle/working",
+        "V9_FEATURE_BATCH": "64",
+        "EVIDENCE_AUDIT_ID": "1MWre9VE-emU1Ubxi838aLP8VskFWCtI9",
+        "V6_IDENTITY": "0.90",
+        "V8_ARMS": "M6_CONCAT"
+      },
+      "kernel_slug": "v9-m6concat-20261203-r3",
+      "status": "pushed_async",
+      "created_at_utc": "2026-12-03T01:20:00Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T03:01:59Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
