@@ -1,0 +1,8 @@
+{
+  "job_id": "v9-m6concat-20261203-r2-st1",
+  "provider": "kaggle",
+  "mode": "status",
+  "kernel_ref": "wsh1hky/v9-m6concat-20261203-r2",
+  "status_output": "wsh1hky/v9-m6concat-20261203-r2 has status \"KernelWorkerStatus.ERROR\"",
+  "checked_at_utc": "2026-12-03T02:55:08Z"
+}

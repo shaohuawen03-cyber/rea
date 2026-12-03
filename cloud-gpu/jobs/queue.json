@@ -23518,12 +23518,13 @@
       "wait": false,
       "timeout_sec": 900,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "target_kernel_slug": "v9-m6concat-20261203-r2",
       "note": "does the twin kernel exist and is it running",
       "kernel_slug": "v9-m6concat-20261203-r2-st1",
       "created_at_utc": "2026-12-03T02:54:25Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T02:55:08Z"
     },
     {
       "id": "v8-c1b-20261203-st28",
@@ -23537,12 +23538,13 @@
       "wait": false,
       "timeout_sec": 900,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "target_kernel_slug": "v8-c1b-20261203",
       "note": "status poll 28 for C1",
       "kernel_slug": "v8-c1b-20261203-st28",
       "created_at_utc": "2026-12-03T02:54:25Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T02:55:10Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
