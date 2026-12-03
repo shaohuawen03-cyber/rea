@@ -75,6 +75,29 @@ def read_scores(path: str) -> dict:
     return out
 
 
+def sensitivity_at_fpr(y, s, target_fpr: float = 0.01) -> float:
+    """Highest sensitivity whose empirical FPR stays within budget.
+
+    Copied from v8_arm_compare.py rather than imported so this script runs without the
+    other scripts on the path. It must stay bit-identical to that one: two different
+    definitions of "sensitivity at 1% FPR" in one thesis would be indefensible.
+    """
+    y = np.asarray(y).astype(int)
+    s = np.asarray(s, dtype=float)
+    neg, pos = s[y == 0], s[y == 1]
+    if neg.size == 0 or pos.size == 0:
+        return float("nan")
+    allowed_fp = int(np.floor(target_fpr * neg.size))
+    if allowed_fp <= 0:
+        return float((pos >= np.nextafter(neg.max(), np.inf)).mean())
+    if allowed_fp >= neg.size:
+        return 1.0
+    thr = np.nextafter(np.sort(neg)[::-1][allowed_fp], np.inf)
+    if float((neg >= thr).mean()) > target_fpr + 1e-12:
+        return float("nan")
+    return float((pos >= thr).mean())
+
+
 def paired_bootstrap(a: dict, b: dict, n_boot: int = 2000, seed: int = 20261203) -> dict:
     """Paired bootstrap on the strict-denominator sensitivity difference.
 
@@ -99,12 +122,15 @@ def paired_bootstrap(a: dict, b: dict, n_boot: int = 2000, seed: int = 20261203)
         return {"error": "strict denominator empty after filtering", "n": int(keep.sum())}
 
     def sens(scores: np.ndarray) -> float:
-        pos = scores[lb == 1]
-        neg = scores[lb == 0]
-        if neg.size == 0:
-            return float("nan")
-        thr = np.quantile(neg, 1.0 - 0.01)
-        return float((pos >= thr).mean())
+        """Sensitivity at 1% FPR, using the paper's operating rule.
+
+        The threshold is the (k+1)-th largest negative score with k = floor(0.01 * n_neg),
+        not a numpy quantile: the quantile interpolates between negatives and lands on a
+        different threshold whenever the allowed false-positive count is small, which is
+        every strict-denominator subset. Using it here would make the paired delta disagree
+        with the point estimates the rest of the thesis reports.
+        """
+        return sensitivity_at_fpr(lb, scores)
 
     obs = sens(sa) - sens(sb)
     rng = np.random.default_rng(seed)
@@ -117,10 +143,7 @@ def paired_bootstrap(a: dict, b: dict, n_boot: int = 2000, seed: int = 20261203)
         pick = np.concatenate([p, n])
         lab_b = lb[pick]
         sa_b, sb_b = sa[pick], sb[pick]
-        thr_a = np.quantile(sa_b[lab_b == 0], 0.99)
-        thr_b = np.quantile(sb_b[lab_b == 0], 0.99)
-        deltas[i] = ((sa_b[lab_b == 1] >= thr_a).mean()
-                     - (sb_b[lab_b == 1] >= thr_b).mean())
+        deltas[i] = sensitivity_at_fpr(lab_b, sa_b) - sensitivity_at_fpr(lab_b, sb_b)
     lo, hi = np.percentile(deltas, [2.5, 97.5])
     return {
         "n_paired": int(len(sa)),
