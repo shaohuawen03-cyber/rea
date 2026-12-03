@@ -45,13 +45,17 @@
 | 4.2 测试集性能 | 同上 `→ heldout.models`；区间来自 `v6-eval-s3b-20261130-f17/v6_eval_stage2_report.json → models` |
 | 4.3 负例池消融 | `v6-eval-s3b-20261130-f17/v6_eval_stage2_report.json → ablation_negative_pool` |
 | 4.4 外部验证 | 同上 `→ gate_C_independent` |
-| 4.5 三口径 | `v7-train-ab5-20261201-f65/arm_A_v7_arm_A_report.json → models.M3.sensitivity` |
+| 4.5 三口径 | `v7-train-ab5-20261201-f73/arm_A_v7_arm_A_report.json → models.M3.sensitivity`（f63/f65/f70/f73 四份报告数值完全一致，任取其一均可复核） |
 | 4.6 已发表模型对照 | `gate-h-v6-full-20261130/v6_gate_h_report.json`；amPEPpy 见 `V6_RESULTS_2026-11-30.md` §11 |
 | 4.7 长度分层 | `v6_report.json → heldout.models.*.auroc_short_le8 / auroc_long_ge21` |
-| 4.8 两臂对照 | `v7-train-ab5-20261201-f65/arm_{A,B}_v7_arm_{A,B}_report.json`；早停证据在同目录 `*_work_logs_train.log` |
+| 4.8 两臂对照 | `v7-train-ab5-20261201-f73/arm_{A,B}_v7_arm_{A,B}_report.json`（两臂 `status = OK`）；早停计数在同目录 `arm_{A,B}_work_logs_train.log`，每臂 45 条 `early stop` 记录 |
 | 4.9 配对检验 | `results/v7_arm_paired_stats.json`（生成器 `scripts/arm_paired_stats.py`） |
 | 4.10 校准 | `v6_eval_stage2_report.json → models.*.brier / ece / bins` |
 | 4.11 一致性 | 同上 `→ consistency` |
+| 4.12 表征规模（v8） | `v8-e1-20261202-o2/arm_E1_v8_arm_E1_report.json`、`v8-e2-20261202-eo2/arm_E2_v8_arm_E2_report.json`；35M 同口径基线取 4.5 行的 f73 报告 |
+| 4.12 取层配对检验 | `results/v8_e1_vs_e2.json`（生成器 `scripts/v8_arm_compare.py`，2000 次配对 bootstrap，输入为两臂的 `v8_scores_*.csv.gz`） |
+| 4.13 残基级融合（v9） | 待 `v9_report.json`；判定器 `scripts/v9_verdict.py`，协议 `jobs/v9_fusion_protocol.md` |
+| 图 4.6 | 由 `scripts/build_thesis_figures.py::fig_v8_scale` 从上述两份报告生成，无手写数值 |
 
 ### 附录 E　复现路径
 
