@@ -1,0 +1,37 @@
+[{"stream_name":"stdout","time":0.795783777,"data":"[v8 02:52:26] $ git clone --depth 1 --branch arena/85a1409e-rea https://github.com/shaohuawen03-cyber/rea.git /tmp/v8-o3cpeps5/rea\n"}
+,{"stream_name":"stderr","time":0.824085659,"data":"Cloning into '/tmp/v8-o3cpeps5/rea'...\n"}
+,{"stream_name":"stderr","time":6.364611229,"data":"Updating files:  41% (3188/7613)\rUpdating files:  42% (3198/7613)\rUpdating files:  43% (3274/7613)\rUpdating files:  44% (3350/7613)\rUpdating files:  45% (3426/7613)\rUpdating files:  46% (3502/7613)\rUpdating files:  47% (3579/7613)\rUpdating files:  48% (3655/7613)\rUpdating files:  49% (3731/7613)\rUpdating files:  50% (3807/7613)\rUpdating files:  51% (3883/7613)\rUpdating files:  52% (3959/7613)\rUpdating files:  53% (4035/7613)\rUpdating files:  54% (4112/7613)\rUpdating files:  55% (4188/7613)\rUpdating files:  56% (4264/7613)\rUpdating files:  57% (4340/7613)\rUpdating files:  58% (4416/7613)\rUpdating files:  59% (4492/7613)\rUpdating files:  60% (4568/7613)\rUpdating files:  61% (4644/7613)\rUpdating files:  62% (4721/7613)\rUpdating files:  63% (4797/7613)\rUpdating files:  64% (4873/7613)\rUpdating files:  65% (4949/7613)\rUpdating files:  66% (5025/7613)\rUpdating files:  67% (5101/7613)\rUpdating files:  68% (5177/7613)\rUpdating files:  69% (5253/7613)\rUpdating files:  70% (5330/7613)\rUpdating files:  71% (5406/7613)\rUpdating files:  72% (5482/7613)\rUpdating files:  73% (5558/7613)\rUpdating files:  74% (5634/7613)\rUpdating files:  75% (5710/7613)\rUpdating files:  76% (5786/7613)\rUpdating files:  77% (5863/7613)\rUpdating files:  78% (5939/7613)\rUpdating files:  79% (6015/7613)\rUpdating files:  80% (6091/7613)\rUpdating files:  81% (6167/7613)\rUpdating files:  82% (6243/7613)\rUpdating files:  83% (6319/7613)\rUpdating files:  84% (6395/7613)\rUpdating files:  85% (6472/7613)\rUpdating files:  86% (6548/7613)\rUpdating files:  87% (6624/7613)\rUpdating files:  88% (6700/7613)\rUpdating files:  89% (6776/7613)\rUpdating files:  90% (6852/7613)\rUpdating files:  91% (6928/7613)\rUpdating files:  92% (7004/7613)\rUpdating files:  93% (7081/7613)\rUpdating files:  94% (7157/7613)\rUpdating files:  95% (7233/7613)\rUpdating files:  96% (7309/7613)\rUpdating files:  97% (7385/7613)\rUpdating files:  98% (7461/7613)\rUpdating files:  99% (7537/7613)\rUpdating files: 100% (7613/7613)\rUpdating files: 100% (7613/7613), done.\n"}
+,{"stream_name":"stdout","time":6.38113386,"data":"[v8 02:52:31] code commit f6361477ec5449ab6f531e88444c7bed6827bc77\n"}
+,{"stream_name":"stdout","time":6.381153429,"data":"[v8 02:52:31] $ git clone --depth 1 -b main https://github.com/hukeying85-ux/leanrea /tmp/v8-o3cpeps5/leanrea\n"}
+,{"stream_name":"stderr","time":6.382816407,"data":"Cloning into '/tmp/v8-o3cpeps5/leanrea'...\n"}
+,{"stream_name":"stdout","time":12.994790438,"data":"[v8 02:52:38] $ git -C /tmp/v8-o3cpeps5/leanrea fetch --depth 1 origin f610dc00b1aec3ab948a5b77574af0e644259a13\n"}
+,{"stream_name":"stderr","time":16.551664643,"data":"From https://github.com/hukeying85-ux/leanrea\n"}
+,{"stream_name":"stderr","time":16.55169261,"data":" * branch            f610dc00b1aec3ab948a5b77574af0e644259a13 -\u003e FETCH_HEAD\n"}
+,{"stream_name":"stdout","time":16.556352052,"data":"[v8 02:52:41] $ git -C /tmp/v8-o3cpeps5/leanrea checkout --detach f610dc00b1aec3ab948a5b77574af0e644259a13\n"}
+,{"stream_name":"stderr","time":17.915167742,"data":"HEAD is now at f610dc0 docs: add AMP data and model Word summary\n"}
+,{"stream_name":"stdout","time":17.926832517,"data":"[v8 02:52:43] $ git apply --verbose /tmp/v8-o3cpeps5/rea/cloud-gpu/jobs/leanrea_v7_head_selection.patch\n"}
+,{"stream_name":"stdout","time":17.929824543,"data":"[v8 02:52:43] $ git apply --verbose /tmp/v8-o3cpeps5/rea/cloud-gpu/jobs/leanrea_v8_dtype.patch\n"}
+,{"stream_name":"stdout","time":17.932077,"data":"[v8 02:52:43] $ git apply --verbose /tmp/v8-o3cpeps5/rea/cloud-gpu/jobs/leanrea_v9_attention.patch\n"}
+,{"stream_name":"stdout","time":17.934314521,"data":"[v8 02:52:43] $ /usr/bin/python3 -m pytest tests/test_headmetrics.py tests/test_encode_dtype.py tests/test_attention_fusion.py -q\n"}
+,{"stream_name":"stdout","time":43.165656848,"data":"[v8 02:53:08] $ /usr/bin/python3 /tmp/v8-o3cpeps5/rea/cloud-gpu/jobs/dualamp_v6_train.py --data-only\n"}
+,{"stream_name":"stdout","time":73.085398609,"data":"[v8 02:53:38] FAILED dualamp_v9_fusion RuntimeError: v6 data build failed\n"}
+,{"stream_name":"stderr","time":73.086258562,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":73.086885706,"data":"  File \"/kaggle/src/script.py\", line 6, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":73.086904059,"data":"    runpy.run_path('/tmp/_payload.py', run_name='__main__')\n"}
+,{"stream_name":"stderr","time":73.086908835,"data":"    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":73.086913234,"data":"  File \"\u003cfrozen runpy\u003e\", line 294, in run_path\n"}
+,{"stream_name":"stderr","time":73.086918068,"data":"  File \"\u003cfrozen runpy\u003e\", line 98, in _run_module_code\n"}
+,{"stream_name":"stderr","time":73.086922444,"data":"  File \"\u003cfrozen runpy\u003e\", line 88, in _run_code\n"}
+,{"stream_name":"stderr","time":73.086926921,"data":"  File \"/tmp/_payload.py\", line 396, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":73.086931471,"data":"    raise SystemExit(main())\n"}
+,{"stream_name":"stderr","time":73.086935507,"data":"                     ~~~~^^\n"}
+,{"stream_name":"stderr","time":73.08693982,"data":"  File \"/tmp/_payload.py\", line 231, in main\n"}
+,{"stream_name":"stderr","time":73.086944335,"data":"    raise RuntimeError(\"v6 data build failed\")\n"}
+,{"stream_name":"stderr","time":73.08694882,"data":"RuntimeError: v6 data build failed\n"}
+,{"stream_name":"stderr","time":74.951053586,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":74.951098176,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":75.163165179,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":75.163190717,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":75.921980333,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":76.852588649,"data":"[NbConvertApp] Writing 315478 bytes to __results__.html\n"}
+]

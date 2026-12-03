@@ -1,0 +1,39 @@
+{
+ "stage": "dualamp_v9_fusion",
+ "started_utc": "2026-12-03T02:52:26.235632+00:00",
+ "protocol": {
+  "arms": {
+   "M6": {
+    "label": "attn_fusion",
+    "model": "M6",
+    "hypothesis": "a residue-level interface is what lets the model read order, not the representation"
+   },
+   "M6_CONCAT": {
+    "label": "concat_twin",
+    "model": "M6_CONCAT",
+    "hypothesis": "same fusion width, no attention - the attribution control"
+   }
+  },
+  "ran": [
+   "M6_CONCAT"
+  ],
+  "target_fpr": 0.01,
+  "gate_b_threshold": 0.55,
+  "gate_b_threshold_sci": 0.7,
+  "primary_denominator": "matched_only",
+  "select_metric": "auroc",
+  "pre_registered": true,
+  "note": "v8_representation_protocol.md was written before this job started. The pass criterion is matched_only >= 0.55, not the mixed pool."
+ },
+ "code_commit": "f6361477ec5449ab6f531e88444c7bed6827bc77",
+ "leanrea": {
+  "pin": "f610dc00b1aec3ab948a5b77574af0e644259a13",
+  "patches": {
+   "leanrea_v7_head_selection.patch": "bf03d02b4ad7021dcab95a926bba431c568508c9595378cd3e217dc033a8653b",
+   "leanrea_v8_dtype.patch": "f683e580bab0d553249e3958250f11f235515eb8546d2dd83fe90664ab7a7162",
+   "leanrea_v9_attention.patch": "f08e7da50fb5c20a41e9584f1c65f88a2fc4e0fac166880db2d387939edeba77"
+  }
+ },
+ "status": "FAILED_dualamp_v9_fusion",
+ "error": "RuntimeError: v6 data build failed"
+}

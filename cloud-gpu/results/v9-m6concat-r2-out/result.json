@@ -1,0 +1,16 @@
+{
+  "job_id": "v9-m6concat-r2-out",
+  "provider": "kaggle",
+  "mode": "output",
+  "kernel_ref": "wsh1hky/v9-m6concat-20261203-r2",
+  "copied_files": [
+    "v6_report.json",
+    "v8_data.log",
+    "v8_leanrea.log",
+    "v9-m6concat-20261203-r2.log",
+    "v9_protocol.json",
+    "v9_report.json"
+  ],
+  "cli_output": "Downloading v6_report.json to /tmp/kag_out_ewdyjonk\n\nOutput file downloaded to /tmp/kag_out_ewdyjonk/v6_report.json\nDownloading v8_data.log to /tmp/kag_out_ewdyjonk\n\nOutput file downloaded to /tmp/kag_out_ewdyjonk/v8_data.log\nDownloading v8_leanrea.log to /tmp/kag_out_ewdyjonk\n\nOutput file downloaded to /tmp/kag_out_ewdyjonk/v8_leanrea.log\nDownloading v9_protocol.json to /tmp/kag_out_ewdyjonk\n\nOutput file downloaded to /tmp/kag_out_ewdyjonk/v9_protocol.json\nDownloading v9_report.json to /tmp/kag_out_ewdyjonk\n\nOutput file downloaded to /tmp/kag_out_ewdyjonk/v9_report.json\nKernel log downloaded ",
+  "fetched_at_utc": "2026-12-03T02:57:25Z"
+}

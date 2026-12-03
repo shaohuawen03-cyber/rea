@@ -1,0 +1,35 @@
+{
+  "stage": "dualamp_v6_training",
+  "started_utc": "2026-12-03T02:53:08.711764+00:00",
+  "training_started": false,
+  "v6_identity": 0.9,
+  "cohort_input": {
+    "positive_sha256": "9ca0d4076f6d61c16ad31b920afc9029ae463d3df3510049c9b6ac4366a8e40c",
+    "bundle_sha256": "d5dce04e7763dc1abe9cdcf2729de1701cccdf6c893a903e6aee2319058936bd"
+  },
+  "code_commit": "29d870b66e9365e31483afe8031cbbb4a384f725",
+  "leanrea_commit": "f610dc00b1aec3ab948a5b77574af0e644259a13",
+  "negatives": {
+    "proteins_total": 117172,
+    "keyword_excluded": 18,
+    "fragments_raw": 351462,
+    "fragments_standard_aa": 351429,
+    "fragments_dedup": 351119,
+    "fragments_hit_positive_4mer_gt08": 31495,
+    "negatives_final": 24000,
+    "seed": 11,
+    "cap": 24000,
+    "neg_mode": "standard",
+    "seconds": 10.0
+  },
+  "steps": {
+    "v6_homology_dataset": {
+      "returncode": 1,
+      "seconds": 0.3
+    }
+  },
+  "status": "FAILED_V6_HOMOLOGY",
+  "log_tail": "Traceback (most recent call last):\n  File \"/tmp/v6-z339x4t0/rea/cloud-gpu/jobs/v6_homology_dataset.py\", line 659, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/tmp/v6-z339x4t0/rea/cloud-gpu/jobs/v6_homology_dataset.py\", line 524, in main\n    got, matched_stats = composition_scrambles(\n                         ~~~~~~~~~~~~~~~~~~~~~^\n        [r[\"seq\"] for r in positives], cohort,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        identity_ceiling=args.identity - 0.15, seed=11)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/v6-z339x4t0/rea/cloud-gpu/jobs/v6_homology_dataset.py\", line 304, in composition_scrambles\n    ident, _ = nw_identity(cand, s_)\n               ~~~~~~~~~~~^^^^^^^^^^\n  File \"/tmp/v6-z339x4t0/rea/cloud-gpu/jobs/v6_homology_dataset.py\", line 94, in nw_identity\n    import edlib  # noqa: PLC0415 - heavy optional import\n    ^^^^^^^^^^^^\nModuleNotFoundError: No module named 'edlib'\n",
+  "error": "RuntimeError: v6 homology dataset build failed",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/v8-o3cpeps5/rea/cloud-gpu/jobs/dualamp_v6_train.py\", line 455, in main\n    raise RuntimeError(\"v6 homology dataset build failed\")\nRuntimeError: v6 homology dataset build failed\n"
+}
