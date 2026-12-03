@@ -73,11 +73,16 @@ python image-tools/beads/beadify.py google_drive/01-*.jpg --widths 52,104,156 --
 
 ```bash
 python cloud-gpu/scripts/gpu_ctl.py enqueue --provider kaggle --accelerator TpuV5E8 \
-    --script cloud-gpu/jobs/upscale_4k_tpu.py
+    --script cloud-gpu/jobs/upscale_4k_tpu.py \
+    --script-args "--model anime6b --scale 2 --device tpu --out-dir /tmp/upscale-4k/out --result /kaggle/working/result.json"
 ```
 
-输入用 `DRIVE_INPUTS`（Drive 文件 ID），输出用 `DRIVE_UPLOAD_URIS`（预授权的 Drive 上传会话）。
-大图只写 `/tmp`，不会随 kernel output 回传到仓库。
+- 输入：`DRIVE_INPUTS={"files":[{"id":"<Drive 文件 ID>","name":"01-xxx.jpg"}, …]}`。脚本用
+  `drive.usercontent.google.com` 下载，所以这些文件必须先设成「知道链接即可访问」。
+- 输出：`DRIVE_UPLOAD_URIS={"01_2x.jpg":"<预授权上传会话 URI>", …}`，会话由 Drive 连接器的
+  `initiate_resumable_upload` 创建（7 天有效）。脚本按 `01_2x.jpg` 这样的本地名查表上传。
+- 两个环境变量都经一次性信封（`cloud-gpu/secrets/*.enc`）传给中继，不进明文提交。
+- 大图只写 `/tmp`，不会随 kernel output 回传到仓库。
 
 注意（Kaggle 社区 2026-10 实测）：
 

@@ -30,6 +30,7 @@ TPU 相关注意事项（来自 Kaggle 社区实测，2026-10）：
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import hashlib
 import json
 import os
@@ -381,6 +382,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Real-ESRGAN 4K upscale (TPU first)")
     ap.add_argument("--input-dir", default="", help="本地/挂载盘里的图片目录")
     ap.add_argument("--inputs", nargs="*", default=[], help="直接指定图片文件（优先于 --input-dir）")
+    ap.add_argument("--exclude", nargs="*", default=[], help="按文件名通配符跳过（例如 00-*）")
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--model", default="anime6b", choices=sorted(MODELS))
     ap.add_argument("--scale", type=int, default=2, help="目标放大倍数（2 = 2160x4800）")
@@ -419,6 +421,8 @@ def main() -> int:
             dest.parent.mkdir(parents=True, exist_ok=True)
             drive_download(item["id"], dest)
             inputs.append(dest)
+    if args.exclude:
+        inputs = [p for p in inputs if not any(fnmatch.fnmatch(p.name, pat) for pat in args.exclude)]
     if args.limit:
         inputs = inputs[: args.limit]
     if not inputs:
