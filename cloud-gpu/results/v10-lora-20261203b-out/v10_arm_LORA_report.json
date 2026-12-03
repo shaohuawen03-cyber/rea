@@ -1,0 +1,39 @@
+{
+ "stage": "v10_trainable_backbone",
+ "arm": "LORA_M3",
+ "label": "lora_r8_on_esm2_35m",
+ "backbone": {
+  "model_name": "esm2_t12_35M_UR50D",
+  "hf_model_id": "facebook/esm2_t12_35M_UR50D",
+  "repr_layer": 12,
+  "embed_dim": 480,
+  "frozen": false,
+  "adaptation": "lora"
+ },
+ "lora": {
+  "rank": 8,
+  "alpha": 16.0,
+  "scaling": 2.0,
+  "targets": [
+   "q_proj",
+   "v_proj"
+  ],
+  "lr": 0.001
+ },
+ "head": "M3 (ConcatDual, unchanged)",
+ "select_metric": "auroc",
+ "loss": "bce",
+ "target_fpr": 0.01,
+ "gate_b_master": 0.55,
+ "primary_denominator": "matched_only",
+ "started_utc": "2026-12-03T11:52:06.563278+00:00",
+ "pre_registered": true,
+ "why": "the five-arm exclusion chain (v6 head capacity, v7 selection rule, v8 representation size, v8 layer, v9 residue-level fusion) all held the backbone frozen; this is the last explanation standing",
+ "code_commit": "332449fbced3b1cd653d601172b33898da4b92da",
+ "leanrea": {
+  "pin": "f610dc00b1aec3ab948a5b77574af0e644259a13"
+ },
+ "status": "FAILED",
+ "error": "RuntimeError: no local ESM-2 weights found - the encoder-aware path needs esm2_t12_35M_UR50D.pt on disk (looked in /kaggle/working and /kaggle/input)",
+ "completed_utc": "2026-12-03T11:52:25.027722+00:00"
+}

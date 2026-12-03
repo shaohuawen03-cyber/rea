@@ -1,0 +1,14 @@
+{
+  "job_id": "v10-lora-20261203b-out",
+  "provider": "kaggle",
+  "mode": "output",
+  "kernel_ref": "wsh1hky/v10-lora-20261203b",
+  "copied_files": [
+    "v10-lora-20261203b.log",
+    "v10_arm_LORA_report.json",
+    "v10_leanrea.log",
+    "v10_protocol.json"
+  ],
+  "cli_output": "Downloading v10_arm_LORA_report.json to /tmp/kag_out_fqcm0q8f\n\nOutput file downloaded to /tmp/kag_out_fqcm0q8f/v10_arm_LORA_report.json\nDownloading v10_leanrea.log to /tmp/kag_out_fqcm0q8f\n\nOutput file downloaded to /tmp/kag_out_fqcm0q8f/v10_leanrea.log\nDownloading v10_protocol.json to /tmp/kag_out_fqcm0q8f\n\nOutput file downloaded to /tmp/kag_out_fqcm0q8f/v10_protocol.json\nKernel log downloaded to /tmp/kag_out_fqcm0q8f/v10-lora-20261203b.log",
+  "fetched_at_utc": "2026-12-03T11:59:16Z"
+}
