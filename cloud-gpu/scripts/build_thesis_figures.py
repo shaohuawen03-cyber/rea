@@ -286,6 +286,67 @@ def fig_selection(out: Path) -> str | None:
     return path.name
 
 
+def fig_v8_scale(out: Path) -> str | None:
+    """v8: what 18x the parameters bought, on all three denominators at once.
+
+    The point of the figure is the pairing: a reader should see the +0.0046 AUROC and the
+    matched_only sensitivity side by side, because the first looks like an improvement and
+    the second is the only one the gate measures.
+    """
+    import matplotlib.pyplot as plt
+    import numpy as np
+
+    e1 = _load(RES / "v8-e1-20261202-o2" / "arm_E1_v8_arm_E1_report.json")
+    e2 = _load(RES / "v8-e2-20261202-eo2" / "arm_E2_v8_arm_E2_report.json")
+    c1 = _load(RES / "v8-c1b-20261203-out" / "v8_report.json")
+    if not e1 or not e2:
+        return None
+
+    arms = [("E1 650M layer 33", e1, "#c8402f"), ("E2 650M layer 24", e2, "#3b7dd8")]
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.8), dpi=200)
+    models = ("M1", "M2", "M3")
+    width = 0.36
+    xs = np.arange(len(models))
+
+    for ax, key, title in ((axes[0], "auroc", "AUROC"), (axes[1], "matched_only",
+                                                         "sensitivity at 1% FPR (matched_only)")):
+        for k, (label, rep, colour) in enumerate(arms):
+            vals = []
+            for m in models:
+                e = (rep.get("models") or {}).get(m) or {}
+                vals.append(e.get(key) if key == "auroc"
+                            else (e.get("sensitivity") or {}).get(key))
+            vals = [np.nan if v is None else v for v in vals]
+            ax.bar(xs + (k - 0.5) * width, vals, width, label=label, color=colour, alpha=0.85)
+        ax.set_xticks(xs)
+        ax.set_xticklabels(models, fontsize=7)
+        if key != "auroc":
+            # the 35M same-denominator value, from v7 arm A (the only run that computed it
+            # before C1); drawn as a line, not a bar, so it cannot be read as an arm of v8
+            ax.axhline(0.3746, color="#444444", linestyle="--", linewidth=0.9)
+            ax.text(2.45, 0.388, "35M (v7 arm A)\nmatched_only 0.3746", fontsize=5.5,
+                    va="bottom", ha="right", color="#444444")
+            ax.axhline(0.55, color="#c8402f", linestyle=":", linewidth=0.9)
+            ax.text(-0.42, 0.515, "gate B 0.55", fontsize=5.5, color="#c8402f", ha="left")
+            ax.set_ylim(0, 0.62)
+        _style(ax, title, "", "")
+    axes[0].set_ylabel("value", fontsize=8)
+    # one legend for the figure, below the panels: inside the axes it covered the M2 bars
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, fontsize=6.5, frameon=False, loc="lower center",
+               ncol=2, bbox_to_anchor=(0.5, -0.02))
+    note = ("C1 not yet retrieved; dashed line = v7 arm A point estimate" if not c1
+            else "C1 retrieved; dashed line = 35M paired baseline")
+    fig.suptitle(f"v8: 18x the parameters, same test fold (n=14,478)\n{note}",
+                 fontsize=8.5, x=0.01, ha="left", y=0.995)
+    fig.tight_layout(rect=(0, 0.06, 1, 0.90))
+    path = out / "fig7_v8_scale.pdf"
+    fig.savefig(path)
+    fig.savefig(path.with_suffix(".png"))
+    plt.close(fig)
+    return path.name
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="/home/user/rea/cloud-gpu/figures")
@@ -294,7 +355,7 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     made, skipped = [], []
     for fn in (fig_roc_head, fig_ablation, fig_calibration, fig_length, fig_negpool,
-               fig_selection):
+               fig_selection, fig_v8_scale):
         try:
             got = fn(out)
         except Exception as exc:  # noqa: BLE001 - a missing figure must not block the rest
