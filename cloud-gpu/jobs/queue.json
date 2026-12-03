@@ -22273,9 +22273,10 @@
         "V8_ARMS": "M6"
       },
       "kernel_slug": "v9-m6-20261203",
-      "status": "pending",
+      "status": "pushed_async",
       "created_at_utc": "2026-12-03T01:20:00Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T01:25:55Z"
     },
     {
       "id": "v9-m6concat-20261203",
@@ -22314,9 +22315,10 @@
         "V8_ARMS": "M6_CONCAT"
       },
       "kernel_slug": "v9-m6concat-20261203",
-      "status": "pending",
+      "status": "pushed_async",
       "created_at_utc": "2026-12-03T01:20:00Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T01:25:57Z"
     },
     {
       "id": "v9-m6-20261203-st",
@@ -22333,11 +22335,12 @@
       "env": {
         "KERNEL_REF": "wsh1hky/v9-m6-20261203"
       },
-      "status": "pending",
+      "status": "completed",
       "created_at_utc": "2026-12-03T01:20:00Z",
       "target_kernel_slug": "v9-m6-20261203",
       "kernel_slug": "v9-m6-20261203-st",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T01:25:58Z"
     },
     {
       "id": "v9-m6concat-20261203-st",
@@ -22354,11 +22357,12 @@
       "env": {
         "KERNEL_REF": "wsh1hky/v9-m6concat-20261203"
       },
-      "status": "pending",
+      "status": "completed",
       "created_at_utc": "2026-12-03T01:20:00Z",
       "target_kernel_slug": "v9-m6concat-20261203",
       "kernel_slug": "v9-m6concat-20261203-st",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T01:26:00Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"

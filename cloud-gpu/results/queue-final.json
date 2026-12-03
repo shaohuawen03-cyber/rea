@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-03T00:48:14Z",
+  "updated_at_utc": "2026-12-03T01:25:16Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -22235,6 +22235,134 @@
       "created_at_utc": "2026-12-03T00:48:14Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-03T00:48:51Z"
+    },
+    {
+      "id": "v9-m6-20261203",
+      "provider": "kaggle",
+      "mode": "run",
+      "script_path": "cloud-gpu/jobs/v8_train.py",
+      "script_args": [],
+      "accelerator": "NvidiaTeslaT4",
+      "extra_pip": [
+        "gdown",
+        "requests",
+        "fair-esm",
+        "pyyaml",
+        "biopython",
+        "pandas",
+        "scikit-learn",
+        "joblib",
+        "edlib",
+        "pytest"
+      ],
+      "serve_minutes": 20.0,
+      "wait": false,
+      "timeout_sec": 19800,
+      "note": "v9 M6 - attention: the 35 descriptors query per-residue keys; the arm that could pass gate B Protocol: cloud-gpu/jobs/v9_fusion_protocol.md, written before this job was queued.",
+      "env": {
+        "REA_BRANCH": "arena/85a1409e-rea",
+        "V9_STAGE": "v9",
+        "V9_EPOCHS": "60",
+        "V9_FOLDS": "5",
+        "V9_SEEDS": "1,2,3",
+        "V9_TARGET_FPR": "0.01",
+        "V9_OUT_DIR": "/kaggle/working",
+        "V9_FEATURE_BATCH": "64",
+        "EVIDENCE_AUDIT_ID": "1MWre9VE-emU1Ubxi838aLP8VskFWCtI9",
+        "V6_IDENTITY": "0.90",
+        "V8_ARMS": "M6"
+      },
+      "kernel_slug": "v9-m6-20261203",
+      "status": "pushed_async",
+      "created_at_utc": "2026-12-03T01:20:00Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T01:25:55Z"
+    },
+    {
+      "id": "v9-m6concat-20261203",
+      "provider": "kaggle",
+      "mode": "run",
+      "script_path": "cloud-gpu/jobs/v8_train.py",
+      "script_args": [],
+      "accelerator": "NvidiaTeslaT4",
+      "extra_pip": [
+        "gdown",
+        "requests",
+        "fair-esm",
+        "pyyaml",
+        "biopython",
+        "pandas",
+        "scikit-learn",
+        "joblib",
+        "edlib",
+        "pytest"
+      ],
+      "serve_minutes": 20.0,
+      "wait": false,
+      "timeout_sec": 19800,
+      "note": "v9 M6_CONCAT - attribution control: same fusion width, attention replaced by max-pooling the residue tap. Without it an M6 win cannot be separated from a wider head. Protocol: cloud-gpu/jobs/v9_fusion_protocol.md, written before this job was queued.",
+      "env": {
+        "REA_BRANCH": "arena/85a1409e-rea",
+        "V9_STAGE": "v9",
+        "V9_EPOCHS": "60",
+        "V9_FOLDS": "5",
+        "V9_SEEDS": "1,2,3",
+        "V9_TARGET_FPR": "0.01",
+        "V9_OUT_DIR": "/kaggle/working",
+        "V9_FEATURE_BATCH": "64",
+        "EVIDENCE_AUDIT_ID": "1MWre9VE-emU1Ubxi838aLP8VskFWCtI9",
+        "V6_IDENTITY": "0.90",
+        "V8_ARMS": "M6_CONCAT"
+      },
+      "kernel_slug": "v9-m6concat-20261203",
+      "status": "pushed_async",
+      "created_at_utc": "2026-12-03T01:20:00Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T01:25:57Z"
+    },
+    {
+      "id": "v9-m6-20261203-st",
+      "provider": "kaggle",
+      "mode": "status",
+      "script_path": "",
+      "script_args": [],
+      "accelerator": "none",
+      "extra_pip": [],
+      "serve_minutes": 5.0,
+      "wait": false,
+      "timeout_sec": 900,
+      "note": "status poll for v9-m6-20261203",
+      "env": {
+        "KERNEL_REF": "wsh1hky/v9-m6-20261203"
+      },
+      "status": "completed",
+      "created_at_utc": "2026-12-03T01:20:00Z",
+      "target_kernel_slug": "v9-m6-20261203",
+      "kernel_slug": "v9-m6-20261203-st",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T01:25:58Z"
+    },
+    {
+      "id": "v9-m6concat-20261203-st",
+      "provider": "kaggle",
+      "mode": "status",
+      "script_path": "",
+      "script_args": [],
+      "accelerator": "none",
+      "extra_pip": [],
+      "serve_minutes": 5.0,
+      "wait": false,
+      "timeout_sec": 900,
+      "note": "status poll for v9-m6concat-20261203",
+      "env": {
+        "KERNEL_REF": "wsh1hky/v9-m6concat-20261203"
+      },
+      "status": "completed",
+      "created_at_utc": "2026-12-03T01:20:00Z",
+      "target_kernel_slug": "v9-m6concat-20261203",
+      "kernel_slug": "v9-m6concat-20261203-st",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T01:26:00Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
