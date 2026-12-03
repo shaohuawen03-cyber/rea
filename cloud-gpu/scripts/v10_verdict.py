@@ -65,7 +65,10 @@ def read_scores(path: str) -> dict:
             # positional join would silently mis-pair if two pools were ever reordered.
             if not sid:
                 raise SystemExit(f"{path}: no seq_id column - refusing to pair by position")
-            score = row.get("LORA_M3") or row.get("score") or row.get("probs")
+            # Reference arms name the column after their model (M3, M6, C1...), so accept
+            # any of those rather than demanding one fixed header.
+            score = (row.get("LORA_M3") or row.get("score") or row.get("probs")
+                     or row.get("M3") or row.get("M6") or row.get("C1"))
             if score in (None, ""):
                 raise SystemExit(f"{path}: no score column found in {list(row)}")
             out[sid] = (int(float(row["label"])), row.get("layer", ""), float(score))
