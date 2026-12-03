@@ -1,0 +1,18 @@
+{
+  "job_id": "v10-cancel-dead",
+  "provider": "kaggle",
+  "mode": "cancel",
+  "cancelled": [
+    {
+      "ref": "wsh1hky/v10-lora-20261203",
+      "ok": false,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://api.kaggle.com/v1/kernels.KernelsApiService/CancelKernelSession"
+    },
+    {
+      "ref": "wsh1hky/v10-lora-20261203b",
+      "ok": false,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://api.kaggle.com/v1/kernels.KernelsApiService/CancelKernelSession"
+    }
+  ],
+  "checked_at_utc": "2026-12-03T13:06:39Z"
+}
