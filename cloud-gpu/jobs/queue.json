@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-03T17:08:59Z",
+  "updated_at_utc": "2026-12-03T17:22:08Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -24801,6 +24801,33 @@
       "created_at_utc": "2026-12-03T17:08:59Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-03T17:09:36Z"
+    },
+    {
+      "id": "v10-cancel-old",
+      "provider": "kaggle",
+      "mode": "cancel",
+      "script_path": "",
+      "script_args": [],
+      "accelerator": "none",
+      "extra_pip": [],
+      "serve_minutes": 0,
+      "wait": false,
+      "timeout_sec": 900,
+      "env": {},
+      "status": "pending",
+      "target_kernel_slug": "v9-m6concat-20261203-r3",
+      "kernel_slugs": [
+        "v9-m6concat-20261203-r3",
+        "v9-m6concat-20261203",
+        "v9-m6-20261203",
+        "v8-c1b-20261203",
+        "v7-train-ab5-20261201",
+        "v7-train-ab4-20261201"
+      ],
+      "note": "cancel any lingering sessions from the finished v7-v9 arms",
+      "kernel_slug": "v10-cancel-old",
+      "created_at_utc": "2026-12-03T17:22:08Z",
+      "workflow_run": null
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
