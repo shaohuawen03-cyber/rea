@@ -30,6 +30,15 @@ Spearman 相关系数在本文正例上达 0.463，说明模型主要在识别"�
 （117,172 个 UniProt 蛋白经物种排除 94,435 个，最终取 6,000 条片段，覆盖 298 个物种，
 与训练负例字面重叠为 0），在该池上主模型外部 AUROC 为 0.9907（95% CI [0.9893, 0.9922]）。
 
+在上述框架下，本文进一步追问：1% 假阳性率下约 0.40 的灵敏度，究竟是可修的方法问题，
+还是能力边界？为此执行了三组预注册对照实验，逐项排除并**如实报告未通过的项**：
+换 checkpoint 选优指标无效（Δ = −0.0054）；把冻结表征从 35M 换成 650M（18 倍参数）
+只换来 `matched_only` 灵敏度 +0.0073（0.3746 → 0.3819），门限 0.55 仍未通过；
+取层从末层换到第 24 层反而更低（配对差 +0.0321，95% CI 不跨零）。
+因此本文明确声明：**在冻结表征与当前负例难度下，该边界不随头部容量、选优规则、
+表征规模或取层而移动**；尚未检验的是主干可训练性与残基级融合方式——后者由带有等宽度
+拼接对照臂的 v9 实验专门检验，且本文规定：**对照臂缺失时不得主张注意力有效**。
+
 本文的主要贡献不在于绝对性能，而在于提供了一套可复核的评测框架，使"模型是否真的在读
 序列"成为一个可度量、可比较的问题。
 
@@ -76,6 +85,19 @@ from the training pool: of 117,172 UniProt proteins, 94,435 were excluded for sp
 overlap, yielding 6,000 fragments across 298 species with zero literal overlap with the
 training negatives. On that pool the main model reaches external AUROC 0.9907
 (95% CI [0.9893, 0.9922]).
+
+The protocol then asks what a sensitivity of about 0.40 at 1% FPR actually is: a fixable
+methodological problem or a capability boundary. Three pre-registered controls were run, and
+the failures are reported as failures — changing the checkpoint-selection statistic does
+nothing (Δ = −0.0054); replacing the frozen 35M representation with a 650M one (18× the
+parameters) moves the strict-denominator sensitivity by +0.0073 (0.3746 → 0.3819) and still
+misses the 0.55 gate; selecting layer 24 instead of the last layer is worse (paired
+difference +0.0321, CI excluding zero). The thesis therefore states its range explicitly:
+**with a frozen representation and these negatives, the boundary does not move with head
+capacity, selection rule, representation size or layer.** Two things remain untested — a
+trainable backbone and the residue-level fusion — and the latter is examined by a v9
+experiment whose same-width concatenation twin is what makes attribution possible; where the
+twin is absent, the thesis forbids claiming that attention helped.
 
 The contribution is not absolute performance. It is a re-derivable evaluation framework
 that makes "is the model actually reading sequence?" a measurable and comparable question.
@@ -141,6 +163,12 @@ BATTLE-AMP 基准（*Briefings in Bioinformatics*, 2026）对 10 个模型家族
 
 5. **指出并量化负例长度的混淆效应。** 以已发表模型为例，仅改负例长度分布即导致
    0.28–0.40 的 AUROC 变动，并说明该效应同样适用于本文模型。
+
+6. **用三组预注册对照实验逐项排除"灵敏度低是因为没调好"这一解释，并如实报告
+   未通过的门限。** 依次检验 checkpoint 选优规则（v7）、表征规模与取层（v8）、
+   残基级融合方式（v9，带等宽度拼接对照臂）。其中前两组已完成，第三组的结果以
+   第 4.13 节为准；无论通过与否，排除链与未检验项都写在正文里，不用"接近达标"
+   这类措辞。
 
 ### 1.4 论文贡献的边界
 
