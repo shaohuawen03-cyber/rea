@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-02T08:50:00Z",
+  "updated_at_utc": "2026-12-03T00:46:34Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -22152,6 +22152,46 @@
       "created_at_utc": "2026-12-02T08:19:02Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-02T08:20:33Z"
+    },
+    {
+      "id": "v8-c1b-20261203",
+      "provider": "kaggle",
+      "mode": "run",
+      "script_path": "cloud-gpu/jobs/v8_train.py",
+      "script_args": [],
+      "accelerator": "NvidiaTeslaT4",
+      "extra_pip": [
+        "gdown",
+        "requests",
+        "fair-esm",
+        "pyyaml",
+        "biopython",
+        "pandas",
+        "scikit-learn",
+        "joblib",
+        "edlib",
+        "pytest"
+      ],
+      "serve_minutes": 20.0,
+      "wait": false,
+      "timeout_sec": 19800,
+      "note": "v8 control C1 (retry under the replacement credential): 35M / layer 12 through the identical v8 pipeline. Supplies the matched_only baseline and the per-peptide scores that make the 650M-vs-35M paired test possible. The first attempt was refused by the exhausted weekly quota, not by anything about the arm.",
+      "env": {
+        "REA_BRANCH": "arena/85a1409e-rea",
+        "V8_ARMS": "C1",
+        "V8_EPOCHS": "60",
+        "V8_FOLDS": "5",
+        "V8_SEEDS": "1,2,3",
+        "V8_TARGET_FPR": "0.01",
+        "V8_OUT_DIR": "/kaggle/working",
+        "V8_FEATURE_BATCH": "64",
+        "EVIDENCE_AUDIT_ID": "1MWre9VE-emU1Ubxi838aLP8VskFWCtI9",
+        "V6_IDENTITY": "0.90"
+      },
+      "kernel_slug": "v8-c1b-20261203",
+      "status": "pending",
+      "created_at_utc": "2026-12-03T00:46:34Z",
+      "workflow_run": null
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
