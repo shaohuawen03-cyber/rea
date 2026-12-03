@@ -311,45 +311,53 @@ def _score_and_evaluate(pkg: Path, work: Path, out: Path, report: dict,
     import numpy as np
     import pandas as pd
 
-    sys.path.insert(0, str(pkg))
-    from dualamp_lite.headmetrics import sensitivity_at_fpr  # noqa: PLC0415
-
+    # leanrea writes test_ensemble/test_labels/test_seq_ids/test_clusters (see
+    # train.py's np.savez calls). Scoring is done on the per-seed mean, which is the
+    # ensemble column, so the numbers line up with every other arm.
     scores_npz = work / "model" / "M3_scores.npz"
     if not scores_npz.exists():
         raise RuntimeError(f"trainer produced no scores at {scores_npz}")
-    with np.load(scores_npz, allow_pickle=False) as data:
-        probs = data["probs"] if "probs" in data.files else data["scores"]
-        labels = data["labels"]
-        clusters = data.get("clusters")
-    probs = np.asarray(probs)
-    if probs.ndim == 2:
-        probs = probs.mean(axis=0)      # average the seeds, as the frozen arms do
-    labels = np.asarray(labels).astype(int)
+    with np.load(scores_npz, allow_pickle=True) as data:
+        if "test_ensemble" not in data.files:
+            raise RuntimeError(f"unexpected score keys {sorted(data.files)}")
+        probs = np.asarray(data["test_ensemble"], dtype=float)
+        labels = np.asarray(data["test_labels"]).astype(int)
+        seq_ids = [str(x) for x in data["test_seq_ids"]] if "test_seq_ids" in data.files else None
 
-    # Which pool each negative came from lives in the test split CSV, not in the scores.
-    test_csv = work / "data" / "splits_test.csv"
-    if not test_csv.exists():
-        alt = list((work / "data").glob("*test*.csv"))
-        test_csv = alt[0] if alt else None
-    if test_csv is None or not test_csv.exists():
-        raise RuntimeError("cannot find the test split to recover the negative pools")
+    # Which pool each negative came from is not in the score file. leanrea keeps it in the
+    # feature archive (layers=) alongside seqs=, at features/test_feat.npz; the split CSV at
+    # data/splits/test.csv carries the same layer column. The npz is preferred because it is
+    # written in the same row order as the tensors the model was scored on.
+    layer_of, seq_of = None, None
+    feat_npz = work / "features" / "test_feat.npz"
+    if feat_npz.exists():
+        with np.load(feat_npz, allow_pickle=False) as f:
+            layer_of = [str(x) for x in f["layers"]]
+            seq_of = [str(x) for x in f["seqs"]]
+            feat_ids = [str(x) for x in f["seq_ids"]]
+    else:
+        test_csv = work / "data" / "splits" / "test.csv"
+        if not test_csv.exists():
+            raise RuntimeError(f"no test split to recover the negative pools from ({test_csv})")
+        df = pd.read_csv(test_csv)
+        df = df[df["seq"].notna()].reset_index(drop=True)
+        feat_ids = [str(x) for x in df["seq_id"]]
+        layer_of = [str(x) for x in df["layer"]]
+        seq_of = [str(x) for x in df["seq"]]
 
-    df = pd.read_csv(test_csv)
-    df = df[df["seq"].notna()].reset_index(drop=True)
-
-    # The trainer's score order is its own; align on seq_id so a shuffled loader cannot
-    # silently pair scores with the wrong sequences. A length mismatch is fatal - silently
-    # truncating would produce a number for an experiment that did not happen.
-    with np.load(scores_npz, allow_pickle=False) as _d:
-        score_ids = _d["seq_ids"] if "seq_ids" in _d.files else None
-    if score_ids is not None and "seq_id" in df.columns:
-        lookup = {str(i): k for k, i in enumerate(score_ids)}
-        if set(df["seq_id"].astype(str)) != set(lookup):
-            raise RuntimeError("the scored peptides and the test split disagree on seq_id")
-        order = np.array([lookup[str(i)] for i in df["seq_id"].astype(str)])
-        probs = probs[order]
-        if score_ids is not None and len(score_ids) == len(labels):
-            labels = labels[order]
+    if len(feat_ids) != len(labels):
+        raise RuntimeError(
+            f"feature archive has {len(feat_ids)} test rows but {len(labels)} were scored")
+    if seq_ids is not None:
+        lookup = {sid: k for k, sid in enumerate(seq_ids)}
+        try:
+            order = np.array([lookup[i] for i in feat_ids])
+        except KeyError as exc:
+            raise RuntimeError(f"scored peptide {exc} is absent from the feature archive") from None
+    else:
+        order = np.arange(len(feat_ids))
+    layers = np.array([layer_of[i] for i in order])
+    seqs = [seq_of[i] for i in order]
 
     rec = {"n": {"total": int(len(labels)), "pos": int(labels.sum())}}
     out_scores = []
@@ -358,14 +366,12 @@ def _score_and_evaluate(pkg: Path, work: Path, out: Path, report: dict,
         ("matched_only", lambda lab, lay: (lab == 0) & (lay == "hard_negative")),
         ("weak_only", lambda lab, lay: (lab == 0) & (lay == "negative_background")),
     ):
-        if "layer" in df.columns and len(df) == len(labels):
-            layer = df["layer"].to_numpy()
-            keep = (labels == 1) | fn(labels, layer)
-            rec["n"][name] = int((labels[keep] == 0).sum())
-            value = sensitivity_at_fpr(labels[keep], probs[keep], 0.01)
-        else:
-            rec["n"][name] = None
-            value = None
+        keep = (labels == 1) | fn(labels, layers)
+        rec["n"][name] = int((labels[keep] == 0).sum())
+        value = _sens_at_fpr(labels[keep], probs[keep], 0.01)
+        if not np.isfinite(value):
+            raise RuntimeError(f"sensitivity undefined for the {name} denominator - the "
+                               f"fractional FPR rule could not be satisfied")
         out_scores.append((name, value))
 
     rec["sensitivity"] = {k: (None if v is None else round(float(v), 4))
@@ -381,16 +387,40 @@ def _score_and_evaluate(pkg: Path, work: Path, out: Path, report: dict,
     # Persist the per-peptide scores: without them this arm could not be paired against
     # C1 or v7-A, which is the mistake v7 had to carry as a limitation.
     score_csv = out / "v10_scores_LORA.csv.gz"
-    pd.DataFrame({"seq_id": df["seq_id"] if "seq_id" in df.columns else range(len(labels)),
+    pd.DataFrame({"seq_id": feat_ids if seq_ids is None else seq_ids,
                   "label": labels,
-                  "layer": df["layer"] if "layer" in df.columns else "",
-                  "length": df["seq"].str.len() if "seq" in df.columns else 0,
+                  "layer": layers,
+                  "length": [len(x) for x in seqs],
                   "LORA_M3": probs}).to_csv(score_csv, index=False, compression="gzip")
     rec["scores_csv"] = score_csv.name
 
     if smoke:
         rec["warning"] = "SMOKE run - the numbers validate the plumbing, nothing else"
     return {"result": rec, "models": {"LORA_M3": rec}}
+
+
+def _sens_at_fpr(labels, scores, target_fpr: float = 0.01) -> float:
+    """Sensitivity at 1% FPR, using the same operating rule as v8_arm_compare.
+
+    Copied rather than imported so the GPU box does not need the other scripts, but it has
+    to stay identical: this arm is compared against numbers produced by that rule.
+    """
+    import numpy as np
+
+    labels = np.asarray(labels).astype(int)
+    scores = np.asarray(scores, dtype=float)
+    neg, pos = scores[labels == 0], scores[labels == 1]
+    if neg.size == 0 or pos.size == 0:
+        return float("nan")
+    allowed = int(np.floor(target_fpr * neg.size))
+    if allowed <= 0:
+        return float((pos >= np.nextafter(neg.max(), np.inf)).mean())
+    if allowed >= neg.size:
+        return 1.0
+    thr = np.nextafter(np.sort(neg)[::-1][allowed], np.inf)
+    if float((neg >= thr).mean()) > target_fpr + 1e-12:
+        return float("nan")
+    return float((pos >= thr).mean())
 
 
 def _auroc(labels, scores) -> float:
