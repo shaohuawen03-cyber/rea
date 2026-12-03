@@ -24882,12 +24882,13 @@
       "wait": false,
       "timeout_sec": 1800,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "target_kernel_slug": "v10-lora-20261203d",
       "note": "queue wait",
       "kernel_slug": "v10-lora-20261203d-st7",
       "created_at_utc": "2026-12-03T18:35:03Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T18:35:54Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
