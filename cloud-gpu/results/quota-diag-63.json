@@ -1,0 +1,53 @@
+{
+  "label": "diag",
+  "captured_at_utc": "2026-12-03T17:26:16Z",
+  "source": "api.kaggle.com (exact seconds)",
+  "refresh_at": "2026-12-05T00:00:00Z",
+  "accelerators": {
+    "gpu": {
+      "used_seconds": 38693.182,
+      "used_hours": 10.7481,
+      "reserved_seconds": 0.0,
+      "total_seconds": 108000.0,
+      "total_hours": 30.0,
+      "remaining_seconds": 69306.818,
+      "remaining_hours": 19.2519
+    },
+    "tpu": {
+      "used_seconds": 465.2,
+      "used_hours": 0.1292,
+      "reserved_seconds": 0.0,
+      "total_seconds": 72000.0,
+      "total_hours": 20.0,
+      "remaining_seconds": 71534.8,
+      "remaining_hours": 19.8708
+    }
+  },
+  "raw": {
+    "quotaRefreshTime": "2026-12-05T00:00:00Z",
+    "gpuQuota": {
+      "timeUsed": "38693.182s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "108000s",
+      "minimumTimeAllowed": "108000s",
+      "hasEverRun": true
+    },
+    "tpuQuota": {
+      "timeUsed": "465.200s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "72000s",
+      "minimumTimeAllowed": "72000s",
+      "hasEverRun": true
+    }
+  },
+  "auth_diagnostics": {
+    "env_KAGGLE_API_TOKEN_len": 37,
+    "env_suffix": "8fa0",
+    "access_token_exists": true,
+    "access_token_len": 37,
+    "access_token_suffix": "8fa0",
+    "vault_token_exists": true,
+    "vault_key_exists": true,
+    "kaggle_dir": true
+  }
+}

@@ -1,16 +1,16 @@
 {
-  "label": "v10-before-train-after",
-  "captured_at_utc": "2026-12-03T13:19:37Z",
+  "label": "v10-queue-stuck-after",
+  "captured_at_utc": "2026-12-03T17:26:23Z",
   "refresh_at": "2026-12-05T00:00:00Z",
   "source": "api.kaggle.com (exact seconds)",
   "gpu": {
-    "used_seconds": 38426.058,
-    "used_hours": 10.6739,
+    "used_seconds": 38693.182,
+    "used_hours": 10.7481,
     "reserved_seconds": 0.0,
     "total_seconds": 108000.0,
     "total_hours": 30.0,
-    "remaining_seconds": 69573.942,
-    "remaining_hours": 19.3261
+    "remaining_seconds": 69306.818,
+    "remaining_hours": 19.2519
   },
   "tpu": {
     "used_seconds": 465.2,
@@ -22,16 +22,16 @@
     "remaining_hours": 19.8708
   },
   "delta": {
-    "from": "2026-12-03T13:19:37Z",
-    "to": "2026-12-03T13:19:37Z",
+    "from": "2026-12-03T17:26:23Z",
+    "to": "2026-12-03T17:26:23Z",
     "accelerators": {
       "gpu": {
         "used_seconds_delta": 0.0,
         "used_hours_delta": 0.0,
-        "used_seconds_before": 38426.058,
-        "used_seconds_after": 38426.058,
-        "remaining_hours_before": 19.3261,
-        "remaining_hours_after": 19.3261
+        "used_seconds_before": 38693.182,
+        "used_seconds_after": 38693.182,
+        "remaining_hours_before": 19.2519,
+        "remaining_hours_after": 19.2519
       },
       "tpu": {
         "used_seconds_delta": 0.0,
