@@ -1,0 +1,8 @@
+{
+  "job_id": "quota-refresh-20261203-c",
+  "provider": "kaggle",
+  "mode": "status",
+  "kernel_ref": "wsh1hky/v8-c1b-20261203",
+  "status_output": "wsh1hky/v8-c1b-20261203 has status \"KernelWorkerStatus.COMPLETE\"",
+  "checked_at_utc": "2026-12-03T07:28:51Z"
+}

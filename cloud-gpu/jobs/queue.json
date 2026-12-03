@@ -24000,11 +24000,12 @@
       "wait": false,
       "timeout_sec": 300,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "note": "both kernels finished - confirm nothing is still reserved",
       "kernel_slug": "quota-probe-20261203-b",
       "created_at_utc": "2026-12-03T07:28:11Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T07:28:50Z"
     },
     {
       "id": "quota-refresh-20261203-c",
@@ -24018,12 +24019,13 @@
       "wait": false,
       "timeout_sec": 300,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "target_kernel_slug": "v8-c1b-20261203",
       "note": "sanity: C1 still COMPLETE",
       "kernel_slug": "quota-refresh-20261203-c",
       "created_at_utc": "2026-12-03T07:28:11Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T07:28:51Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
