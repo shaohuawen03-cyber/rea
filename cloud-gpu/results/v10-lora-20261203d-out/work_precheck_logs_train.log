@@ -1,0 +1,3 @@
+[2026-12-03 19:14:06] INFO    dev: 34959 peptides (7860 pos) in 33179 clusters | test: 1840 peptides (414 pos) in 1840 clusters
+[2026-12-03 19:14:06] INFO    training M3 ...
+[2026-12-03 19:14:07] INFO    step3 train_and_eval finished in 2.3s

@@ -1,0 +1,38 @@
+
+$ /usr/bin/python3 -m dualamp_lite build --workdir /kaggle/working/work --manifest /kaggle/working/v6data/sources.yaml --cluster-method precomputed --cluster-table /kaggle/working/v6data/clusters_train.tsv --no-scrambled --test-frac 0.05 --val-frac 0.03
+[19:10:00] INFO    reading sources from /kaggle/working/v6data/sources.yaml
+[19:10:00] INFO      source v6_positives_train     layer=bacterial_amp        kept= 8275 (from 8275 rows)
+[19:10:00] INFO      source v6_weak_negatives      layer=negative_background  kept=11985 (from 11985 rows)
+[19:10:00] INFO      source v6_matched_negatives   layer=hard_negative        kept= 8271 (from 8271 rows)
+[19:10:00] INFO      source v6_composition_negatives layer=hard_negative        kept= 8270 (from 8270 rows)
+[19:10:00] INFO      source v6_positive_holdout    layer=external             kept= 1879 (from 1879 rows)
+[19:10:00] INFO      source v6_negative_holdout    layer=external             kept= 2382 (from 2382 rows)
+[19:10:01] INFO      source v6_filler              layer=bacterial_amp        kept= 1655 (from 1655 rows)
+[19:10:01] INFO    after length/alphabet filtering: 42717 records
+[19:10:42] INFO      dedup: 42717 records -> 41062 unique sequences
+[19:10:42] INFO    clustering: precomputed at identity 0.40 / coverage 0.80 -> 38701 clusters
+[19:10:42] WARNING   1 homology clusters contain both labels - assigned to 'review' (never trained on)
+[19:10:57] INFO      split sizes: {'train': 33855, 'external': 4261, 'test': 1840, 'val': 1104, 'review': 2}
+[19:10:57] INFO    dataset written: 41062 sequences, 38701 clusters, test=1840 (pos=414) - see /kaggle/working/work/dataset/dataset_all.csv
+[19:10:57] INFO    step1 build_dataset finished in 57.3s
+sequences=41062 clusters=38701 test=1840
+
+$ /usr/bin/python3 -m dualamp_lite features --workdir /kaggle/working/work --backend fair-esm --batch-size 64 --model-name esm2_t12_35M_UR50D --hf-model-id facebook/esm2_t12_35M_UR50D --repr-layer 12 --max-residues 512
+[19:11:10] INFO    device: cuda
+[19:11:12] INFO      biophys 5000/33855
+[19:11:13] INFO      biophys 10000/33855
+[19:11:13] INFO      biophys 15000/33855
+[19:11:14] INFO      biophys 20000/33855
+[19:11:15] INFO      biophys 25000/33855
+[19:11:16] INFO      biophys 30000/33855
+[19:11:18] INFO    biophys: 35 features, 2 pairs with |r| >= 0.85 (see biophys_correlation.csv)
+[19:11:18] WARNING   estimated residue-tensor RAM ~37.2 GB for the train split; consider splitting the dataset or lowering --max-residues
+[19:11:18] INFO    feature backend: fair-esm
+Downloading: "https://dl.fbaipublicfiles.com/fair-esm/models/esm2_t12_35M_UR50D.pt" to /root/.cache/torch/hub/checkpoints/esm2_t12_35M_UR50D.pt
+Downloading: "https://dl.fbaipublicfiles.com/fair-esm/regression/esm2_t12_35M_UR50D-contact-regression.pt" to /root/.cache/torch/hub/checkpoints/esm2_t12_35M_UR50D-contact-regression.pt
+[19:11:56] INFO      train: 33855 x 50 x 480 (1.6 GB) in 36.2s -> train_feat.npz
+[19:11:57] INFO      val: 1104 x 50 x 480 (53.1 MB) in 1.4s -> val_feat.npz
+[19:11:59] INFO      test: 1840 x 50 x 480 (88.5 MB) in 2.1s -> test_feat.npz
+[19:12:04] INFO      external: 4261 x 50 x 480 (204.9 MB) in 4.7s -> external_feat.npz
+[19:12:04] INFO    step2 extract_features finished in 65.9s
+backend=fair-esm embed_dim=480 demo=False

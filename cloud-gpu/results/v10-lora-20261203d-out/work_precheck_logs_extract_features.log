@@ -1,0 +1,15 @@
+[2026-12-03 19:13:09] INFO    device: cuda
+[2026-12-03 19:13:10] INFO      biophys 5000/33855
+[2026-12-03 19:13:11] INFO      biophys 10000/33855
+[2026-12-03 19:13:12] INFO      biophys 15000/33855
+[2026-12-03 19:13:12] INFO      biophys 20000/33855
+[2026-12-03 19:13:13] INFO      biophys 25000/33855
+[2026-12-03 19:13:14] INFO      biophys 30000/33855
+[2026-12-03 19:13:16] INFO    biophys: 35 features, 2 pairs with |r| >= 0.85 (see biophys_correlation.csv)
+[2026-12-03 19:13:16] WARNING   estimated residue-tensor RAM ~37.2 GB for the train split; consider splitting the dataset or lowering --max-residues
+[2026-12-03 19:13:16] INFO    feature backend: fair-esm
+[2026-12-03 19:13:53] INFO      train: 33855 x 50 x 480 (1.6 GB) in 35.8s -> train_feat.npz
+[2026-12-03 19:13:54] INFO      val: 1104 x 50 x 480 (53.1 MB) in 1.4s -> val_feat.npz
+[2026-12-03 19:13:56] INFO      test: 1840 x 50 x 480 (88.5 MB) in 2.1s -> test_feat.npz
+[2026-12-03 19:14:01] INFO      external: 4261 x 50 x 480 (204.9 MB) in 4.8s -> external_feat.npz
+[2026-12-03 19:14:01] INFO    step2 extract_features finished in 53.2s

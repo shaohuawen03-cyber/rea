@@ -1,0 +1,64 @@
+{
+ "stage": "v10_trainable_backbone",
+ "arm": "LORA_M3",
+ "label": "lora_r8_on_esm2_35m",
+ "backbone": {
+  "model_name": "esm2_t12_35M_UR50D",
+  "hf_model_id": "facebook/esm2_t12_35M_UR50D",
+  "repr_layer": 12,
+  "embed_dim": 480,
+  "frozen": false,
+  "adaptation": "lora"
+ },
+ "lora": {
+  "rank": 8,
+  "alpha": 16.0,
+  "scaling": 2.0,
+  "targets": [
+   "q_proj",
+   "v_proj"
+  ],
+  "lr": 0.001
+ },
+ "head": "M3 (ConcatDual, unchanged)",
+ "select_metric": "auroc",
+ "loss": "bce",
+ "target_fpr": 0.01,
+ "gate_b_master": 0.55,
+ "primary_denominator": "matched_only",
+ "started_utc": "2026-12-03T19:08:29.524581+00:00",
+ "pre_registered": true,
+ "why": "the five-arm exclusion chain (v6 head capacity, v7 selection rule, v8 representation size, v8 layer, v9 residue-level fusion) all held the backbone frozen; this is the last explanation standing",
+ "code_commit": "dc339530be48d5b300ffac274c5a6725c7d8a562",
+ "leanrea": {
+  "pin": "f610dc00b1aec3ab948a5b77574af0e644259a13"
+ },
+ "encoder_state": "fair-esm cache",
+ "data_source": {
+  "mode": "rebuilt"
+ },
+ "schedule": {
+  "epochs": 60,
+  "folds": 5,
+  "seeds": "1,2,3",
+  "smoke": false
+ },
+ "steps": {
+  "build": {
+   "rc": 0,
+   "seconds": 59.7
+  },
+  "features": {
+   "rc": 0,
+   "seconds": 71.9
+  },
+  "precheck_train": {
+   "rc": 1,
+   "seconds": 5.7
+  }
+ },
+ "precheck_tail": "nces\n[19:12:52] INFO    clustering: precomputed at identity 0.40 / coverage 0.80 -> 38701 clusters\n[19:12:52] WARNING   1 homology clusters contain both labels - assigned to 'review' (never trained on)\n[19:13:06] INFO      split sizes: {'train': 33855, 'external': 4261, 'test': 1840, 'val': 1104, 'review': 2}\n[19:13:07] INFO    dataset written: 41062 sequences, 38701 clusters, test=1840 (pos=414) - see /kaggle/working/work_precheck/dataset/dataset_all.csv\n[19:13:07] INFO    step1 build_dataset finished in 57.0s\nsequences=41062 clusters=38701 test=1840\n\n$ /usr/bin/python3 -m dualamp_lite features --workdir /kaggle/working/work_precheck --backend fair-esm --batch-size 64 --model-name esm2_t12_35M_UR50D --hf-model-id facebook/esm2_t12_35M_UR50D --repr-layer 12 --max-residues 512\n[19:13:09] INFO    device: cuda\n[19:13:10] INFO      biophys 5000/33855\n[19:13:11] INFO      biophys 10000/33855\n[19:13:12] INFO      biophys 15000/33855\n[19:13:12] INFO      biophys 20000/33855\n[19:13:13] INFO      biophys 25000/33855\n[19:13:14] INFO      biophys 30000/33855\n[19:13:16] INFO    biophys: 35 features, 2 pairs with |r| >= 0.85 (see biophys_correlation.csv)\n[19:13:16] WARNING   estimated residue-tensor RAM ~37.2 GB for the train split; consider splitting the dataset or lowering --max-residues\n[19:13:16] INFO    feature backend: fair-esm\n[19:13:53] INFO      train: 33855 x 50 x 480 (1.6 GB) in 35.8s -> train_feat.npz\n[19:13:54] INFO      val: 1104 x 50 x 480 (53.1 MB) in 1.4s -> val_feat.npz\n[19:13:56] INFO      test: 1840 x 50 x 480 (88.5 MB) in 2.1s -> test_feat.npz\n[19:14:01] INFO      external: 4261 x 50 x 480 (204.9 MB) in 4.8s -> external_feat.npz\n[19:14:01] INFO    step2 extract_features finished in 53.2s\nbackend=fair-esm embed_dim=480 demo=False\n\n$ /usr/bin/python3 -m dualamp_lite train --workdir /kaggle/working/work_precheck --models M3 --seeds 1 --folds 1 --epochs 1 --loss bce --lr 0.001 --select-metric auroc --target-fpr 0.01\n[v10] dataset + encoder hook installed\n[v10] LoRA hook installed; adapted: pending\n[19:14:06] INFO    dev: 34959 peptides (7860 pos) in 33179 clusters | test: 1840 peptides (414 pos) in 1840 clusters\n[19:14:06] INFO    training M3 ...\n[19:14:07] INFO    step3 train_and_eval finished in 2.3s\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/tmp/v10-lojt7fwz/leanrea/dualamp-lite/dualamp_lite/__main__.py\", line 4, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/tmp/v10-lojt7fwz/leanrea/dualamp-lite/dualamp_lite/cli.py\", line 365, in main\n    return args.func(args)\n           ~~~~~~~~~^^^^^^\n  File \"/tmp/v10-lojt7fwz/leanrea/dualamp-lite/dualamp_lite/cli.py\", line 164, in cmd_train\n    payload = run_training(_train_cfg(args), paths, logger=logger,\n                           external=not args.no_external, force=args.force)\n  File \"/tmp/v10-lojt7fwz/leanrea/dualamp-lite/dualamp_lite/train.py\", line 607, in run_training\n    result = train_torch_model(name, dev, test, cfg, paths, embed_dim, n_physio, logger)\n  File \"/tmp/v10-lojt7fwz/leanrea/dualamp-lite/dualamp_lite/train.py\", line 356, in train_torch_model\n    folds = make_folds(dev.labels, dev.clusters, cfg.folds, seed)\n  File \"/tmp/v10-lojt7fwz/leanrea/dualamp-lite/dualamp_lite/train.py\", line 333, in make_folds\n    splitter = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=seed)\n  File \"/usr/local/lib/python3.13/dist-packages/sklearn/model_selection/_split.py\", line 985, in __init__\n    super().__init__(n_splits=n_splits, shuffle=shuffle, random_state=random_state)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/sklearn/model_selection/_split.py\", line 355, in __init__\n    raise ValueError(\n    ...<3 lines>...\n    )\nValueError: k-fold cross-validation requires at least one train/test split by setting n_splits=2 or more, got n_splits=1.\n",
+ "status": "FAILED",
+ "error": "RuntimeError: precheck training failed (rc=1) - the full run was never started, so no quota was spent on it",
+ "completed_utc": "2026-12-03T19:14:07.727603+00:00"
+}
