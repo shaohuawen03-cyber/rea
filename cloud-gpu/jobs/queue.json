@@ -22716,12 +22716,13 @@
       "wait": false,
       "timeout_sec": 900,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "target_kernel_slug": "v9-m6-20261203",
       "note": "status poll 10 for v9 M6",
       "kernel_slug": "v9-m6-20261203-st10",
       "created_at_utc": "2026-12-03T01:51:21Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T01:52:06Z"
     },
     {
       "id": "v8-c1b-20261203-st10",
@@ -22735,12 +22736,13 @@
       "wait": false,
       "timeout_sec": 900,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "target_kernel_slug": "v8-c1b-20261203",
       "note": "status poll 10 for C1",
       "kernel_slug": "v8-c1b-20261203-st10",
       "created_at_utc": "2026-12-03T01:51:21Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T01:52:06Z"
     },
     {
       "id": "v9-m6concat-20261203-st5",
@@ -22754,12 +22756,13 @@
       "wait": false,
       "timeout_sec": 900,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "target_kernel_slug": "v9-m6concat-20261203",
       "note": "does the M6_CONCAT kernel exist yet, or does the arm still need a push?",
       "kernel_slug": "v9-m6concat-20261203-st5",
       "created_at_utc": "2026-12-03T01:51:21Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T01:52:07Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
