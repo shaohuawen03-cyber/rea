@@ -275,3 +275,33 @@ def test_single_column_file_still_works_without_a_name(tmp_path):
                         column="M6")
     got = mod.read_scores(str(path))
     assert got["column"] == "M6"
+
+
+def test_smoke_run_can_never_pass_as_a_result(tmp_path):
+    """The driver writes a combined report; a synthetic run must be rejected by the verdict.
+
+    This is the contract between v8_train.py (V9_STAGE=v9) and this script: the combined
+    report has one arm per experiment, each carrying its own ``result``. A report built from
+    a smoke run carries status SMOKE_ONLY and backend mock, and both must surface as
+    protocol problems - otherwise a plumbing test could be quoted as a finding.
+    """
+    import json
+    mod = load_verdict()
+    combined = {"stage": "dualamp_v9_fusion", "protocol": {"ran": ["M6"]},
+                "arms": {"M6": {"spec": {"model": "M6"}, "status": "ok",
+                                "result": {"status": "SMOKE_ONLY",
+                                           "feature_meta": {"backend": "mock",
+                                                            "repr_layer": 12, "embed_dim": 480},
+                                           "backbone": {"model_name": "esm2_t12_35M_UR50D"},
+                                           "model": {"class": "BiophysAttendsResidues",
+                                                     "use_attention": True},
+                                           "models": {"M6": {"auroc": 0.9,
+                                                             "sensitivity": {"matched_only": 0.99}}}}}}}
+    path = tmp_path / "combined.json"
+    path.write_text(json.dumps(combined), encoding="utf-8")
+    problems = mod.protocol_problems([json.loads(path.read_text())])
+    assert any("SMOKE_ONLY" in p for p in problems)
+    assert any("mock" in p for p in problems)
+    # and the number itself must not be quoted anywhere in the outcome
+    numbers = mod.arm_numbers(json.loads(path.read_text()))
+    assert numbers["M6"]["matched_only"] == 0.99   # read, but flagged
