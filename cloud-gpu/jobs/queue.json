@@ -24695,11 +24695,12 @@
         "V10_OUT_DIR": "/kaggle/working",
         "V10_FEATURE_BATCH": "64"
       },
-      "status": "pending",
+      "status": "pushed_async",
       "note": "full arm with the in-slot precheck. Re-pushed under a new slug because the first one sat QUEUED for 3.5h; if this also queues, the constraint is the account's GPU slot pool rather than this kernel.",
       "kernel_slug": "v10-lora-20261203d",
       "created_at_utc": "2026-12-03T15:41:07Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T15:41:48Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
