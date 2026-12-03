@@ -607,17 +607,60 @@ def main() -> int:
         train_py.write_text(src + "\n\n" + TRAIN_PATCH, encoding="utf-8")
         log("LoRA hook appended to dualamp_lite/train.py")
 
-        t0 = time.time()
-        cmd = [sys.executable, "-m", "dualamp_lite", "train", "--workdir", str(work),
-               "--models", "M3", "--seeds", seeds, "--folds", folds,
-               "--epochs", epochs, "--loss", "bce", "--lr", str(lr),
-               "--select-metric", "auroc", "--target-fpr", str(target_fpr)]
         train_env = {**os.environ, "PYTHONPATH": str(pkg),
                      "V10_LORA_MODULE": os.environ["V10_LORA_MODULE"]}
         if encoder_state is not None:
             train_env["V10_ENCODER_STATE"] = str(encoder_state)
         else:
             train_env.pop("V10_ENCODER_STATE", None)
+
+        # A full run costs hours of GPU on top of hours of queue, and the one thing that can
+        # still be wrong at this point is the encoder-in-graph path itself: an OOM, a shape
+        # mismatch, or adapters that never reach the optimiser. Proving it on a 1-epoch,
+        # 1-fold, 1-seed slice costs minutes and turns a wasted slot into a log line.
+        # Set V10_PRECHECK=0 only when re-running a configuration already proven on this box.
+        if not smoke and os.environ.get("V10_PRECHECK", "1") == "1":
+            # The precheck gets its OWN workdir. leanrea reuses model/<name>_results.json when
+            # the seed list matches, so writing the 1-epoch run into the real workdir would
+            # make the full run adopt it - the arm would report a one-epoch probe as a
+            # 60-epoch result, with nothing in the logs looking wrong.
+            pre_work = out / "work_precheck"
+            pre_work.mkdir(parents=True, exist_ok=True)
+            for step_name, cmd in steps:
+                pre_cmd = [c.replace(str(work), str(pre_work)) for c in cmd]
+                rc = run(pre_cmd, cwd=pkg, env={**os.environ, "PYTHONPATH": str(pkg)},
+                         log_path=out / "v10_precheck.log")
+                if rc != 0:
+                    raise RuntimeError(f"precheck {step_name} failed (rc={rc})")
+            pre_env = {**train_env, "V10_PRECHECK_RUN": "1"}
+            pre_cmd = [sys.executable, "-m", "dualamp_lite", "train", "--workdir",
+                       str(pre_work), "--models", "M3", "--seeds", "1", "--folds", "1",
+                       "--epochs", "1", "--loss", "bce", "--lr", str(lr),
+                       "--select-metric", "auroc", "--target-fpr", str(target_fpr)]
+            t0 = time.time()
+            rc = run(pre_cmd, cwd=pkg, env=pre_env, log_path=out / "v10_precheck.log")
+            report["steps"]["precheck_train"] = {"rc": rc,
+                                                 "seconds": round(time.time() - t0, 1)}
+            if rc != 0:
+                report["precheck_tail"] = (out / "v10_precheck.log").read_text(
+                    errors="replace")[-4000:]
+                raise RuntimeError(f"precheck training failed (rc={rc}) - the full run was "
+                                   "never started, so no quota was spent on it")
+            # A zero exit code is not proof the adapter path ran: if the hook failed to
+            # install, training still succeeds - it just trains a frozen model. The precheck
+            # must show the hook's own marker in its log.
+            pre_log = (out / "v10_precheck.log").read_text(errors="replace")
+            if "LoRA hook installed" not in pre_log:
+                raise RuntimeError("the LoRA hook never announced itself in the precheck - "
+                                   "refusing to spend the full run on a frozen backbone")
+            report["precheck"] = {"hook_installed": True,
+                                  "workdir": str(pre_work)}
+
+        cmd = [sys.executable, "-m", "dualamp_lite", "train", "--workdir", str(work),
+               "--models", "M3", "--seeds", seeds, "--folds", folds,
+               "--epochs", epochs, "--loss", "bce", "--lr", str(lr),
+               "--select-metric", "auroc", "--target-fpr", str(target_fpr)]
+        t0 = time.time()
         rc = run(cmd, cwd=pkg, env=train_env, log_path=out / "v10_train.log")
         report["steps"]["train"] = {"rc": rc, "seconds": round(time.time() - t0, 1)}
         if rc != 0:
