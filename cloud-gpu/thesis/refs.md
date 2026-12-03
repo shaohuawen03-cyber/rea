@@ -56,6 +56,11 @@ discovery of novel antimicrobial peptides effective against WHO priority pathoge
 *BMC Genomics*, 2022, 23: 77. DOI: 10.1186/s12864-022-08310-4.
 [用于 §4.6，记为 unavailable]
 
+[13] Rives A, Meier J, Sercu T, Goyal S, Lin Z, Liu J, Guo D, Ott M, Zitnick CL, Ma J,
+Fergus R. Biological structure and function emerge from scaling unsupervised learning to
+250 million protein sequences. *PNAS*, 2021, 118(15): e2016239118.
+DOI: 10.1073/pnas.2016239118.　[用于 §3.3.1、§4.12（取层假设的来源）]
+
 [12] Ellerbrock R, Valentini A, Paul AC, Mukhopadhyay S, Perelshtein MR. Sequence-based
 therapeutic peptide classification with augmented negative sampling. *bioRxiv*, 2026.
 DOI: 10.64898/2026.06.07.730473.　[用于 §2.2，仅作方法学参考，未使用其数据]
@@ -63,6 +68,10 @@ DOI: 10.64898/2026.06.07.730473.　[用于 §2.2，仅作方法学参考，未�
 ---
 
 ### 关于引用完整性的说明
+
+0. **参考文献按首次出现顺序编号，新增条目插在原编号之前时须重排后续编号。**
+   [13] 是 v8/v9 写作期间补入的（取层假设的直接出处），目前排在 [12] 之前；
+   最终排版前应按正文首次引用顺序重排全部编号。这一步尚未做，是编辑工作而非内容问题。
 
 1. **未引用任何无法核对的一手数据。** 正文中所有复现或对照的数字都来自本仓库
    `cloud-gpu/results/` 下的 JSON，而非从上述文献中转录。文献只用于说明方法的出处与
