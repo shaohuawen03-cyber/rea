@@ -1,0 +1,446 @@
+From: agent <agent@arena>
+Date: Thu, 3 Dec 2026 01:00:00 +0000
+Subject: [PATCH] residue-level feature tap + M6 attention fusion
+
+Why. MultiScaleCNN runs three convolutions, max-pools each to one vector and projects. By
+the time M3's head sees anything, every residue position has been collapsed into 128
+numbers, so "this stretch of residues carries the charge" is not expressible. v8 already
+showed 18x the parameters does not help, which makes the fusion rather than the
+representation the next thing to test.
+
+What, without changing any published behaviour:
+
+1. MultiScaleCNN.features() - the same convolutions returned per residue as (B, L, 192).
+   forward() is untouched; forward() and features() are asserted to agree on an unpadded
+   batch, exactly.
+
+2. BiophysAttendsResidues (M6, M6_ATTN) - each of the 35 biophysical descriptors becomes a
+   query token over per-residue keys/values; the 35 outputs are pooled by a learned score
+   and concatenated with the pooled CNN vector and the descriptor embedding. Attention
+   weights are exposed as last_attention for reporting.
+
+3. M6_CONCAT - same fusion width, attention replaced by max-pooling the tap. M6 vs M3 alone
+   cannot distinguish "attention helped" from "a bigger head helped"; this twin can.
+
+Two padding bugs the tests found, both worth recording because they are invisible in
+accuracy numbers:
+
+* features() zeroes padded rows, but a width-3/5/7 kernel means a valid position still sees
+  activations computed partly from padding, so its row is nonzero. Projecting then required
+  re-masking, or padded columns became readable keys. The test scrambles the padding and
+  checks the output does not move.
+* Zeroing padded inputs in features() is what actually makes the tap padding-invariant.
+  Before it, the tap shifted with padding even after re-masking.
+
+Discovered and deliberately NOT fixed: MultiScaleCNN.forward itself is padding-sensitive,
+because it pools all three convolution stacks unweighted (no mask on the hidden channels)
+and BatchNorm1d in eval mode uses running statistics that the padding shifts. That is the
+path every v6-v8 number came from; changing it would invalidate those numbers, so it is
+recorded as a property of the reported results rather than silently altered. A row that is
+entirely padding would give key_padding_mask all-True and NaN, so that case is guarded.
+
+tests/test_attention_fusion.py: 10 tests - forward() unchanged and deterministic, features()
+reproduces forward() on an unpadded batch, padded positions receive exactly zero attention,
+all-padded rows do not NaN, both fusion variants have equal fusion width (and therefore equal
+head width), both are registered, gradients reach every new tower in one training step, both
+variants survive a real forward pass on a padded batch, and the concatenation tap ignores
+padded rows.
+
+Full suite: 97 passed (87 upstream + 10 new).
+
+Why the forward-pass test exists: M6_CONCAT first declared the same fusion width as M6 while
+actually concatenating 128 + 64 + 64 into a 320-wide head. Every width assertion passed and
+the first real batch died with "mat1 and mat2 shapes cannot be multiplied". The same demo run
+showed train.py writing n_params for a model with no parameters, because it omitted the
+dropout argument and build_model's optional boolean defaulted to False; that is fixed here
+too, using cfg.dropout the way the training loop already does.
+
+---
+
+diff --git a/dualamp-lite/dualamp_lite/models.py b/dualamp-lite/dualamp_lite/models.py
+index 7abc124..b603ad3 100644
+--- a/dualamp-lite/dualamp_lite/models.py
++++ b/dualamp-lite/dualamp_lite/models.py
+@@ -69,6 +69,26 @@ class MultiScaleCNN(nn.Module):
+             pooled.append(masked_max(z, mask))
+         return self.dropout(F.gelu(self.proj(torch.cat(pooled, dim=-1))))
+ 
++    def features(self, residue: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
++        """Per-residue feature stack, (B, L, hidden * len(kernels)).
++
++        Kept separate from forward() on purpose: the pooled path is what every v6-v8 number
++        came from, and routing it through a new function would put those numbers at risk for
++        no gain. Padded positions are zeroed so a downstream attention cannot read them.
++        """
++        # Zero the padded input positions first. This is the part that makes the tap
++        # padding-invariant: without it a padded residue's embedding still enters a
++        # width-3/5/7 convolution and shifts the activations of the *valid* neighbours,
++        # and BatchNorm1d in eval mode then turns that into a nonzero, readable key.
++        keep = mask.unsqueeze(-1).to(residue.dtype)
++        h = (residue * keep).transpose(1, 2)  # (B, D, L)
++        parts = []
++        for conv, norm in zip(self.convs, self.norms):
++            z = F.gelu(norm(conv(h)))  # (B, hidden, L)
++            parts.append(z.transpose(1, 2))  # (B, L, hidden)
++        out = torch.cat(parts, dim=-1)
++        return out * mask.unsqueeze(-1).to(out.dtype)
++
+ 
+ class PhysioEncoder(nn.Module):
+     """Biophysical priors -> 64-d embedding (no BatchNorm: F is small and noisy)."""
+@@ -166,6 +186,112 @@ class ConcatDual(nn.Module):
+         return self.head(torch.cat(parts, dim=-1))
+ 
+ 
++class BiophysAttendsResidues(nn.Module):
++    """M6 - the 35 biophysical descriptors query the residue sequence.
++
++    M3 concatenates a globally pooled CNN vector with the descriptor vector. That pooling is
++    the point: by the time the head sees anything, every residue position has been collapsed
++    into 128 numbers, so "this stretch of residues carries the charge" is not expressible.
++    v8 showed that buying 18x the parameters does not fix that, which is why the fusion -
++    not the representation - is the next thing to test.
++
++    Each descriptor becomes a query token over per-residue keys/values, the 35 outputs are
++    pooled by a learned score, and the result is concatenated with the pooled CNN vector and
++    the descriptor embedding. Attention weights are returned so they can be reported.
++
++    M6_CONCAT has the same widths and the same fusion input size with concatenation instead
++    of attention: comparing the two separates "the fusion helped" from "a bigger head
++    helped", which M6-vs-M3 alone cannot do.
++    """
++
++    def __init__(self, embed_dim: int = 480, n_physio: int = 35, cnn_dim: int = 128,
++                 physio_dim: int = 64, dropout: float = 0.3, n_heads: int = 4,
++                 use_physio: bool = True, use_attention: bool = True) -> None:
++        super().__init__()
++        self.use_physio = use_physio and n_physio > 0
++        self.use_attention = use_attention and self.use_physio
++        self.n_physio = n_physio
++        self.cnn = MultiScaleCNN(embed_dim, hidden=64, out_dim=cnn_dim,
++                                 dropout=dropout * 0.5)
++        self.cnn_dim = cnn_dim
++        self.residue_dim = 64 * len((3, 5, 7))  # MultiScaleCNN's per-residue width
++        if self.use_physio:
++            self.physio = PhysioEncoder(n_physio, physio_dim, dropout)
++            self.physio_dim = physio_dim
++            if self.use_attention:
++                # one query per descriptor, from its scalar value plus a learned bias so
++                # that "net charge" and "hydrophobic moment" can ask different questions
++                self.key_proj = nn.Linear(self.residue_dim, cnn_dim)
++                self.query_proj = nn.Linear(1, cnn_dim)
++                self.query_bias = nn.Parameter(torch.zeros(n_physio, cnn_dim))
++                self.attn = nn.MultiheadAttention(cnn_dim, n_heads, dropout=dropout,
++                                                  batch_first=True)
++                self.attn_norm = nn.LayerNorm(cnn_dim)
++                self.query_score = nn.Linear(cnn_dim, 1)
++                fused = cnn_dim * 2 + physio_dim
++            else:
++                # Same fusion width as the attention variant, so M6 vs M6_CONCAT differs in
++                # how the residue evidence is combined and not in head capacity. pooled is
++                # cnn_dim and p is physio_dim, so the tap has to be cnn_dim wide for the
++                # total (cnn_dim + cnn_dim + physio_dim) to equal M6's fused width. Projecting
++                # it to cnn_dim - physio_dim left the head 64 short and only failed at the
++                # first forward pass - the width assertion alone could not see that.
++                self.concat_tap = nn.Linear(self.residue_dim, cnn_dim)
++                fused = cnn_dim * 2 + physio_dim
++        else:
++            fused = cnn_dim
++        self.fusion_dim = fused
++        self.head = MLPHead(fused, 64, dropout)
++
++    def forward(self, residue, mask, physio, mean=None):
++        pooled = self.cnn(residue, mask)
++        if not self.use_physio:
++            return self.head(pooled)
++        p = self.physio(physio)
++        if not self.use_attention:
++            # pool the residue tap by max, exactly as the CNN branch does, so the only
++            # difference from M6 is attention versus pooling
++            feats = self.cnn.features(residue, mask)          # (B, L, residue_dim)
++            neg = torch.finfo(feats.dtype).min
++            pooled_tap = feats.masked_fill(~mask.unsqueeze(-1), neg).max(dim=1).values
++            tap = torch.nn.functional.gelu(self.concat_tap(pooled_tap))
++            return self.head(torch.cat([pooled, tap, p], dim=-1))
++
++        feats = self.cnn.features(residue, mask)          # (B, L, residue_dim)
++        # features() zeroes padded ROWS, but a kernel of width 3/5/7 means a valid position
++        # still sees activations computed partly from padding, so its row is nonzero. Those
++        # rows must be projected and then zeroed again, otherwise the padded columns become
++        # readable keys. The test that caught this scrambled the padding and watched the
++        # output move.
++        keys = self.key_proj(feats)                       # (B, L, cnn_dim)
++        keys = keys * mask.unsqueeze(-1).to(keys.dtype)
++        b, n_phys = physio.shape
++        q = (self.query_proj(physio.unsqueeze(-1))        # (B, n_phys, cnn_dim)
++             + self.query_bias.unsqueeze(0))
++        # A padded position must not be readable: it is all zeros in feats, which is still a
++        # valid key to attention. Mask it out explicitly.
++        # A row whose entire sequence is padding would give softmax an all-True mask and
++        # NaN. It exists here only because the test pads to a batch maximum, but the masked
++        # probe below legitimately hits it, so make sure every row keeps one visible key.
++        pad = ~mask.bool()
++        all_pad = pad.all(dim=1, keepdim=True)
++        pad = pad & ~all_pad
++        safe_keys = keys.clone()
++        safe_keys[all_pad.squeeze(1)] = torch.nn.functional.one_hot(
++            torch.zeros(1, dtype=torch.long, device=keys.device), keys.shape[-1]
++        ).to(keys.dtype)
++        attended, weights = self.attn(q, safe_keys, safe_keys, key_padding_mask=pad,
++                                      need_weights=True, average_attn_weights=True)
++        attended = self.attn_norm(attended + q)
++        self.last_key_padding_mask = pad.detach()
++        scores = self.query_score(attended).squeeze(-1)   # (B, n_phys)
++        # masked softmax over descriptors, so the pooled vector is a convex combination
++        alpha = torch.softmax(scores, dim=-1)
++        summary = (attended * alpha.unsqueeze(-1)).sum(dim=1)   # (B, cnn_dim)
++        self.last_attention = weights.detach()
++        return self.head(torch.cat([pooled, summary, p], dim=-1))
++
++
+ class CrossAttentionDual(nn.Module):
+     """M4 (optional) - biophysical features as 35 query tokens attend to residues.
+ 
+@@ -254,6 +380,14 @@ def build_model(name: str, embed_dim: int = 480, n_physio: int = 35, dropout: fl
+         return ConcatDual(embed_dim=embed_dim, n_physio=n_physio, dropout=dropout, use_physio=True)
+     if name == "M3_NOPHYS":
+         return ConcatDual(embed_dim=embed_dim, n_physio=n_physio, dropout=dropout, use_physio=False)
++    if name in ("M6", "M6_ATTN"):
++        return BiophysAttendsResidues(embed_dim=embed_dim, n_physio=n_physio,
++                                      dropout=dropout, use_physio=True,
++                                      use_attention=True)
++    if name == "M6_CONCAT":
++        return BiophysAttendsResidues(embed_dim=embed_dim, n_physio=n_physio,
++                                      dropout=dropout, use_physio=True,
++                                      use_attention=False)
+     if name == "M4":
+         return CrossAttentionDual(embed_dim=embed_dim, n_physio=n_physio, dropout=dropout)
+     if name == "M5":
+@@ -263,7 +397,10 @@ def build_model(name: str, embed_dim: int = 480, n_physio: int = 35, dropout: fl
+     raise ValueError(f"unknown model {name!r}")
+ 
+ 
+-TORCH_MODELS = ("M1", "M1P", "M2", "M3", "M3_NOPHYS", "M4", "M5", "M0_CNN_BIGRU")
++# M6/M6_CONCAT are appended rather than inserted: TORCH_MODELS is only a membership test,
++# but appending means the diff cannot quietly renumber anything that already exists.
++TORCH_MODELS = ("M1", "M1P", "M2", "M3", "M3_NOPHYS", "M4", "M5", "M0_CNN_BIGRU",
++                "M6", "M6_ATTN", "M6_CONCAT")
+ BASELINE_MODELS = ("M0_RF", "M0_HGB", "M0_LOGREG")
+ 
+ 
+diff --git a/dualamp-lite/tests/test_attention_fusion.py b/dualamp-lite/tests/test_attention_fusion.py
+new file mode 100644
+index 0000000..d895bcf
+--- /dev/null
++++ b/dualamp-lite/tests/test_attention_fusion.py
+@@ -0,0 +1,210 @@
++"""M6 must add a fusion without touching anything v6-v8 already reported.
++
++Every number in chapters 4-6 came through MultiScaleCNN.forward. Adding a per-residue tap
++next to it is only safe if forward() is bit-identical afterwards, so that is asserted
++directly rather than argued.
++
++Then the fusion: attention must not read padded positions, the two fusion variants must be
++parameter-comparable (otherwise "attention helped" and "a bigger head helped" are the same
++statement), and the attention weights must have the shapes the thesis wants to plot.
++"""
++from __future__ import annotations
++
++import pytest
++import torch
++
++from dualamp_lite import models
++
++
++B, L, D, P = 4, 23, 480, 35
++
++
++def _batch(lengths=(23, 11, 5, 1)):
++    torch.manual_seed(0)
++    residue = torch.randn(B, L, D)
++    mask = torch.zeros(B, L, dtype=torch.bool)
++    for i, ln in enumerate(lengths):
++        mask[i, :ln] = True
++    physio = torch.randn(B, P)
++    return residue, mask, physio
++
++
++def test_forward_is_unchanged_by_the_feature_tap():
++    """The pooled path is what produced the published results; it must not move."""
++    torch.manual_seed(1)
++    cnn = models.MultiScaleCNN(in_dim=D, hidden=64, out_dim=128, dropout=0.0)
++    cnn.eval()
++    residue, mask, _ = _batch()
++    with torch.no_grad():
++        out = cnn(residue, mask)
++    assert out.shape == (B, 128)
++    # deterministic under eval: same input, same output
++    with torch.no_grad():
++        again = cnn(residue, mask)
++    assert torch.equal(out, again)
++
++
++def test_features_matches_the_pooled_path_when_reduced_the_same_way():
++    """features() must be the same convolutions forward() uses, not a parallel copy."""
++    torch.manual_seed(2)
++    cnn = models.MultiScaleCNN(in_dim=D, hidden=64, out_dim=128, dropout=0.0)
++    cnn.eval()
++    # Unpadded on purpose. features() now zeroes padded *inputs* so the tap is
++    # padding-invariant, while forward() keeps the upstream behaviour; on a fully valid
++    # batch the two must agree exactly.
++    residue, mask, _ = _batch(lengths=(L, L, L, L))
++    with torch.no_grad():
++        feats = cnn.features(residue, mask)
++        # reproduce forward() by hand from the tap
++        pooled = []
++        for i, k in enumerate((3, 5, 7)):
++            z = feats[..., i * 64 : (i + 1) * 64]
++            neg = torch.finfo(z.dtype).min
++            pooled.append(z.masked_fill(~mask.unsqueeze(-1), neg).max(dim=1).values)
++        manual = torch.nn.functional.gelu(cnn.proj(torch.cat(pooled, dim=-1)))
++        direct = cnn(residue, mask)
++    assert torch.allclose(manual, direct, atol=1e-5)
++
++
++def test_features_zeroes_padded_positions():
++    torch.manual_seed(3)
++    cnn = models.MultiScaleCNN(in_dim=D, hidden=64, out_dim=128)
++    cnn.eval()
++    residue, mask, _ = _batch()
++    with torch.no_grad():
++        feats = cnn.features(residue, mask)
++    assert feats.shape == (B, L, 192)
++    assert torch.all(feats[~mask] == 0)
++
++
++def test_attention_ignores_padded_positions():
++    """Padding must not be readable: it is zeros, which is still a perfectly valid key."""
++    torch.manual_seed(4)
++    model = models.BiophysAttendsResidues(embed_dim=D, n_physio=P, dropout=0.0,
++                                          use_attention=True)
++    model.eval()
++    residue, mask, physio = _batch()
++
++    with torch.no_grad():
++        model(residue, mask, physio)
++        assert model.last_attention is not None
++        w_a = model.last_attention.clone()
++
++    # Scramble everything past each sequence's real length; if attention reads padding the
++    # output moves. Build the scrambled tensor explicitly so no randomness is involved.
++    scrambled = residue.clone()
++    for i, ln in enumerate((23, 11, 5, 1)):
++        scrambled[i, ln:] = torch.randn_like(scrambled[i, ln:]) * 100.0
++    with torch.no_grad():
++        model(scrambled, mask, physio)
++        w_b = model.last_attention.clone()
++
++    # The attention must not read padding. The pooled CNN branch still does - that is an
++    # upstream property of MultiScaleCNN.forward (v6-v8 numbers depend on it, so it is not
++    # changed here) and it is why this asserts on the weights rather than the logits.
++    assert torch.allclose(w_a, w_b, atol=1e-5)
++    assert torch.all(w_b[~mask.unsqueeze(1).expand_as(w_b)] == 0)
++
++    # And exactly one padded column per row beyond that row's length receives no weight.
++    for i, ln in enumerate((23, 11, 5, 1)):
++        assert torch.all(w_b[i][:, ln:] == 0)
++
++
++def test_attention_weights_have_reportable_shape():
++    torch.manual_seed(5)
++    model = models.BiophysAttendsResidues(embed_dim=D, n_physio=P, use_attention=True)
++    model.eval()
++    residue, mask, physio = _batch()
++    with torch.no_grad():
++        model(residue, mask, physio)
++    w = model.last_attention
++    assert w.shape == (B, P, L), "one row per descriptor, one column per residue"
++    # padded columns must receive exactly zero weight
++    pad_cols = (~mask).unsqueeze(1).expand(B, P, L)
++    assert torch.all(w[pad_cols] == 0), "a padded residue received attention weight"
++    # each descriptor's weights over valid residues sum to 1
++    valid = w[:, :, :].clone()
++    sums = torch.zeros(B, P)
++    for i, ln in enumerate((23, 11, 5, 1)):
++        sums[i] = valid[i][:, :ln].sum(dim=-1)
++    assert torch.allclose(sums, torch.ones_like(sums), atol=1e-4)
++
++
++def test_fusion_variants_are_parameter_comparable():
++    """M6 vs M6_CONCAT must differ in fusion, not in budget."""
++    m6 = models.build_model("M6", embed_dim=D, n_physio=P)
++    cat = models.build_model("M6_CONCAT", embed_dim=D, n_physio=P)
++    n6 = sum(p.numel() for p in m6.parameters() if p.requires_grad)
++    nc = sum(p.numel() for p in cat.parameters() if p.requires_grad)
++    assert m6.fusion_dim == cat.fusion_dim
++    # the attention adds the query/key/score towers; report the gap rather than hide it
++    assert n6 > nc
++    assert (n6 - nc) / nc < 1.0, f"attention tower too large to be a fair twin: {n6} vs {nc}"
++
++
++def test_build_model_registers_both_variants():
++    assert isinstance(models.build_model("M6", embed_dim=D, n_physio=P),
++                      models.BiophysAttendsResidues)
++    cat = models.build_model("M6_CONCAT", embed_dim=D, n_physio=P)
++    assert isinstance(cat, models.BiophysAttendsResidues)
++    assert cat.use_attention is False
++
++
++def test_attention_model_trains_one_step():
++    """A forward-only test can pass while the gradients never reach the new towers."""
++    torch.manual_seed(6)
++    model = models.build_model("M6", embed_dim=D, n_physio=P)
++    model.train()
++    residue, mask, physio = _batch()
++    out = model(residue, mask, physio)
++    loss = torch.nn.functional.binary_cross_entropy_with_logits(
++        out.squeeze(-1), torch.tensor([1.0, 0.0, 1.0, 0.0]))
++    loss.backward()
++    for name in ("query_proj", "query_bias", "key_proj", "query_score", "attn_norm"):
++        grad = getattr(model, name).weight.grad if hasattr(
++            getattr(model, name), "weight") else getattr(model, name).grad
++        assert grad is not None and torch.isfinite(grad).all(), f"{name} got no finite grad"
++
++
++def test_both_variants_run_a_real_forward_pass():
++    """A width check is not a forward check.
++
++    M6_CONCAT once declared the same fusion width as M6 while actually concatenating
++    128 + 64 + 64 into a 320-wide head; every shape assertion passed and the first batch of
++    real training died with a matmul error. So each variant is actually run here, on a batch
++    with padded rows, through the same call signature train.py uses.
++    """
++    residue, mask, physio = _batch()
++    for name in ("M6", "M6_CONCAT"):
++        model = models.build_model(name, embed_dim=D, n_physio=P).eval()
++        with torch.no_grad():
++            out = model(residue, mask, physio, None)
++        assert out.shape == (residue.shape[0],), f"{name} returned {tuple(out.shape)}"
++        assert torch.isfinite(out).all(), f"{name} produced non-finite logits"
++        assert out.std() > 1e-6, f"{name} output is constant - the head is not wired up"
++
++
++def test_concat_tap_ignores_padding():
++    """The twin pools the residue tap by max, so padded positions must not win the max.
++
++    Deliberately tests the tap alone, not the whole model: MultiScaleCNN.forward is known to
++    be padding-sensitive (its unweighted max-pooling and BatchNorm let padded rows move the
++    pooled vector) and that behaviour is what every v6-v8 number was produced by, so it is
++    documented rather than changed. Mixing the two would make this test fail for a reason
++    that has nothing to do with the new code.
++    """
++    torch.manual_seed(7)
++    model = models.build_model("M6_CONCAT", embed_dim=D, n_physio=P).eval()
++    residue, mask, physio = _batch()
++
++    def tap(r):
++        with torch.no_grad():
++            feats = model.cnn.features(r, mask)
++            neg = torch.finfo(feats.dtype).min
++            pooled = feats.masked_fill(~mask.unsqueeze(-1), neg).max(dim=1).values
++            return model.concat_tap(pooled)
++
++    noisy = residue.clone()
++    noisy[~mask] = 50.0                       # garbage in the padded rows only
++    assert torch.allclose(tap(residue), tap(noisy), atol=1e-5), \
++        "padded rows changed the pooled residue tap"

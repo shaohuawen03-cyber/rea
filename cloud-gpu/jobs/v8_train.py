@@ -72,6 +72,17 @@ BACKBONE = {
            "hypothesis": "control: the v6/v7 representation through the identical pipeline"},
 }
 
+#: v9 arm table. The representation is fixed at v8's finding (35M / layer 12 is as good as
+#: 650M) and only the fusion changes. M6_CONCAT exists so a win can be attributed to
+#: attention rather than to a wider head - comparing M6 against M3 alone cannot do that.
+FUSION = {
+    "M6": {"label": "attn_fusion", "model": "M6",
+           "hypothesis": "a residue-level interface is what lets the model read order, not "
+                         "the representation"},
+    "M6_CONCAT": {"label": "concat_twin", "model": "M6_CONCAT",
+                  "hypothesis": "same fusion width, no attention - the attribution control"},
+}
+
 #: Gate B, master's level, fixed before the run. Judged on the strict denominator.
 #:
 #: 0.55 is the master's number from THESIS_STANDARD_MASTER_2026-12-01.md section 1. The
@@ -105,13 +116,30 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     smoke = os.environ.get("V8_SMOKE") == "1"
     target_fpr = float(os.environ.get("V8_TARGET_FPR", "0.01"))
-    arms = [a.strip().upper() for a in os.environ.get("V8_ARMS", "E1").split(",") if a.strip()]
+    # One driver for both sweeps. v9 only changes the fusion, so duplicating ~250 lines of
+    # driver to get a second arm table would mean two copies drifting apart; instead the
+    # arm table is selected by a single variable and everything else is shared.
+    adapters = {
+        "v8": {"stage": "dualamp_v8_representation", "table": BACKBONE,
+               "arm_py": "cloud-gpu/jobs/v8_arm_run.py", "prefix": "v8",
+               "report": "v8_report.json", "protocol": "v8_protocol.json"},
+        "v9": {"stage": "dualamp_v9_fusion", "table": FUSION,
+               "arm_py": "cloud-gpu/jobs/v9_arm_run.py", "prefix": "v9",
+               "report": "v9_report.json", "protocol": "v9_protocol.json"},
+    }
+    version = os.environ.get("V9_STAGE", "v8").strip().lower()
+    if version not in adapters:
+        raise RuntimeError(f"unknown V9_STAGE {version!r}")
+    ad = adapters[version]
+    table = ad["table"]
+    arms = [a.strip().upper() for a in
+            os.environ.get("V8_ARMS", "E1").split(",") if a.strip()]
 
     report: dict = {
-        "stage": "dualamp_v8_representation",
+        "stage": ad["stage"],
         "started_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "protocol": {
-            "arms": BACKBONE,
+            "arms": table,
             "ran": arms,
             "target_fpr": target_fpr,
             "gate_b_threshold": GATE_B_THRESHOLD,
@@ -123,8 +151,8 @@ def main() -> int:
                      "The pass criterion is matched_only >= 0.55, not the mixed pool."),
         },
     }
-    (out / "v8_protocol.json").write_text(json.dumps(report["protocol"], indent=2),
-                                          encoding="utf-8")
+    (out / ad["protocol"]).write_text(json.dumps(report["protocol"], indent=2),
+                                      encoding="utf-8")
 
     try:
         tmp = Path(tempfile.mkdtemp(prefix="v8-", dir="/tmp"))
@@ -153,6 +181,8 @@ def main() -> int:
         # RAM at all; without it the 650M feature buffer is 8.1 GB.
         patches = [repo / "cloud-gpu/jobs/leanrea_v7_head_selection.patch",
                    repo / "cloud-gpu/jobs/leanrea_v8_dtype.patch"]
+        if version == "v9":
+            patches.append(repo / "cloud-gpu/jobs/leanrea_v9_attention.patch")
         for patch in patches:
             if not patch.exists():
                 raise RuntimeError(f"patch missing from the checkout: {patch}")
@@ -160,8 +190,12 @@ def main() -> int:
                      log_path=out / "v8_leanrea.log")
             if rc != 0:
                 raise RuntimeError(f"git apply failed for {patch.name}")
-        rc = run([sys.executable, "-m", "pytest", "tests/test_headmetrics.py",
-                  "tests/test_encode_dtype.py", "-q"], cwd=pkg,
+        tests = ["tests/test_headmetrics.py", "tests/test_encode_dtype.py"]
+        if version == "v9":
+            # the new fusion code is only trusted once its own tests pass on the box that
+            # will train it - the same rule that caught two padding bugs locally
+            tests.append("tests/test_attention_fusion.py")
+        rc = run([sys.executable, "-m", "pytest", *tests, "-q"], cwd=pkg,
                  log_path=out / "v8_leanrea.log")
         if rc != 0:
             raise RuntimeError("the leanrea metric/dtype tests did not pass - refusing to "
@@ -203,10 +237,10 @@ def main() -> int:
         # -------------------------------------------------------------------- arms
         results: dict = {}
         for arm in arms:
-            spec = BACKBONE[arm]
+            spec = table[arm]
             report.setdefault("arms", {})[arm] = {"spec": spec, "status": "running"}
-            (out / "v8_progress.json").write_text(json.dumps(report, indent=1, default=str),
-                                                  encoding="utf-8")
+            (out / f"{ad['prefix']}_progress.json").write_text(
+                json.dumps(report, indent=1, default=str), encoding="utf-8")
             t0 = time.time()
             arm_out = out / f"arm_{arm}"
             arm_out.mkdir(exist_ok=True)
@@ -214,22 +248,26 @@ def main() -> int:
                 **os.environ,
                 "V8_ARM": arm,
                 "V8_LABEL": spec["label"],
-                "V8_MODEL_NAME": spec["model_name"],
-                "V8_HF_MODEL_ID": spec["hf_model_id"],
-                "V8_REPR_LAYER": str(spec["repr_layer"]),
-                "V8_EMBED_DIM": str(spec["embed_dim"]),
                 "V8_TARGET_FPR": str(target_fpr),
                 "V8_ARM_OUT": str(arm_out),
                 "V6_OUT_DIR": str(v6out),
                 "LEANREA_PKG": str(pkg),
+                # v9's arm runner reads V9_ARM; keep both so one driver serves both sweeps
+                "V9_ARM": spec.get("model", arm),
+                "V9_ARM_OUT": str(arm_out),
             }
-            arm_py = repo / "cloud-gpu/jobs/v8_arm_run.py"
+            if version == "v8":
+                env.update({"V8_MODEL_NAME": spec["model_name"],
+                            "V8_HF_MODEL_ID": spec["hf_model_id"],
+                            "V8_REPR_LAYER": str(spec["repr_layer"]),
+                            "V8_EMBED_DIM": str(spec["embed_dim"])})
+            arm_py = repo / ad["arm_py"]
             if not arm_py.exists():
                 raise RuntimeError(f"per-arm runner missing from the checkout: {arm_py}")
             rc = run([sys.executable, str(arm_py)], env=env,
                      log_path=out / f"v8_arm_{arm}.log")
             arm_report = {}
-            rp = arm_out / f"v8_arm_{arm}_report.json"
+            rp = arm_out / f"{ad['prefix']}_arm_{arm}_report.json"
             if rp.exists():
                 arm_report = json.loads(rp.read_text())
             report["arms"][arm].update({
@@ -238,22 +276,32 @@ def main() -> int:
                 "result": arm_report,
             })
             results[arm] = arm_report
-            (out / "v8_progress.json").write_text(json.dumps(report, indent=1, default=str),
-                                                  encoding="utf-8")
+            (out / f"{ad['prefix']}_progress.json").write_text(
+                json.dumps(report, indent=1, default=str), encoding="utf-8")
 
         # ----------------------------------------------------------------- verdict
         # Allowed to say "not supported". Judged on matched_only, per the protocol.
         rows = {}
         for arm in arms:
             got = (results.get(arm) or {}).get("models", {})
-            rows[arm] = {n: {"sensitivity": (got.get(n) or {}).get("sensitivity"),
-                             "auroc": (got.get(n) or {}).get("auroc")}
-                         for n in ("M1", "M2", "M3")}
+            if version == "v9":
+                # one model per arm, keyed by the arm's own model name
+                key = table[arm].get("model", arm)
+                rows[arm] = {key: {"sensitivity": (got.get(key) or {}).get("sensitivity"),
+                                   "auroc": (got.get(key) or {}).get("auroc")}}
+            else:
+                rows[arm] = {n: {"sensitivity": (got.get(n) or {}).get("sensitivity"),
+                                 "auroc": (got.get(n) or {}).get("auroc")}
+                             for n in ("M1", "M2", "M3")}
         report["verdict_table"] = rows
+
+        def _primary_name(table, arm, version):
+            return table[arm].get("model", "M3") if version == "v9" else "M3"
 
         best_arm, best_val = None, -1.0
         for arm, row in rows.items():
-            val = ((row.get("M3") or {}).get("sensitivity") or {}).get(PRIMARY_DENOMINATOR)
+            name = _primary_name(table, arm, version)
+            val = ((row.get(name) or {}).get("sensitivity") or {}).get(PRIMARY_DENOMINATOR)
             if val is not None and val > best_val:
                 best_arm, best_val = arm, val
 
@@ -271,10 +319,16 @@ def main() -> int:
                 reading, verdict = 2, ("Partial: the boundary moved but gate B still fails. "
                                        "Report as FAILED with the gain quantified.")
             else:
-                reading, verdict = 3, ("Representation is not the main factor: at 18x the "
-                                       "parameters the strict-denominator sensitivity is still "
-                                       "below 0.45. Report as FAILED; the exclusion chain now "
-                                       "has a third link.")
+                if version == "v9":
+                    reading, verdict = 4, (
+                        "The fusion is not the main factor: a residue-level interface with "
+                        "attention still lands below 0.45 on the strict denominator. Report as "
+                        "FAILED; the exclusion chain gains a further link.")
+                else:
+                    reading, verdict = 3, (
+                        "Representation is not the main factor: at 18x the parameters the "
+                        "strict-denominator sensitivity is still below 0.45. Report as FAILED; "
+                        "the exclusion chain now has a third link.")
             # The master's document says B may fail *provided it is explained*, but A, C,
             # D, F, G, H, I, J must all pass. So gate B's verdict is recorded alongside the
             # criterion it is, and the thesis-level consequence is spelled out rather than
@@ -296,20 +350,45 @@ def main() -> int:
                 "text": verdict,
             }
 
-        report["status"] = "COMPLETED_V8"
+        # v9's whole point: an improvement must be attributed. M6 vs M6_CONCAT isolates the
+        # attention from the wider head; M6 vs M3 alone cannot, because M3 is narrower on
+        # both counts. If the control did not run, say so instead of letting the number stand.
+        if version == "v9":
+            def _sens(arm, name="M6"):
+                got = (results.get(arm) or {}).get("models", {})
+                return ((got.get(name) or {}).get("sensitivity") or {}).get(PRIMARY_DENOMINATOR)
+
+            a, b = _sens("M6"), _sens("M6_CONCAT")
+            eff = round(a - b, 4) if (a is not None and b is not None) else None
+            if eff is None:
+                reading = ("M6_CONCAT did not run - no attribution is possible, so do not "
+                           "claim that attention helped")
+            elif eff > 0.03:
+                reading = "attention contributes beyond the wider head (>0.03)"
+            else:
+                reading = ("the difference, if any, comes from the residue-level interface or "
+                           "the wider head, NOT from attention itself (<=0.03)")
+            report["attribution"] = {
+                "m6_matched_only": a,
+                "m6_concat_matched_only": b,
+                "attention_effect": eff,
+                "reading": reading,
+            }
+
+        report["status"] = "COMPLETED"
         report["completed_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
-        (out / "v8_report.json").write_text(
+        (out / ad["report"]).write_text(
             json.dumps(report, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
-        log("COMPLETED_V8")
+        log(f"COMPLETED {ad['stage']}")
         print(json.dumps(report.get("gate_b_outcome"), indent=1, ensure_ascii=False))
         return 0
 
     except Exception as exc:  # noqa: BLE001 - the report is the deliverable
-        report["status"] = "FAILED_V8"
+        report["status"] = f"FAILED_{ad['stage']}"
         report["error"] = f"{type(exc).__name__}: {exc}"
-        (out / "v8_report.json").write_text(
+        (out / ad["report"]).write_text(
             json.dumps(report, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
-        log(f"FAILED_V8 {type(exc).__name__}: {exc}")
+        log(f"FAILED {ad['stage']} {type(exc).__name__}: {exc}")
         raise
 
 
