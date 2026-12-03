@@ -23475,12 +23475,13 @@
       "wait": false,
       "timeout_sec": 900,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "target_kernel_slug": "v8-c1b-20261203",
       "note": "status poll 27 for C1, after M6 finished",
       "kernel_slug": "v8-c1b-20261203-st27",
       "created_at_utc": "2026-12-03T02:51:47Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T02:52:20Z"
     },
     {
       "id": "v9-m6concat-20261203-r2",
@@ -23498,11 +23499,12 @@
         "V8_ARMS": "M6_CONCAT",
         "REA_BRANCH": "arena/85a1409e-rea"
       },
-      "status": "pending",
+      "status": "pushed_async",
       "note": "v9 attribution control, second attempt. The first id (v9-m6concat-20261203) was refused by Kaggle's 2-session cap but recorded as pushed_async, so it protects itself and can never be re-pushed; a new id is the only way. M6 finished at 02:42Z and released its slot.",
       "kernel_slug": "v9-m6concat-20261203-r2",
       "created_at_utc": "2026-12-03T02:51:47Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T02:52:23Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
