@@ -98,3 +98,6 @@ DualAMP_Lite/mining/out/
 
 # 一次性的判别特征缓存（amPEPpy 对照用），9.6 MB，可由脚本重算
 20261201_scored_features.csv
+
+# Google Drive 连接器下载到工作区的私有文件（图片转拼豆/4K 的测试输入），永不进 git
+/google_drive/

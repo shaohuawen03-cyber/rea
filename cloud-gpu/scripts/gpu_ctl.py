@@ -632,6 +632,9 @@ def execute_kaggle_job(job: dict[str, Any], run_dir: str) -> dict[str, Any]:
 
     acc = job.get("accelerator", "NvidiaTeslaT4")
     enable_gpu = acc.upper() not in ("CPU", "NONE") and not acc.lower().startswith("tpu")
+    # kaggle CLI 2.2.5 只从 kernel-metadata.json 读 enable_tpu；--accelerator TpuV5E8 仅设置
+    # machine_shape。不显式写 true 的话，TPU 请求会被当成普通 CPU/GPU 会话（静默无 TPU）。
+    enable_tpu = acc.lower().startswith("tpu")
     script_path = job["script_path"]
     script_args = job.get("script_args", [])
     extra_pip = job.get("extra_pip", [])
@@ -652,7 +655,7 @@ def execute_kaggle_job(job: dict[str, Any], run_dir: str) -> dict[str, Any]:
         path = str(v)
         if os.path.exists(path):
             injected_env[str(k)] = open(path, encoding="utf-8").read().strip()
-    for k in ("DRIVE_UPLOAD_URI", "DRIVE_ENDPOINT_UPLOAD_URI", "FASTA_URL", "FASTA_ID", "METADATA_ID", "REVIEW_ID", "LIT_REVIEW_ID", "EVIDENCE_AUDIT_ID", "APD6_MAPPING_ID", "APD_MACHINE_SCREEN_ID", "DRAMP_OVERLAP_ID", "DRAMP_DISTRIBUTION_ID", "DRAMP_STATS_ID", "DRAMP_DISCREPANCY_ID", "DRAMP_CONCLUSION_ID", "EVIDENCE_LEDGER_UPLOAD_URI", "SA_DATASET", "DRIVE_SA_JSON", "FASTA_SHA256", "REA_BRANCH"):
+    for k in ("DRIVE_UPLOAD_URI", "DRIVE_ENDPOINT_UPLOAD_URI", "DRIVE_INPUTS", "DRIVE_UPLOAD_URIS", "FASTA_URL", "FASTA_ID", "METADATA_ID", "REVIEW_ID", "LIT_REVIEW_ID", "EVIDENCE_AUDIT_ID", "APD6_MAPPING_ID", "APD_MACHINE_SCREEN_ID", "DRAMP_OVERLAP_ID", "DRAMP_DISTRIBUTION_ID", "DRAMP_STATS_ID", "DRAMP_DISCREPANCY_ID", "DRAMP_CONCLUSION_ID", "EVIDENCE_LEDGER_UPLOAD_URI", "SA_DATASET", "DRIVE_SA_JSON", "FASTA_SHA256", "REA_BRANCH"):
         if os.environ.get(k):
             injected_env[k] = os.environ[k]
 
@@ -701,6 +704,7 @@ def execute_kaggle_job(job: dict[str, Any], run_dir: str) -> dict[str, Any]:
             "kernel_type": "script",
             "is_private": "true",
             "enable_gpu": "true" if enable_gpu else "false",
+            "enable_tpu": "true" if enable_tpu else "false",
             "enable_internet": "true",
             "machine_shape": acc if acc.upper() not in ("CPU", "NONE") else "",
             "dataset_sources": job.get("dataset_sources", []),
