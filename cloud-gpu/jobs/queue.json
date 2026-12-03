@@ -24146,11 +24146,12 @@
         "V10_FEATURE_BATCH": "64",
         "V10_SMOKE": "1"
       },
-      "status": "pending",
+      "status": "pushed_async",
       "note": "SMOKE first (2 epochs / 2 folds / 1 seed) to prove the encoder-in-graph path runs on the GPU before spending 3h; the full run follows only if this returns OK.",
       "kernel_slug": "v10-lora-20261203b",
       "created_at_utc": "2026-12-03T11:51:02Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T11:51:40Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
