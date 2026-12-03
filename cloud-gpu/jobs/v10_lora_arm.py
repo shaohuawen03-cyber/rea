@@ -105,7 +105,14 @@ if _lora_mod_path:
         if "model" in _BACKBONE:
             return _BACKBONE["model"]
         import esm, torch
-        model, _alphabet = esm.pretrained.load_model_and_alphabet_local(_ENC_PATH)
+        # A local .pt is preferred (no network at training time) but is not required: the
+        # frozen arms called esm.pretrained straight through, which downloads to
+        # ~/.cache/torch and works on the Kaggle box. Requiring the file here made the arm
+        # fail before it touched a GPU.
+        if _ENC_PATH:
+            model, _alphabet = esm.pretrained.load_model_and_alphabet_local(_ENC_PATH)
+        else:
+            model, _alphabet = esm.pretrained.load_model_and_alphabet(MODEL_NAME)
         cfg = _lora.LoraConfig(rank=int(_os.environ.get("V10_LORA_RANK", "8")),
                               alpha=float(_os.environ.get("V10_LORA_ALPHA", "16")))
         adapted = _lora.inject_lora(model, cfg)
@@ -114,6 +121,7 @@ if _lora_mod_path:
                               "frozen model under a trainable-backbone label")
         _lora.freeze_except_lora(model)
         _BACKBONE["model"] = model
+        _BACKBONE["alphabet"] = _alphabet
         _BACKBONE["adapted"] = adapted
         _BACKBONE["summary"] = _lora.trainable_summary(model)
         _BACKBONE["cfg"] = cfg
@@ -127,10 +135,11 @@ if _lora_mod_path:
         model = _load_backbone().to(device)
         alphabet = _BACKBONE.get("alphabet")
         if alphabet is None:
-            import esm
-            _m, _a = esm.pretrained.load_model_and_alphabet_local(_ENC_PATH)
-            alphabet = _a
-            _BACKBONE["alphabet"] = alphabet
+            # Reuse the alphabet that came with the load above; loading the weights a
+            # second time just to get the tokeniser wastes a GPU minute per run.
+            alphabet = _BACKBONE.get("alphabet", None)
+        if alphabet is None:
+            raise RuntimeError("backbone loaded without an alphabet - cannot tokenise")
         converter = alphabet.get_batch_converter()
         max_len = min(MAX_RESIDUES, max(len(s) for s in seqs))
         n = len(seqs)
@@ -487,12 +496,14 @@ def main() -> int:
         # rather than going through FairESMEncoder (whose no_grad is what we are replacing).
         encoder_state = _resolve_encoder_state(out)
         if encoder_state is None:
-            raise RuntimeError(
-                "no local ESM-2 weights found - the encoder-aware path needs "
-                f"{MODEL_NAME}.pt on disk (looked in {out} and /kaggle/input)")
-        os.environ["V10_ENCODER_STATE"] = str(encoder_state)
+            # Not an error: fair-esm downloads to its own cache when no local .pt exists,
+            # which is what the frozen arms relied on. Recording it keeps the provenance of
+            # the weights visible in the report either way.
+            log("no local ESM .pt - fair-esm will use its own cache")
+        else:
+            os.environ["V10_ENCODER_STATE"] = str(encoder_state)
         os.environ["V10_LORA_MODULE"] = str(repo / "cloud-gpu/jobs/lora_adapter.py")
-        report["encoder_state"] = str(encoder_state)
+        report["encoder_state"] = str(encoder_state) if encoder_state else "fair-esm cache"
 
         # ---------------------------------------------------------------- data
         # Same reuse rule as v8/v9: a rebuilt data layer would re-cluster and re-split,
@@ -571,10 +582,13 @@ def main() -> int:
                "--models", "M3", "--seeds", seeds, "--folds", folds,
                "--epochs", epochs, "--loss", "bce", "--lr", str(lr),
                "--select-metric", "auroc", "--target-fpr", str(target_fpr)]
-        rc = run(cmd, cwd=pkg, env={**os.environ, "PYTHONPATH": str(pkg),
-                                    "V10_LORA_MODULE": os.environ["V10_LORA_MODULE"],
-                                    "V10_ENCODER_STATE": str(encoder_state)},
-                 log_path=out / "v10_train.log")
+        train_env = {**os.environ, "PYTHONPATH": str(pkg),
+                     "V10_LORA_MODULE": os.environ["V10_LORA_MODULE"]}
+        if encoder_state is not None:
+            train_env["V10_ENCODER_STATE"] = str(encoder_state)
+        else:
+            train_env.pop("V10_ENCODER_STATE", None)
+        rc = run(cmd, cwd=pkg, env=train_env, log_path=out / "v10_train.log")
         report["steps"]["train"] = {"rc": rc, "seconds": round(time.time() - t0, 1)}
         if rc != 0:
             tail = (out / "v10_train.log").read_text(errors="replace")[-4000:]
