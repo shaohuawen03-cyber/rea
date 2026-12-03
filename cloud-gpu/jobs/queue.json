@@ -24814,7 +24814,7 @@
       "wait": false,
       "timeout_sec": 900,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "target_kernel_slug": "v9-m6concat-20261203-r3",
       "kernel_slugs": [
         "v9-m6concat-20261203-r3",
@@ -24827,7 +24827,8 @@
       "note": "cancel any lingering sessions from the finished v7-v9 arms",
       "kernel_slug": "v10-cancel-old",
       "created_at_utc": "2026-12-03T17:22:08Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-03T17:23:00Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
