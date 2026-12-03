@@ -1,0 +1,18 @@
+[{"stream_name":"stdout","time":6.370125049,"data":"[pip] gdown: rc=0\n"}
+,{"stream_name":"stdout","time":7.988832014,"data":"[pip] requests: rc=0\n"}
+,{"stream_name":"stdout","time":10.28939458,"data":"[pip] fair-esm: rc=0\n"}
+,{"stream_name":"stdout","time":11.90996379,"data":"[pip] pyyaml: rc=0\n"}
+,{"stream_name":"stdout","time":15.114696368,"data":"[pip] biopython: rc=0\n"}
+,{"stream_name":"stdout","time":16.72450232,"data":"[pip] pandas: rc=0\n"}
+,{"stream_name":"stdout","time":18.340861926,"data":"[pip] scikit-learn: rc=0\n"}
+,{"stream_name":"stdout","time":19.930402557,"data":"[pip] joblib: rc=0\n"}
+,{"stream_name":"stdout","time":21.870670222,"data":"[pip] edlib: rc=0\n"}
+,{"stream_name":"stdout","time":23.508004551,"data":"[pip] pytest: rc=0\n"}
+,{"stream_name":"stdout","time":25.122399787,"data":"[pip] transformers: rc=0\n"}
+,{"stream_name":"stderr","time":27.470541352,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":27.470571301,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":27.822162166,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":27.82220306,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":28.861299237,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":30.008746646,"data":"[NbConvertApp] Writing 278782 bytes to __results__.html\n"}
+]

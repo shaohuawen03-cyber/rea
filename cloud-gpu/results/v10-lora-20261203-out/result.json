@@ -1,0 +1,11 @@
+{
+  "job_id": "v10-lora-20261203-out",
+  "provider": "kaggle",
+  "mode": "output",
+  "kernel_ref": "wsh1hky/v10-lora-20261203",
+  "copied_files": [
+    "v10-lora-20261203.log"
+  ],
+  "cli_output": "Kernel log downloaded to /tmp/kag_out_naqgcq7m/v10-lora-20261203.log",
+  "fetched_at_utc": "2026-12-03T11:48:31Z"
+}
