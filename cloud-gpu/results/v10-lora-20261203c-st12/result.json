@@ -1,0 +1,8 @@
+{
+  "job_id": "v10-lora-20261203c-st12",
+  "provider": "kaggle",
+  "mode": "status",
+  "kernel_ref": "wsh1hky/v10-lora-20261203c",
+  "status_output": "wsh1hky/v10-lora-20261203c has status \"KernelWorkerStatus.QUEUED\"",
+  "checked_at_utc": "2026-12-03T13:41:44Z"
+}
