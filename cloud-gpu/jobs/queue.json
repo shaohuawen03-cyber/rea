@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-03T07:16:20Z",
+  "updated_at_utc": "2026-12-03T07:28:11Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -23987,6 +23987,43 @@
       "created_at_utc": "2026-12-03T07:16:20Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-03T07:17:52Z"
+    },
+    {
+      "id": "quota-probe-20261203-b",
+      "provider": "probe",
+      "mode": "probe",
+      "script_path": "",
+      "script_args": [],
+      "accelerator": "none",
+      "extra_pip": [],
+      "serve_minutes": 0,
+      "wait": false,
+      "timeout_sec": 300,
+      "env": {},
+      "status": "pending",
+      "note": "both kernels finished - confirm nothing is still reserved",
+      "kernel_slug": "quota-probe-20261203-b",
+      "created_at_utc": "2026-12-03T07:28:11Z",
+      "workflow_run": null
+    },
+    {
+      "id": "quota-refresh-20261203-c",
+      "provider": "kaggle",
+      "mode": "status",
+      "script_path": "",
+      "script_args": [],
+      "accelerator": "none",
+      "extra_pip": [],
+      "serve_minutes": 0,
+      "wait": false,
+      "timeout_sec": 300,
+      "env": {},
+      "status": "pending",
+      "target_kernel_slug": "v8-c1b-20261203",
+      "note": "sanity: C1 still COMPLETE",
+      "kernel_slug": "quota-refresh-20261203-c",
+      "created_at_utc": "2026-12-03T07:28:11Z",
+      "workflow_run": null
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
