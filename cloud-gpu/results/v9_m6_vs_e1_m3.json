@@ -1,0 +1,47 @@
+{
+ "stage": "v9_m6_vs_v8_e1_m3",
+ "note": "M6 (35M/layer12 + residue attention) vs E1/M3 (650M/layer33, plain CNN head). Same fold, per-sequence paired. NOT the attribution test - that needs M6_CONCAT, which is still running.",
+ "n_boot": 2000,
+ "metrics": {
+  "sens_at_1pct__mixed": {
+   "delta": -0.0041,
+   "ci": [
+    -0.0201,
+    0.0079
+   ],
+   "p_two_sided": 0.437,
+   "p_resolution": 0.0005,
+   "n_ok": 2000
+  },
+  "sens_at_1pct__matched_only": {
+   "delta": -0.0122,
+   "ci": [
+    -0.0312,
+    0.0056
+   ],
+   "p_two_sided": 0.202,
+   "p_resolution": 0.0005,
+   "n_ok": 2000
+  },
+  "sens_at_1pct__weak_only": {
+   "delta": -0.0393,
+   "ci": [
+    -0.0953,
+    0.0077
+   ],
+   "p_two_sided": 0.097,
+   "p_resolution": 0.0005,
+   "n_ok": 2000
+  },
+  "auroc": {
+   "delta": -0.0075,
+   "ci": [
+    -0.0104,
+    -0.0048
+   ],
+   "p_two_sided": 0.0005,
+   "p_resolution": 0.0005,
+   "n_ok": 2000
+  }
+ }
+}

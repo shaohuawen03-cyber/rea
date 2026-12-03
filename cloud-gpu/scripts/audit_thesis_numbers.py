@@ -35,6 +35,7 @@ V7_B = RES / "v7-train-ab5-20261201-f73" / "arm_B_v7_arm_B_report.json"
 V8_E1 = RES / "v8-e1-20261202-o2" / "arm_E1_v8_arm_E1_report.json"
 V8_E2 = RES / "v8-e2-20261202-eo2" / "arm_E2_v8_arm_E2_report.json"
 V6 = RES / "dualamp-v6-r5-20261130-f55" / "v6_report.json"
+V9_M6 = RES / "v9-m6-20261203-out" / "arm_M6_v9_arm_M6_report.json"
 
 # (claim id, file, json path, expected value, tolerance, files allowed to quote it)
 # The "allowed to quote" list is deliberately short: a value that shows up in a chapter it
@@ -83,6 +84,18 @@ CLAIMS: list[tuple[str, Path, tuple[str, ...], float, float, tuple[str, ...]]] =
      ("ch4_results.md", "ch6_conclusion.md")),
     ("650M E2 M3 matched_only", V8_E2, ("models", "M3", "sensitivity", "matched_only"),
      0.3498, 5e-5, ("ch4_results.md",)),
+    # --- v9 M6: the fusion arm. One model per arm, so the paths are one level shallower.
+    ("M6 auroc", V9_M6, ("models", "M6", "auroc"), 0.900998, 5e-5, ("ch4_results.md",)),
+    ("M6 matched_only", V9_M6, ("models", "M6", "sensitivity", "matched_only"), 0.3697, 5e-5,
+     ("ch4_results.md", "ch6_conclusion.md")),
+    ("M6 mixed", V9_M6, ("models", "M6", "sensitivity", "mixed"), 0.4027, 5e-5,
+     ("ch4_results.md",)),
+    ("M6 pauc", V9_M6, ("models", "M6", "pauc_at_target_fpr"), 0.6756, 5e-5,
+     ("ch4_results.md",)),
+    ("M6 attention max weight", V9_M6, ("attention_dump", "max_weight_mean"), 0.3969, 5e-5,
+     ("ch4_results.md",)),
+    ("M6 attention effective pos", V9_M6, ("attention_dump", "effective_positions_mean"),
+     4.64, 5e-3, ("ch4_results.md",)),
 ]
 
 

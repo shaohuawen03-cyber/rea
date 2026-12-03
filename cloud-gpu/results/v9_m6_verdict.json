@@ -1,0 +1,42 @@
+{
+ "criterion": "B: v9 M6 sensitivity at 1% FPR, matched_only denominator",
+ "threshold_master": 0.55,
+ "threshold_sci": 0.7,
+ "attribution_margin": 0.03,
+ "rows": {
+  "M6": {
+   "arm": "M6",
+   "auroc": 0.900998,
+   "auroc_ci": [
+    0.8961,
+    0.9058
+   ],
+   "matched_only": 0.3697,
+   "mixed": 0.4027,
+   "weak_only": 0.5603,
+   "pauc": 0.6756,
+   "status": null
+  }
+ },
+ "problems": [
+  "report stage is 'v8_arm', not dualamp_v9_fusion",
+  "report has no arms at all"
+ ],
+ "primary_model": "M6",
+ "primary_value": 0.3697,
+ "margin_master": -0.1803,
+ "margin_sci": -0.3303,
+ "m6_concat_value": null,
+ "attribution": null,
+ "attribution_text": "M6_CONCAT did not report - attention cannot be separated from the wider head, so no attribution is claimed",
+ "verdict": "FAIL",
+ "reading": 4,
+ "may_claim": [
+  "with the representation fixed at 35M/layer 12 and the fusion changed to residue-level attention, sensitivity at 1% FPR is 0.3697 on the strict denominator - still below 0.55"
+ ],
+ "may_not_claim": [
+  "that the fusion path is the limiting factor - it did not move the number",
+  "any advantage over published methods that used a different negative pool",
+  "any claim resting on the mixed pool"
+ ]
+}
