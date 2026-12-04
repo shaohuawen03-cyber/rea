@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-04T03:58:31Z",
+  "updated_at_utc": "2026-12-04T04:36:56Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -25255,6 +25255,25 @@
       "created_at_utc": "2026-12-04T03:58:31Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-04T03:59:03Z"
+    },
+    {
+      "id": "v10-lora-20261203g-st4",
+      "provider": "kaggle",
+      "mode": "status",
+      "script_path": "",
+      "script_args": [],
+      "accelerator": "none",
+      "extra_pip": [],
+      "serve_minutes": 15.0,
+      "wait": false,
+      "timeout_sec": 1800,
+      "env": {},
+      "status": "pending",
+      "target_kernel_slug": "v10-lora-20261203g",
+      "note": "progress",
+      "kernel_slug": "v10-lora-20261203g-st4",
+      "created_at_utc": "2026-12-04T04:36:56Z",
+      "workflow_run": null
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
