@@ -94,10 +94,17 @@ if _lora_mod_path:
     _sys.modules["lora_adapter"] = _lora
     _spec.loader.exec_module(_lora)
 
+    import torch as _torch_mod
+    import torch.optim as _torch_optim
+    from torch import Parameter as _TorchParameter
+
     from dualamp_lite import models as _models
     from dualamp_lite import train as _train
 
     _BACKBONE = {}
+    # A stable name for the fit runner: it must be able to prove the adapter reached the
+    # optimiser before spending GPU hours on a fit.
+    _train._LORA_STATE = _BACKBONE
     _ENC_PATH = _os.environ.get("V10_ENCODER_STATE")
 
     def _load_backbone():
@@ -728,11 +735,15 @@ def main() -> int:
                           [c.replace(str(work), str(pre_work)) for c in cmd],
                           log_name="v10_precheck.log")
             _pin_frozen_test_fold(pre_work, v6out)
+            # The precheck must exercise the code the real run uses, so it calls the same
+            # fit runner with one epoch rather than leanrea's trainer. Testing a different
+            # path and then trusting it is how the `--folds 1` crash reached a live slot.
             pre_env = {**train_env, "V10_PRECHECK_RUN": "1"}
-            pre_cmd = [sys.executable, "-m", "dualamp_lite", "train", "--workdir",
-                       str(pre_work), "--models", "M3", "--seeds", "1", "--folds", "2",
-                       "--epochs", "1", "--loss", "bce", "--lr", str(lr),
-                       "--select-metric", "auroc", "--target-fpr", str(target_fpr)]
+            pre_fit = out / "v10_precheck_fit.json"
+            pre_cmd = [sys.executable, str(repo / "cloud-gpu/jobs/v10_fit_once.py"),
+                       "--workdir", str(pre_work), "--out", str(pre_fit),
+                       "--epochs", "1", "--select-epochs", "1", "--lr", str(lr),
+                       "--lora-lr", os.environ.get("V10_LORA_LR", str(lr)), "--seed", "1"]
             t0 = time.time()
             rc = run(pre_cmd, cwd=pkg, env=pre_env, log_path=out / "v10_precheck.log")
             report["steps"]["precheck_train"] = {"rc": rc,
@@ -742,27 +753,64 @@ def main() -> int:
                     errors="replace")[-4000:]
                 raise RuntimeError(f"precheck training failed (rc={rc}) - the full run was "
                                    "never started, so no quota was spent on it")
-            # A zero exit code is not proof the adapter path ran: if the hook failed to
-            # install, training still succeeds - it just trains a frozen model. The precheck
-            # must show the hook's own marker in its log.
-            pre_log = (out / "v10_precheck.log").read_text(errors="replace")
-            if "LoRA hook installed" not in pre_log:
-                raise RuntimeError("the LoRA hook never announced itself in the precheck - "
-                                   "refusing to spend the full run on a frozen backbone")
-            report["precheck"] = {"hook_installed": True,
-                                  "workdir": str(pre_work)}
+            pre_rep = json.loads(pre_fit.read_text()) if pre_fit.exists() else {}
+            report["precheck"] = {
+                "adapted": (pre_rep.get("backbone") or {}).get("adapted"),
+                "lora_params_in_optimiser": (pre_rep.get("optimiser") or {}).get("lora_params"),
+                "adapter_moved": (pre_rep.get("integrity") or {}).get("adapter_tensors_nonzero"),
+                "n_frozen_changed": (pre_rep.get("integrity") or {}).get("n_frozen_changed"),
+                "seconds_per_epoch": (pre_rep.get("fit") or {}).get("seconds_per_epoch"),
+                "workdir": str(pre_work),
+            }
+            # A zero exit code is not proof the adapter trained: a run that optimised only the
+            # head also exits zero. These two facts are the proof.
+            if not report["precheck"]["lora_params_in_optimiser"]:
+                raise RuntimeError("the precheck optimiser held no adapter tensors")
+            if not report["precheck"]["adapter_moved"]:
+                raise RuntimeError("no adapter tensor moved in the precheck - refusing to "
+                                   "spend the full run on a frozen backbone")
+            if report["precheck"]["n_frozen_changed"]:
+                raise RuntimeError("the precheck changed frozen weights - that is not LoRA")
 
-        cmd = [sys.executable, "-m", "dualamp_lite", "train", "--workdir", str(work),
-               "--models", "M3", "--seeds", seeds, "--folds", folds,
-               "--epochs", epochs, "--loss", "bce", "--lr", str(lr),
-               "--select-metric", "auroc", "--target-fpr", str(target_fpr)]
+        # One fit, no cross-validation, run by v10_fit_once.py rather than by leanrea's
+        # trainer. Not a shortcut - a measured constraint plus a correctness one:
+        #
+        #   cost    15 training units at 60 epochs is ~33 GPU-h with the encoder inside the
+        #           graph (v9's frozen arms spent 4,276 s on 18 units reading cached
+        #           tensors; re-encoding per epoch is ~3x a forward pass). That exceeds both
+        #           the 19.3 h balance and one 12 h session, so the 5x3 grid would not finish.
+        #   correct train.py's `--folds 1` raises in StratifiedGroupKFold, and its optimiser
+        #           is built from head.parameters() only - the adapter would never be
+        #           updated. Owning the loop is the only way to know the backbone trained.
+        #
+        # The epoch count is the one v7-v9 selected, not re-searched here.
+        fit_report_path = out / "v10_fit_report.json"
+        fit_cmd = [sys.executable, str(repo / "cloud-gpu/jobs/v10_fit_once.py"),
+                   "--workdir", str(work), "--out", str(fit_report_path),
+                   "--epochs", str(epochs), "--lr", str(lr),
+                   "--lora-lr", os.environ.get("V10_LORA_LR", str(lr)),
+                   "--seed", "1"]
         t0 = time.time()
-        rc = run(cmd, cwd=pkg, env=train_env, log_path=out / "v10_train.log")
+        rc = run(fit_cmd, cwd=pkg, env=train_env, log_path=out / "v10_train.log")
         report["steps"]["train"] = {"rc": rc, "seconds": round(time.time() - t0, 1)}
         if rc != 0:
-            tail = (out / "v10_train.log").read_text(errors="replace")[-4000:]
-            report["train_tail"] = tail
+            report["train_tail"] = (out / "v10_train.log").read_text(
+                errors="replace")[-4000:]
             raise RuntimeError(f"train failed (rc={rc})")
+        if not fit_report_path.exists():
+            raise RuntimeError("the fit reported success but wrote nothing")
+        fit_report = json.loads(fit_report_path.read_text())
+        report["fit"] = {k: fit_report.get(k) for k in
+                         ("seconds", "n", "backbone", "optimiser", "threshold",
+                          "fit", "integrity", "test_metrics_at_threshold", "device")}
+        # Trust the checks the fit made on its own weights, but do not trust that it ran.
+        integrity = fit_report.get("integrity") or {}
+        if not integrity.get("adapter_tensors_nonzero"):
+            raise RuntimeError("no adapter tensor moved during training - the backbone was "
+                               "frozen and this run is a baseline wearing a LoRA label")
+        if integrity.get("n_frozen_changed"):
+            raise RuntimeError(f"{integrity['n_frozen_changed']} frozen weights changed - "
+                               "this is not LoRA")
 
         # ---------------------------------------------------------------- score
         result = _score_and_evaluate(pkg, work, out, report, v6out, smoke)
