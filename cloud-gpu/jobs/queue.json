@@ -25332,11 +25332,12 @@
         "V10_OUT_DIR": "/kaggle/working",
         "V10_FEATURE_BATCH": "64"
       },
-      "status": "pending",
+      "status": "pushed_async",
       "note": "fifth attempt: same pipeline as g, plus validation-driven epoch selection and a refusal to report on a saturated holdout",
       "kernel_slug": "v10-lora-20261203h",
       "created_at_utc": "2026-12-04T04:52:22Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-04T04:52:59Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
