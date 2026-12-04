@@ -1,0 +1,47 @@
+{
+  "label": "v10-done-2-after",
+  "captured_at_utc": "2026-12-04T06:23:59Z",
+  "refresh_at": "2026-12-05T00:00:00Z",
+  "source": "api.kaggle.com (exact seconds)",
+  "gpu": {
+    "used_seconds": 47641.739,
+    "used_hours": 13.2338,
+    "reserved_seconds": 0.0,
+    "total_seconds": 108000.0,
+    "total_hours": 30.0,
+    "remaining_seconds": 60358.261,
+    "remaining_hours": 16.7662
+  },
+  "tpu": {
+    "used_seconds": 465.2,
+    "used_hours": 0.1292,
+    "reserved_seconds": 0.0,
+    "total_seconds": 72000.0,
+    "total_hours": 20.0,
+    "remaining_seconds": 71534.8,
+    "remaining_hours": 19.8708
+  },
+  "delta": {
+    "from": "2026-12-04T06:23:59Z",
+    "to": "2026-12-04T06:23:59Z",
+    "accelerators": {
+      "gpu": {
+        "used_seconds_delta": 0.0,
+        "used_hours_delta": 0.0,
+        "used_seconds_before": 47641.739,
+        "used_seconds_after": 47641.739,
+        "remaining_hours_before": 16.7662,
+        "remaining_hours_after": 16.7662
+      },
+      "tpu": {
+        "used_seconds_delta": 0.0,
+        "used_hours_delta": 0.0,
+        "used_seconds_before": 465.2,
+        "used_seconds_after": 465.2,
+        "remaining_hours_before": 19.8708,
+        "remaining_hours_after": 19.8708
+      }
+    }
+  },
+  "errors": null
+}

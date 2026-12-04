@@ -1,0 +1,43 @@
+{
+  "label": "v10-done-2-before",
+  "captured_at_utc": "2026-12-04T06:23:59Z",
+  "source": "api.kaggle.com (exact seconds)",
+  "refresh_at": "2026-12-05T00:00:00Z",
+  "accelerators": {
+    "gpu": {
+      "used_seconds": 47641.739,
+      "used_hours": 13.2338,
+      "reserved_seconds": 0.0,
+      "total_seconds": 108000.0,
+      "total_hours": 30.0,
+      "remaining_seconds": 60358.261,
+      "remaining_hours": 16.7662
+    },
+    "tpu": {
+      "used_seconds": 465.2,
+      "used_hours": 0.1292,
+      "reserved_seconds": 0.0,
+      "total_seconds": 72000.0,
+      "total_hours": 20.0,
+      "remaining_seconds": 71534.8,
+      "remaining_hours": 19.8708
+    }
+  },
+  "raw": {
+    "quotaRefreshTime": "2026-12-05T00:00:00Z",
+    "gpuQuota": {
+      "timeUsed": "47641.739s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "108000s",
+      "minimumTimeAllowed": "108000s",
+      "hasEverRun": true
+    },
+    "tpuQuota": {
+      "timeUsed": "465.200s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "72000s",
+      "minimumTimeAllowed": "72000s",
+      "hasEverRun": true
+    }
+  }
+}
