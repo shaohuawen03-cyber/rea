@@ -1,0 +1,79 @@
+{
+ "stage": "v10_trainable_backbone",
+ "arm": "LORA_M3",
+ "label": "lora_r8_on_esm2_35m",
+ "backbone": {
+  "model_name": "esm2_t12_35M_UR50D",
+  "hf_model_id": "facebook/esm2_t12_35M_UR50D",
+  "repr_layer": 12,
+  "embed_dim": 480,
+  "frozen": false,
+  "adaptation": "lora"
+ },
+ "lora": {
+  "rank": 8,
+  "alpha": 16.0,
+  "scaling": 2.0,
+  "targets": [
+   "q_proj",
+   "v_proj"
+  ],
+  "lr": 0.001
+ },
+ "head": "M3 (ConcatDual, unchanged)",
+ "select_metric": "auroc",
+ "loss": "bce",
+ "target_fpr": 0.01,
+ "gate_b_master": 0.55,
+ "primary_denominator": "matched_only",
+ "started_utc": "2026-12-04T01:35:39.557511+00:00",
+ "pre_registered": true,
+ "why": "the five-arm exclusion chain (v6 head capacity, v7 selection rule, v8 representation size, v8 layer, v9 residue-level fusion) all held the backbone frozen; this is the last explanation standing",
+ "code_commit": "706fff1539abc7e1e835ed3a08782cf1abbd3a5f",
+ "leanrea": {
+  "pin": "f610dc00b1aec3ab948a5b77574af0e644259a13"
+ },
+ "encoder_state": "fair-esm cache",
+ "data_source": {
+  "mode": "rebuilt"
+ },
+ "schedule": {
+  "epochs": 60,
+  "folds": 5,
+  "seeds": "1",
+  "smoke": false
+ },
+ "steps": {
+  "build": {
+   "rc": 0,
+   "seconds": 59.4
+  },
+  "features": {
+   "rc": 0,
+   "seconds": 89.0
+  },
+  "precheck_build": {
+   "rc": 0,
+   "seconds": 59.9
+  },
+  "precheck_features": {
+   "rc": 0,
+   "seconds": 56.0
+  },
+  "precheck_train": {
+   "rc": 1,
+   "seconds": 3.1
+  }
+ },
+ "test_fold": {
+  "n_total": 14478,
+  "n_pos": 4423,
+  "n_hard": 4422,
+  "n_weak": 5633,
+  "source": "v6 frozen test pools"
+ },
+ "precheck_tail": "\n$ /usr/bin/python3 -m dualamp_lite build --workdir /kaggle/working/work_precheck --manifest /kaggle/working/v6data/sources.yaml --cluster-method precomputed --cluster-table /kaggle/working/v6data/clusters_train.tsv --no-scrambled --test-frac 0.05 --val-frac 0.03\n[01:39:23] INFO    reading sources from /kaggle/working/v6data/sources.yaml\n[01:39:23] INFO      source v6_positives_train     layer=bacterial_amp        kept= 8275 (from 8275 rows)\n[01:39:23] INFO      source v6_weak_negatives      layer=negative_background  kept=11985 (from 11985 rows)\n[01:39:23] INFO      source v6_matched_negatives   layer=hard_negative        kept= 8271 (from 8271 rows)\n[01:39:23] INFO      source v6_composition_negatives layer=hard_negative        kept= 8270 (from 8270 rows)\n[01:39:23] INFO      source v6_positive_holdout    layer=external             kept= 1879 (from 1879 rows)\n[01:39:23] INFO      source v6_negative_holdout    layer=external             kept= 2382 (from 2382 rows)\n[01:39:23] INFO      source v6_filler              layer=bacterial_amp        kept= 1655 (from 1655 rows)\n[01:39:23] INFO    after length/alphabet filtering: 42717 records\n[01:40:06] INFO      dedup: 42717 records -> 41062 unique sequences\n[01:40:06] INFO    clustering: precomputed at identity 0.40 / coverage 0.80 -> 38701 clusters\n[01:40:06] WARNING   1 homology clusters contain both labels - assigned to 'review' (never trained on)\n[01:40:21] INFO      split sizes: {'train': 33855, 'external': 4261, 'test': 1840, 'val': 1104, 'review': 2}\n[01:40:22] INFO    dataset written: 41062 sequences, 38701 clusters, test=1840 (pos=414) - see /kaggle/working/work_precheck/dataset/dataset_all.csv\n[01:40:22] INFO    step1 build_dataset finished in 59.3s\nsequences=41062 clusters=38701 test=1840\n\n$ /usr/bin/python3 -m dualamp_lite features --workdir /kaggle/working/work_precheck --backend fair-esm --batch-size 64 --model-name esm2_t12_35M_UR50D --hf-model-id facebook/esm2_t12_35M_UR50D --repr-layer 12 --max-residues 512\n[01:40:24] INFO    device: cuda\n[01:40:25] INFO      biophys 5000/33855\n[01:40:26] INFO      biophys 10000/33855\n[01:40:26] INFO      biophys 15000/33855\n[01:40:27] INFO      biophys 20000/33855\n[01:40:28] INFO      biophys 25000/33855\n[01:40:29] INFO      biophys 30000/33855\n[01:40:31] INFO    biophys: 35 features, 2 pairs with |r| >= 0.85 (see biophys_correlation.csv)\n[01:40:31] WARNING   estimated residue-tensor RAM ~37.2 GB for the train split; consider splitting the dataset or lowering --max-residues\n[01:40:31] INFO    feature backend: fair-esm\n[01:41:09] INFO      train: 33855 x 50 x 480 (1.6 GB) in 37.0s -> train_feat.npz\n[01:41:10] INFO      val: 1104 x 50 x 480 (53.1 MB) in 1.5s -> val_feat.npz\n[01:41:12] INFO      test: 1840 x 50 x 480 (88.5 MB) in 2.2s -> test_feat.npz\n[01:41:17] INFO      external: 4261 x 50 x 480 (204.9 MB) in 5.0s -> external_feat.npz\n[01:41:17] INFO    step2 extract_features finished in 54.7s\nbackend=fair-esm embed_dim=480 demo=False\n\n$ /usr/bin/python3 /tmp/v10-jbbh0gbl/rea/cloud-gpu/jobs/v10_fit_once.py --workdir /kaggle/working/work_precheck --out /kaggle/working/v10_precheck_fit.json --epochs 1 --select-epochs 1 --lr 0.001 --lora-lr 0.001 --seed 1\nTraceback (most recent call last):\n  File \"/tmp/v10-jbbh0gbl/rea/cloud-gpu/jobs/v10_fit_once.py\", line 348, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/tmp/v10-jbbh0gbl/rea/cloud-gpu/jobs/v10_fit_once.py\", line 73, in main\n    from dualamp_lite import train as dl_train\n  File \"/tmp/v10-jbbh0gbl/leanrea/dualamp-lite/dualamp_lite/train.py\", line 805, in <module>\n    from torch import Parameter as _TorchParameter\nImportError: cannot import name 'Parameter' from 'torch' (/usr/local/lib/python3.13/dist-packages/torch/__init__.py)\n",
+ "status": "FAILED",
+ "error": "RuntimeError: precheck training failed (rc=1) - the full run was never started, so no quota was spent on it",
+ "completed_utc": "2026-12-04T01:41:21.721239+00:00"
+}

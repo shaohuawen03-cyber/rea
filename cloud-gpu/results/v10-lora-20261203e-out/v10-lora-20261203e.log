@@ -1,0 +1,40 @@
+[{"stream_name":"stdout","time":4.254945662,"data":"[pip] gdown: rc=0\n"}
+,{"stream_name":"stdout","time":5.815169149,"data":"[pip] requests: rc=0\n"}
+,{"stream_name":"stdout","time":8.102646288,"data":"[pip] fair-esm: rc=0\n"}
+,{"stream_name":"stdout","time":9.64184217,"data":"[pip] pyyaml: rc=0\n"}
+,{"stream_name":"stdout","time":12.933879839,"data":"[pip] biopython: rc=0\n"}
+,{"stream_name":"stdout","time":14.480029856,"data":"[pip] pandas: rc=0\n"}
+,{"stream_name":"stdout","time":16.022833533,"data":"[pip] scikit-learn: rc=0\n"}
+,{"stream_name":"stdout","time":17.544987735,"data":"[pip] joblib: rc=0\n"}
+,{"stream_name":"stdout","time":19.506273864,"data":"[pip] edlib: rc=0\n"}
+,{"stream_name":"stdout","time":21.063637075,"data":"[pip] pytest: rc=0\n"}
+,{"stream_name":"stdout","time":22.659762718,"data":"[pip] transformers: rc=0\n"}
+,{"stream_name":"stdout","time":22.858411355,"data":"[v10 01:35:39] $ git clone --depth 1 --branch arena/85a1409e-rea https://github.com/shaohuawen03-cyber/rea.git /tmp/v10-jbbh0gbl/rea\n"}
+,{"stream_name":"stderr","time":22.881125231,"data":"Cloning into '/tmp/v10-jbbh0gbl/rea'...\n"}
+,{"stream_name":"stderr","time":28.162721819,"data":"Updating files:  43% (3430/7886)\rUpdating files:  44% (3470/7886)\rUpdating files:  45% (3549/7886)\rUpdating files:  46% (3628/7886)\rUpdating files:  47% (3707/7886)\rUpdating files:  48% (3786/7886)\rUpdating files:  49% (3865/7886)\rUpdating files:  50% (3943/7886)\rUpdating files:  51% (4022/7886)\rUpdating files:  52% (4101/7886)\rUpdating files:  53% (4180/7886)\rUpdating files:  54% (4259/7886)\rUpdating files:  55% (4338/7886)\rUpdating files:  56% (4417/7886)\rUpdating files:  57% (4496/7886)\rUpdating files:  58% (4574/7886)\rUpdating files:  59% (4653/7886)\rUpdating files:  60% (4732/7886)\rUpdating files:  61% (4811/7886)\rUpdating files:  62% (4890/7886)\rUpdating files:  63% (4969/7886)\rUpdating files:  64% (5048/7886)\rUpdating files:  65% (5126/7886)\rUpdating files:  66% (5205/7886)\rUpdating files:  67% (5284/7886)\rUpdating files:  68% (5363/7886)\rUpdating files:  69% (5442/7886)\rUpdating files:  70% (5521/7886)\rUpdating files:  71% (5600/7886)\rUpdating files:  72% (5678/7886)\rUpdating files:  73% (5757/7886)\rUpdating files:  74% (5836/7886)\rUpdating files:  75% (5915/7886)\rUpdating files:  76% (5994/7886)\rUpdating files:  77% (6073/7886)\rUpdating files:  78% (6152/7886)\rUpdating files:  79% (6230/7886)\rUpdating files:  80% (6309/7886)\rUpdating files:  81% (6388/7886)\rUpdating files:  82% (6467/7886)\rUpdating files:  83% (6546/7886)\rUpdating files:  84% (6625/7886)\rUpdating files:  85% (6704/7886)\rUpdating files:  86% (6782/7886)\rUpdating files:  87% (6861/7886)\rUpdating files:  88% (6940/7886)\rUpdating files:  89% (7019/7886)\rUpdating files:  90% (7098/7886)\rUpdating files:  91% (7177/7886)\rUpdating files:  92% (7256/7886)\rUpdating files:  93% (7334/7886)\rUpdating files:  94% (7413/7886)\rUpdating files:  95% (7492/7886)\rUpdating files:  96% (7571/7886)\rUpdating files:  97% (7650/7886)\rUpdating files:  98% (7729/7886)\rUpdating files:  99% (7808/7886)\rUpdating files: 100% (7886/7886)\rUpdating files: 100% (7886/7886), done.\n"}
+,{"stream_name":"stdout","time":28.180269444,"data":"[v10 01:35:44] $ git clone --depth 1 -b main https://github.com/hukeying85-ux/leanrea /tmp/v10-jbbh0gbl/leanrea\n"}
+,{"stream_name":"stderr","time":28.181900411,"data":"Cloning into '/tmp/v10-jbbh0gbl/leanrea'...\n"}
+,{"stream_name":"stdout","time":35.074654398,"data":"[v10 01:35:51] $ git -C /tmp/v10-jbbh0gbl/leanrea fetch --depth 1 origin f610dc00b1aec3ab948a5b77574af0e644259a13\n"}
+,{"stream_name":"stderr","time":38.425288028,"data":"From https://github.com/hukeying85-ux/leanrea\n"}
+,{"stream_name":"stderr","time":38.425314107,"data":" * branch            f610dc00b1aec3ab948a5b77574af0e644259a13 -\u003e FETCH_HEAD\n"}
+,{"stream_name":"stdout","time":38.428066576,"data":"[v10 01:35:55] $ git -C /tmp/v10-jbbh0gbl/leanrea checkout --detach f610dc00b1aec3ab948a5b77574af0e644259a13\n"}
+,{"stream_name":"stderr","time":39.862961729,"data":"HEAD is now at f610dc0 docs: add AMP data and model Word summary\n"}
+,{"stream_name":"stdout","time":39.874820156,"data":"[v10 01:35:56] $ git apply --verbose /tmp/v10-jbbh0gbl/rea/cloud-gpu/jobs/leanrea_v7_head_selection.patch\n"}
+,{"stream_name":"stdout","time":39.878083495,"data":"[v10 01:35:56] $ git apply --verbose /tmp/v10-jbbh0gbl/rea/cloud-gpu/jobs/leanrea_v8_dtype.patch\n"}
+,{"stream_name":"stdout","time":39.881159838,"data":"[v10 01:35:56] no local ESM .pt - fair-esm will use its own cache\n"}
+,{"stream_name":"stdout","time":39.881552103,"data":"[v10 01:35:56] $ /usr/bin/python3 /tmp/v10-jbbh0gbl/rea/cloud-gpu/jobs/dualamp_v6_train.py --data-only\n"}
+,{"stream_name":"stdout","time":96.982083369,"data":"[v10 01:36:53] $ /usr/bin/python3 -m dualamp_lite build --workdir /kaggle/working/work --manifest /kaggle/working/v6data/sources.yaml --cluster-method precomputed --cluster-table /kaggle/working/v6data/clusters_train.tsv --no-scrambled --test-frac 0.05 --val-frac 0.03\n"}
+,{"stream_name":"stdout","time":156.856779872,"data":"[v10 01:37:53] pinned the frozen v6 test fold: 14478 peptides (4423 pos / 4422 hard / 5633 weak)\n"}
+,{"stream_name":"stdout","time":156.857007716,"data":"[v10 01:37:53] $ /usr/bin/python3 -m dualamp_lite features --workdir /kaggle/working/work --backend fair-esm --batch-size 64 --model-name esm2_t12_35M_UR50D --hf-model-id facebook/esm2_t12_35M_UR50D --repr-layer 12 --max-residues 512\n"}
+,{"stream_name":"stdout","time":245.905039745,"data":"[v10 01:39:22] LoRA hook appended to dualamp_lite/train.py\n"}
+,{"stream_name":"stdout","time":245.905643699,"data":"[v10 01:39:22] $ /usr/bin/python3 -m dualamp_lite build --workdir /kaggle/working/work_precheck --manifest /kaggle/working/v6data/sources.yaml --cluster-method precomputed --cluster-table /kaggle/working/v6data/clusters_train.tsv --no-scrambled --test-frac 0.05 --val-frac 0.03\n"}
+,{"stream_name":"stdout","time":305.806411832,"data":"[v10 01:40:22] $ /usr/bin/python3 -m dualamp_lite features --workdir /kaggle/working/work_precheck --backend fair-esm --batch-size 64 --model-name esm2_t12_35M_UR50D --hf-model-id facebook/esm2_t12_35M_UR50D --repr-layer 12 --max-residues 512\n"}
+,{"stream_name":"stdout","time":361.920005848,"data":"[v10 01:41:18] $ /usr/bin/python3 /tmp/v10-jbbh0gbl/rea/cloud-gpu/jobs/v10_fit_once.py --workdir /kaggle/working/work_precheck --out /kaggle/working/v10_precheck_fit.json --epochs 1 --select-epochs 1 --lr 0.001 --lora-lr 0.001 --seed 1\n"}
+,{"stream_name":"stdout","time":365.021866718,"data":"[v10 01:41:21] FAILED v10_trainable_backbone RuntimeError: precheck training failed (rc=1) - the full run was never started, so no quota was spent on it\n"}
+,{"stream_name":"stderr","time":366.92842428,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":366.92845582,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":367.162213562,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":367.16224382,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":367.913422258,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":368.883281593,"data":"[NbConvertApp] Writing 362009 bytes to __results__.html\n"}
+]

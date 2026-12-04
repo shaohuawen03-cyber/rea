@@ -1,0 +1,25 @@
+{
+  "lora": {
+    "rank": 8,
+    "alpha": 16.0,
+    "scaling": 2.0,
+    "targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "lr": 0.001
+  },
+  "backbone": {
+    "model_name": "esm2_t12_35M_UR50D",
+    "hf_model_id": "facebook/esm2_t12_35M_UR50D",
+    "repr_layer": 12,
+    "embed_dim": 480,
+    "frozen": false,
+    "adaptation": "lora"
+  },
+  "head": "M3 (ConcatDual, unchanged)",
+  "target_fpr": 0.01,
+  "gate_b_master": 0.55,
+  "primary_denominator": "matched_only",
+  "why": "the five-arm exclusion chain (v6 head capacity, v7 selection rule, v8 representation size, v8 layer, v9 residue-level fusion) all held the backbone frozen; this is the last explanation standing"
+}
