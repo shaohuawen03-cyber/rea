@@ -361,3 +361,25 @@ def test_hook_is_self_contained():
               if n in {x.id for x in ast.walk(hook_tree) if isinstance(x, ast.Name)
                        and isinstance(x.ctx, ast.Load)} and n not in defined}
     assert not leaked, f"the hook reads driver-only names: {sorted(leaked)}"
+
+
+def test_epoch_is_selected_not_fixed(sandbox):
+    """The arm must pick an epoch count, because fixing it produced a fake zero.
+
+    The first live run trained all 60 epochs: training loss reached 1e-5, every prediction
+    saturated, the 1%-FPR threshold landed on the saturated maximum, and the strict
+    sensitivity came back as exactly 0.0 while AUROC stayed at 0.899. That number would have
+    "closed the exclusion chain" on a bug. C1's own rule picked epoch 9-11 of 60.
+    """
+    proc, out = _run(sandbox, epochs=6)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    rep = json.loads(out.read_text())
+
+    sel = rep["selection"]
+    assert sel["epoch_pick"] >= 1
+    assert sel["epoch_pick"] <= 6
+    assert sel["val_aurocs"], "no per-epoch validation was recorded"
+    # A threshold on a saturated holdout is not identifiable; the run must say so rather
+    # than quietly return whatever number comes out.
+    assert "holdout_frac_saturated" in sel
+    assert rep["fit"]["epochs_run"] == sel["epoch_pick"]

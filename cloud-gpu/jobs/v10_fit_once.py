@@ -201,14 +201,45 @@ def main() -> int:
                     "physio": b.physio[i].astype(np.float32),
                     "label": float(b.labels[i])}
 
-    def fit(n_epochs: int, bundle, tag: str) -> dict:
+    def score_bundle(bundle, batch_cap: int | None = None) -> np.ndarray:
+        # Reads head/backbone from the enclosing scope at call time, so a rebind between the
+        # selection pass and the final fit is visible here.
+        was_training = head.training
+        head.eval()
+        backbone.eval()
+        out = []
+        with torch.no_grad():
+            for start in range(0, len(bundle), batch_cap or cfg.batch_size * 2):
+                sub = bundle.take(np.arange(start, min(start + (batch_cap or cfg.batch_size * 2),
+                                                    len(bundle))))
+                r, m, mn = encode(list(sub.seqs))
+                logits = head(r, m, torch.as_tensor(sub.physio, dtype=torch.float32,
+                                                    device=device), mn)
+                out.append(torch.sigmoid(logits.float()).cpu().numpy())
+        head.train(was_training)
+        backbone.train(was_training)
+        return np.concatenate(out) if out else np.array([])
+
+    def fit(n_epochs: int, bundle, tag: str, watch=None, patience: int = 12) -> dict:
+        """Train with per-epoch validation, keeping the best epoch by validation AUROC.
+
+        The epoch count is NOT a free parameter to fix by hand. The first live run trained
+        the full 60 epochs and the training loss fell to 1e-5: the head memorised the
+        development set, every prediction saturated at 1.0 or 0.0, the 1%-FPR threshold
+        landed on the saturated maximum, and the strict-denominator sensitivity came back as
+        exactly 0.0 while AUROC stayed at 0.899. That is an artefact of overfitting, not a
+        result - and it is the shape of failure that would have "closed the exclusion chain"
+        on a bug. C1's own early stopping picked epoch 9-11 out of 60, so the same rule is
+        applied here.
+        """
         ds = SeqDataset(bundle)
         loader = DataLoader(ds, batch_size=cfg.batch_size, shuffle=True, num_workers=0,
                             drop_last=False)
         sched = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=max(n_epochs, 1))
         head.train()
         backbone.train()
-        losses = []
+        losses, val_aurocs = [], []
+        best_state, best_auroc, best_epoch, bad = None, -np.inf, 0, 0
         t0 = time.time()
         for epoch in range(1, n_epochs + 1):
             total, seen = 0.0, 0
@@ -225,48 +256,92 @@ def main() -> int:
                 total += float(loss.detach()) * len(labels)
                 seen += len(labels)
             losses.append(round(total / max(seen, 1), 5))
-            print(f"[v10 {tag}] epoch {epoch}/{n_epochs} loss {losses[-1]:.4f} "
-                  f"({time.time() - t0:.0f}s)", flush=True)
+
+            auroc = None
+            if watch is not None and len(watch):
+                scores = score_bundle(watch)
+                auroc = float(dl_eval.binary_metrics(watch.labels, scores)["auroc"])
+                val_aurocs.append(round(auroc, 5))
+                # Selection metric is AUROC, as in every earlier arm - not the loss, which is
+                # exactly the mismatch v7 was built to test and found not to matter.
+                if auroc > best_auroc:
+                    best_auroc, best_epoch, bad = auroc, epoch, 0
+                    best_state = ({k: v.detach().cpu().clone()
+                                   for k, v in head.state_dict().items()},
+                                  {k: v.detach().cpu().clone()
+                                   for k, v in backbone.state_dict().items()})
+                else:
+                    bad += 1
+            print(f"[v10 {tag}] epoch {epoch}/{n_epochs} loss {losses[-1]:.4f}"
+                  + (f" val_auroc {auroc:.4f} best {best_epoch}" if auroc is not None else "")
+                  + f" ({time.time() - t0:.0f}s)", flush=True)
             sched.step()
-        return {"epochs_run": n_epochs, "losses": losses,
+            if watch is not None and bad >= patience:
+                print(f"[v10 {tag}] early stop at epoch {epoch} "
+                      f"(no improvement for {patience})", flush=True)
+                break
+
+        if best_state is not None:
+            head.load_state_dict(best_state[0])
+            backbone.load_state_dict(best_state[1])
+            head.to(device)
+            backbone.to(device)
+        return {"epochs_run": len(losses), "best_epoch": best_epoch or len(losses),
+                "best_val_auroc": (round(best_auroc, 5) if np.isfinite(best_auroc) else None),
+                "val_aurocs": val_aurocs, "losses": losses,
                 "seconds": round(time.time() - t0, 1)}
 
-    # A dev-holdout pass gives the threshold the same way the earlier arms got theirs: from
-    # predictions on data the model was not fitted on. Two groups (sklearn's floor) are not
-    # used here - one held-out slice is enough for a single threshold and costs half as much.
+    # ------------------------------------------------------------------ select
+    # One held-out slice does double duty: it picks the epoch count AND the threshold, from
+    # predictions on peptides the model was never fitted on. This is C1's rule at a smaller
+    # scale - C1 used StratifiedGroupKFold(5) x 3 seeds and picked epochs 9, 9 and 11, which
+    # is why fixing 60 epochs by hand was wrong: it drove the training loss to 1e-5, saturated
+    # every prediction, put the 1%-FPR threshold on the saturated maximum and returned a
+    # strict-denominator sensitivity of exactly 0.0.
     rng = np.random.default_rng(args.seed)
-    # 10% held out, floored at a size that can still yield a threshold, but never so large
-    # that the training slice disappears. An earlier version used max(10%, 256), which on a
-    # small development set takes everything and leaves a DataLoader with zero samples.
-    n_holdout = min(max(int(0.1 * len(dev)), 64), max(len(dev) // 5, 1))
+    # 15% held out, floored so a threshold is still estimable, but never so large that the
+    # training slice disappears. An earlier version used max(10%, 256), which on a small
+    # development set takes everything and hands the DataLoader zero samples.
+    n_holdout = min(max(int(0.15 * len(dev)), 64), max(len(dev) // 5, 1))
     if n_holdout >= len(dev):
-        raise RuntimeError(f"cannot hold out {n_holdout} of {len(dev)} peptides for the "
-                           "threshold fit")
+        raise RuntimeError(f"cannot hold out {n_holdout} of {len(dev)} peptides")
     holdout = rng.permutation(len(dev))[:n_holdout]
     in_mask = np.ones(len(dev), dtype=bool)
     in_mask[holdout] = False
+    select_bundle, watch_bundle = dev.take(np.flatnonzero(in_mask)), dev.take(holdout)
+
     t0 = time.time()
-    thr_fit = fit(min(args.select_epochs, args.epochs), dev.take(np.flatnonzero(in_mask)),
-                  "threshold")
-    head.eval()
-    with torch.no_grad():
-        ho_scores = []
-        ho = dev.take(holdout)
-        for start in range(0, len(ho), cfg.batch_size * 2):
-            chunk_idx = np.arange(start, min(start + cfg.batch_size * 2, len(ho)))
-            sub = ho.take(chunk_idx)
-            r, m, mn = encode(list(sub.seqs))
-            ho_scores.append(torch.sigmoid(
-                head(r, m, torch.as_tensor(sub.physio, dtype=torch.float32,
-                                           device=device), mn).float()).cpu().numpy())
-    ho_scores = np.concatenate(ho_scores) if ho_scores else np.array([])
-    threshold = dl_eval.best_threshold(ho.labels, ho_scores, cfg.threshold_rule)
-    report["threshold"] = {"value": float(threshold), "rule": cfg.threshold_rule,
-                           "n_holdout": int(len(holdout)),
-                           "fit": thr_fit, "wall_seconds": round(time.time() - t0, 1)}
+    sel = fit(args.epochs, select_bundle, "select", watch=watch_bundle,
+              patience=int(os.environ.get("V10_PATIENCE", "12")))
+    ho_scores = score_bundle(watch_bundle)
+    threshold = dl_eval.best_threshold(watch_bundle.labels, ho_scores,
+                                       cfg.threshold_rule)
+    epoch_pick = max(int(sel["best_epoch"]), 1)
+    report["selection"] = {
+        "method": "single held-out slice; epoch by validation AUROC, threshold from the same "
+                  "held-out scores",
+        "n_holdout": int(n_holdout),
+        "epoch_pick": epoch_pick,
+        "best_val_auroc": sel["best_val_auroc"],
+        "epochs_run": sel["epochs_run"],
+        "val_aurocs": sel["val_aurocs"],
+        "losses": sel["losses"],
+        "threshold": float(threshold),
+        "threshold_rule": cfg.threshold_rule,
+        "holdout_mean_score": float(np.mean(ho_scores)),
+        "holdout_frac_saturated": float(np.mean((ho_scores >= 0.999) | (ho_scores <= 0.001))),
+        "wall_seconds": round(time.time() - t0, 1),
+    }
+    # A saturated holdout means the threshold cannot be estimated at all, and the arm would
+    # report a number that reflects the saturation rather than the model.
+    if report["selection"]["holdout_frac_saturated"] > 0.5:
+        raise RuntimeError(
+            f"{report['selection']['holdout_frac_saturated']:.0%} of held-out scores are "
+            "saturated at 0/1 - the 1%-FPR threshold is not identifiable and any strict "
+            "sensitivity computed from it would be an artefact")
 
     # ------------------------------------------------------------------ final fit
-    # Fresh head AND fresh adapter, so nothing the threshold pass learned can leak into the
+    # Fresh head AND fresh adapter, so nothing the selection pass learned can leak into the
     # reported model. Re-loading is the only honest reset: mutating the trained adapter back
     # to zeros would leave the optimiser's moments pointing at the previous run.
     head = dl_models.build_model("M3", embed_dim=embed_dim, n_physio=n_physio,
@@ -278,14 +353,23 @@ def main() -> int:
     lora.inject_lora(backbone, cfg_lora)
     lora.freeze_except_lora(backbone)
     backbone = backbone.to(device)
+    head_params = [p for p in head.parameters() if p.requires_grad]
+    lora_params = lora.lora_parameters(backbone)
     frozen_before = snapshot_frozen(backbone)
+    # Both groups, explicitly. `head.parameters()` alone is the trap this file exists for:
+    # it would train the head for hours while the adapter sat idle.
     optimizer = torch.optim.AdamW(
-        [{"params": [p for p in head.parameters() if p.requires_grad], "lr": args.lr},
-         {"params": lora.lora_parameters(backbone), "lr": args.lora_lr}],
+        [{"params": head_params, "lr": args.lr},
+         {"params": lora_params, "lr": args.lora_lr}],
         weight_decay=1e-4,
     )
+    if not lora_params:
+        raise RuntimeError("the final optimiser holds no adapter tensors")
     t0 = time.time()
-    final_info = fit(args.epochs, dev, "final")
+    # Refit on the whole development set at the epoch count the selection pass chose, which
+    # is what C1 does with the median of its fold picks. No watch bundle: the epoch count is
+    # already fixed, and watching dev here would leak the test-adjacent labels back in.
+    final_info = fit(epoch_pick, dev, "final")
     per_epoch = final_info["seconds"] / max(final_info["epochs_run"], 1)
     report["fit"] = {**final_info, "seconds_per_epoch": round(per_epoch, 1)}
     if time.time() - started > 10.5 * 3600:
