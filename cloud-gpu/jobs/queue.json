@@ -25189,11 +25189,12 @@
         "V10_OUT_DIR": "/kaggle/working",
         "V10_FEATURE_BATCH": "64"
       },
-      "status": "pending",
+      "status": "pushed_async",
       "note": "fourth attempt: hook self-contained, pin ordered, loop owned",
       "kernel_slug": "v10-lora-20261203g",
       "created_at_utc": "2026-12-04T02:40:37Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-04T02:41:14Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
