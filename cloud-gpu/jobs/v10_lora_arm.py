@@ -300,6 +300,84 @@ def _resolve_encoder_state(out: Path) -> Path | None:
     return None
 
 
+#: Every arm before this one was scored on the three frozen v6 test pools: 4,423 positives,
+#: 4,422 hard negatives and 5,633 weak negatives. Pinned here so a fold that `build` re-split
+#: cannot be reported as an arm result.
+EXPECTED_N_TEST = 14478
+
+
+def _read_fasta(path: Path) -> list[str]:
+    """Sequences from a FASTA file, in file order."""
+    out, buf = [], []
+    with path.open(encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if line.startswith(">"):
+                if buf:
+                    out.append("".join(buf))
+                    buf = []
+            elif line:
+                buf.append(line)
+    if buf:
+        out.append("".join(buf))
+    return out
+
+
+def _pin_frozen_test_fold(work: Path, v6out: Path) -> dict:
+    """Overwrite the rebuilt test split with the frozen v6 test pools.
+
+    `build` re-splits whatever the manifest lists, and that split is NOT the fold any other
+    arm reports on. An earlier draft of this file let `build` decide and got a
+    1,840-peptide test set drawn from the training pool - a number that looks like a result
+    while measuring a different task, and one that no CI width would reveal. v9_arm_run.py
+    writes the same three pools into data/splits/test.csv for the same reason; doing it here
+    keeps this arm comparable to v7-A, C1, E1, E2, M6 and M6_CONCAT.
+    """
+    import pandas as pd
+
+    from dualamp_lite import config as dl_config
+
+    rows, cluster_map = [], {}
+    cpath = v6out / "clusters_train.tsv"
+    if cpath.exists():
+        for line in cpath.read_text(encoding="utf-8").splitlines()[1:]:
+            if "\t" in line:
+                seq, cid = line.split("\t")[:2]
+                cluster_map[seq] = cid
+
+    for fname, layer, lab, prefix in (("positives_test.fasta", "bacterial_amp", 1, "tp"),
+                                      ("negatives_test.fasta", "negative_background", 0, "tn"),
+                                      ("matched_test.fasta", "hard_negative", 0, "tm")):
+        path = v6out / fname
+        if not path.exists():
+            raise RuntimeError(f"the v6 data layer has no {fname} - cannot pin the test fold")
+        for i, seq in enumerate(_read_fasta(path)):
+            rows.append({"seq_id": f"{prefix}{i:06d}", "seq": seq, "length": len(seq),
+                         "label": lab, "layer": layer, "sources": "",
+                         "n_source_records": 1, "has_bacterial_origin": 0,
+                         # the grouped splitter needs a cluster id; a hash fallback keeps it
+                         # stable rather than random so a rerun pins the same groups
+                         "cluster": cluster_map.get(seq, abs(hash(seq)) % 10_000_000)})
+    if not rows:
+        raise RuntimeError("no test rows - the v6 data layer is empty")
+
+    frame = pd.DataFrame(rows)
+    paths = dl_config.Paths(work)
+    paths.split_csv("test").parent.mkdir(parents=True, exist_ok=True)
+    frame.to_csv(paths.split_csv("test"), index=False)
+    # A feature archive left over from the pre-pin split would satisfy the features step's
+    # cache check and the arm would be scored on tensors of the wrong peptides.
+    for stale in (paths.split_features("test"),):
+        if stale.exists():
+            stale.unlink()
+
+    return {"n_total": int(len(frame)),
+            "n_pos": int((frame["label"] == 1).sum()),
+            "n_hard": int((frame["layer"] == "hard_negative").sum()),
+            "n_weak": int((frame["layer"] == "negative_background").sum()),
+            "source": "v6 frozen test pools"}
+
+
 def _score_and_evaluate(pkg: Path, work: Path, out: Path, report: dict,
                         v6out: Path, smoke: bool) -> dict:
     """Score the trained model on the frozen test fold under all three denominators.
@@ -587,13 +665,32 @@ def main() -> int:
                           "--repr-layer", str(REPR_LAYER), "--max-residues", str(MAX_RESIDUES)]),
         ]
         report["steps"] = {}
-        for step_name, cmd in steps:
+
+        def _run_step(name, cmd, log_name="v10_steps.log"):
             t0 = time.time()
             rc = run(cmd, cwd=pkg, env={**os.environ, "PYTHONPATH": str(pkg)},
-                     log_path=out / "v10_steps.log")
-            report["steps"][step_name] = {"rc": rc, "seconds": round(time.time() - t0, 1)}
+                     log_path=out / log_name)
+            report["steps"][name] = {"rc": rc, "seconds": round(time.time() - t0, 1)}
             if rc != 0:
-                raise RuntimeError(f"{step_name} failed (rc={rc})")
+                raise RuntimeError(f"{name} failed (rc={rc})")
+
+        build_cmd, features_cmd = steps[0][1], steps[1][1]
+        _run_step("build", build_cmd)
+
+        # The pin must land between build and features: build writes the split, and the
+        # features step turns whatever split is on disk into tensors. Pinning afterwards
+        # would leave the test tensors describing peptides the arm never scored.
+        pinned = _pin_frozen_test_fold(work, v6out)
+        report["test_fold"] = pinned
+        if not smoke and pinned["n_total"] != EXPECTED_N_TEST:
+            raise RuntimeError(
+                f"the pinned test fold has {pinned['n_total']} peptides, not "
+                f"{EXPECTED_N_TEST} - not the fold the other arms were scored on, so any "
+                "number from it would be incomparable")
+        log(f"pinned the frozen v6 test fold: {pinned['n_total']} peptides "
+            f"({pinned['n_pos']} pos / {pinned['n_hard']} hard / {pinned['n_weak']} weak)")
+
+        _run_step("features", features_cmd)
 
         # Inject the hook into the trainer module *before* importing the driver, because
         # run_training imports build_model/forward_batch by name at module load.
@@ -626,15 +723,14 @@ def main() -> int:
             # 60-epoch result, with nothing in the logs looking wrong.
             pre_work = out / "work_precheck"
             pre_work.mkdir(parents=True, exist_ok=True)
-            for step_name, cmd in steps:
-                pre_cmd = [c.replace(str(work), str(pre_work)) for c in cmd]
-                rc = run(pre_cmd, cwd=pkg, env={**os.environ, "PYTHONPATH": str(pkg)},
-                         log_path=out / "v10_precheck.log")
-                if rc != 0:
-                    raise RuntimeError(f"precheck {step_name} failed (rc={rc})")
+            for step_name, cmd in (("build", build_cmd), ("features", features_cmd)):
+                _run_step(f"precheck_{step_name}",
+                          [c.replace(str(work), str(pre_work)) for c in cmd],
+                          log_name="v10_precheck.log")
+            _pin_frozen_test_fold(pre_work, v6out)
             pre_env = {**train_env, "V10_PRECHECK_RUN": "1"}
             pre_cmd = [sys.executable, "-m", "dualamp_lite", "train", "--workdir",
-                       str(pre_work), "--models", "M3", "--seeds", "1", "--folds", "1",
+                       str(pre_work), "--models", "M3", "--seeds", "1", "--folds", "2",
                        "--epochs", "1", "--loss", "bce", "--lr", str(lr),
                        "--select-metric", "auroc", "--target-fpr", str(target_fpr)]
             t0 = time.time()
