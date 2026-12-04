@@ -1,0 +1,37 @@
+
+$ /usr/bin/python3 /tmp/v10-hnsz96_7/rea/cloud-gpu/jobs/v10_fit_once.py --workdir /kaggle/working/work --out /kaggle/working/v10_fit_report.json --epochs 60 --lr 0.001 --lora-lr 0.001 --seed 1
+[v10] dataset + encoder hook installed
+[v10] LoRA hook installed; adapted: pending
+[v10 select] epoch 1/60 loss 0.7618 val_auroc 0.8428 best 1 (67s)
+[v10 select] epoch 2/60 loss 0.6665 val_auroc 0.8717 best 2 (132s)
+[v10 select] epoch 3/60 loss 0.6015 val_auroc 0.8824 best 3 (197s)
+[v10 select] epoch 4/60 loss 0.5521 val_auroc 0.8834 best 4 (262s)
+[v10 select] epoch 5/60 loss 0.5064 val_auroc 0.8806 best 4 (327s)
+[v10 select] epoch 6/60 loss 0.4582 val_auroc 0.8858 best 6 (392s)
+[v10 select] epoch 7/60 loss 0.3949 val_auroc 0.8889 best 7 (457s)
+[v10 select] epoch 8/60 loss 0.3401 val_auroc 0.8838 best 7 (522s)
+[v10 select] epoch 9/60 loss 0.2667 val_auroc 0.8820 best 7 (587s)
+[v10 select] epoch 10/60 loss 0.2206 val_auroc 0.8810 best 7 (653s)
+[v10 select] epoch 11/60 loss 0.1614 val_auroc 0.8805 best 7 (718s)
+[v10 select] epoch 12/60 loss 0.1274 val_auroc 0.8799 best 7 (783s)
+[v10 select] epoch 13/60 loss 0.1076 val_auroc 0.8815 best 7 (848s)
+[v10 select] epoch 14/60 loss 0.0841 val_auroc 0.8718 best 7 (913s)
+[v10 select] epoch 15/60 loss 0.0708 val_auroc 0.8785 best 7 (978s)
+[v10 select] epoch 16/60 loss 0.0687 val_auroc 0.8839 best 7 (1043s)
+[v10 select] epoch 17/60 loss 0.0523 val_auroc 0.8790 best 7 (1108s)
+[v10 select] epoch 18/60 loss 0.0525 val_auroc 0.8770 best 7 (1173s)
+[v10 select] epoch 19/60 loss 0.0498 val_auroc 0.8702 best 7 (1237s)
+[v10 select] early stop at epoch 19 (no improvement for 12)
+[v10 final] epoch 1/7 loss 0.7535 (71s)
+[v10 final] epoch 2/7 loss 0.6497 (142s)
+[v10 final] epoch 3/7 loss 0.5806 (213s)
+[v10 final] epoch 4/7 loss 0.5049 (284s)
+[v10 final] epoch 5/7 loss 0.4187 (355s)
+[v10 final] epoch 6/7 loss 0.3121 (426s)
+[v10 final] epoch 7/7 loss 0.2172 (497s)
+{
+ "status": "OK",
+ "seconds": 1764.0,
+ "seconds_per_epoch": 71.0,
+ "auroc": 0.9036309679534434
+}

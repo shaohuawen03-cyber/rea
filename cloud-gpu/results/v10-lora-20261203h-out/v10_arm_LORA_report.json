@@ -1,0 +1,247 @@
+{
+ "stage": "v10_trainable_backbone",
+ "arm": "LORA_M3",
+ "label": "lora_r8_on_esm2_35m",
+ "backbone": {
+  "model_name": "esm2_t12_35M_UR50D",
+  "hf_model_id": "facebook/esm2_t12_35M_UR50D",
+  "repr_layer": 12,
+  "embed_dim": 480,
+  "frozen": false,
+  "adaptation": "lora"
+ },
+ "lora": {
+  "rank": 8,
+  "alpha": 16.0,
+  "scaling": 2.0,
+  "targets": [
+   "q_proj",
+   "v_proj"
+  ],
+  "lr": 0.001
+ },
+ "head": "M3 (ConcatDual, unchanged)",
+ "select_metric": "auroc",
+ "loss": "bce",
+ "target_fpr": 0.01,
+ "gate_b_master": 0.55,
+ "primary_denominator": "matched_only",
+ "started_utc": "2026-12-04T04:53:25.956814+00:00",
+ "pre_registered": true,
+ "why": "the five-arm exclusion chain (v6 head capacity, v7 selection rule, v8 representation size, v8 layer, v9 residue-level fusion) all held the backbone frozen; this is the last explanation standing",
+ "code_commit": "79f36354a87809e00380a1efd7a0f64c32399b17",
+ "leanrea": {
+  "pin": "f610dc00b1aec3ab948a5b77574af0e644259a13"
+ },
+ "encoder_state": "fair-esm cache",
+ "data_source": {
+  "mode": "rebuilt"
+ },
+ "schedule": {
+  "epochs": 60,
+  "folds": 5,
+  "seeds": "1",
+  "smoke": false
+ },
+ "steps": {
+  "build": {
+   "rc": 0,
+   "seconds": 59.9
+  },
+  "features": {
+   "rc": 0,
+   "seconds": 88.8
+  },
+  "precheck_build": {
+   "rc": 0,
+   "seconds": 58.9
+  },
+  "precheck_features": {
+   "rc": 0,
+   "seconds": 85.1
+  },
+  "precheck_train": {
+   "rc": 0,
+   "seconds": 182.8
+  },
+  "train": {
+   "rc": 0,
+   "seconds": 1767.6
+  }
+ },
+ "test_fold": {
+  "n_total": 14478,
+  "n_pos": 4423,
+  "n_hard": 4422,
+  "n_weak": 5633,
+  "source": "v6 frozen test pools"
+ },
+ "precheck": {
+  "adapted": [
+   "layers.0.self_attn.v_proj",
+   "layers.0.self_attn.q_proj",
+   "layers.1.self_attn.v_proj",
+   "layers.1.self_attn.q_proj",
+   "layers.2.self_attn.v_proj",
+   "layers.2.self_attn.q_proj",
+   "layers.3.self_attn.v_proj",
+   "layers.3.self_attn.q_proj",
+   "layers.4.self_attn.v_proj",
+   "layers.4.self_attn.q_proj",
+   "layers.5.self_attn.v_proj",
+   "layers.5.self_attn.q_proj",
+   "layers.6.self_attn.v_proj",
+   "layers.6.self_attn.q_proj",
+   "layers.7.self_attn.v_proj",
+   "layers.7.self_attn.q_proj",
+   "layers.8.self_attn.v_proj",
+   "layers.8.self_attn.q_proj",
+   "layers.9.self_attn.v_proj",
+   "layers.9.self_attn.q_proj",
+   "layers.10.self_attn.v_proj",
+   "layers.10.self_attn.q_proj",
+   "layers.11.self_attn.v_proj",
+   "layers.11.self_attn.q_proj"
+  ],
+  "lora_params_in_optimiser": 184320,
+  "adapter_moved": 48,
+  "n_frozen_changed": 0,
+  "seconds_per_epoch": 71.2,
+  "workdir": "/kaggle/working/work_precheck"
+ },
+ "fit": {
+  "seconds": 1764.0,
+  "n": {
+   "train": 33855,
+   "val": 1104,
+   "test": 14478,
+   "dev": 34959
+  },
+  "backbone": {
+   "adapted": [
+    "layers.0.self_attn.v_proj",
+    "layers.0.self_attn.q_proj",
+    "layers.1.self_attn.v_proj",
+    "layers.1.self_attn.q_proj",
+    "layers.2.self_attn.v_proj",
+    "layers.2.self_attn.q_proj",
+    "layers.3.self_attn.v_proj",
+    "layers.3.self_attn.q_proj",
+    "layers.4.self_attn.v_proj",
+    "layers.4.self_attn.q_proj",
+    "layers.5.self_attn.v_proj",
+    "layers.5.self_attn.q_proj",
+    "layers.6.self_attn.v_proj",
+    "layers.6.self_attn.q_proj",
+    "layers.7.self_attn.v_proj",
+    "layers.7.self_attn.q_proj",
+    "layers.8.self_attn.v_proj",
+    "layers.8.self_attn.q_proj",
+    "layers.9.self_attn.v_proj",
+    "layers.9.self_attn.q_proj",
+    "layers.10.self_attn.v_proj",
+    "layers.10.self_attn.q_proj",
+    "layers.11.self_attn.v_proj",
+    "layers.11.self_attn.q_proj"
+   ],
+   "summary": {
+    "total_params": 33685714,
+    "trainable_params": 184320,
+    "lora_params": 184320,
+    "trainable_share": 0.005472
+   },
+   "rank": 8,
+   "alpha": 16.0
+  },
+  "optimiser": {
+   "head_params": 505031,
+   "lora_params": 184320,
+   "groups": 2
+  },
+  "threshold": null,
+  "fit": {
+   "epochs_run": 7,
+   "best_epoch": 7,
+   "best_val_auroc": null,
+   "val_aurocs": [],
+   "losses": [
+    0.75354,
+    0.6497,
+    0.58062,
+    0.50486,
+    0.41871,
+    0.31206,
+    0.21721
+   ],
+   "seconds": 497.0,
+   "seconds_per_epoch": 71.0
+  },
+  "integrity": {
+   "adapter_tensors_nonzero": 48,
+   "frozen_weights_changed": [],
+   "n_frozen_changed": 0
+  },
+  "test_metrics_at_threshold": {
+   "threshold": 0.945955,
+   "n": 14478.0,
+   "n_pos": 4423.0,
+   "auroc": 0.9036309679534434,
+   "auprc": 0.8239271869951534,
+   "mcc": 0.5393517227150811,
+   "f1": 0.5983875783816065,
+   "precision": 0.8808791208791209,
+   "sensitivity": 0.4530861406285327,
+   "specificity": 0.9730482347091,
+   "accuracy": 0.8142008564718883,
+   "tp": 2004.0,
+   "fp": 271.0,
+   "tn": 9784.0,
+   "fn": 2419.0,
+   "mean_score": 0.28698597829135997,
+   "frac_predicted_positive": 0.1571349633927338
+  },
+  "device": "cuda"
+ },
+ "result": {
+  "n": {
+   "total": 14478,
+   "pos": 4423,
+   "mixed": 10055,
+   "matched_only": 4422,
+   "weak_only": 5633
+  },
+  "sensitivity": {
+   "mixed": 0.3873,
+   "matched_only": 0.3669,
+   "weak_only": 0.5116
+  },
+  "auroc": 0.9036,
+  "primary_denominator": "matched_only",
+  "margin_to_gate": -0.1831,
+  "gate_b_passed": false,
+  "scores_csv": "v10_scores_LORA.csv.gz"
+ },
+ "models": {
+  "LORA_M3": {
+   "n": {
+    "total": 14478,
+    "pos": 4423,
+    "mixed": 10055,
+    "matched_only": 4422,
+    "weak_only": 5633
+   },
+   "sensitivity": {
+    "mixed": 0.3873,
+    "matched_only": 0.3669,
+    "weak_only": 0.5116
+   },
+   "auroc": 0.9036,
+   "primary_denominator": "matched_only",
+   "margin_to_gate": -0.1831,
+   "gate_b_passed": false,
+   "scores_csv": "v10_scores_LORA.csv.gz"
+  }
+ },
+ "status": "OK",
+ "completed_utc": "2026-12-04T05:32:45.861307+00:00"
+}
