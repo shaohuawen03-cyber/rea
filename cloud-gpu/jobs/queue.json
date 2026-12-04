@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-04T02:09:36Z",
+  "updated_at_utc": "2026-12-04T02:14:14Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -25071,6 +25071,47 @@
       "created_at_utc": "2026-12-04T02:09:36Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-04T02:11:31Z"
+    },
+    {
+      "id": "v10-lora-20261203f",
+      "provider": "kaggle",
+      "mode": "run",
+      "script_path": "cloud-gpu/jobs/v10_lora_arm.py",
+      "script_args": [],
+      "accelerator": "nvidiaTeslaT4",
+      "extra_pip": [
+        "gdown",
+        "requests",
+        "fair-esm",
+        "pyyaml",
+        "biopython",
+        "pandas",
+        "scikit-learn",
+        "joblib",
+        "edlib",
+        "pytest",
+        "transformers"
+      ],
+      "serve_minutes": 0,
+      "wait": false,
+      "timeout_sec": 43200,
+      "env": {
+        "REA_BRANCH": "arena/85a1409e-rea",
+        "V10_EPOCHS": "60",
+        "V10_SEEDS": "1",
+        "V10_LR": "0.001",
+        "V10_LORA_LR": "0.001",
+        "V10_LORA_RANK": "8",
+        "V10_LORA_ALPHA": "16",
+        "V10_TARGET_FPR": "0.01",
+        "V10_OUT_DIR": "/kaggle/working",
+        "V10_FEATURE_BATCH": "64"
+      },
+      "status": "pending",
+      "note": "third attempt: pinned fold, owned loop, precheck order fixed, stale import gone",
+      "kernel_slug": "v10-lora-20261203f",
+      "created_at_utc": "2026-12-04T02:14:14Z",
+      "workflow_run": null
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
