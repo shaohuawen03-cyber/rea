@@ -1,0 +1,49 @@
+sources:
+  - id: v6_positives_train
+    path: positives_train.fasta
+    format: fasta
+    layer: bacterial_amp
+    label: 1
+    min_len: 5
+    max_len: 50
+  - id: v6_weak_negatives
+    path: negatives_train.fasta
+    format: fasta
+    layer: negative_background
+    label: 0
+    min_len: 5
+    max_len: 50
+  - id: v6_matched_negatives
+    path: matched_train.fasta
+    format: fasta
+    layer: hard_negative
+    label: 0
+    min_len: 5
+    max_len: 50
+  - id: v6_composition_negatives
+    path: composition_train.fasta
+    format: fasta
+    layer: hard_negative
+    label: 0
+    min_len: 5
+    max_len: 50
+  - id: v6_positive_holdout
+    path: positives_val.fasta
+    format: fasta
+    layer: external
+    min_len: 5
+    max_len: 50
+  - id: v6_negative_holdout
+    path: negatives_val.fasta
+    format: fasta
+    layer: external
+    label: 0
+    min_len: 5
+    max_len: 50
+  - id: v6_filler
+    path: filler_train.fasta
+    format: fasta
+    layer: bacterial_amp
+    label: 1
+    min_len: 5
+    max_len: 50

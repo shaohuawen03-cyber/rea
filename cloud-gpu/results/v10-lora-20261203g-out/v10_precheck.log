@@ -1,0 +1,50 @@
+
+$ /usr/bin/python3 -m dualamp_lite build --workdir /kaggle/working/work_precheck --manifest /kaggle/working/v6data/sources.yaml --cluster-method precomputed --cluster-table /kaggle/working/v6data/clusters_train.tsv --no-scrambled --test-frac 0.05 --val-frac 0.03
+[02:45:32] INFO    reading sources from /kaggle/working/v6data/sources.yaml
+[02:45:32] INFO      source v6_positives_train     layer=bacterial_amp        kept= 8275 (from 8275 rows)
+[02:45:32] INFO      source v6_weak_negatives      layer=negative_background  kept=11985 (from 11985 rows)
+[02:45:32] INFO      source v6_matched_negatives   layer=hard_negative        kept= 8271 (from 8271 rows)
+[02:45:32] INFO      source v6_composition_negatives layer=hard_negative        kept= 8270 (from 8270 rows)
+[02:45:32] INFO      source v6_positive_holdout    layer=external             kept= 1879 (from 1879 rows)
+[02:45:32] INFO      source v6_negative_holdout    layer=external             kept= 2382 (from 2382 rows)
+[02:45:32] INFO      source v6_filler              layer=bacterial_amp        kept= 1655 (from 1655 rows)
+[02:45:32] INFO    after length/alphabet filtering: 42717 records
+[02:46:17] INFO      dedup: 42717 records -> 41062 unique sequences
+[02:46:17] INFO    clustering: precomputed at identity 0.40 / coverage 0.80 -> 38701 clusters
+[02:46:17] WARNING   1 homology clusters contain both labels - assigned to 'review' (never trained on)
+[02:46:32] INFO      split sizes: {'train': 33855, 'external': 4261, 'test': 1840, 'val': 1104, 'review': 2}
+[02:46:33] INFO    dataset written: 41062 sequences, 38701 clusters, test=1840 (pos=414) - see /kaggle/working/work_precheck/dataset/dataset_all.csv
+[02:46:33] INFO    step1 build_dataset finished in 60.9s
+sequences=41062 clusters=38701 test=1840
+
+$ /usr/bin/python3 -m dualamp_lite features --workdir /kaggle/working/work_precheck --backend fair-esm --batch-size 64 --model-name esm2_t12_35M_UR50D --hf-model-id facebook/esm2_t12_35M_UR50D --repr-layer 12 --max-residues 512
+[02:46:35] INFO    device: cuda
+[02:46:37] INFO      biophys 5000/33855
+[02:46:37] INFO      biophys 10000/33855
+[02:46:38] INFO      biophys 15000/33855
+[02:46:38] INFO      biophys 20000/33855
+[02:46:39] INFO      biophys 25000/33855
+[02:46:40] INFO      biophys 30000/33855
+[02:46:42] INFO      biophys 5000/14478
+[02:46:43] INFO      biophys 10000/14478
+[02:46:44] INFO    biophys: 35 features, 2 pairs with |r| >= 0.85 (see biophys_correlation.csv)
+[02:46:44] WARNING   estimated residue-tensor RAM ~37.2 GB for the train split; consider splitting the dataset or lowering --max-residues
+[02:46:44] INFO    feature backend: fair-esm
+[02:47:22] INFO      train: 33855 x 50 x 480 (1.6 GB) in 37.1s -> train_feat.npz
+[02:47:24] INFO      val: 1104 x 50 x 480 (53.1 MB) in 1.5s -> val_feat.npz
+[02:47:51] INFO      test: 14478 x 50 x 480 (696.4 MB) in 26.8s -> test_feat.npz
+[02:47:56] INFO      external: 4261 x 50 x 480 (204.9 MB) in 5.1s -> external_feat.npz
+[02:47:56] INFO    step2 extract_features finished in 82.1s
+backend=fair-esm embed_dim=480 demo=False
+
+$ /usr/bin/python3 /tmp/v10-1i2vl7n_/rea/cloud-gpu/jobs/v10_fit_once.py --workdir /kaggle/working/work_precheck --out /kaggle/working/v10_precheck_fit.json --epochs 1 --select-epochs 1 --lr 0.001 --lora-lr 0.001 --seed 1
+[v10] dataset + encoder hook installed
+[v10] LoRA hook installed; adapted: pending
+[v10 threshold] epoch 1/1 loss 0.7505 (66s)
+[v10 final] epoch 1/1 loss 0.7522 (69s)
+{
+ "status": "OK",
+ "seconds": 167.7,
+ "seconds_per_epoch": 69.1,
+ "auroc": 0.8818848357546945
+}
