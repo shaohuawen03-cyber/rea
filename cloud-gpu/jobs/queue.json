@@ -25107,11 +25107,12 @@
         "V10_OUT_DIR": "/kaggle/working",
         "V10_FEATURE_BATCH": "64"
       },
-      "status": "pending",
+      "status": "pushed_async",
       "note": "third attempt: pinned fold, owned loop, precheck order fixed, stale import gone",
       "kernel_slug": "v10-lora-20261203f",
       "created_at_utc": "2026-12-04T02:14:14Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-04T02:15:01Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
