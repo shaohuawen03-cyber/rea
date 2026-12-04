@@ -86,6 +86,15 @@ TRAIN_PATCH = '''
 import os as _os
 import sys as _sys
 
+# The hook is appended to leanrea/train.py and runs in THAT module's namespace, so it cannot
+# see the driver's constants. Re-deriving them here is not duplication for its own sake: the
+# first live run died on `NameError: MODEL_NAME` inside this block, and a shared global would
+# have hidden the problem until the encoder was loaded on the GPU box.
+_HOOK_MODEL_NAME = _os.environ.get("V10_MODEL_NAME", "esm2_t12_35M_UR50D")
+_HOOK_REPR_LAYER = int(_os.environ.get("V10_REPR_LAYER", "12"))
+_HOOK_EMBED_DIM = int(_os.environ.get("V10_EXPECT_EMBED_DIM", "480"))
+_HOOK_MAX_RESIDUES = int(_os.environ.get("V10_MAX_RESIDUES", "512"))
+
 _lora_mod_path = _os.environ.get("V10_LORA_MODULE")
 if _lora_mod_path:
     import importlib.util as _ilu
@@ -115,7 +124,7 @@ if _lora_mod_path:
         if _ENC_PATH:
             model, _alphabet = esm.pretrained.load_model_and_alphabet_local(_ENC_PATH)
         else:
-            model, _alphabet = esm.pretrained.load_model_and_alphabet(MODEL_NAME)
+            model, _alphabet = esm.pretrained.load_model_and_alphabet(_HOOK_MODEL_NAME)
         cfg = _lora.LoraConfig(rank=int(_os.environ.get("V10_LORA_RANK", "8")),
                               alpha=float(_os.environ.get("V10_LORA_ALPHA", "16")))
         adapted = _lora.inject_lora(model, cfg)
@@ -144,19 +153,19 @@ if _lora_mod_path:
         if alphabet is None:
             raise RuntimeError("backbone loaded without an alphabet - cannot tokenise")
         converter = alphabet.get_batch_converter()
-        max_len = min(MAX_RESIDUES, max(len(s) for s in seqs))
+        max_len = min(_HOOK_MAX_RESIDUES, max(len(s) for s in seqs))
         n = len(seqs)
         # Read the width off the loaded model rather than trusting the module constant.
         # A hardcoded 480 silently produced a (n, 512, 480) buffer next to (n, 512, 32)
         # states on the smoke stand-in, and would do the same if the pin ever moved to a
         # backbone with a different embedding width.
-        dim = int(getattr(model, "embed_dim", EMBED_DIM))
+        dim = int(getattr(model, "embed_dim", _HOOK_EMBED_DIM))
         residue = torch.zeros(n, max_len, dim, device=device)
         mask = torch.zeros(n, max_len, dtype=torch.bool, device=device)
         _, _, tokens = converter([(str(i), s) for i, s in enumerate(seqs)])
         tokens = tokens[:, : max_len + 2].to(device)
-        out = model(tokens, repr_layers=[REPR_LAYER], return_contacts=False)
-        rep = out["representations"][REPR_LAYER]
+        out = model(tokens, repr_layers=[_HOOK_REPR_LAYER], return_contacts=False)
+        rep = out["representations"][_HOOK_REPR_LAYER]
         for i, seq in enumerate(seqs):
             length = min(len(seq), max_len)
             residue[i, :length] = rep[i, 1 : length + 1]
@@ -176,36 +185,12 @@ if _lora_mod_path:
     # The stock loop calls forward_batch(model, batch, device) with cached features.
     # When the backbone trains there is no cache: the batch is sequences, and both the
     # encoder and the head are inside the graph. This replaces the batch assembly.
-    _orig_forward = _train.forward_batch
-    _orig_getitem = _train.PeptideDataset.__getitem__
-
-    # PeptideDataset hands the head precomputed residue states. With a trainable backbone
-    # those states are stale the moment the adapter updates, so the dataset emits the raw
-    # sequence instead and the encoder runs inside the training graph.
-    def _getitem(self, idx):
-        b = self.bundle
-        return {
-            "_seqs": str(b.seqs[idx]),
-            "physio": b.physio[idx].astype("float32"),
-            "label": float(b.labels[idx]),
-        }
-
-    _train.PeptideDataset.__getitem__ = _getitem
-
-    def _forward_batch(model, batch, device):
-        import torch
-        seqs = batch.get("_seqs")
-        if seqs is not None:
-            if isinstance(seqs, str):
-                seqs = [seqs]
-            else:
-                seqs = list(seqs)
-            residue, mask, mean = _encode_batch(seqs, device)
-            physio = torch.as_tensor(batch["physio"], device=device, dtype=torch.float32)
-            return model(residue, mask, physio, mean)
-        return _orig_forward(model, batch, device)
-
-    _train.forward_batch = _forward_batch
+    # The v10 fit runner owns its own loop and emits sequences itself (SeqDataset), so the
+    # dataset patch that lived here is gone: it was dead code in the path that actually runs,
+    # and dead code inside a monkey-patch is a liability - the next person to read this file
+    # cannot tell which patch is load-bearing. What the runner does need from this hook is the
+    # encoder (below) and the state handle that proves injection happened.
+    _BACKBONE["encode"] = _encode_batch
 
     # predict_bundle reuses forward_batch under no_grad for dev/test scoring, which is
     # what we want - the adapter is frozen at eval time, exactly like the base weights.

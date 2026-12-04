@@ -320,3 +320,44 @@ def test_pin_runs_between_build_and_features():
         if name == "pin":
             assert sequence[i - 1].endswith("build"), f"pin after {sequence[i - 1]}, not build"
             assert sequence[i + 1].endswith("features"), f"pin before {sequence[i + 1]}"
+
+
+def test_hook_is_self_contained():
+    """The hook runs inside leanrea's train.py namespace, so it must not borrow our names.
+
+    A live run died on `NameError: MODEL_NAME` inside the appended block: the driver's
+    constants are module-level in `v10_lora_arm`, and the hook is exec'd in a different
+    module. Every driver constant it touches is now read from the environment instead, and
+    this test fails if one drifts back.
+    """
+    import ast
+
+    source = FIT.parent.joinpath("v10_lora_arm.py").read_text()
+    tree = ast.parse(source)
+    patch = None
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(
+                getattr(t, "id", "") == "TRAIN_PATCH" for t in node.targets):
+            patch = node.value.value if isinstance(node.value, ast.Constant) else None
+    assert patch, "TRAIN_PATCH not found"
+
+    driver_constants = {"MODEL_NAME", "HF_MODEL_ID", "REPR_LAYER", "EMBED_DIM",
+                        "MAX_RESIDUES", "DATA", "OUT", "EXPECTED_N_TEST", "GATE_B_MASTER"}
+    hook_tree = ast.parse(patch)
+    # Names the hook defines itself (imports, locals, parameters).
+    defined = set()
+    for node in ast.walk(hook_tree):
+        if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
+            defined.add(node.id)
+        elif isinstance(node, (ast.Import, ast.ImportFrom)):
+            for alias in node.names:
+                defined.add((alias.asname or alias.name).split(".")[0])
+        elif isinstance(node, ast.arg):
+            defined.add(node.arg)
+        elif isinstance(node, ast.FunctionDef):
+            defined.add(node.name)
+
+    leaked = {n for n in driver_constants
+              if n in {x.id for x in ast.walk(hook_tree) if isinstance(x, ast.Name)
+                       and isinstance(x.ctx, ast.Load)} and n not in defined}
+    assert not leaked, f"the hook reads driver-only names: {sorted(leaked)}"
