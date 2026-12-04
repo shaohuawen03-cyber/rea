@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-04T01:29:54Z",
+  "updated_at_utc": "2026-12-04T01:34:25Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -24969,6 +24969,68 @@
       "created_at_utc": "2026-12-04T01:29:54Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-04T01:30:28Z"
+    },
+    {
+      "id": "v10-lora-20261203e",
+      "provider": "kaggle",
+      "mode": "run",
+      "script_path": "cloud-gpu/jobs/v10_lora_arm.py",
+      "script_args": [],
+      "accelerator": "nvidiaTeslaT4",
+      "extra_pip": [
+        "gdown",
+        "requests",
+        "fair-esm",
+        "pyyaml",
+        "biopython",
+        "pandas",
+        "scikit-learn",
+        "joblib",
+        "edlib",
+        "pytest",
+        "transformers"
+      ],
+      "serve_minutes": 0,
+      "wait": false,
+      "timeout_sec": 43200,
+      "env": {
+        "REA_BRANCH": "arena/85a1409e-rea",
+        "V10_EPOCHS": "60",
+        "V10_SEEDS": "1",
+        "V10_LR": "0.001",
+        "V10_LORA_LR": "0.001",
+        "V10_LORA_RANK": "8",
+        "V10_LORA_ALPHA": "16",
+        "V10_TARGET_FPR": "0.01",
+        "V10_OUT_DIR": "/kaggle/working",
+        "V10_FEATURE_BATCH": "64"
+      },
+      "status": "pushed_async",
+      "note": "v10 with the pinned v6 test fold, the owned training loop, and a precheck that must show the adapter moved before the full fit starts.",
+      "kernel_slug": "v10-lora-20261203e",
+      "created_at_utc": "2026-12-04T01:34:20Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-04T01:35:14Z"
+    },
+    {
+      "id": "v10-lora-20261203e-st1",
+      "provider": "kaggle",
+      "mode": "status",
+      "script_path": "",
+      "script_args": [],
+      "accelerator": "none",
+      "extra_pip": [],
+      "serve_minutes": 8.0,
+      "wait": false,
+      "timeout_sec": 1200,
+      "env": {},
+      "status": "completed",
+      "target_kernel_slug": "v10-lora-20261203e",
+      "note": "did e start",
+      "kernel_slug": "v10-lora-20261203e-st1",
+      "created_at_utc": "2026-12-04T01:34:25Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-04T01:35:15Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
