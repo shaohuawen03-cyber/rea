@@ -25228,12 +25228,13 @@
       "wait": false,
       "timeout_sec": 1800,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "target_kernel_slug": "v10-lora-20261203g",
       "note": "progress",
       "kernel_slug": "v10-lora-20261203g-st2",
       "created_at_utc": "2026-12-04T03:20:25Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-04T03:20:57Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
