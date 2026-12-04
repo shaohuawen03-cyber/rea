@@ -289,3 +289,34 @@ def test_wrong_width_stops_the_run(sandbox):
     )
     assert proc.returncode != 0
     assert "residue width is 32" in proc.stderr
+
+
+def test_pin_runs_between_build_and_features():
+    """Ordering guard for the one bug that would silently change the denominator.
+
+    `build` writes the split and `features` turns it into tensors, so the pin has to sit
+    between them. Running build and features in one loop put the pin afterwards: the
+    precheck then trained on a 1,840-peptide fold while the real run used 14,478, and
+    nothing in either log would have looked wrong.
+    """
+    import ast
+
+    tree = ast.parse(FIT.parent.joinpath("v10_lora_arm.py").read_text())
+    order = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+            if node.func.id == "_run_step":
+                first = node.args[0] if node.args else None
+                if isinstance(first, ast.Constant):
+                    order.append((node.lineno, first.value))
+            elif node.func.id == "_pin_frozen_test_fold":
+                order.append((node.lineno, "pin"))
+    order.sort()
+
+    # The precheck block and the main block each need build -> pin -> features.
+    sequence = [name for _, name in order]
+    assert sequence.count("pin") == 2, f"expected a pin in both paths, got {sequence}"
+    for i, name in enumerate(sequence):
+        if name == "pin":
+            assert sequence[i - 1].endswith("build"), f"pin after {sequence[i - 1]}, not build"
+            assert sequence[i + 1].endswith("features"), f"pin before {sequence[i + 1]}"

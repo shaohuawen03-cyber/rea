@@ -94,10 +94,6 @@ if _lora_mod_path:
     _sys.modules["lora_adapter"] = _lora
     _spec.loader.exec_module(_lora)
 
-    import torch as _torch_mod
-    import torch.optim as _torch_optim
-    from torch import Parameter as _TorchParameter
-
     from dualamp_lite import models as _models
     from dualamp_lite import train as _train
 
@@ -730,11 +726,21 @@ def main() -> int:
             # 60-epoch result, with nothing in the logs looking wrong.
             pre_work = out / "work_precheck"
             pre_work.mkdir(parents=True, exist_ok=True)
-            for step_name, cmd in (("build", build_cmd), ("features", features_cmd)):
-                _run_step(f"precheck_{step_name}",
-                          [c.replace(str(work), str(pre_work)) for c in cmd],
-                          log_name="v10_precheck.log")
-            _pin_frozen_test_fold(pre_work, v6out)
+            # Same three-step order as the real run, and for the same reason: the pin must
+            # sit between build and features. Running both steps in one loop put the pin
+            # after feature extraction, so the precheck trained on a 1,840-peptide test fold
+            # while the real run would have used 14,478 - the precheck would have validated
+            # a pipeline that is not the one about to run.
+            _run_step("precheck_build",
+                      [c.replace(str(work), str(pre_work)) for c in build_cmd],
+                      log_name="v10_precheck.log")
+            pre_pin = _pin_frozen_test_fold(pre_work, v6out)
+            if pre_pin["n_total"] != EXPECTED_N_TEST:
+                raise RuntimeError(f"the precheck fold has {pre_pin['n_total']} peptides, "
+                                   f"not {EXPECTED_N_TEST}")
+            _run_step("precheck_features",
+                      [c.replace(str(work), str(pre_work)) for c in features_cmd],
+                      log_name="v10_precheck.log")
             # The precheck must exercise the code the real run uses, so it calls the same
             # fit runner with one epoch rather than leanrea's trainer. Testing a different
             # path and then trusting it is how the `--folds 1` crash reached a live slot.
