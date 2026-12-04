@@ -51,7 +51,11 @@ def load_verdict(path: str) -> dict:
 
 def numbers(v: dict) -> dict:
     row = (v.get("rows") or {}).get("LORA_M3") or {}
-    sens = row.get("sensitivity") or {}
+    # Two shapes exist in the wild: v10_verdict flattens the three denominators onto the row,
+    # earlier reports nest them under "sensitivity". Accept both rather than silently reading
+    # an empty dict and refusing to run on a verdict that is perfectly complete.
+    sens = row.get("sensitivity") or {k: row.get(k)
+                                      for k in ("matched_only", "mixed", "weak_only")}
     paired = (v.get("paired") or {}).get("C1") or {}
     return {
         "matched": sens.get("matched_only"),
@@ -87,7 +91,17 @@ def fail_text(n: dict) -> dict:
         "chain": (
             "**排除链因此闭合为六环：头部容量、选优规则、表征规模、表征取层、残基级融合、"
             "主干可训练性。** 最后一环由 v10 补上：在 35M 主干的 q_proj/v_proj 上挂 "
-            "rank-8 LoRA（alpha 16），头部、数据层、负例池、三口径、折数与种子全部与 C1 相同，"
+            "rank-8 LoRA（alpha 16，24 个投影，可训参数占比 0.55%，训练后冻结权重逐位不变），"
+            "头部、数据层、负例池与三口径均与 C1 相同；"
+            # The seed/fold structure is NOT the same as C1 and must not be described as if it
+            # were: C1 ran 5 folds x 3 seeds, v10 runs one fit with validation-based early
+            # stopping (~33 GPU-h for the grid, more than one session). Saying "same folds and
+            # seeds" would be a false statement about the experiment, and it is exactly the
+            # kind of false statement a reader cannot detect from the numbers.
+            "优化预算不同（C1 为 5 折 × 3 种子后取中位最优轮次，v10 为单次训练、按验证集 "
+            "AUROC 早停，选中第 7 轮），因为把编码器放进计算图后 5 折 × 3 种子约需 "
+            "33 GPU 小时，超出单次会话上限；这一差异只放宽了 v10 的优化预算解释力，"
+            "不构成对其有利的偏置。"
             f"严格口径 1% FPR 灵敏度为 **{n['matched']:.4f}**，"
             f"距 0.55 差 {n['margin']:+.4f}"
             + (f"，相对 v7 臂 A 的 0.3746 为 {n['delta_v7a']:+.4f}" if n["delta_v7a"] is not None else "")
