@@ -94,19 +94,26 @@ training negatives. On that pool the main model reaches external AUROC 0.9907
 (95% CI [0.9893, 0.9922]).
 
 The protocol then asks what a sensitivity of about 0.40 at 1% FPR actually is: a fixable
-methodological problem or a capability boundary. Three pre-registered controls were run, and
+methodological problem or a capability boundary. Four pre-registered controls were run, and
 the failures are reported as failures — changing the checkpoint-selection statistic does
 nothing (Δ = −0.0054); replacing the frozen 35M representation with a 650M one (18× the
 parameters) moves the strict-denominator sensitivity by +0.0073 (0.3746 → 0.3819) and still
 misses the 0.55 gate; selecting layer 24 instead of the last layer is worse (paired
 difference +0.0321, CI excluding zero). The thesis therefore states its range explicitly:
-**with a frozen representation and these negatives, the boundary does not move with head
-capacity, selection rule, representation size, layer, or the residue-level fusion.** The
-last of these was tested with a same-width concatenation twin, and the attention mechanism
-contributes -0.0002 (95% CI [-0.0187, +0.0138], p = 0.911): the interval is narrow enough to
-rule out the pre-registered 0.03 effect, so attention is redundant here rather than merely
-undetected. One thing remains untested — a trainable backbone — and that is where the claim
-stops.
+**with these negatives, the boundary does not move with head capacity, selection rule,
+representation size, layer, or the residue-level fusion.** The fusion was tested with a
+same-width concatenation twin, and the attention mechanism contributes -0.0002
+(95% CI [-0.0187, +0.0138], p = 0.911): the interval is narrow enough to rule out the
+pre-registered 0.03 effect, so attention is redundant here rather than merely undetected.
+
+The sixth control removes the assumption the previous five shared. With rank-8 LoRA on the
+35M backbone's q\_proj and v\_proj — 24 projections, 0.55% of the backbone trainable, the
+pre-trained weights still frozen and verified bit-identical after training — the strict
+sensitivity is **0.3669** against a gate of 0.55. Paired against the otherwise identical
+frozen-backbone arm, the difference is **-0.0077 (95% CI [-0.0251, +0.0047], p = 0.226,
+8,845 shared peptides)**: it crosses zero. **A frozen backbone is therefore not what holds
+the number down either.** What remains untested is full fine-tuning, and on that the thesis
+makes no claim — the low-rank constraint may itself limit adaptation.
 
 The contribution is not absolute performance. It is a re-derivable evaluation framework
 that makes "is the model actually reading sequence?" a measurable and comparable question.
