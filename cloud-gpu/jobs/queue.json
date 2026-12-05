@@ -25454,11 +25454,12 @@
         "V10_OUT_DIR": "/kaggle/working",
         "V10_FEATURE_BATCH": "64"
       },
-      "status": "pending",
+      "status": "pushed_async",
       "note": "rerun h with checkpoint export; identical protocol so the numbers must match",
       "kernel_slug": "v10-lora-20261204i",
       "created_at_utc": "2026-12-05T01:36:55Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-05T01:37:35Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
