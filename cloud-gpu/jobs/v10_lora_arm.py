@@ -810,7 +810,7 @@ def main() -> int:
         # weights of a completed run are lost when the session ends - which is exactly
         # what happened to the first complete v10 run. Copy it out and record the
         # sha256, so "the weights exist" is checkable and not a claim.
-        ckpt_src = work / "model" / f"M3_seed{train_env.get('V10_SEED', '1')}.pt"
+        ckpt_src = work / "model" / f"LORA_M3_seed{train_env.get('V10_SEED', '1')}.pt"
         if not ckpt_src.exists():
             raise RuntimeError(f"training finished but no checkpoint at {ckpt_src}")
         ckpt_dst = out / ckpt_src.name

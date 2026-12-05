@@ -399,6 +399,10 @@ def test_checkpoint_carries_the_adapter(sandbox):
 
     ckpt = rep.get("checkpoint")
     assert ckpt, "the fit reported no checkpoint"
+    # The name must be arm-specific. Every earlier arm writes M3_seedN.pt into its own
+    # workdir; the release packer dedupes by basename across the shared results tree and
+    # aborts when two copies differ, so a generic name makes the weights unpublishable.
+    assert ckpt["path"].startswith("LORA_M3_seed"), ckpt["path"]
     assert ckpt["n_adapter_tensors"] > 0
     assert "adapter_state_dict" in json.dumps(ckpt) or ckpt["n_adapter_tensors"] > 0
 

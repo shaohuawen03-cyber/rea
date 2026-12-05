@@ -400,7 +400,11 @@ def main() -> int:
     if len(probs) != len(test_b):
         raise RuntimeError(f"scored {len(probs)} of {len(test_b)} test peptides")
 
-    ckpt = paths.model / f"M3_seed{args.seed}.pt"
+    # Named for the arm, not for the head: every earlier arm writes "M3_seedN.pt" into its own
+    # workdir, and the release packer dedupes by basename and aborts when two copies differ.
+    # A distinct name keeps v10's adapter from colliding with the frozen-arm checkpoints that
+    # share the results tree.
+    ckpt = paths.model / f"LORA_M3_seed{args.seed}.pt"
     ckpt.parent.mkdir(parents=True, exist_ok=True)
     # The adapter tensors are what makes this arm reproducible; a head-only checkpoint would
     # load into a frozen backbone and silently score something else. Keep them separate from
