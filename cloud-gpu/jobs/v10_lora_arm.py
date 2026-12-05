@@ -42,10 +42,12 @@ Env
 from __future__ import annotations
 
 import datetime as dt
+import hashlib as _hashlib
 import json
 import os
 import subprocess
 import sys
+import shutil as _sh
 import tempfile
 import time
 from pathlib import Path
@@ -802,6 +804,23 @@ def main() -> int:
         if integrity.get("n_frozen_changed"):
             raise RuntimeError(f"{integrity['n_frozen_changed']} frozen weights changed - "
                                "this is not LoRA")
+
+        # ---------------------------------------------------------------- checkpoint
+        # The fit writes the head+adapter checkpoint into its OWN workdir. Relay only
+        # collects files it can see under the run directory, so without this copy the
+        # weights of a completed run are lost when the session ends - which is exactly
+        # what happened to the first complete v10 run. Copy it out and record the
+        # sha256, so "the weights exist" is checkable and not a claim.
+        ckpt_src = work / "model" / f"M3_seed{train_env.get('V10_SEED', '1')}.pt"
+        if not ckpt_src.exists():
+            raise RuntimeError(f"training finished but no checkpoint at {ckpt_src}")
+        ckpt_dst = out / ckpt_src.name
+        _sh.copy2(ckpt_src, ckpt_dst)
+        sha = _hashlib.sha256(ckpt_dst.read_bytes()).hexdigest()
+        report["checkpoint"] = {"file": ckpt_dst.name, "bytes": ckpt_dst.stat().st_size,
+                               "sha256": sha,
+                               "source": fit_report.get("checkpoint")}
+        log(f"checkpoint {ckpt_dst.name} {ckpt_dst.stat().st_size} bytes sha256 {sha[:16]}")
 
         # ---------------------------------------------------------------- score
         result = _score_and_evaluate(pkg, work, out, report, v6out, smoke)

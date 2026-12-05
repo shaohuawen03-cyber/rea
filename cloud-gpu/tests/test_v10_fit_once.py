@@ -383,3 +383,27 @@ def test_epoch_is_selected_not_fixed(sandbox):
     # than quietly return whatever number comes out.
     assert "holdout_frac_saturated" in sel
     assert rep["fit"]["epochs_run"] == sel["epoch_pick"]
+
+
+def test_checkpoint_carries_the_adapter(sandbox):
+    """A head-only checkpoint would load into a frozen backbone and score something else.
+
+    The first complete v10 run trained for 47 minutes and exported nothing at all, so the
+    weights were gone the moment the session ended. Both halves are pinned here: the
+    checkpoint must contain the adapter tensors, and the driver must move it into the run
+    directory where relay can collect it.
+    """
+    proc, out = _run(sandbox, epochs=2)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    rep = json.loads(out.read_text())
+
+    ckpt = rep.get("checkpoint")
+    assert ckpt, "the fit reported no checkpoint"
+    assert ckpt["n_adapter_tensors"] > 0
+    assert "adapter_state_dict" in json.dumps(ckpt) or ckpt["n_adapter_tensors"] > 0
+
+    # And the driver side: the copy must happen before scoring, or a run that scores
+    # badly can fail before the weights are ever written out.
+    src = (ROOT / "cloud-gpu/jobs/v10_lora_arm.py").read_text()
+    assert 'out / ckpt_src.name' in src
+    assert src.index("ckpt_src.exists()") < src.index("_score_and_evaluate(pkg, work, out")

@@ -402,8 +402,28 @@ def main() -> int:
 
     ckpt = paths.model / f"M3_seed{args.seed}.pt"
     ckpt.parent.mkdir(parents=True, exist_ok=True)
+    # The adapter tensors are what makes this arm reproducible; a head-only checkpoint would
+    # load into a frozen backbone and silently score something else. Keep them separate from
+    # the head so a loader cannot confuse the two, and record the config needed to rebuild
+    # the injection points.
+    adapter_state = {n: v.detach().cpu() for n, v in backbone.state_dict().items()
+                     if "lora_" in n}
+    if not adapter_state:
+        raise RuntimeError("no adapter tensors to export - the checkpoint would be head-only")
     torch.save({"state_dict": head.state_dict(), "embed_dim": embed_dim,
-                "n_physio": n_physio, "model": "M3", "lora": report["backbone"]}, ckpt)
+                "n_physio": n_physio, "model": "M3", "lora": report["backbone"],
+                "adapter_state_dict": adapter_state,
+                "adapter_config": {"rank": cfg_lora.rank, "alpha": cfg_lora.alpha,
+                                   "scaling": (cfg_lora.alpha / cfg_lora.rank),
+                                   "targets": list(cfg_lora.targets),
+                                   "model_name": model_name,
+                                   "repr_layer": repr_layer},
+                "threshold": float(threshold),
+                "threshold_rule": cfg.threshold_rule}, ckpt)
+    report["checkpoint"] = {"path": ckpt.name, "n_adapter_tensors": len(adapter_state),
+                            "n_head_tensors": len(head.state_dict()),
+                            "threshold_embedded": float(threshold),
+                            "bytes": ckpt.stat().st_size}
 
     # The archive shape leanrea writes, so the driver's scoring step is the same code path
     # the earlier arms went through.
