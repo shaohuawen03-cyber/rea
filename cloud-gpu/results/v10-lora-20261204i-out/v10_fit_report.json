@@ -1,0 +1,156 @@
+{
+ "stage": "v10_fit",
+ "device": "cuda",
+ "epochs_requested": 60,
+ "lr": 0.001,
+ "lora_lr": 0.001,
+ "seed": 1,
+ "model_name": "esm2_t12_35M_UR50D",
+ "repr_layer": 12,
+ "n": {
+  "train": 33855,
+  "val": 1104,
+  "test": 14478,
+  "dev": 34959
+ },
+ "feature_dim": {
+  "embed_dim": 480,
+  "n_physio": 35
+ },
+ "backbone": {
+  "adapted": [
+   "layers.0.self_attn.v_proj",
+   "layers.0.self_attn.q_proj",
+   "layers.1.self_attn.v_proj",
+   "layers.1.self_attn.q_proj",
+   "layers.2.self_attn.v_proj",
+   "layers.2.self_attn.q_proj",
+   "layers.3.self_attn.v_proj",
+   "layers.3.self_attn.q_proj",
+   "layers.4.self_attn.v_proj",
+   "layers.4.self_attn.q_proj",
+   "layers.5.self_attn.v_proj",
+   "layers.5.self_attn.q_proj",
+   "layers.6.self_attn.v_proj",
+   "layers.6.self_attn.q_proj",
+   "layers.7.self_attn.v_proj",
+   "layers.7.self_attn.q_proj",
+   "layers.8.self_attn.v_proj",
+   "layers.8.self_attn.q_proj",
+   "layers.9.self_attn.v_proj",
+   "layers.9.self_attn.q_proj",
+   "layers.10.self_attn.v_proj",
+   "layers.10.self_attn.q_proj",
+   "layers.11.self_attn.v_proj",
+   "layers.11.self_attn.q_proj"
+  ],
+  "summary": {
+   "total_params": 33685714,
+   "trainable_params": 184320,
+   "lora_params": 184320,
+   "trainable_share": 0.005472
+  },
+  "rank": 8,
+  "alpha": 16.0
+ },
+ "optimiser": {
+  "head_params": 505031,
+  "lora_params": 184320,
+  "groups": 2
+ },
+ "selection": {
+  "method": "single held-out slice; epoch by validation AUROC, threshold from the same held-out scores",
+  "n_holdout": 5243,
+  "epoch_pick": 4,
+  "best_val_auroc": 0.88802,
+  "epochs_run": 16,
+  "val_aurocs": [
+   0.84782,
+   0.87095,
+   0.87834,
+   0.88802,
+   0.88802,
+   0.88425,
+   0.88306,
+   0.87789,
+   0.87729,
+   0.884,
+   0.87787,
+   0.87291,
+   0.87781,
+   0.87662,
+   0.87966,
+   0.87483
+  ],
+  "losses": [
+   0.76299,
+   0.6614,
+   0.60146,
+   0.54363,
+   0.48993,
+   0.43817,
+   0.37532,
+   0.2999,
+   0.24333,
+   0.19124,
+   0.13951,
+   0.12219,
+   0.08426,
+   0.08299,
+   0.07082,
+   0.06228
+  ],
+  "threshold": 0.795646,
+  "threshold_rule": "mcc",
+  "holdout_mean_score": 0.3327043652534485,
+  "holdout_frac_saturated": 0.27274461186343696,
+  "wall_seconds": 1033.2
+ },
+ "fit": {
+  "epochs_run": 4,
+  "best_epoch": 4,
+  "best_val_auroc": null,
+  "val_aurocs": [],
+  "losses": [
+   0.74902,
+   0.64275,
+   0.55234,
+   0.44771
+  ],
+  "seconds": 277.9,
+  "seconds_per_epoch": 69.5
+ },
+ "integrity": {
+  "adapter_tensors_nonzero": 48,
+  "frozen_weights_changed": [],
+  "n_frozen_changed": 0
+ },
+ "checkpoint": {
+  "path": "M3_seed1.pt",
+  "n_adapter_tensors": 48,
+  "n_head_tensors": 33,
+  "threshold_embedded": 0.795646,
+  "bytes": 2787015
+ },
+ "test_metrics_at_threshold": {
+  "threshold": 0.795646,
+  "n": 14478.0,
+  "n_pos": 4423.0,
+  "auroc": 0.9067847728292493,
+  "auprc": 0.8338146969736795,
+  "mcc": 0.5699457964101577,
+  "f1": 0.6340968396636706,
+  "precision": 0.8836363636363637,
+  "sensitivity": 0.4944607732308388,
+  "specificity": 0.9713575335653903,
+  "accuracy": 0.8256665285260395,
+  "tp": 2187.0,
+  "fp": 288.0,
+  "tn": 9767.0,
+  "fn": 2236.0,
+  "mean_score": 0.33373275182911566,
+  "frac_predicted_positive": 0.17094902610857854
+ },
+ "status": "OK",
+ "seconds": 1330.3
+}

@@ -1,0 +1,15 @@
+[2026-12-05 01:42:28] INFO    reading sources from /kaggle/working/v6data/sources.yaml
+[2026-12-05 01:42:28] INFO      source v6_positives_train     layer=bacterial_amp        kept= 8275 (from 8275 rows)
+[2026-12-05 01:42:29] INFO      source v6_weak_negatives      layer=negative_background  kept=11985 (from 11985 rows)
+[2026-12-05 01:42:29] INFO      source v6_matched_negatives   layer=hard_negative        kept= 8271 (from 8271 rows)
+[2026-12-05 01:42:29] INFO      source v6_composition_negatives layer=hard_negative        kept= 8270 (from 8270 rows)
+[2026-12-05 01:42:29] INFO      source v6_positive_holdout    layer=external             kept= 1879 (from 1879 rows)
+[2026-12-05 01:42:29] INFO      source v6_negative_holdout    layer=external             kept= 2382 (from 2382 rows)
+[2026-12-05 01:42:29] INFO      source v6_filler              layer=bacterial_amp        kept= 1655 (from 1655 rows)
+[2026-12-05 01:42:29] INFO    after length/alphabet filtering: 42717 records
+[2026-12-05 01:43:11] INFO      dedup: 42717 records -> 41062 unique sequences
+[2026-12-05 01:43:11] INFO    clustering: precomputed at identity 0.40 / coverage 0.80 -> 38701 clusters
+[2026-12-05 01:43:11] WARNING   1 homology clusters contain both labels - assigned to 'review' (never trained on)
+[2026-12-05 01:43:25] INFO      split sizes: {'train': 33855, 'external': 4261, 'test': 1840, 'val': 1104, 'review': 2}
+[2026-12-05 01:43:26] INFO    dataset written: 41062 sequences, 38701 clusters, test=1840 (pos=414) - see /kaggle/working/work_precheck/dataset/dataset_all.csv
+[2026-12-05 01:43:26] INFO    step1 build_dataset finished in 57.4s
