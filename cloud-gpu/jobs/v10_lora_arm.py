@@ -47,7 +47,7 @@ import json
 import os
 import subprocess
 import sys
-import shutil as _sh
+import shutil as _shutil
 import tempfile
 import time
 from pathlib import Path
@@ -616,8 +616,7 @@ def main() -> int:
         if have:
             for n in needed + ["challenge_test.fasta", "dataset_summary.json"]:
                 if (DATA / n).exists() and not (v6out / n).exists():
-                    import shutil as _sh
-                    _sh.copy2(DATA / n, v6out / n)
+                    _shutil.copy2(DATA / n, v6out / n)
             report["data_source"] = {"mode": "prebuilt", "path": str(DATA)}
         else:
             env_v6 = {**os.environ, "V6_OUT_DIR": str(v6out), "V6_REUSE_DATA": "1"}
@@ -815,7 +814,7 @@ def main() -> int:
         if not ckpt_src.exists():
             raise RuntimeError(f"training finished but no checkpoint at {ckpt_src}")
         ckpt_dst = out / ckpt_src.name
-        _sh.copy2(ckpt_src, ckpt_dst)
+        _shutil.copy2(ckpt_src, ckpt_dst)
         sha = _hashlib.sha256(ckpt_dst.read_bytes()).hexdigest()
         report["checkpoint"] = {"file": ckpt_dst.name, "bytes": ckpt_dst.stat().st_size,
                                "sha256": sha,

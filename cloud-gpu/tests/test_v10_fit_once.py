@@ -407,3 +407,34 @@ def test_checkpoint_carries_the_adapter(sandbox):
     src = (ROOT / "cloud-gpu/jobs/v10_lora_arm.py").read_text()
     assert 'out / ckpt_src.name' in src
     assert src.index("ckpt_src.exists()") < src.index("_score_and_evaluate(pkg, work, out")
+
+
+def test_no_local_import_shadows_the_checkpoint_copy():
+    """A function-local `import shutil as _sh` made the checkpoint copy unbound.
+
+    Python treats any import inside a function as an assignment to that name for the WHOLE
+    function, so a local alias with the same name as a module-level one leaves the module
+    alias unbound at every earlier use. The run trained to completion and then died on the
+    copy - the one step whose job was to save the weights.
+    """
+    import ast
+
+    src = (ROOT / "cloud-gpu/jobs/v10_lora_arm.py").read_text()
+    tree = ast.parse(src)
+
+    toplevel = set()
+    for node in tree.body:
+        if isinstance(node, ast.Import):
+            toplevel |= {a.asname or a.name.split(".")[0] for a in node.names}
+
+    offenders = []
+    for node in ast.walk(tree):
+        if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        for sub in ast.walk(node):
+            if isinstance(sub, ast.Import):
+                for a in sub.names:
+                    bound = a.asname or a.name.split(".")[0]
+                    if bound in toplevel:
+                        offenders.append((node.name, bound))
+    assert not offenders, f"function-local imports shadow module aliases: {offenders}"
