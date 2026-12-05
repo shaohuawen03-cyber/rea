@@ -1,0 +1,13 @@
+{
+  "job_id": "v10-lora-20261204k",
+  "provider": "kaggle",
+  "mode": "run",
+  "accelerator": "nvidiaTeslaT4",
+  "kernel_ref": "wsh1hky/v10-lora-20261204k",
+  "kernel_url": "https://www.kaggle.com/code/wsh1hky/v10-lora-20261204k",
+  "status": "pushed_async",
+  "copied_files": [],
+  "private_outputs_withheld": 0,
+  "push_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/wsh1hky/v10-lora-20261204k",
+  "updated_at_utc": "2026-12-05T03:52:23Z"
+}
