@@ -1,0 +1,3 @@
+seq_id,seq,length,label,layer,split,cluster,sources,n_source_records,has_bacterial_origin,organism,activity,mic,mic_unit,strain,assay,uniprot_id,notes
+s_577072fdf50e,LKLKLKLKLKLKLK,14,1,bacterial_amp,review,5212,"v6_filler,v6_positives_train",2,1,,,,,,,,
+s_9661e0661c93,LKLKKKLKLKLKLK,14,0,hard_negative,review,5212,v6_matched_negatives,1,0,,,,,,,,

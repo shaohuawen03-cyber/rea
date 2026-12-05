@@ -1,0 +1,35 @@
+
+$ /usr/bin/python3 /tmp/v10-4ocj0pcv/rea/cloud-gpu/jobs/v10_fit_once.py --workdir /kaggle/working/work --out /kaggle/working/v10_fit_report.json --epochs 60 --lr 0.001 --lora-lr 0.001 --seed 1
+[v10] dataset + encoder hook installed
+[v10] LoRA hook installed; adapted: pending
+[v10 select] epoch 1/60 loss 0.7637 val_auroc 0.8521 best 1 (66s)
+[v10 select] epoch 2/60 loss 0.6628 val_auroc 0.8743 best 2 (131s)
+[v10 select] epoch 3/60 loss 0.6031 val_auroc 0.8817 best 3 (196s)
+[v10 select] epoch 4/60 loss 0.5526 val_auroc 0.8816 best 3 (260s)
+[v10 select] epoch 5/60 loss 0.5045 val_auroc 0.8806 best 3 (324s)
+[v10 select] epoch 6/60 loss 0.4521 val_auroc 0.8855 best 6 (389s)
+[v10 select] epoch 7/60 loss 0.4055 val_auroc 0.8792 best 6 (453s)
+[v10 select] epoch 8/60 loss 0.3512 val_auroc 0.8814 best 6 (518s)
+[v10 select] epoch 9/60 loss 0.2813 val_auroc 0.8838 best 6 (582s)
+[v10 select] epoch 10/60 loss 0.2343 val_auroc 0.8772 best 6 (647s)
+[v10 select] epoch 11/60 loss 0.1769 val_auroc 0.8794 best 6 (712s)
+[v10 select] epoch 12/60 loss 0.1393 val_auroc 0.8829 best 6 (776s)
+[v10 select] epoch 13/60 loss 0.1076 val_auroc 0.8776 best 6 (841s)
+[v10 select] epoch 14/60 loss 0.0929 val_auroc 0.8784 best 6 (905s)
+[v10 select] epoch 15/60 loss 0.0731 val_auroc 0.8739 best 6 (970s)
+[v10 select] epoch 16/60 loss 0.0590 val_auroc 0.8808 best 6 (1034s)
+[v10 select] epoch 17/60 loss 0.0616 val_auroc 0.8782 best 6 (1099s)
+[v10 select] epoch 18/60 loss 0.0586 val_auroc 0.8795 best 6 (1163s)
+[v10 select] early stop at epoch 18 (no improvement for 12)
+[v10 final] epoch 1/6 loss 0.7596 (70s)
+[v10 final] epoch 2/6 loss 0.6544 (141s)
+[v10 final] epoch 3/6 loss 0.5792 (211s)
+[v10 final] epoch 4/6 loss 0.4929 (281s)
+[v10 final] epoch 5/6 loss 0.3889 (352s)
+[v10 final] epoch 6/6 loss 0.2763 (422s)
+{
+ "status": "OK",
+ "seconds": 1614.8,
+ "seconds_per_epoch": 70.4,
+ "auroc": 0.9082446386610022
+}
