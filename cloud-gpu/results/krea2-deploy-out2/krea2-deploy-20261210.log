@@ -1,0 +1,43 @@
+[{"stream_name":"stdout","time":2.957513312,"data":"[stage] clone musubi-tuner {\"rc\": 0, \"seconds\": 1.9}\n"}
+,{"stream_name":"stdout","time":8.072907026,"data":"[stage] pip deps {\"rc\": 0, \"seconds\": 5.1}\n"}
+,{"stream_name":"stdout","time":27.262278536,"data":"  krea2_turbo_bf16.safetensors: 2.0 GiB\n"}
+,{"stream_name":"stdout","time":44.356296758,"data":"  krea2_turbo_bf16.safetensors: 4.0 GiB\n"}
+,{"stream_name":"stdout","time":61.95958013,"data":"  krea2_turbo_bf16.safetensors: 6.0 GiB\n"}
+,{"stream_name":"stdout","time":86.93018528,"data":"  krea2_turbo_bf16.safetensors: 8.0 GiB\n"}
+,{"stream_name":"stdout","time":100.499993463,"data":"  krea2_turbo_bf16.safetensors: 10.0 GiB\n"}
+,{"stream_name":"stdout","time":131.533907753,"data":"  krea2_turbo_bf16.safetensors: 12.0 GiB\n"}
+,{"stream_name":"stdout","time":153.201186153,"data":"  krea2_turbo_bf16.safetensors: 14.0 GiB\n"}
+,{"stream_name":"stdout","time":168.096285154,"data":"  krea2_turbo_bf16.safetensors: 16.0 GiB\n"}
+,{"stream_name":"stdout","time":187.022137756,"data":"  krea2_turbo_bf16.safetensors: 18.0 GiB\n"}
+,{"stream_name":"stdout","time":209.846942471,"data":"  krea2_turbo_bf16.safetensors: 20.0 GiB\n"}
+,{"stream_name":"stdout","time":240.895553715,"data":"  krea2_turbo_bf16.safetensors: 22.0 GiB\n"}
+,{"stream_name":"stdout","time":259.641144799,"data":"  krea2_turbo_bf16.safetensors: 24.0 GiB\n"}
+,{"stream_name":"stdout","time":266.23245811,"data":"[stage] download dit_turbo {\"skipped\": false, \"bytes\": 26283332608, \"gib\": 24.48, \"seconds\": 258.16, \"mib_per_s\": 97.1}\n"}
+,{"stream_name":"stdout","time":285.267434501,"data":"  qwen3vl_4b_bf16.safetensors: 2.0 GiB\n"}
+,{"stream_name":"stdout","time":302.27112903,"data":"  qwen3vl_4b_bf16.safetensors: 4.0 GiB\n"}
+,{"stream_name":"stdout","time":322.919124392,"data":"  qwen3vl_4b_bf16.safetensors: 6.0 GiB\n"}
+,{"stream_name":"stdout","time":346.79925524,"data":"  qwen3vl_4b_bf16.safetensors: 8.0 GiB\n"}
+,{"stream_name":"stdout","time":348.644404772,"data":"[stage] download text_encoder {\"skipped\": false, \"bytes\": 8875719384, \"gib\": 8.27, \"seconds\": 82.41, \"mib_per_s\": 102.7}\n"}
+,{"stream_name":"stdout","time":350.968918387,"data":"[stage] download vae {\"skipped\": false, \"bytes\": 253806246, \"gib\": 0.24, \"seconds\": 2.32, \"mib_per_s\": 104.1}\n"}
+,{"stream_name":"stdout","time":391.356789702,"data":"[stage] generate 0 {\"rc\": 1, \"seconds\": 38.7, \"allocated_gib\": 0.0, \"reserved_gib\": 0.0}\n"}
+,{"stream_name":"stdout","time":403.002052361,"data":"[stage] generate 1 {\"rc\": 1, \"seconds\": 11.6, \"allocated_gib\": 0.0, \"reserved_gib\": 0.0}\n"}
+,{"stream_name":"stdout","time":403.014754658,"data":"{\n"}
+,{"stream_name":"stdout","time":403.014790658,"data":"  \"images\": [],\n"}
+,{"stream_name":"stdout","time":403.014810545,"data":"  \"generation\": [\n"}
+,{"stream_name":"stdout","time":403.014816255,"data":"    {\n"}
+,{"stream_name":"stdout","time":403.014821543,"data":"      \"rc\": 1,\n"}
+,{"stream_name":"stdout","time":403.014827518,"data":"      \"seconds\": 38.7\n"}
+,{"stream_name":"stdout","time":403.014831991,"data":"    },\n"}
+,{"stream_name":"stdout","time":403.014836216,"data":"    {\n"}
+,{"stream_name":"stdout","time":403.014840467,"data":"      \"rc\": 1,\n"}
+,{"stream_name":"stdout","time":403.014844741,"data":"      \"seconds\": 11.6\n"}
+,{"stream_name":"stdout","time":403.014849117,"data":"    }\n"}
+,{"stream_name":"stdout","time":403.01485517,"data":"  ]\n"}
+,{"stream_name":"stdout","time":403.014862555,"data":"}\n"}
+,{"stream_name":"stderr","time":405.396039951,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":405.396081712,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":405.589920006,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":405.589943567,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":406.359686111,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":407.245976214,"data":"[NbConvertApp] Writing 293390 bytes to __results__.html\n"}
+]

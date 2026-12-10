@@ -26094,12 +26094,13 @@
       "wait": true,
       "timeout_sec": 1800,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "kernel_slug": "krea2-deploy-out2",
       "target_kernel_slug": "krea2-deploy-20261210",
       "note": "fetch krea2 render outputs",
       "created_at_utc": "2026-12-10T09:18:44Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-10T09:19:26Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"

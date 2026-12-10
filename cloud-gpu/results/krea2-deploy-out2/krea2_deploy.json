@@ -1,0 +1,108 @@
+{
+  "started_at_utc": "2026-12-10T09:00:57Z",
+  "config": {
+    "blocks_to_swap": 24,
+    "width": 1024,
+    "height": 1024,
+    "steps": 8
+  },
+  "downloads": {
+    "dit_turbo": {
+      "path": "/tmp/krea2/models/krea2_turbo_bf16.safetensors",
+      "skipped": false,
+      "bytes": 26283332608,
+      "gib": 24.48,
+      "seconds": 258.16,
+      "mib_per_s": 97.1
+    },
+    "text_encoder": {
+      "path": "/tmp/krea2/models/qwen3vl_4b_bf16.safetensors",
+      "skipped": false,
+      "bytes": 8875719384,
+      "gib": 8.27,
+      "seconds": 82.41,
+      "mib_per_s": 102.7
+    },
+    "vae": {
+      "path": "/tmp/krea2/models/qwen_image_vae.safetensors",
+      "skipped": false,
+      "bytes": 253806246,
+      "gib": 0.24,
+      "seconds": 2.32,
+      "mib_per_s": 104.1
+    }
+  },
+  "generation": [
+    {
+      "prompt": "a red fox sitting in fresh snow, golden hour, photorealistic, shallow depth of field",
+      "rc": 1,
+      "seconds": 38.7,
+      "tail": "Traceback (most recent call last):\n  File \"/tmp/krea2/musubi-tuner/src/musubi_tuner/krea2_generate_image.py\", line 51, in <module>\n    from musubi_tuner.qwen_image import qwen_image_utils\n  File \"/tmp/krea2/musubi-tuner/src/musubi_tuner/qwen_image/qwen_image_utils.py\", line 15, in <module>\n    from musubi_tuner.dataset.image_video_dataset import BucketSelector, ARCHITECTURE_QWEN_IMAGE_EDIT\n  File \"/tmp/krea2/musubi-tuner/src/musubi_tuner/dataset/image_video_dataset.py\", line 14, in <module>\n    import av\nModuleNotFoundError: No module named 'av'"
+    },
+    {
+      "prompt": "an ancient moss-covered stone temple in a bamboo forest, morning mist, cinematic lighting",
+      "rc": 1,
+      "seconds": 11.6,
+      "tail": "Traceback (most recent call last):\n  File \"/tmp/krea2/musubi-tuner/src/musubi_tuner/krea2_generate_image.py\", line 51, in <module>\n    from musubi_tuner.qwen_image import qwen_image_utils\n  File \"/tmp/krea2/musubi-tuner/src/musubi_tuner/qwen_image/qwen_image_utils.py\", line 15, in <module>\n    from musubi_tuner.dataset.image_video_dataset import BucketSelector, ARCHITECTURE_QWEN_IMAGE_EDIT\n  File \"/tmp/krea2/musubi-tuner/src/musubi_tuner/dataset/image_video_dataset.py\", line 14, in <module>\n    import av\nModuleNotFoundError: No module named 'av'"
+    }
+  ],
+  "images": [],
+  "stages": [
+    {
+      "stage": "clone musubi-tuner",
+      "at_utc": "2026-12-10T09:00:59Z",
+      "rc": 0,
+      "seconds": 1.9
+    },
+    {
+      "stage": "pip deps",
+      "at_utc": "2026-12-10T09:01:04Z",
+      "rc": 0,
+      "seconds": 5.1
+    },
+    {
+      "stage": "download dit_turbo",
+      "at_utc": "2026-12-10T09:05:22Z",
+      "skipped": false,
+      "bytes": 26283332608,
+      "gib": 24.48,
+      "seconds": 258.16,
+      "mib_per_s": 97.1
+    },
+    {
+      "stage": "download text_encoder",
+      "at_utc": "2026-12-10T09:06:44Z",
+      "skipped": false,
+      "bytes": 8875719384,
+      "gib": 8.27,
+      "seconds": 82.41,
+      "mib_per_s": 102.7
+    },
+    {
+      "stage": "download vae",
+      "at_utc": "2026-12-10T09:06:47Z",
+      "skipped": false,
+      "bytes": 253806246,
+      "gib": 0.24,
+      "seconds": 2.32,
+      "mib_per_s": 104.1
+    },
+    {
+      "stage": "generate 0",
+      "at_utc": "2026-12-10T09:07:27Z",
+      "rc": 1,
+      "seconds": 38.7,
+      "allocated_gib": 0.0,
+      "reserved_gib": 0.0
+    },
+    {
+      "stage": "generate 1",
+      "at_utc": "2026-12-10T09:07:39Z",
+      "rc": 1,
+      "seconds": 11.6,
+      "allocated_gib": 0.0,
+      "reserved_gib": 0.0
+    }
+  ],
+  "finished_at_utc": "2026-12-10T09:07:39Z"
+}
