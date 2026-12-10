@@ -22,10 +22,17 @@ name: gpu-quota
 on:
   # Push trigger: `workflow_dispatch` is only callable from the default branch,
   # so feature branches request a check by pushing cloud-gpu/jobs/quota-request.json.
+  #
+  # NOTE: this workflow deliberately does NOT trigger on `cloud-gpu/secrets/**.enc`.
+  # Envelope files belong to gpu-relay, which is the only workflow that consumes them.
+  # Both workflows used to react to an envelope push; each then restored (or generated)
+  # its own ~/.gpu-relay/key.pem and republished cloud-gpu/relay_pubkey.pem, so the two
+  # committed public keys overwrote each other. An envelope sealed against one of them
+  # could then never be decrypted, and gpu-relay failed with "Kaggle credentials not
+  # configured" even though the envelope was present.
   push:
     paths:
       - 'cloud-gpu/jobs/quota-request.json'
-      - 'cloud-gpu/secrets/**.enc'
     branches:
       - '**'
   workflow_dispatch:
@@ -141,11 +148,25 @@ jobs:
           # Keypair per branch: Actions caches are branch-scoped, so a branch that
           # has never run the relay has no ~/.gpu-relay/key.pem. Generate one and
           # publish only the public half, so envelopes can be sealed for it.
+          #
+          # Never *republish* a key that does not match the one already committed:
+          # gpu-relay owns `cloud-gpu/relay_pubkey.pem`, and a second writer made
+          # envelopes undecryptable. If this run restored a different private key than
+          # the committed public key, keep the committed file and say so loudly.
           if [ ! -f ~/.gpu-relay/key.pem ]; then
             openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out ~/.gpu-relay/key.pem 2>/dev/null
             chmod 600 ~/.gpu-relay/key.pem
           fi
-          openssl pkey -in ~/.gpu-relay/key.pem -pubout -out cloud-gpu/relay_pubkey.pem
+          derived="$(mktemp)"
+          openssl pkey -in ~/.gpu-relay/key.pem -pubout -out "$derived"
+          if [ -f cloud-gpu/relay_pubkey.pem ] && ! cmp -s "$derived" cloud-gpu/relay_pubkey.pem; then
+            echo "warning: restored private key does not match the committed relay_pubkey.pem;" >&2
+            echo "warning: keeping the committed public key (gpu-relay owns it)." >&2
+          else
+            cp "$derived" cloud-gpu/relay_pubkey.pem
+          fi
+          rm -f "$derived"
+          openssl pkey -pubin -in cloud-gpu/relay_pubkey.pem -noout -fingerprint -sha256 || true
 
           if [ -n "$SECRET_KAGGLE_API_TOKEN" ]; then
             printf '%s\n' "$SECRET_KAGGLE_API_TOKEN" > ~/.gpu-relay/kaggle_token
