@@ -1,2 +1,1 @@
 === Running job krea2-replica-20261210 (kaggle / run) ===
-[ERROR] Job krea2-replica-20261210 failed: credential_slot=2 requested, but ~/.gpu-relay/kaggle_token_2 does not exist. Seal a KAGGLE_API_TOKEN_ALT1.enc envelope (or set the matching Actions secret) to add a second Kaggle account.

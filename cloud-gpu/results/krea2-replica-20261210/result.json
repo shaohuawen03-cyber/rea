@@ -1,6 +1,13 @@
 {
   "job_id": "krea2-replica-20261210",
-  "status": "failed",
-  "error": "credential_slot=2 requested, but ~/.gpu-relay/kaggle_token_2 does not exist. Seal a KAGGLE_API_TOKEN_ALT1.enc envelope (or set the matching Actions secret) to add a second Kaggle account.",
-  "timestamp_utc": "2026-12-10T12:13:07Z"
+  "provider": "kaggle",
+  "mode": "run",
+  "accelerator": "NvidiaTeslaT4",
+  "kernel_ref": "shaohuawen/krea2-replica-20261210",
+  "kernel_url": "https://www.kaggle.com/code/shaohuawen/krea2-replica-20261210",
+  "status": "pushed_async",
+  "copied_files": [],
+  "private_outputs_withheld": 0,
+  "push_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/shaohuawen/krea2-replica-20261210",
+  "updated_at_utc": "2026-12-10T12:15:22Z"
 }
