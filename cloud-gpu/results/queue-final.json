@@ -25836,10 +25836,11 @@
       },
       "status": "pushed_async",
       "kernel_slug": "krea2-lora-smoke-20261210",
-      "note": "Krea 2 LoRA smoke: pre-cache latents+TE then 2 train steps on RAW with convrot_int8 + block swap. Proves the training lane on T4 without burning hours.",
+      "note": "Krea 2 LoRA smoke: pre-cache latents+TE then 2 train steps on RAW with convrot_int8 + block swap. Proves the training lane on T4 without burning hours. (credential_slot=2: Kaggle caps 2 concurrent GPU sessions per account)",
       "created_at_utc": "2026-12-10T08:09:06Z",
       "workflow_run": null,
-      "finished_at_utc": "2026-12-10T08:20:47Z"
+      "finished_at_utc": "2026-12-10T08:20:47Z",
+      "credential_slot": 2
     },
     {
       "id": "krea2-deploy-20261210-st3",
