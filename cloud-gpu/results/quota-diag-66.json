@@ -1,0 +1,20 @@
+{
+  "label": "diag",
+  "captured_at_utc": "2026-12-10T06:54:48Z",
+  "source": "none",
+  "accelerators": {},
+  "errors": [
+    "direct: no KAGGLE_API_TOKEN / ~/.kaggle/access_token",
+    "cli: RuntimeError: kaggle quota failed: Authentication required to call the Kaggle API.\n\nFirst, you will need a Kaggle account. You can sign up at\n  https://www.kaggle.com/account/login\n\nRecommended: log in with OAuth via a web-based authorization flow.\nNo token to manage; credentials are cached locally for you.\n    kaggle auth login\n\nIf "
+  ],
+  "auth_diagnostics": {
+    "env_KAGGLE_API_TOKEN_len": 0,
+    "env_suffix": "",
+    "access_token_exists": false,
+    "access_token_len": 0,
+    "access_token_suffix": "",
+    "vault_token_exists": false,
+    "vault_key_exists": true,
+    "kaggle_dir": true
+  }
+}
