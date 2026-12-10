@@ -25686,6 +25686,23 @@
       "created_at_utc": "2026-12-05T07:12:58Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-05T07:13:38Z"
+    },
+    {
+      "id": "arena-kaggle-smoke-20261210",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "NvidiaTeslaT4",
+      "script_path": "cloud-gpu/jobs/gpu_smoke.py",
+      "script_args": [],
+      "extra_pip": [
+        "fair-esm"
+      ],
+      "serve_minutes": 5.0,
+      "wait": true,
+      "status": "failed",
+      "created_at_utc": "2026-12-10T03:14:37Z",
+      "error": "Kaggle credentials not configured. Set GitHub Secret `KAGGLE_API_TOKEN` (from https://www.kaggle.com/settings/api) or encrypt `KAGGLE_API_TOKEN.enc`.",
+      "finished_at_utc": "2026-12-10T03:15:13Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
