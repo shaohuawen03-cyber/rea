@@ -1,0 +1,12 @@
+{
+  "job_id": "krea2-deploy-out",
+  "provider": "kaggle",
+  "mode": "output",
+  "kernel_ref": "shaohuawen/krea2-deploy-20261210",
+  "copied_files": [
+    "krea2-deploy-20261210.log",
+    "krea2_deploy.json"
+  ],
+  "cli_output": "Downloading krea2_deploy.json to /tmp/kag_out_065qlt1u\n\nOutput file downloaded to /tmp/kag_out_065qlt1u/krea2_deploy.json\nKernel log downloaded to /tmp/kag_out_065qlt1u/krea2-deploy-20261210.log",
+  "fetched_at_utc": "2026-12-10T08:18:22Z"
+}

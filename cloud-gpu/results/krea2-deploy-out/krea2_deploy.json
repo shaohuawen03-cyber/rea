@@ -1,0 +1,108 @@
+{
+  "started_at_utc": "2026-12-10T08:09:50Z",
+  "config": {
+    "blocks_to_swap": 24,
+    "width": 1024,
+    "height": 1024,
+    "steps": 8
+  },
+  "downloads": {
+    "dit_turbo": {
+      "path": "/tmp/krea2/models/krea2_turbo_bf16.safetensors",
+      "skipped": false,
+      "bytes": 26283332608,
+      "gib": 24.48,
+      "seconds": 262.45,
+      "mib_per_s": 95.5
+    },
+    "text_encoder": {
+      "path": "/tmp/krea2/models/qwen3vl_4b_bf16.safetensors",
+      "skipped": false,
+      "bytes": 8875719384,
+      "gib": 8.27,
+      "seconds": 73.56,
+      "mib_per_s": 115.1
+    },
+    "vae": {
+      "path": "/tmp/krea2/models/qwen_image_vae.safetensors",
+      "skipped": false,
+      "bytes": 253806246,
+      "gib": 0.24,
+      "seconds": 2.39,
+      "mib_per_s": 101.2
+    }
+  },
+  "generation": [
+    {
+      "prompt": "a red fox sitting in fresh snow, golden hour, photorealistic, shallow depth of field",
+      "rc": 1,
+      "seconds": 10.8,
+      "tail": "Traceback (most recent call last):\n  File \"/tmp/krea2/musubi-tuner/src/musubi_tuner/krea2_generate_image.py\", line 47, in <module>\n    from musubi_tuner.krea2 import krea2_utils\nModuleNotFoundError: No module named 'musubi_tuner'"
+    },
+    {
+      "prompt": "an ancient moss-covered stone temple in a bamboo forest, morning mist, cinematic lighting",
+      "rc": 1,
+      "seconds": 1.9,
+      "tail": "Traceback (most recent call last):\n  File \"/tmp/krea2/musubi-tuner/src/musubi_tuner/krea2_generate_image.py\", line 47, in <module>\n    from musubi_tuner.krea2 import krea2_utils\nModuleNotFoundError: No module named 'musubi_tuner'"
+    }
+  ],
+  "images": [],
+  "stages": [
+    {
+      "stage": "clone musubi-tuner",
+      "at_utc": "2026-12-10T08:09:52Z",
+      "rc": 0,
+      "seconds": 1.7
+    },
+    {
+      "stage": "pip deps",
+      "at_utc": "2026-12-10T08:09:58Z",
+      "rc": 0,
+      "seconds": 5.9
+    },
+    {
+      "stage": "download dit_turbo",
+      "at_utc": "2026-12-10T08:14:20Z",
+      "skipped": false,
+      "bytes": 26283332608,
+      "gib": 24.48,
+      "seconds": 262.45,
+      "mib_per_s": 95.5
+    },
+    {
+      "stage": "download text_encoder",
+      "at_utc": "2026-12-10T08:15:34Z",
+      "skipped": false,
+      "bytes": 8875719384,
+      "gib": 8.27,
+      "seconds": 73.56,
+      "mib_per_s": 115.1
+    },
+    {
+      "stage": "download vae",
+      "at_utc": "2026-12-10T08:15:36Z",
+      "skipped": false,
+      "bytes": 253806246,
+      "gib": 0.24,
+      "seconds": 2.39,
+      "mib_per_s": 101.2
+    },
+    {
+      "stage": "generate 0",
+      "at_utc": "2026-12-10T08:15:48Z",
+      "rc": 1,
+      "seconds": 10.8,
+      "allocated_gib": 0.0,
+      "reserved_gib": 0.0
+    },
+    {
+      "stage": "generate 1",
+      "at_utc": "2026-12-10T08:15:50Z",
+      "rc": 1,
+      "seconds": 1.9,
+      "allocated_gib": 0.0,
+      "reserved_gib": 0.0
+    }
+  ],
+  "finished_at_utc": "2026-12-10T08:15:51Z"
+}
