@@ -25728,11 +25728,12 @@
       "env": {
         "ARENA_PROBE_LABEL": "drive-token-2"
       },
-      "status": "pending",
+      "status": "completed",
       "kernel_slug": "arena-kaggle-probe2-20261210",
       "note": "Second Drive credential: same hardware/ESM probe. The kernel owner in result.json identifies which account answered.",
       "created_at_utc": "2026-12-10T07:01:40Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-10T07:33:05Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"

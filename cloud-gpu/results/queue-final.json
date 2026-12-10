@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-10T06:59:28Z",
+  "updated_at_utc": "2026-12-10T07:01:40Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -25711,6 +25711,29 @@
       "workflow_run": null,
       "retry_of": "f79db37",
       "finished_at_utc": "2026-12-10T07:01:05Z"
+    },
+    {
+      "id": "arena-kaggle-probe2-20261210",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "NvidiaTeslaT4",
+      "script_path": "cloud-gpu/jobs/arena_kaggle_probe.py",
+      "script_args": [],
+      "extra_pip": [
+        "fair-esm"
+      ],
+      "serve_minutes": 0,
+      "wait": true,
+      "timeout_sec": 3600,
+      "env": {
+        "ARENA_PROBE_LABEL": "drive-token-2"
+      },
+      "status": "completed",
+      "kernel_slug": "arena-kaggle-probe2-20261210",
+      "note": "Second Drive credential: same hardware/ESM probe. The kernel owner in result.json identifies which account answered.",
+      "created_at_utc": "2026-12-10T07:01:40Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-10T07:33:05Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"
