@@ -148,10 +148,21 @@ def main() -> int:
         r = run(["git", "clone", "--depth", "1",
                  "https://github.com/kohya-ss/musubi-tuner.git", REPO], timeout=900)
         stage("clone", rc=r["rc"])
+    # 只装「镜像里没有、musubi 又真的 import」的包。绝对不能碰 torch/transformers：
+    # Kaggle 自带 torch 2.11+cu130，升级会连带重装 3 GB 的 CUDA 轮子甚至降级。
+    # 注意 transformers 也不用装：Krea 2 的文字编码器走 safetensors 单文件加载。
     r = run([sys.executable, "-m", "pip", "install", "-q", "--no-input",
-             "accelerate", "safetensors", "einops", "pillow", "opencv-python-headless",
-             "scipy", "toml", "voluptuous", "easydict", "tqdm", "rich",
-             "bitsandbytes", "triton"], timeout=2400)
+             # av：image_video_dataset.py 顶层 import（即使纯出图也会走到）
+             "av",
+             # musubi pyproject 钉死但镜像常缺/版本不合的
+             "einops", "toml", "voluptuous", "easydict",
+             # Qwen3-VL 文本编码器链路
+             "transformers==5.17.0", "sentencepiece", "ftfy",
+             # 训练用 8bit 优化器
+             "bitsandbytes",
+             # block swap / 预缓存
+             "accelerate", "tqdm", "rich",
+             ], timeout=2400)
     stage("pip", rc=r["rc"])
 
     paths = {}
