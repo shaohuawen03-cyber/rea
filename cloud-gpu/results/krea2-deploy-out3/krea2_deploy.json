@@ -1,0 +1,108 @@
+{
+  "started_at_utc": "2026-12-10T10:24:14Z",
+  "config": {
+    "blocks_to_swap": 24,
+    "width": 1024,
+    "height": 1024,
+    "steps": 8
+  },
+  "downloads": {
+    "dit_turbo": {
+      "path": "/tmp/krea2/models/krea2_turbo_bf16.safetensors",
+      "skipped": false,
+      "bytes": 26283332608,
+      "gib": 24.48,
+      "seconds": 280.97,
+      "mib_per_s": 89.2
+    },
+    "text_encoder": {
+      "path": "/tmp/krea2/models/qwen3vl_4b_bf16.safetensors",
+      "skipped": false,
+      "bytes": 8875719384,
+      "gib": 8.27,
+      "seconds": 77.07,
+      "mib_per_s": 109.8
+    },
+    "vae": {
+      "path": "/tmp/krea2/models/qwen_image_vae.safetensors",
+      "skipped": false,
+      "bytes": 253806246,
+      "gib": 0.24,
+      "seconds": 2.08,
+      "mib_per_s": 116.3
+    }
+  },
+  "generation": [
+    {
+      "prompt": "a red fox sitting in fresh snow, golden hour, photorealistic, shallow depth of field",
+      "rc": 1,
+      "seconds": 724.2,
+      "tail": "ile \"/tmp/krea2/musubi-tuner/src/musubi_tuner/qwen_image/qwen_image_autoencoder_kl.py\", line 313, in forward\n    x = self.conv1(x, feat_cache[idx])\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/tmp/krea2/musubi-tuner/src/musubi_tuner/qwen_image/qwen_image_autoencoder_kl.py\", line 139, in forward\n    return super().forward(x)\n           ~~~~~~~~~~~~~~~^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/conv.py\", line 723, in forward\n    return self._conv_forward(input, self.weight, self.bias)\n           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/conv.py\", line 718, in _conv_forward\n    return F.conv3d(\n           ~~~~~~~~^\n        input, weight, bias, self.stride, self.padding, self.dilation, self.groups\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 5.06 GiB. GPU 0 has a total capacity of 14.56 GiB of which 4.84 GiB is free. Including non-PyTorch memory, this process has 9.69 GiB memory in use. Of the allocated memory 7.13 GiB is allocated by PyTorch, and 2.41 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "prompt": "an ancient moss-covered stone temple in a bamboo forest, morning mist, cinematic lighting",
+      "rc": 1,
+      "seconds": 722.7,
+      "tail": "ile \"/tmp/krea2/musubi-tuner/src/musubi_tuner/qwen_image/qwen_image_autoencoder_kl.py\", line 313, in forward\n    x = self.conv1(x, feat_cache[idx])\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/tmp/krea2/musubi-tuner/src/musubi_tuner/qwen_image/qwen_image_autoencoder_kl.py\", line 139, in forward\n    return super().forward(x)\n           ~~~~~~~~~~~~~~~^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/conv.py\", line 723, in forward\n    return self._conv_forward(input, self.weight, self.bias)\n           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/conv.py\", line 718, in _conv_forward\n    return F.conv3d(\n           ~~~~~~~~^\n        input, weight, bias, self.stride, self.padding, self.dilation, self.groups\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 5.06 GiB. GPU 0 has a total capacity of 14.56 GiB of which 4.85 GiB is free. Including non-PyTorch memory, this process has 9.68 GiB memory in use. Of the allocated memory 7.13 GiB is allocated by PyTorch, and 2.41 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    }
+  ],
+  "images": [],
+  "stages": [
+    {
+      "stage": "clone musubi-tuner",
+      "at_utc": "2026-12-10T10:24:16Z",
+      "rc": 0,
+      "seconds": 2.0
+    },
+    {
+      "stage": "pip deps",
+      "at_utc": "2026-12-10T10:24:36Z",
+      "rc": 0,
+      "seconds": 20.0
+    },
+    {
+      "stage": "download dit_turbo",
+      "at_utc": "2026-12-10T10:29:17Z",
+      "skipped": false,
+      "bytes": 26283332608,
+      "gib": 24.48,
+      "seconds": 280.97,
+      "mib_per_s": 89.2
+    },
+    {
+      "stage": "download text_encoder",
+      "at_utc": "2026-12-10T10:30:34Z",
+      "skipped": false,
+      "bytes": 8875719384,
+      "gib": 8.27,
+      "seconds": 77.07,
+      "mib_per_s": 109.8
+    },
+    {
+      "stage": "download vae",
+      "at_utc": "2026-12-10T10:30:36Z",
+      "skipped": false,
+      "bytes": 253806246,
+      "gib": 0.24,
+      "seconds": 2.08,
+      "mib_per_s": 116.3
+    },
+    {
+      "stage": "generate 0",
+      "at_utc": "2026-12-10T10:42:43Z",
+      "rc": 1,
+      "seconds": 724.2,
+      "allocated_gib": 0.0,
+      "reserved_gib": 0.0
+    },
+    {
+      "stage": "generate 1",
+      "at_utc": "2026-12-10T10:54:46Z",
+      "rc": 1,
+      "seconds": 722.7,
+      "allocated_gib": 0.0,
+      "reserved_gib": 0.0
+    }
+  ],
+  "finished_at_utc": "2026-12-10T10:54:46Z"
+}
