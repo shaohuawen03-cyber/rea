@@ -26341,12 +26341,14 @@
         "K2_STEPS": "8",
         "K2_BLOCKS_TO_SWAP": "26"
       },
-      "status": "pending",
+      "status": "failed",
       "kernel_slug": "krea2-replica-20261210",
       "credential_slot": 2,
       "note": "Replicate the 10 panda+bear illustrations: Krea 2 Turbo at target aspect ratio + code-composed Chinese bubbles.",
       "created_at_utc": "2026-12-10T12:12:30Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "error": "credential_slot=2 requested, but ~/.gpu-relay/kaggle_token_2 does not exist. Seal a KAGGLE_API_TOKEN_ALT1.enc envelope (or set the matching Actions secret) to add a second Kaggle account.",
+      "finished_at_utc": "2026-12-10T12:13:07Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"

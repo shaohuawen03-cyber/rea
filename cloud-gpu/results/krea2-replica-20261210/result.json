@@ -1,0 +1,6 @@
+{
+  "job_id": "krea2-replica-20261210",
+  "status": "failed",
+  "error": "credential_slot=2 requested, but ~/.gpu-relay/kaggle_token_2 does not exist. Seal a KAGGLE_API_TOKEN_ALT1.enc envelope (or set the matching Actions secret) to add a second Kaggle account.",
+  "timestamp_utc": "2026-12-10T12:13:07Z"
+}
