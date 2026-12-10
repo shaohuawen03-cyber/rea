@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-10T11:01:33Z",
+  "updated_at_utc": "2026-12-10T11:03:53Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -25766,15 +25766,18 @@
       "wait": false,
       "timeout_sec": 10800,
       "env": {
-        "K2_BLOCKS_TO_SWAP": "24",
-        "K2_STEPS": "8"
+        "K2_BLOCKS_TO_SWAP": "26",
+        "K2_STEPS": "8",
+        "K2_WIDTH": "768",
+        "K2_HEIGHT": "768",
+        "K2_RING": "1"
       },
       "status": "pushed_async",
       "kernel_slug": "krea2-deploy-20261210",
-      "note": "Krea 2 first deployment on T4x2: public Comfy-Org mirror weights, musubi-tuner fp8_scaled + blocks_to_swap=24 + text_encoder_cpu, 2 images at 1024.",
+      "note": "Krea 2 render, T4-tuned: 768x768, block swap 26, ring 1 (VAE decode needed 5.06GiB at 1024 and OOM'd)",
       "created_at_utc": "2026-12-10T08:02:56Z",
       "workflow_run": null,
-      "finished_at_utc": "2026-12-10T09:21:02Z"
+      "finished_at_utc": "2026-12-10T11:04:37Z"
     },
     {
       "id": "krea2-deploy-20261210-st1",
