@@ -1,0 +1,8 @@
+{
+  "job_id": "krea2-deploy-20261210-st19",
+  "provider": "kaggle",
+  "mode": "status",
+  "kernel_ref": "shaohuawen/krea2-deploy-20261210",
+  "status_output": "shaohuawen/krea2-deploy-20261210 has status \"KernelWorkerStatus.RUNNING\"",
+  "checked_at_utc": "2026-12-10T10:46:24Z"
+}
