@@ -96,6 +96,9 @@ ls cloud-gpu/results/<job-id>/     # result.json / 日志 / 产物（≤2 MiB/�
 | 凭据写成明文进仓库 | 泄露 | 一律走信封/Actions secrets；仓库保持零明文 |
 | `kaggle kernels output` 超时 | 大文件回传慢 | 大产物走 Drive resumable；git 只留小 JSON/日志 |
 | 冒烟实测 | `gpu-smoke-20261113`：2×T4、torch+fair-esm、esm2_t12_35M 前向 0.96s、全绿 | 参照 `cloud-gpu/results/gpu-smoke-20261113/` |
+| **两个工作流抢着写公钥** | 信封明明在，job 却报 `Kaggle credentials not configured` | `gpu-quota` 曾经也监听 `secrets/**.enc`，它会自己生成 `~/.gpu-relay/key.pem` 并覆盖 `relay_pubkey.pem`；两个工作流各写一次，信封就不是当前私钥对应的密文了。2026-12-10 已修：`gpu-quota` 不再因信封触发，且只在派生公钥与已提交公钥一致时才写文件 |
+| 换分支后探针 401 / 身份对不上 | 内核里 `~/.kaggle/access_token` 为空 | Actions cache 是分支作用域的；新分支第一次跑必然没有金库。用**当次提交的公钥**重新封信封，别复用旧分支的 `.enc` |
+| 信封解不开却"静默" | 只有一句凭据缺失 | `gpu-relay` 现在会打印 `relay_key_fingerprint`、未解开的信封名和 `kaggle_credential_source`；先看这三行再重投 |
 
 ## 已验证的典型用法：DualAMP-Lite
 
@@ -107,3 +110,38 @@ ls cloud-gpu/results/<job-id>/     # result.json / 日志 / 产物（≤2 MiB/�
 - 不把任何云凭据明文写进仓库/对话/日志；`::add-mask::` 之后的值也不可外显。
 - 信封只能被 `~/.gpu-relay/key.pem` 解开；公钥 `cloud-gpu/relay_pubkey.pem` 可公开。
 - 跨仓库引用其他项目数据时遵循其许可；本仓库不入 raw 大数据（>2 MiB 一律外置）。
+
+## 上线探针：一条命令确认"这条 Kaggle 凭据能用"
+
+`cloud-gpu/jobs/arena_kaggle_probe.py` 是 2026-12-10 打通时写的零假设体检载荷，在派发任何训练前先跑它。
+它只做工程验证并输出 `arena_kaggle_probe.json`：
+
+| 检查 | 期望（2026-12-10 实测） |
+|---|---|
+| `nvidia_smi_query` | `0, Tesla T4, 15360 MiB` / `1, Tesla T4, 15360 MiB` |
+| `torch` | `2.11.0+cu130`，CUDA 13.0，`device_count=2` |
+| `matmul` | fp32 2.25 TFLOP/s，fp16 4.95 TFLOP/s，均 `finite=true` |
+| `esm2` | fair-esm 2.0.0，`esm2_t12_35M_UR50D` 8 条肽前向 0.43s，`embedding_dim=480` |
+| `verdict.all_green` | `true` |
+
+判定"某条 token 属于哪个 Kaggle 账号"**不要读 token**：看 `cloud-gpu/results/<job>/result.json` 里的
+`kernel_ref`（`<owner>/<slug>`）。同一份载荷换信封里的 token，owner 变了就说明换号成功。
+
+```bash
+# 1) 用当次提交的公钥封信封（永不落明文）
+umask 077; tmp=$(mktemp)
+python3 cloud-gpu/scripts/encrypt_secret.py encrypt --pubkey cloud-gpu/relay_pubkey.pem \
+  --from-file "$tmp" --out cloud-gpu/secrets/KAGGLE_API_TOKEN.enc; rm -f "$tmp"
+# 2) 入队 + push（提交信息不要以 gpu-relay: 开头）
+python3 cloud-gpu/scripts/gpu_ctl.py enqueue --provider kaggle --accelerator NvidiaTeslaT4 \
+  --script cloud-gpu/jobs/arena_kaggle_probe.py --extra-pip fair-esm \
+  --id arena-kaggle-probe-$(date +%Y%m%d) --wait
+git add cloud-gpu/jobs/queue.json cloud-gpu/jobs/arena_kaggle_probe.py cloud-gpu/secrets/KAGGLE_API_TOKEN.enc
+git commit -m "chore(cloud-gpu): kaggle probe" && git push origin <当前分支>
+# 3) 收货
+git fetch -q origin <当前分支> && git reset -q --hard origin/<当前分支>
+cat cloud-gpu/results/<job-id>/result.json
+```
+
+坑：`gpu_ctl.py enqueue` 目前不接受 `--note` / `--timeout-sec`（只有 SKILL 旧示例里才有）；
+要写 `note` 或 `timeout_sec` 就直接编辑 `queue.json` 的 job 对象。
