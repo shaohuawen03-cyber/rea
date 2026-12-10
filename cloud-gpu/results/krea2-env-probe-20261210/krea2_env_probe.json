@@ -1,0 +1,122 @@
+{
+  "started_at_utc": "2026-12-10T08:00:48Z",
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "mounts": [
+    {
+      "mount": "/",
+      "size": "8.0T",
+      "avail": "2.5T",
+      "use": "70%"
+    },
+    {
+      "mount": "/dev",
+      "size": "64M",
+      "avail": "64M",
+      "use": "0%"
+    },
+    {
+      "mount": "/dev/shm",
+      "size": "14G",
+      "avail": "14G",
+      "use": "0%"
+    },
+    {
+      "mount": "/kaggle/src",
+      "size": "20G",
+      "avail": "20G",
+      "use": "1%"
+    },
+    {
+      "mount": "/opt/bin",
+      "size": "122G",
+      "avail": "117G",
+      "use": "5%"
+    },
+    {
+      "mount": "/etc/hosts",
+      "size": "8.0T",
+      "avail": "2.5T",
+      "use": "70%"
+    },
+    {
+      "mount": "/proc/acpi",
+      "size": "4.0K",
+      "avail": "4.0K",
+      "use": "0%"
+    }
+  ],
+  "writable_dirs": {
+    "/kaggle/working": {
+      "free_gib": 19.5,
+      "total_gib": 19.52
+    },
+    "/tmp": {
+      "free_gib": 2513.09,
+      "total_gib": 8156.88
+    },
+    "/root": {
+      "free_gib": 2513.09,
+      "total_gib": 8156.88
+    },
+    "/home": {
+      "free_gib": 2513.09,
+      "total_gib": 8156.88
+    }
+  },
+  "meminfo": "MemTotal:       32869296 kB\nMemFree:        27207944 kB\nMemAvailable:   31770200 kB",
+  "cpu_count": 4,
+  "nvidia_smi": "0, Tesla T4, 15360 MiB\n1, Tesla T4, 15360 MiB",
+  "hf_files": {
+    "dit_raw": {
+      "repo": "krea/Krea-2-Raw",
+      "file": "raw.safetensors",
+      "ok": false,
+      "error": "HTTPError: HTTP Error 401: Unauthorized"
+    },
+    "dit_turbo": {
+      "repo": "krea/Krea-2-Turbo",
+      "file": "turbo.safetensors",
+      "ok": false,
+      "error": "HTTPError: HTTP Error 401: Unauthorized"
+    },
+    "vae_qwen_image": {
+      "repo": "Comfy-Org/Qwen-Image-Edit_ComfyUI",
+      "file": "split_files/vae/qwen_image_vae.safetensors",
+      "ok": false,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    "text_encoder_qwen3vl_4b": {
+      "repo": "Comfy-Org/Qwen3-VL",
+      "file": "text_encoders/qwen3vl_4b_bf16.safetensors",
+      "ok": true,
+      "bytes": 8875719384,
+      "gib": 8.27,
+      "final_url_host": "us.gcp.cdn.hf.co"
+    }
+  },
+  "hf_total_gib": 8.27,
+  "throughput": {
+    "ok": true,
+    "mib": 64.0,
+    "seconds": 0.99,
+    "mib_per_s": 64.9
+  },
+  "precision": {
+    "torch": "2.11.0+cu130",
+    "capability": "7.5",
+    "bf16_supported": true,
+    "fp8_hardware": false,
+    "note": "T4 无 fp8 硬件；musubi 的 --fp8_* 在 T4 上只是存储/反量化，速度不会变快"
+  },
+  "triton": "triton 3.6.0 torch 2.11.0+cu130",
+  "verdict": {
+    "biggest_writable_gib": 2513.09,
+    "weights_gib": 8.27,
+    "weights_fit_on_disk": true,
+    "dit_raw_alone_gib": null,
+    "ram_gib": 29.0,
+    "note": "T4 16GB：推理需要 --fp8_scaled/--blocks_to_swap；训练 12.9B LoRA 极慢，先看 probe 数据再决定"
+  },
+  "finished_at_utc": "2026-12-10T08:01:00Z"
+}

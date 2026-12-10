@@ -1,0 +1,78 @@
+[{"stream_name":"stdout","time":12.65789056,"data":"{\n"}
+,{"stream_name":"stdout","time":12.657930876,"data":"  \"writable_dirs\": {\n"}
+,{"stream_name":"stdout","time":12.657942431,"data":"    \"/kaggle/working\": {\n"}
+,{"stream_name":"stdout","time":12.657945358,"data":"      \"free_gib\": 19.5,\n"}
+,{"stream_name":"stdout","time":12.657947938,"data":"      \"total_gib\": 19.52\n"}
+,{"stream_name":"stdout","time":12.657950374,"data":"    },\n"}
+,{"stream_name":"stdout","time":12.657952918,"data":"    \"/tmp\": {\n"}
+,{"stream_name":"stdout","time":12.65795532,"data":"      \"free_gib\": 2513.09,\n"}
+,{"stream_name":"stdout","time":12.657957793,"data":"      \"total_gib\": 8156.88\n"}
+,{"stream_name":"stdout","time":12.657960232,"data":"    },\n"}
+,{"stream_name":"stdout","time":12.657962611,"data":"    \"/root\": {\n"}
+,{"stream_name":"stdout","time":12.657965001,"data":"      \"free_gib\": 2513.09,\n"}
+,{"stream_name":"stdout","time":12.657967411,"data":"      \"total_gib\": 8156.88\n"}
+,{"stream_name":"stdout","time":12.65796984,"data":"    },\n"}
+,{"stream_name":"stdout","time":12.657972227,"data":"    \"/home\": {\n"}
+,{"stream_name":"stdout","time":12.65797458,"data":"      \"free_gib\": 2513.09,\n"}
+,{"stream_name":"stdout","time":12.657976948,"data":"      \"total_gib\": 8156.88\n"}
+,{"stream_name":"stdout","time":12.657979342,"data":"    }\n"}
+,{"stream_name":"stdout","time":12.657981716,"data":"  },\n"}
+,{"stream_name":"stdout","time":12.657984047,"data":"  \"hf_files\": {\n"}
+,{"stream_name":"stdout","time":12.657986437,"data":"    \"dit_raw\": {\n"}
+,{"stream_name":"stdout","time":12.657988838,"data":"      \"repo\": \"krea/Krea-2-Raw\",\n"}
+,{"stream_name":"stdout","time":12.657991424,"data":"      \"file\": \"raw.safetensors\",\n"}
+,{"stream_name":"stdout","time":12.657994186,"data":"      \"ok\": false,\n"}
+,{"stream_name":"stdout","time":12.657996662,"data":"      \"error\": \"HTTPError: HTTP Error 401: Unauthorized\"\n"}
+,{"stream_name":"stdout","time":12.657999224,"data":"    },\n"}
+,{"stream_name":"stdout","time":12.658001507,"data":"    \"dit_turbo\": {\n"}
+,{"stream_name":"stdout","time":12.658003928,"data":"      \"repo\": \"krea/Krea-2-Turbo\",\n"}
+,{"stream_name":"stdout","time":12.658006426,"data":"      \"file\": \"turbo.safetensors\",\n"}
+,{"stream_name":"stdout","time":12.658008858,"data":"      \"ok\": false,\n"}
+,{"stream_name":"stdout","time":12.65801123,"data":"      \"error\": \"HTTPError: HTTP Error 401: Unauthorized\"\n"}
+,{"stream_name":"stdout","time":12.658013756,"data":"    },\n"}
+,{"stream_name":"stdout","time":12.65801604,"data":"    \"vae_qwen_image\": {\n"}
+,{"stream_name":"stdout","time":12.658018493,"data":"      \"repo\": \"Comfy-Org/Qwen-Image-Edit_ComfyUI\",\n"}
+,{"stream_name":"stdout","time":12.658020962,"data":"      \"file\": \"split_files/vae/qwen_image_vae.safetensors\",\n"}
+,{"stream_name":"stdout","time":12.658023449,"data":"      \"ok\": false,\n"}
+,{"stream_name":"stdout","time":12.658025827,"data":"      \"error\": \"HTTPError: HTTP Error 404: Not Found\"\n"}
+,{"stream_name":"stdout","time":12.658028312,"data":"    },\n"}
+,{"stream_name":"stdout","time":12.658030617,"data":"    \"text_encoder_qwen3vl_4b\": {\n"}
+,{"stream_name":"stdout","time":12.658033054,"data":"      \"repo\": \"Comfy-Org/Qwen3-VL\",\n"}
+,{"stream_name":"stdout","time":12.658036017,"data":"      \"file\": \"text_encoders/qwen3vl_4b_bf16.safetensors\",\n"}
+,{"stream_name":"stdout","time":12.658039857,"data":"      \"ok\": true,\n"}
+,{"stream_name":"stdout","time":12.658042864,"data":"      \"bytes\": 8875719384,\n"}
+,{"stream_name":"stdout","time":12.658057108,"data":"      \"gib\": 8.27,\n"}
+,{"stream_name":"stdout","time":12.658059839,"data":"      \"final_url_host\": \"us.gcp.cdn.hf.co\"\n"}
+,{"stream_name":"stdout","time":12.658062445,"data":"    }\n"}
+,{"stream_name":"stdout","time":12.658064765,"data":"  },\n"}
+,{"stream_name":"stdout","time":12.658067052,"data":"  \"hf_total_gib\": 8.27,\n"}
+,{"stream_name":"stdout","time":12.658069463,"data":"  \"throughput\": {\n"}
+,{"stream_name":"stdout","time":12.658071842,"data":"    \"ok\": true,\n"}
+,{"stream_name":"stdout","time":12.658074206,"data":"    \"mib\": 64.0,\n"}
+,{"stream_name":"stdout","time":12.658076577,"data":"    \"seconds\": 0.99,\n"}
+,{"stream_name":"stdout","time":12.658078972,"data":"    \"mib_per_s\": 64.9\n"}
+,{"stream_name":"stdout","time":12.658081394,"data":"  },\n"}
+,{"stream_name":"stdout","time":12.658083678,"data":"  \"precision\": {\n"}
+,{"stream_name":"stdout","time":12.658086048,"data":"    \"torch\": \"2.11.0+cu130\",\n"}
+,{"stream_name":"stdout","time":12.658088488,"data":"    \"capability\": \"7.5\",\n"}
+,{"stream_name":"stdout","time":12.658090915,"data":"    \"bf16_supported\": true,\n"}
+,{"stream_name":"stdout","time":12.658093338,"data":"    \"fp8_hardware\": false,\n"}
+,{"stream_name":"stdout","time":12.658095835,"data":"    \"note\": \"T4 无 fp8 硬件；musubi 的 --fp8_* 在 T4 上只是存储/反量化，速度不会变快\"\n"}
+,{"stream_name":"stdout","time":12.658098964,"data":"  },\n"}
+,{"stream_name":"stdout","time":12.65810126,"data":"  \"triton\": \"triton 3.6.0 torch 2.11.0+cu130\",\n"}
+,{"stream_name":"stdout","time":12.658103763,"data":"  \"verdict\": {\n"}
+,{"stream_name":"stdout","time":12.65810622,"data":"    \"biggest_writable_gib\": 2513.09,\n"}
+,{"stream_name":"stdout","time":12.658108649999999,"data":"    \"weights_gib\": 8.27,\n"}
+,{"stream_name":"stdout","time":12.658111049,"data":"    \"weights_fit_on_disk\": true,\n"}
+,{"stream_name":"stdout","time":12.658113458,"data":"    \"dit_raw_alone_gib\": null,\n"}
+,{"stream_name":"stdout","time":12.658115919,"data":"    \"ram_gib\": 29.0,\n"}
+,{"stream_name":"stdout","time":12.658118348,"data":"    \"note\": \"T4 16GB：推理需要 --fp8_scaled/--blocks_to_swap；训练 12.9B LoRA 极慢，先看 probe 数据再决定\"\n"}
+,{"stream_name":"stdout","time":12.658121142,"data":"  }\n"}
+,{"stream_name":"stdout","time":12.658123461,"data":"}\n"}
+,{"stream_name":"stderr","time":15.288354861,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":15.288386819,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":15.52570087,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":15.525723948,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":16.29450827,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":17.185485446,"data":"[NbConvertApp] Writing 289427 bytes to __results__.html\n"}
+]

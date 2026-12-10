@@ -1,0 +1,16 @@
+{
+  "job_id": "krea2-env-probe-20261210",
+  "provider": "kaggle",
+  "mode": "run",
+  "accelerator": "NvidiaTeslaT4",
+  "kernel_ref": "shaohuawen/krea2-env-probe-20261210",
+  "kernel_url": "https://www.kaggle.com/code/shaohuawen/krea2-env-probe-20261210",
+  "status": "completed",
+  "copied_files": [
+    "krea2-env-probe-20261210.log",
+    "krea2_env_probe.json"
+  ],
+  "private_outputs_withheld": 0,
+  "push_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/shaohuawen/krea2-env-probe-20261210",
+  "updated_at_utc": "2026-12-10T08:01:24Z"
+}

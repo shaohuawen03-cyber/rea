@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-10T07:01:40Z",
+  "updated_at_utc": "2026-12-10T08:00:02Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -25734,6 +25734,25 @@
       "created_at_utc": "2026-12-10T07:01:40Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-10T07:33:05Z"
+    },
+    {
+      "id": "krea2-env-probe-20261210",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "NvidiaTeslaT4",
+      "script_path": "cloud-gpu/jobs/krea2_env_probe.py",
+      "script_args": [],
+      "extra_pip": [],
+      "serve_minutes": 0,
+      "wait": true,
+      "timeout_sec": 2400,
+      "env": {},
+      "status": "completed",
+      "kernel_slug": "krea2-env-probe-20261210",
+      "note": "Krea 2 deployment feasibility on T4x2: writable disk, RAM, HF reachability, real weight sizes, download throughput, fp8/triton availability.",
+      "created_at_utc": "2026-12-10T08:00:02Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-10T08:01:24Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"
