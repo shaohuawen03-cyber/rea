@@ -173,6 +173,17 @@ jobs:
                   cp "$tmp_plain" ~/.gpu-relay/kaggle_token
                   chmod 600 ~/.gpu-relay/kaggle_token
                   ;;
+                # A second Kaggle *account*: Kaggle caps concurrent batch GPU sessions
+                # at 2 per account, so long queues need a second slot. Jobs opt in with
+                # "credential_slot": 2 in queue.json.
+                KAGGLE_API_TOKEN_ALT1)
+                  cp "$tmp_plain" ~/.gpu-relay/kaggle_token_2
+                  chmod 600 ~/.gpu-relay/kaggle_token_2
+                  ;;
+                KAGGLE_API_TOKEN_ALT2)
+                  cp "$tmp_plain" ~/.gpu-relay/kaggle_token_3
+                  chmod 600 ~/.gpu-relay/kaggle_token_3
+                  ;;
                 KAGGLE_API_JSON)
                   cp "$tmp_plain" ~/.gpu-relay/kaggle.json
                   chmod 600 ~/.gpu-relay/kaggle.json

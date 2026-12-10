@@ -116,14 +116,61 @@ def resolve_colab_env() -> tuple[dict[str, str], str | None]:
     return env, None
 
 
-def resolve_kaggle_env() -> tuple[dict[str, str], str | None]:
-    """Configure Kaggle credentials from env or vault files."""
+def _vault_token_paths():
+    """All Kaggle credential slots, primary first.
+
+    Kaggle allows only TWO concurrent batch GPU sessions per *account*, so a queue
+    with more than two long kernels has to spread across accounts. The relay vault
+    can hold extra slots (`kaggle_token_2`, `kaggle_token_3`, ...), each one a
+    separate account, and a job picks its slot with `credential_slot` (default 1).
+    """
+    primary = os.path.expanduser("~/.gpu-relay/kaggle_token")
+    extra = []
+    i = 2
+    while True:
+        p = os.path.expanduser(f"~/.gpu-relay/kaggle_token_{i}")
+        if not os.path.exists(p):
+            break
+        extra.append((i, p))
+        i += 1
+    return primary, extra
+
+
+def resolve_kaggle_env(slot: int = 1) -> tuple[dict[str, str], str | None]:
+    """Configure Kaggle credentials from env or vault files.
+
+    `slot` > 1 selects an extra account from the vault (~/.gpu-relay/kaggle_token_<n>).
+    Env vars always mean slot 1: they describe the account the workflow was given.
+    """
     env = os.environ.copy()
-    if env.get("KAGGLE_API_TOKEN", "").strip():
-        _write_access_token(env["KAGGLE_API_TOKEN"].strip())
-        return env, "env:KAGGLE_API_TOKEN"
-    if env.get("KAGGLE_USERNAME", "").strip() and env.get("KAGGLE_KEY", "").strip():
-        return env, "env:KAGGLE_USERNAME+KAGGLE_KEY"
+    if slot <= 1:
+        if env.get("KAGGLE_API_TOKEN", "").strip():
+            _write_access_token(env["KAGGLE_API_TOKEN"].strip())
+            return env, "env:KAGGLE_API_TOKEN"
+        if env.get("KAGGLE_USERNAME", "").strip() and env.get("KAGGLE_KEY", "").strip():
+            return env, "env:KAGGLE_USERNAME+KAGGLE_KEY"
+
+    if slot > 1:
+        alt = os.path.expanduser(f"~/.gpu-relay/kaggle_token_{slot}")
+        if not os.path.exists(alt):
+            raise RuntimeError(
+                f"credential_slot={slot} requested, but ~/.gpu-relay/kaggle_token_{slot} "
+                f"does not exist. Seal a KAGGLE_API_TOKEN_ALT{slot - 1}.enc envelope (or "
+                f"set the matching Actions secret) to add a second Kaggle account.")
+        raw_alt = open(alt, "r", encoding="utf-8").read().strip()
+        alt_env = {k: v for k, v in env.items() if not k.startswith("KAGGLE_")}
+        if raw_alt.startswith("{"):
+            data = json.loads(raw_alt)
+            alt_env["KAGGLE_USERNAME"] = data["username"]
+            alt_env["KAGGLE_KEY"] = data["key"]
+        elif ":" in raw_alt and not raw_alt.startswith("KGAT_"):
+            user, key = raw_alt.split(":", 1)
+            alt_env["KAGGLE_USERNAME"] = user.strip()
+            alt_env["KAGGLE_KEY"] = key.strip()
+        else:
+            alt_env["KAGGLE_API_TOKEN"] = raw_alt
+            _write_access_token(raw_alt)
+        return alt_env, f"vault:kaggle_token_{slot}"
 
     vault_token = os.path.expanduser("~/.gpu-relay/kaggle_token")
     if os.path.exists(vault_token):
@@ -519,7 +566,8 @@ def reseal_kernel_env(job: dict) -> list[str]:
 
 
 def execute_kaggle_job(job: dict[str, Any], run_dir: str) -> dict[str, Any]:
-    kaggle_env, kag_src = resolve_kaggle_env()
+    slot = int(job.get("credential_slot") or 1)
+    kaggle_env, kag_src = resolve_kaggle_env(slot)
     if not kag_src:
         raise RuntimeError(
             "Kaggle credentials not configured. Set GitHub Secret `KAGGLE_API_TOKEN` "
