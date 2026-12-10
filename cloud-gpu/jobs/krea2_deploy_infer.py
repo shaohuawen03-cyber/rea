@@ -45,10 +45,13 @@ FILES = {
 }
 
 # T4 只有 15 GB 可用，12.9B DiT 必须 fp8 + 把大部分 block 换到 CPU
-BLOCKS_TO_SWAP = int(os.environ.get("K2_BLOCKS_TO_SWAP", "24"))
-WIDTH = int(os.environ.get("K2_WIDTH", "1024"))
-HEIGHT = int(os.environ.get("K2_HEIGHT", "1024"))
+BLOCKS_TO_SWAP = int(os.environ.get("K2_BLOCKS_TO_SWAP", "26"))
+WIDTH = int(os.environ.get("K2_WIDTH", "768"))
+HEIGHT = int(os.environ.get("K2_HEIGHT", "768"))
 STEPS = int(os.environ.get("K2_STEPS", "8"))
+# T4 只有 14.56 GiB 可用；VAE 在 1024x1024 解码需要 5.06 GiB 连续显存，实测 OOM。
+# 768x768 的 latent 小约 44%，加上 block swap=26 + 窗口化注意力才放得下。
+BLOCK_SWAP_RING = os.environ.get("K2_RING", "")
 
 PROMPTS = [
     "a red fox sitting in fresh snow, golden hour, photorealistic, shallow depth of field",
@@ -171,6 +174,8 @@ def main() -> int:
     # musubi-tuner 的脚本以 `from musubi_tuner.* import ...` 导入自身，必须以仓库 src
     # 为根运行；否则就是 ModuleNotFoundError: No module named 'musubi_tuner'
     gen_env = dict(os.environ)
+    # 碎片化会让"还差 200 MiB"变成硬 OOM；可扩展段把 VAE 的 5 GiB 请求拆开也要能过
+    gen_env["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
     gen_env["PYTHONPATH"] = os.path.join(REPO, "src") + (
         os.pathsep + gen_env["PYTHONPATH"] if gen_env.get("PYTHONPATH") else "")
     gen_script = os.path.join(REPO, "src", "musubi_tuner", "krea2_generate_image.py")
@@ -187,7 +192,9 @@ def main() -> int:
                # T4 关键三件套：fp8 量化 + block swap + 文本编码器留在 CPU
                "--fp8_scaled", "--blocks_to_swap", str(BLOCKS_TO_SWAP),
                "--text_encoder_cpu",
-               "--use_pinned_memory_for_block_swap", "--block_swap_h2d_only"]
+               "--use_pinned_memory_for_block_swap", "--block_swap_h2d_only",
+               # 显存吃紧时环形缓冲取 1（最小占用）；2 才是传输/计算重叠的高速模式
+               "--block_swap_ring_size", (BLOCK_SWAP_RING or "2")]
         r = run(cmd, timeout=5400, cwd=REPO, env=gen_env)
         stage(f"generate {i}", rc=r["rc"], seconds=r["seconds"], **gpu_mem())
         results.append({"prompt": prompt, "rc": r["rc"], "seconds": r["seconds"], "tail": r["tail"][-1800:]})
