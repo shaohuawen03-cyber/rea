@@ -58,9 +58,9 @@ def stage(name: str, **extra) -> None:
     print(f"[stage] {name} {json.dumps(extra, ensure_ascii=False)}", flush=True)
 
 
-def run(cmd, timeout=7200, cwd=None):
+def run(cmd, timeout=7200, cwd=None, env=None):
     t0 = time.time()
-    p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=cwd)
+    p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=cwd, env=env)
     return {"rc": p.returncode, "seconds": round(time.time() - t0, 1),
             "tail": ((p.stdout or "")[-3000:] + (p.stderr or "")[-3000:]).strip()}
 
@@ -168,6 +168,11 @@ def main() -> int:
         json.dump(report, open(os.path.join(OUT, "krea2_lora.json"), "w"), indent=2)
         return 1
 
+    # musubi-tuner 的所有脚本都以 `from musubi_tuner.*` 导入自身，必须把 src 放上 PYTHONPATH
+    src_env = dict(os.environ)
+    src_env["PYTHONPATH"] = os.path.join(REPO, "src") + (
+        os.pathsep + src_env["PYTHONPATH"] if src_env.get("PYTHONPATH") else "")
+
     image_dir = fetch_dataset()
     cache_dir = os.path.join(WORK, "cache")
     os.makedirs(cache_dir, exist_ok=True)
@@ -178,7 +183,7 @@ def main() -> int:
 
     # 1) latent 预缓存
     r = run([sys.executable, os.path.join(REPO, "src", "musubi_tuner", "krea2_cache_latents.py"),
-             "--dataset_config", toml, "--vae", paths["vae"]], timeout=3600)
+             "--dataset_config", toml, "--vae", paths["vae"]], timeout=3600, env=src_env)
     stage("cache latents", rc=r["rc"], seconds=r["seconds"])
     report["cache_latents"] = {"rc": r["rc"], "tail": r["tail"][-1500:]}
     if r["rc"] != 0:
@@ -188,7 +193,8 @@ def main() -> int:
     # 2) 文本编码器输出预缓存
     r = run([sys.executable, os.path.join(REPO, "src", "musubi_tuner",
                                           "krea2_cache_text_encoder_outputs.py"),
-             "--dataset_config", toml, "--text_encoder", paths["te"], "--batch_size", "1"], timeout=3600)
+             "--dataset_config", toml, "--text_encoder", paths["te"], "--batch_size", "1"],
+            timeout=3600, env=src_env)
     stage("cache TE", rc=r["rc"], seconds=r["seconds"])
     report["cache_te"] = {"rc": r["rc"], "tail": r["tail"][-1500:]}
     if r["rc"] != 0:
@@ -218,7 +224,7 @@ def main() -> int:
     ]
     if SMOKE:
         train_cmd += ["--max_train_steps", "2"]
-    r = run(train_cmd, timeout=7200, cwd=REPO)
+    r = run(train_cmd, timeout=7200, cwd=REPO, env=src_env)
     stage("train", rc=r["rc"], seconds=r["seconds"])
     report["train"] = {"rc": r["rc"], "seconds": r["seconds"], "tail": r["tail"][-3000:]}
 

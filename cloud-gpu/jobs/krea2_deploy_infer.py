@@ -157,6 +157,11 @@ def main() -> int:
         return 1
 
     # ---------- 3) 生成 ----------
+    # musubi-tuner 的脚本以 `from musubi_tuner.* import ...` 导入自身，必须以仓库 src
+    # 为根运行；否则就是 ModuleNotFoundError: No module named 'musubi_tuner'
+    gen_env = dict(os.environ)
+    gen_env["PYTHONPATH"] = os.path.join(REPO, "src") + (
+        os.pathsep + gen_env["PYTHONPATH"] if gen_env.get("PYTHONPATH") else "")
     gen_script = os.path.join(REPO, "src", "musubi_tuner", "krea2_generate_image.py")
     save_dir = os.path.join(WORK, "out")
     os.makedirs(save_dir, exist_ok=True)
@@ -172,7 +177,7 @@ def main() -> int:
                "--fp8_scaled", "--blocks_to_swap", str(BLOCKS_TO_SWAP),
                "--text_encoder_cpu",
                "--use_pinned_memory_for_block_swap", "--block_swap_h2d_only"]
-        r = run(cmd, timeout=5400, cwd=REPO)
+        r = run(cmd, timeout=5400, cwd=REPO, env=gen_env)
         stage(f"generate {i}", rc=r["rc"], seconds=r["seconds"], **gpu_mem())
         results.append({"prompt": prompt, "rc": r["rc"], "seconds": r["seconds"], "tail": r["tail"][-1800:]})
         report["generation"] = results
