@@ -25933,12 +25933,13 @@
       "wait": false,
       "timeout_sec": 900,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "kernel_slug": "krea2-deploy-20261210-st6",
       "target_kernel_slug": "krea2-deploy-20261210",
       "note": "poll 6",
       "created_at_utc": "2026-12-10T08:29:31Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-10T08:30:13Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"
