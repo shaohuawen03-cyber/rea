@@ -15,12 +15,22 @@
 凭据只以**一次性加密信封**进入中继（RSA-4096-OAEP + AES-256-CBC，只有中继私钥能解，
 解完在同一个 run 内 `git rm`），仓库与对话里没有任何明文 token。
 
-## 已验证（2026-12-10，`arena-kaggle-probe-20261210`）
+## 已验证：两条凭据、两个账号都是绿的
+
+| 凭据 | 内核 owner（`kernel_ref`） | 探针结果 |
+| --- | --- | --- |
+| Drive `kaggle.txt` 第 1 行 | `wsh1hky` | `arena-kaggle-probe-20261210`，`all_green=true` |
+| Drive `kaggle.txt` 第 2 行 | `shaohuawen` | `arena-kaggle-probe2-20261210`，`all_green=true` |
+
+两条各 30 GPU h/周（合计 60 h/周），额度读数：`cloud-gpu/results/quota-latest.json`
+（`gpu.total_hours = 30`、`remaining_hours ≈ 29.99`，来源 `api.kaggle.com` 精确秒）。
+
+## 硬件与软件实测（`arena-kaggle-probe-20261210`）
 
 | 项目 | 实测值 |
 | --- | --- |
 | 内核 | <https://www.kaggle.com/code/wsh1hky/arena-kaggle-probe-20261210> |
-| 结果 | `cloud-gpu/results/arena-kaggle-probe-20261210/arena_kaggle_probe.json` |
+| 结果 | `cloud-gpu/results/arena-kaggle-probe-20261210/arena_kaggle_probe.json`（第二份：`arena-kaggle-probe2-20261210/`） |
 | GPU | 2 × Tesla T4，15360 MiB/卡，driver 580.178.04，compute 7.5 |
 | torch / CUDA | 2.11.0+cu130 / CUDA 13.0，`cuda.is_available()=true`，`device_count=2` |
 | matmul | fp32 2.25 TFLOP/s、fp16 4.95 TFLOP/s（4096³），结果有限 |
