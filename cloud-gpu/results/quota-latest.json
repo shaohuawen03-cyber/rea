@@ -1,17 +1,47 @@
 {
-  "label": "v10-done-2-after",
-  "captured_at_utc": "2026-12-10T06:54:49Z",
-  "refresh_at": null,
-  "source": "none",
-  "gpu": null,
-  "tpu": null,
-  "delta": {
-    "from": "2026-12-10T06:54:48Z",
-    "to": "2026-12-10T06:54:49Z",
-    "accelerators": {}
+  "label": "arena-onboarding-20261210-after",
+  "captured_at_utc": "2026-12-10T07:35:13Z",
+  "refresh_at": "2026-12-12T00:00:00Z",
+  "source": "api.kaggle.com (exact seconds)",
+  "gpu": {
+    "used_seconds": 39.113,
+    "used_hours": 0.0109,
+    "reserved_seconds": 0.0,
+    "total_seconds": 108000.0,
+    "total_hours": 30.0,
+    "remaining_seconds": 107960.887,
+    "remaining_hours": 29.9891
   },
-  "errors": [
-    "direct: no KAGGLE_API_TOKEN / ~/.kaggle/access_token",
-    "cli: RuntimeError: kaggle quota failed: Authentication required to call the Kaggle API.\n\nFirst, you will need a Kaggle account. You can sign up at\n  https://www.kaggle.com/account/login\n\nRecommended: log in with OAuth via a web-based authorization flow.\nNo token to manage; credentials are cached locally for you.\n    kaggle auth login\n\nIf "
-  ]
+  "tpu": {
+    "used_seconds": 0.0,
+    "used_hours": 0.0,
+    "reserved_seconds": 0.0,
+    "total_seconds": 72000.0,
+    "total_hours": 20.0,
+    "remaining_seconds": 72000.0,
+    "remaining_hours": 20.0
+  },
+  "delta": {
+    "from": "2026-12-10T07:35:13Z",
+    "to": "2026-12-10T07:35:13Z",
+    "accelerators": {
+      "gpu": {
+        "used_seconds_delta": 0.0,
+        "used_hours_delta": 0.0,
+        "used_seconds_before": 39.113,
+        "used_seconds_after": 39.113,
+        "remaining_hours_before": 29.9891,
+        "remaining_hours_after": 29.9891
+      },
+      "tpu": {
+        "used_seconds_delta": 0.0,
+        "used_hours_delta": 0.0,
+        "used_seconds_before": 0.0,
+        "used_seconds_after": 0.0,
+        "remaining_hours_before": 20.0,
+        "remaining_hours_after": 20.0
+      }
+    }
+  },
+  "errors": null
 }
