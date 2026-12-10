@@ -1,0 +1,6 @@
+{
+  "job_id": "arena-kaggle-probe-20261210",
+  "status": "failed",
+  "error": "Kaggle credentials not configured. Set GitHub Secret `KAGGLE_API_TOKEN` (from https://www.kaggle.com/settings/api) or encrypt `KAGGLE_API_TOKEN.enc`.",
+  "timestamp_utc": "2026-12-10T06:55:17Z"
+}

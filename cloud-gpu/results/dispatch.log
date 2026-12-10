@@ -1,1 +1,2 @@
-=== Running job v10-lora-20261204k-st1 (kaggle / status) ===
+=== Running job arena-kaggle-probe-20261210 (kaggle / run) ===
+[ERROR] Job arena-kaggle-probe-20261210 failed: Kaggle credentials not configured. Set GitHub Secret `KAGGLE_API_TOKEN` (from https://www.kaggle.com/settings/api) or encrypt `KAGGLE_API_TOKEN.enc`.
