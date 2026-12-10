@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-10T09:18:44Z",
+  "updated_at_utc": "2026-12-10T09:20:24Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -25774,7 +25774,7 @@
       "note": "Krea 2 first deployment on T4x2: public Comfy-Org mirror weights, musubi-tuner fp8_scaled + blocks_to_swap=24 + text_encoder_cpu, 2 images at 1024.",
       "created_at_utc": "2026-12-10T08:02:56Z",
       "workflow_run": null,
-      "finished_at_utc": "2026-12-10T08:20:45Z"
+      "finished_at_utc": "2026-12-10T09:21:02Z"
     },
     {
       "id": "krea2-deploy-20261210-st1",
