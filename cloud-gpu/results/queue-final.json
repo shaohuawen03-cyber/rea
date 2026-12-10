@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-10T08:39:15Z",
+  "updated_at_utc": "2026-12-10T08:42:18Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -25981,6 +25981,26 @@
       "created_at_utc": "2026-12-10T08:39:15Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-10T08:39:58Z"
+    },
+    {
+      "id": "krea2-deploy-20261210-st9",
+      "provider": "kaggle",
+      "mode": "status",
+      "accelerator": "none",
+      "script_path": "",
+      "script_args": [],
+      "extra_pip": [],
+      "serve_minutes": 0,
+      "wait": false,
+      "timeout_sec": 900,
+      "env": {},
+      "status": "completed",
+      "kernel_slug": "krea2-deploy-20261210-st9",
+      "target_kernel_slug": "krea2-deploy-20261210",
+      "note": "poll 9",
+      "created_at_utc": "2026-12-10T08:42:18Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-10T08:42:59Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"
