@@ -42,6 +42,24 @@
 `*_nvfp4`（7.67 GB）等预量化版本。**训练时不要用预量化文件**：musubi 自己会在加载时量化，
 预量化文件多出来的 `.scale_weight` 键会让 `load_state_dict(strict=True)` 报错。
 
+## 1.5 已跑通：T4 上的实测参数（照抄即可）
+
+第一次成功出图是 `krea2-deploy-20261210`（768×768，8 步，2 张图）：
+
+| 项目 | 实测 |
+| --- | --- |
+| 权重下载 | 24.48 GiB @ 97.1 MiB/s + 8.27 GiB @ 102.7 MiB/s + 242 MiB |
+| 单张出图 | **521 s / 529 s**（含 fp8 加载、block swap 往返、VAE 解码） |
+| 产物 | `cloud-gpu/results/krea2-deploy-out4/20261210-*-1000.jpg` 等 |
+| 结果 | `rc=0`，768×768 JPEG 两张，主体/光影/材质均正常 |
+
+**1024×1024 在 T4 上会 OOM**：denoise 全部跑完后，VAE 解码要 5.06 GiB 连续显存，
+而当时只剩 4.84 GiB → `CUDA out of memory`（耗时 724 s 白跑）。
+所以 16 GB 卡的起手式是 **768×768 + `--blocks_to_swap 26` + `--block_swap_ring_size 1`
++ `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`**。
+
+时间账：521 s/张 ≈ 7 GPU 分钟/张。30 h/周 额度 ≈ **250 张 768px 图/周/账号**。
+
 ## 2. 部署（推理）
 
 工具统一用 [musubi-tuner](https://github.com/kohya-ss/musubi-tuner)（kohya），
@@ -58,8 +76,9 @@ python /tmp/krea2/musubi-tuner/src/musubi_tuner/krea2_generate_image.py \
   --text_encoder /tmp/krea2/models/qwen3vl_4b_bf16.safetensors \
   --steps 8 --guidance_scale 1 --mu 1.15 \
   --width 1024 --height 1024 \
-  --fp8_scaled --blocks_to_swap 24 --text_encoder_cpu \
+  --fp8_scaled --blocks_to_swap 26 --text_encoder_cpu \
   --use_pinned_memory_for_block_swap --block_swap_h2d_only \
+  --block_swap_ring_size 1 \
   --seed 1000 --save_path /tmp/krea2/out
 ```
 
@@ -69,7 +88,8 @@ python /tmp/krea2/musubi-tuner/src/musubi_tuner/krea2_generate_image.py \
   用 RAW 才需要 `--steps 28 --guidance_scale 5.5`（官方 `guidance 4.5` 对应这里的 5.5）。
 - `--fp8_scaled`：Krea 2 只支持 **scaled** fp8（裸 fp8 会把 norm 也量化、模型崩掉）。
   T4 没有 fp8 硬件，这纯粹是**省显存**，不会更快。
-- `--blocks_to_swap 24`：28 个主块里最多换出 26 个；24 是给文本编码器和 VAE 留空间的折中。
+- `--blocks_to_swap 26`：28 个主块里最多换出 26 个（只留 2 个在卡上）。24 在 1024px 下会 OOM。
+- `--block_swap_ring_size 1`：环形缓冲取 1，最小显存占用（2 才是重叠加速）。
 - `--text_encoder_cpu`：Qwen3-VL-4B 约 8 GB，跟常驻 DiT 抢显存，放 CPU 编码。
 - `--block_swap_h2d_only`：推理时基座权重是冻结的，只做 H→D 单向流，省掉回拷。
 
