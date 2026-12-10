@@ -1,0 +1,14 @@
+{
+  "job_id": "krea2-deploy-out4",
+  "provider": "kaggle",
+  "mode": "output",
+  "kernel_ref": "shaohuawen/krea2-deploy-20261210",
+  "copied_files": [
+    "20261210-111833-137_1000.jpg",
+    "20261210-112728-746_1001.jpg",
+    "krea2-deploy-20261210.log",
+    "krea2_deploy.json"
+  ],
+  "cli_output": "Downloading 20261210-111833-137_1000.jpg to /tmp/kag_out_nyjyrsph\n\nOutput file downloaded to /tmp/kag_out_nyjyrsph/20261210-111833-137_1000.jpg\nDownloading 20261210-112728-746_1001.jpg to /tmp/kag_out_nyjyrsph\n\nOutput file downloaded to /tmp/kag_out_nyjyrsph/20261210-112728-746_1001.jpg\nDownloading krea2_deploy.json to /tmp/kag_out_nyjyrsph\n\nOutput file downloaded to /tmp/kag_out_nyjyrsph/krea2_deploy.json\nKernel log downloaded to /tmp/kag_out_nyjyrsph/krea2-deploy-20261210.log",
+  "fetched_at_utc": "2026-12-10T11:31:29Z"
+}

@@ -1,0 +1,60 @@
+[{"stream_name":"stdout","time":2.363793594,"data":"[stage] clone musubi-tuner {\"rc\": 0, \"seconds\": 1.2}\n"}
+,{"stream_name":"stdout","time":21.109427161,"data":"[stage] pip deps {\"rc\": 0, \"seconds\": 18.7}\n"}
+,{"stream_name":"stdout","time":32.74552146,"data":"  krea2_turbo_bf16.safetensors: 2.0 GiB\n"}
+,{"stream_name":"stdout","time":48.756149268,"data":"  krea2_turbo_bf16.safetensors: 4.0 GiB\n"}
+,{"stream_name":"stdout","time":65.238416899,"data":"  krea2_turbo_bf16.safetensors: 6.0 GiB\n"}
+,{"stream_name":"stdout","time":80.447030814,"data":"  krea2_turbo_bf16.safetensors: 8.0 GiB\n"}
+,{"stream_name":"stdout","time":95.140347796,"data":"  krea2_turbo_bf16.safetensors: 10.0 GiB\n"}
+,{"stream_name":"stdout","time":117.73265671,"data":"  krea2_turbo_bf16.safetensors: 12.0 GiB\n"}
+,{"stream_name":"stdout","time":138.655580596,"data":"  krea2_turbo_bf16.safetensors: 14.0 GiB\n"}
+,{"stream_name":"stdout","time":153.933925061,"data":"  krea2_turbo_bf16.safetensors: 16.0 GiB\n"}
+,{"stream_name":"stdout","time":168.885006262,"data":"  krea2_turbo_bf16.safetensors: 18.0 GiB\n"}
+,{"stream_name":"stdout","time":187.332273861,"data":"  krea2_turbo_bf16.safetensors: 20.0 GiB\n"}
+,{"stream_name":"stdout","time":205.850872772,"data":"  krea2_turbo_bf16.safetensors: 22.0 GiB\n"}
+,{"stream_name":"stdout","time":226.077044045,"data":"  krea2_turbo_bf16.safetensors: 24.0 GiB\n"}
+,{"stream_name":"stdout","time":232.845168996,"data":"[stage] download dit_turbo {\"skipped\": false, \"bytes\": 26283332608, \"gib\": 24.48, \"seconds\": 211.74, \"mib_per_s\": 118.4}\n"}
+,{"stream_name":"stdout","time":252.532878983,"data":"  qwen3vl_4b_bf16.safetensors: 2.0 GiB\n"}
+,{"stream_name":"stdout","time":270.047271323,"data":"  qwen3vl_4b_bf16.safetensors: 4.0 GiB\n"}
+,{"stream_name":"stdout","time":288.604478487,"data":"  qwen3vl_4b_bf16.safetensors: 6.0 GiB\n"}
+,{"stream_name":"stdout","time":312.099838092,"data":"  qwen3vl_4b_bf16.safetensors: 8.0 GiB\n"}
+,{"stream_name":"stdout","time":313.770054433,"data":"[stage] download text_encoder {\"skipped\": false, \"bytes\": 8875719384, \"gib\": 8.27, \"seconds\": 80.92, \"mib_per_s\": 104.6}\n"}
+,{"stream_name":"stdout","time":315.979336418,"data":"[stage] download vae {\"skipped\": false, \"bytes\": 253806246, \"gib\": 0.24, \"seconds\": 2.21, \"mib_per_s\": 109.6}\n"}
+,{"stream_name":"stdout","time":842.493484512,"data":"[stage] generate 0 {\"rc\": 0, \"seconds\": 521.0, \"allocated_gib\": 0.0, \"reserved_gib\": 0.0}\n"}
+,{"stream_name":"stdout","time":1371.973596095,"data":"[stage] generate 1 {\"rc\": 0, \"seconds\": 529.5, \"allocated_gib\": 0.0, \"reserved_gib\": 0.0}\n"}
+,{"stream_name":"stdout","time":1372.112906663,"data":"{\n"}
+,{"stream_name":"stdout","time":1372.112928721,"data":"  \"images\": [\n"}
+,{"stream_name":"stdout","time":1372.112933972,"data":"    {\n"}
+,{"stream_name":"stdout","time":1372.11293787,"data":"      \"file\": \"20261210-111833-137_1000.jpg\",\n"}
+,{"stream_name":"stdout","time":1372.11294251,"data":"      \"bytes\": 96576,\n"}
+,{"stream_name":"stdout","time":1372.112946749,"data":"      \"size\": [\n"}
+,{"stream_name":"stdout","time":1372.112950738,"data":"        768,\n"}
+,{"stream_name":"stdout","time":1372.112954748,"data":"        768\n"}
+,{"stream_name":"stdout","time":1372.112958703,"data":"      ]\n"}
+,{"stream_name":"stdout","time":1372.112962811,"data":"    },\n"}
+,{"stream_name":"stdout","time":1372.112966679,"data":"    {\n"}
+,{"stream_name":"stdout","time":1372.112970934,"data":"      \"file\": \"20261210-112728-746_1001.jpg\",\n"}
+,{"stream_name":"stdout","time":1372.112975126,"data":"      \"bytes\": 153030,\n"}
+,{"stream_name":"stdout","time":1372.112979146,"data":"      \"size\": [\n"}
+,{"stream_name":"stdout","time":1372.112994404,"data":"        768,\n"}
+,{"stream_name":"stdout","time":1372.112997743,"data":"        768\n"}
+,{"stream_name":"stdout","time":1372.113000728,"data":"      ]\n"}
+,{"stream_name":"stdout","time":1372.113004068,"data":"    }\n"}
+,{"stream_name":"stdout","time":1372.113007214,"data":"  ],\n"}
+,{"stream_name":"stdout","time":1372.113010331,"data":"  \"generation\": [\n"}
+,{"stream_name":"stdout","time":1372.113013731,"data":"    {\n"}
+,{"stream_name":"stdout","time":1372.113016918,"data":"      \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":1372.113020293,"data":"      \"seconds\": 521.0\n"}
+,{"stream_name":"stdout","time":1372.113023351,"data":"    },\n"}
+,{"stream_name":"stdout","time":1372.113026323,"data":"    {\n"}
+,{"stream_name":"stdout","time":1372.113029834,"data":"      \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":1372.113033133,"data":"      \"seconds\": 529.5\n"}
+,{"stream_name":"stdout","time":1372.113036323,"data":"    }\n"}
+,{"stream_name":"stdout","time":1372.11303954,"data":"  ]\n"}
+,{"stream_name":"stdout","time":1372.113042718,"data":"}\n"}
+,{"stream_name":"stderr","time":1375.021309645,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1375.021336786,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1375.298194813,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1375.298222284,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1376.198982438,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1377.287226503,"data":"[NbConvertApp] Writing 295432 bytes to __results__.html\n"}
+]

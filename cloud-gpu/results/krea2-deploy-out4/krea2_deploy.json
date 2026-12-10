@@ -1,0 +1,125 @@
+{
+  "started_at_utc": "2026-12-10T11:04:44Z",
+  "config": {
+    "blocks_to_swap": 26,
+    "width": 768,
+    "height": 768,
+    "steps": 8
+  },
+  "downloads": {
+    "dit_turbo": {
+      "path": "/tmp/krea2/models/krea2_turbo_bf16.safetensors",
+      "skipped": false,
+      "bytes": 26283332608,
+      "gib": 24.48,
+      "seconds": 211.74,
+      "mib_per_s": 118.4
+    },
+    "text_encoder": {
+      "path": "/tmp/krea2/models/qwen3vl_4b_bf16.safetensors",
+      "skipped": false,
+      "bytes": 8875719384,
+      "gib": 8.27,
+      "seconds": 80.92,
+      "mib_per_s": 104.6
+    },
+    "vae": {
+      "path": "/tmp/krea2/models/qwen_image_vae.safetensors",
+      "skipped": false,
+      "bytes": 253806246,
+      "gib": 0.24,
+      "seconds": 2.21,
+      "mib_per_s": 109.6
+    }
+  },
+  "generation": [
+    {
+      "prompt": "a red fox sitting in fresh snow, golden hour, photorealistic, shallow depth of field",
+      "rc": 0,
+      "seconds": 521.0,
+      "tail": "urbo_bf16.safetensors:  96%|█████████▋| 414/430 [01:49<00:01,  8.12key/s]\nLoading krea2_turbo_bf16.safetensors:  97%|█████████▋| 416/430 [01:50<00:01,  9.82key/s]\nLoading krea2_turbo_bf16.safetensors:  97%|█████████▋| 418/430 [01:50<00:01, 11.46key/s]\nLoading krea2_turbo_bf16.safetensors:  98%|█████████▊| 420/430 [01:50<00:00, 11.13key/s]\nLoading krea2_turbo_bf16.safetensors:  98%|█████████▊| 422/430 [01:50<00:00,  9.50key/s]\nLoading krea2_turbo_bf16.safetensors:  99%|█████████▊| 424/430 [01:50<00:00, 11.22key/s]\nLoading krea2_turbo_bf16.safetensors:  99%|█████████▉| 426/430 [01:50<00:00, 12.82key/s]\nLoading krea2_turbo_bf16.safetensors: 100%|█████████▉| 428/430 [01:50<00:00, 11.88key/s]\nLoading krea2_turbo_bf16.safetensors: 100%|██████████| 430/430 [01:51<00:00,  9.94key/s]\nLoading krea2_turbo_bf16.safetensors: 100%|██████████| 430/430 [01:51<00:00,  3.86key/s]\nINFO:musubi_tuner.modules.fp8_optimization_utils:Number of optimized Linear layers: 224\nINFO:musubi_tuner.modules.fp8_optimization_utils:Number of monkey-patched Linear layers: 224\nINFO:__main__:Enabling block swap: offloading 26 blocks to CPU\nINFO:__main__:Encoding prompts with Qwen3-VL\n\nsampling:   0%|          | 0/8 [00:00<?, ?it/s]\nsampling:  12%|█▎        | 1/8 [00:27<03:14, 27.81s/it]\nsampling:  25%|██▌       | 2/8 [00:56<02:50, 28.47s/it]\nsampling:  38%|███▊      | 3/8 [01:27<02:28, 29.63s/it]\nsampling:  50%|█████     | 4/8 [01:59<02:02, 30.66s/it]\nsampling:  62%|██████▎   | 5/8 [02:30<01:32, 30.70s/it]\nsampling:  75%|███████▌  | 6/8 [03:02<01:01, 30.94s/it]\nsampling:  88%|████████▊ | 7/8 [03:33<00:31, 31.11s/it]\nsampling: 100%|██████████| 8/8 [04:04<00:00, 31.12s/it]\nsampling: 100%|██████████| 8/8 [04:04<00:00, 30.60s/it]\nINFO:__main__:saved /tmp/krea2/out/20261210-111833-137_1000.png\nINFO:__main__:Done!"
+    },
+    {
+      "prompt": "an ancient moss-covered stone temple in a bamboo forest, morning mist, cinematic lighting",
+      "rc": 0,
+      "seconds": 529.5,
+      "tail": "urbo_bf16.safetensors:  96%|█████████▋| 414/430 [01:49<00:01,  8.13key/s]\nLoading krea2_turbo_bf16.safetensors:  97%|█████████▋| 416/430 [01:49<00:01,  9.82key/s]\nLoading krea2_turbo_bf16.safetensors:  97%|█████████▋| 418/430 [01:49<00:01, 11.47key/s]\nLoading krea2_turbo_bf16.safetensors:  98%|█████████▊| 420/430 [01:49<00:00, 11.13key/s]\nLoading krea2_turbo_bf16.safetensors:  98%|█████████▊| 422/430 [01:50<00:00,  9.52key/s]\nLoading krea2_turbo_bf16.safetensors:  99%|█████████▊| 424/430 [01:50<00:00, 11.20key/s]\nLoading krea2_turbo_bf16.safetensors:  99%|█████████▉| 426/430 [01:50<00:00, 12.83key/s]\nLoading krea2_turbo_bf16.safetensors: 100%|█████████▉| 428/430 [01:50<00:00, 11.90key/s]\nLoading krea2_turbo_bf16.safetensors: 100%|██████████| 430/430 [01:50<00:00,  9.93key/s]\nLoading krea2_turbo_bf16.safetensors: 100%|██████████| 430/430 [01:50<00:00,  3.88key/s]\nINFO:musubi_tuner.modules.fp8_optimization_utils:Number of optimized Linear layers: 224\nINFO:musubi_tuner.modules.fp8_optimization_utils:Number of monkey-patched Linear layers: 224\nINFO:__main__:Enabling block swap: offloading 26 blocks to CPU\nINFO:__main__:Encoding prompts with Qwen3-VL\n\nsampling:   0%|          | 0/8 [00:00<?, ?it/s]\nsampling:  12%|█▎        | 1/8 [00:29<03:27, 29.64s/it]\nsampling:  25%|██▌       | 2/8 [01:01<03:05, 30.91s/it]\nsampling:  38%|███▊      | 3/8 [01:33<02:37, 31.48s/it]\nsampling:  50%|█████     | 4/8 [02:04<02:05, 31.30s/it]\nsampling:  62%|██████▎   | 5/8 [02:36<01:34, 31.50s/it]\nsampling:  75%|███████▌  | 6/8 [03:08<01:03, 31.51s/it]\nsampling:  88%|████████▊ | 7/8 [03:39<00:31, 31.46s/it]\nsampling: 100%|██████████| 8/8 [04:10<00:00, 31.44s/it]\nsampling: 100%|██████████| 8/8 [04:10<00:00, 31.35s/it]\nINFO:__main__:saved /tmp/krea2/out/20261210-112728-746_1001.png\nINFO:__main__:Done!"
+    }
+  ],
+  "images": [
+    {
+      "file": "20261210-111833-137_1000.jpg",
+      "bytes": 96576,
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "file": "20261210-112728-746_1001.jpg",
+      "bytes": 153030,
+      "size": [
+        768,
+        768
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "stage": "clone musubi-tuner",
+      "at_utc": "2026-12-10T11:04:45Z",
+      "rc": 0,
+      "seconds": 1.2
+    },
+    {
+      "stage": "pip deps",
+      "at_utc": "2026-12-10T11:05:04Z",
+      "rc": 0,
+      "seconds": 18.7
+    },
+    {
+      "stage": "download dit_turbo",
+      "at_utc": "2026-12-10T11:08:36Z",
+      "skipped": false,
+      "bytes": 26283332608,
+      "gib": 24.48,
+      "seconds": 211.74,
+      "mib_per_s": 118.4
+    },
+    {
+      "stage": "download text_encoder",
+      "at_utc": "2026-12-10T11:09:57Z",
+      "skipped": false,
+      "bytes": 8875719384,
+      "gib": 8.27,
+      "seconds": 80.92,
+      "mib_per_s": 104.6
+    },
+    {
+      "stage": "download vae",
+      "at_utc": "2026-12-10T11:09:59Z",
+      "skipped": false,
+      "bytes": 253806246,
+      "gib": 0.24,
+      "seconds": 2.21,
+      "mib_per_s": 109.6
+    },
+    {
+      "stage": "generate 0",
+      "at_utc": "2026-12-10T11:18:45Z",
+      "rc": 0,
+      "seconds": 521.0,
+      "allocated_gib": 0.0,
+      "reserved_gib": 0.0
+    },
+    {
+      "stage": "generate 1",
+      "at_utc": "2026-12-10T11:27:35Z",
+      "rc": 0,
+      "seconds": 529.5,
+      "allocated_gib": 0.0,
+      "reserved_gib": 0.0
+    }
+  ],
+  "finished_at_utc": "2026-12-10T11:27:35Z"
+}
