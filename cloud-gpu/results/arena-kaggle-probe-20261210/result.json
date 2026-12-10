@@ -1,6 +1,16 @@
 {
   "job_id": "arena-kaggle-probe-20261210",
-  "status": "failed",
-  "error": "Kaggle credentials not configured. Set GitHub Secret `KAGGLE_API_TOKEN` (from https://www.kaggle.com/settings/api) or encrypt `KAGGLE_API_TOKEN.enc`.",
-  "timestamp_utc": "2026-12-10T06:58:48Z"
+  "provider": "kaggle",
+  "mode": "run",
+  "accelerator": "NvidiaTeslaT4",
+  "kernel_ref": "wsh1hky/arena-kaggle-probe-20261210",
+  "kernel_url": "https://www.kaggle.com/code/wsh1hky/arena-kaggle-probe-20261210",
+  "status": "completed",
+  "copied_files": [
+    "arena-kaggle-probe-20261210.log",
+    "arena_kaggle_probe.json"
+  ],
+  "private_outputs_withheld": 0,
+  "push_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/wsh1hky/arena-kaggle-probe-20261210",
+  "updated_at_utc": "2026-12-10T07:01:05Z"
 }

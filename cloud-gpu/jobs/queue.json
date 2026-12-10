@@ -25704,12 +25704,13 @@
         "ARENA_PROBE_LABEL": "drive-token-1",
         "ARENA_PROBE_OUT": "/kaggle/working"
       },
-      "status": "pending",
+      "status": "completed",
       "note": "Arena onboarding: verify the Kaggle GPU lane end-to-end (identity fingerprint, 2xT4, CUDA matmul, ESM-2 forward).",
       "kernel_slug": "arena-kaggle-probe-20261210",
       "created_at_utc": "2026-12-10T06:54:25Z",
       "workflow_run": null,
-      "retry_of": "f79db37"
+      "retry_of": "f79db37",
+      "finished_at_utc": "2026-12-10T07:01:05Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"
