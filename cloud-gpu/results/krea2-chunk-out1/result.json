@@ -1,0 +1,12 @@
+{
+  "job_id": "krea2-chunk-out1",
+  "provider": "kaggle",
+  "mode": "output",
+  "kernel_ref": "shaohuawen/krea2-lora-chunk",
+  "copied_files": [
+    "krea2-lora-chunk.log",
+    "lora_chunk.json"
+  ],
+  "cli_output": "Downloading lora_chunk.json to /tmp/kag_out_lugjwae7\n\nOutput file downloaded to /tmp/kag_out_lugjwae7/lora_chunk.json\nKernel log downloaded to /tmp/kag_out_lugjwae7/krea2-lora-chunk.log",
+  "fetched_at_utc": "2026-12-11T08:52:35Z"
+}

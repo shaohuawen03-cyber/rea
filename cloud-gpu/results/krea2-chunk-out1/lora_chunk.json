@@ -1,0 +1,11 @@
+{
+  "started_at_utc": "2026-12-11T08:39:35Z",
+  "candidates": [
+    "/tmp/krea2/lora_out",
+    "/kaggle/working",
+    "/kaggle/working/lora_out"
+  ],
+  "found": [],
+  "scan": {},
+  "error": "no .safetensors found"
+}

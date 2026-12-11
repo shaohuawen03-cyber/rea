@@ -1,0 +1,18 @@
+[{"stream_name":"stdout","time":1.3391341620000001,"data":"{\n"}
+,{"stream_name":"stdout","time":1.339179414,"data":" \"started_at_utc\": \"2026-12-11T08:39:35Z\",\n"}
+,{"stream_name":"stdout","time":1.339186276,"data":" \"candidates\": [\n"}
+,{"stream_name":"stdout","time":1.339190819,"data":"  \"/tmp/krea2/lora_out\",\n"}
+,{"stream_name":"stdout","time":1.339194464,"data":"  \"/kaggle/working\",\n"}
+,{"stream_name":"stdout","time":1.3391983,"data":"  \"/kaggle/working/lora_out\"\n"}
+,{"stream_name":"stdout","time":1.339202391,"data":" ],\n"}
+,{"stream_name":"stdout","time":1.339206099,"data":" \"found\": [],\n"}
+,{"stream_name":"stdout","time":1.3392104950000001,"data":" \"scan\": {},\n"}
+,{"stream_name":"stdout","time":1.339214311,"data":" \"error\": \"no .safetensors found\"\n"}
+,{"stream_name":"stdout","time":1.339218229,"data":"}\n"}
+,{"stream_name":"stderr","time":4.461437509,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4.461476794,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4.914838265,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4.914873343,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7.349271572,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":8.800766397,"data":"[NbConvertApp] Writing 283009 bytes to __results__.html\n"}
+]
