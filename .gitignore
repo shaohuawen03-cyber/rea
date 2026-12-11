@@ -108,3 +108,4 @@ replica_publish/
 # Krea 2 训练权重：不入库（469 MB），走 GitHub Release + Drive
 cloud-gpu/krea2/weights/*.safetensors
 cloud-gpu/results/**/*.part[0-9][0-9][0-9]
+replica_publish_v2/
