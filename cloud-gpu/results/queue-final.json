@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-11T12:27:29Z",
+  "updated_at_utc": "2026-12-11T12:30:49Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -27367,34 +27367,6 @@
       "finished_at_utc": "2026-12-11T11:58:51Z"
     },
     {
-      "id": "krea2-replica-v2-smoke",
-      "provider": "kaggle",
-      "mode": "run",
-      "accelerator": "NvidiaTeslaT4",
-      "script_path": "cloud-gpu/jobs/krea2_replica.py",
-      "script_args": [],
-      "extra_pip": [],
-      "serve_minutes": 0,
-      "wait": false,
-      "timeout_sec": 21600,
-      "env": {
-        "K2_ONLY": "121",
-        "K2_STEPS": "8",
-        "K2_BLOCKS_TO_SWAP": "26",
-        "K2_TILE": "384",
-        "K2_LORA_REPO": "shaohuawen03-cyber/rea",
-        "K2_LORA_FILE": "bubu_lora_r32_448.safetensors",
-        "K2_LORA_MULT": "1.0"
-      },
-      "status": "pushed_async",
-      "kernel_slug": "krea2-replica-v2-smoke",
-      "credential_slot": 2,
-      "note": "v2 smoke: LoRA + native 848x1264 + tiled VAE decode, single image before the full 10.",
-      "created_at_utc": "2026-12-11T12:05:48Z",
-      "workflow_run": null,
-      "finished_at_utc": "2026-12-11T12:06:53Z"
-    },
-    {
       "id": "krea2-replica-v2-smoke-st1",
       "provider": "kaggle",
       "mode": "status",
@@ -27435,6 +27407,35 @@
       "created_at_utc": "2026-12-11T12:27:29Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-11T12:28:19Z"
+    },
+    {
+      "id": "krea2-replica-v2-smoke",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "NvidiaTeslaT4",
+      "script_path": "cloud-gpu/jobs/krea2_replica.py",
+      "script_args": [],
+      "extra_pip": [],
+      "serve_minutes": 0,
+      "wait": false,
+      "timeout_sec": 21600,
+      "env": {
+        "K2_ONLY": "121",
+        "K2_STEPS": "8",
+        "K2_BLOCKS_TO_SWAP": "26",
+        "K2_TILE": "384",
+        "K2_LORA_MODE": "github",
+        "K2_LORA_FILE": "bubu_lora_r32_448.safetensors",
+        "K2_LORA_MULT": "1.0",
+        "K2_LORA_SHA256": "e2c4a72800eb32f2ac32e71b3964e35e149a13036cfd330110986e688af26b3a"
+      },
+      "status": "pushed_async",
+      "kernel_slug": "krea2-replica-v2-smoke",
+      "credential_slot": 2,
+      "note": "smoke v2: fix VAE tiling target (qwen_image_utils.py, AutoencoderKLQwenImage.decode) and pull the LoRA from the repo's own 1.9 MiB parts.",
+      "created_at_utc": "2026-12-11T12:30:49Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-11T12:31:39Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"

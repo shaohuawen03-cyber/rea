@@ -27429,12 +27429,13 @@
         "K2_LORA_MULT": "1.0",
         "K2_LORA_SHA256": "e2c4a72800eb32f2ac32e71b3964e35e149a13036cfd330110986e688af26b3a"
       },
-      "status": "pending",
+      "status": "pushed_async",
       "kernel_slug": "krea2-replica-v2-smoke",
       "credential_slot": 2,
       "note": "smoke v2: fix VAE tiling target (qwen_image_utils.py, AutoencoderKLQwenImage.decode) and pull the LoRA from the repo's own 1.9 MiB parts.",
       "created_at_utc": "2026-12-11T12:30:49Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-11T12:31:39Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"
