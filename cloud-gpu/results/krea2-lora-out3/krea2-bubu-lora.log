@@ -1,0 +1,38 @@
+[{"stream_name":"stdout","time":3.527246098,"data":"[stage] clone {\"rc\": 0}\n"}
+,{"stream_name":"stdout","time":27.119514992,"data":"[stage] pip {\"rc\": 0}\n"}
+,{"stream_name":"stdout","time":383.073963192,"data":"[stage] download raw {\"bytes\": 26283332608, \"gib\": 24.48}\n"}
+,{"stream_name":"stdout","time":449.178593033,"data":"[stage] download te {\"bytes\": 8875719384, \"gib\": 8.27}\n"}
+,{"stream_name":"stdout","time":456.70025499,"data":"[stage] download vae {\"bytes\": 253806246, \"gib\": 0.24}\n"}
+,{"stream_name":"stdout","time":456.928969935,"data":"[stage] inline dataset {\"n\": 10, \"dir\": \"/tmp/krea2/dataset/bubu\"}\n"}
+,{"stream_name":"stdout","time":456.929246413,"data":"[stage] dataset ready {\"images\": 10, \"captions\": 10}\n"}
+,{"stream_name":"stdout","time":537.722734668,"data":"[stage] cache latents {\"rc\": 0, \"seconds\": 80.8}\n"}
+,{"stream_name":"stdout","time":571.239051514,"data":"[stage] cache TE {\"rc\": 0, \"seconds\": 33.5}\n"}
+,{"stream_name":"stderr","time":571.247615928,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":571.248142913,"data":"  File \"/tmp/_payload.py\", line 347, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":571.248164355,"data":"    sys.exit(main())\n"}
+,{"stream_name":"stderr","time":571.248171274,"data":"             ~~~~^^\n"}
+,{"stream_name":"stderr","time":571.248177348,"data":"  File \"/tmp/_payload.py\", line 319, in main\n"}
+,{"stream_name":"stderr","time":571.248183341,"data":"    *([\"--window_attn_size\", str(WINDOW)] if WINDOW \u003e 0 else []),\n"}
+,{"stream_name":"stderr","time":571.248188971,"data":"                                             ^^^^^^\n"}
+,{"stream_name":"stderr","time":571.248194539,"data":"NameError: name 'WINDOW' is not defined\n"}
+,{"stream_name":"stderr","time":571.257679084,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":571.25813495,"data":"  File \"/kaggle/src/script.py\", line 6, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":571.258146115,"data":"    runpy.run_path('/tmp/_payload.py', run_name='__main__')\n"}
+,{"stream_name":"stderr","time":571.258150953,"data":"    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":571.258155265,"data":"  File \"\u003cfrozen runpy\u003e\", line 294, in run_path\n"}
+,{"stream_name":"stderr","time":571.258159798,"data":"  File \"\u003cfrozen runpy\u003e\", line 98, in _run_module_code\n"}
+,{"stream_name":"stderr","time":571.258164225,"data":"  File \"\u003cfrozen runpy\u003e\", line 88, in _run_code\n"}
+,{"stream_name":"stderr","time":571.258168553,"data":"  File \"/tmp/_payload.py\", line 347, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":571.258199098,"data":"    sys.exit(main())\n"}
+,{"stream_name":"stderr","time":571.258204778,"data":"             ~~~~^^\n"}
+,{"stream_name":"stderr","time":571.258209851,"data":"  File \"/tmp/_payload.py\", line 319, in main\n"}
+,{"stream_name":"stderr","time":571.258214885,"data":"    *([\"--window_attn_size\", str(WINDOW)] if WINDOW \u003e 0 else []),\n"}
+,{"stream_name":"stderr","time":571.258219458,"data":"                                             ^^^^^^\n"}
+,{"stream_name":"stderr","time":571.258223707,"data":"NameError: name 'WINDOW' is not defined\n"}
+,{"stream_name":"stderr","time":573.651379387,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":573.651422882,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":573.999564199,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":573.999614547,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":574.839260207,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":576.208244548,"data":"[NbConvertApp] Writing 1039452 bytes to __results__.html\n"}
+]
