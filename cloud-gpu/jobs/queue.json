@@ -27582,13 +27582,14 @@
       "wait": false,
       "timeout_sec": 900,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "kernel_slug": "krea2-replica-v2-st7",
       "credential_slot": 2,
       "target_kernel_slug": "krea2-replica-v2",
       "note": "poll 7",
       "created_at_utc": "2026-12-11T15:31:30Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-11T15:32:20Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"
