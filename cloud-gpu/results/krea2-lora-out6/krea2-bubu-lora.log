@@ -1,0 +1,17 @@
+[{"stream_name":"stdout","time":3.434723887,"data":"[stage] clone {\"rc\": 0}\n"}
+,{"stream_name":"stdout","time":25.313739783,"data":"[stage] pip {\"rc\": 0}\n"}
+,{"stream_name":"stdout","time":356.406018891,"data":"[stage] download raw {\"bytes\": 26283332608, \"gib\": 24.48}\n"}
+,{"stream_name":"stdout","time":409.849391839,"data":"[stage] download te {\"bytes\": 8875719384, \"gib\": 8.27}\n"}
+,{"stream_name":"stdout","time":411.71027987,"data":"[stage] download vae {\"bytes\": 253806246, \"gib\": 0.24}\n"}
+,{"stream_name":"stdout","time":411.866590246,"data":"[stage] inline dataset {\"n\": 10, \"dir\": \"/tmp/krea2/dataset/bubu\"}\n"}
+,{"stream_name":"stdout","time":411.866721643,"data":"[stage] dataset ready {\"images\": 10, \"captions\": 10}\n"}
+,{"stream_name":"stdout","time":485.067460515,"data":"[stage] cache latents {\"rc\": 0, \"seconds\": 73.2}\n"}
+,{"stream_name":"stdout","time":518.781564094,"data":"[stage] cache TE {\"rc\": 0, \"seconds\": 33.7}\n"}
+,{"stream_name":"stdout","time":640.739363509,"data":"[stage] train {\"rc\": 1, \"seconds\": 122.0}\n"}
+,{"stream_name":"stderr","time":643.830262857,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":643.830295209,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":644.204487683,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":644.204512489,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":645.370244137,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":646.800200818,"data":"[NbConvertApp] Writing 1039943 bytes to __results__.html\n"}
+]

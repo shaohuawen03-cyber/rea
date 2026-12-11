@@ -1,0 +1,12 @@
+{
+  "job_id": "krea2-lora-out6",
+  "provider": "kaggle",
+  "mode": "output",
+  "kernel_ref": "shaohuawen/krea2-bubu-lora",
+  "copied_files": [
+    "krea2-bubu-lora.log",
+    "krea2_lora.json"
+  ],
+  "cli_output": "Downloading krea2_lora.json to /tmp/kag_out_xgnmiu9x\n\nOutput file downloaded to /tmp/kag_out_xgnmiu9x/krea2_lora.json\nKernel log downloaded to /tmp/kag_out_xgnmiu9x/krea2-bubu-lora.log",
+  "fetched_at_utc": "2026-12-11T05:45:12Z"
+}
