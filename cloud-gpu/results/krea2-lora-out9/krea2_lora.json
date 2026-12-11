@@ -1,0 +1,107 @@
+{
+  "started_at_utc": "2026-12-11T08:59:54Z",
+  "config": {
+    "res": 448,
+    "blocks_to_swap": 26,
+    "epochs": 16,
+    "rank": 32,
+    "lr": "1e-4",
+    "smoke": false
+  },
+  "dataset": {
+    "image_dir": "/tmp/krea2/dataset/bubu",
+    "images": 10,
+    "captions": 10
+  },
+  "cache_latents": {
+    "rc": 0,
+    "tail": "et.toml\nINFO:musubi_tuner.dataset.datasources:glob images in /tmp/krea2/dataset/bubu\nINFO:musubi_tuner.dataset.datasources:found 10 images\nINFO:musubi_tuner.dataset.config_utils:[Dataset 0]\n  is_image_dataset: True\n  resolution: (448, 448)\n  batch_size: 1\n  num_repeats: 1\n  caption_extension: \".txt\"\n  enable_bucket: True\n  bucket_no_upscale: False\n  cache_directory: \"/tmp/krea2/cache\"\n  debug_dataset: False\n    image_directory: \"/tmp/krea2/dataset/bubu\"\n    image_jsonl_file: \"None\"\n    control_directory: \"None\"\n    multiple_target: False\n    fp_latent_window_size: 9\n    fp_1f_clean_indices: None\n    fp_1f_target_index: None\n    fp_1f_no_post: False\n    no_resize_control: False\n    control_resolution: None\n\n\nINFO:__main__:Loading VAE model from /tmp/krea2/models/qwen_image_vae.safetensors\nINFO:musubi_tuner.qwen_image.qwen_image_utils:Initializing VAE\nINFO:musubi_tuner.qwen_image.qwen_image_utils:Loading VAE from /tmp/krea2/models/qwen_image_vae.safetensors\nINFO:musubi_tuner.qwen_image.qwen_image_utils:Converted ComfyUI AutoencoderKL state dict keys to official format\nINFO:musubi_tuner.qwen_image.qwen_image_utils:Loaded VAE: <All keys matched successfully>\nINFO:musubi_tuner.cache_latents:Encoding dataset [0]\n\n0it [00:00, ?it/s]\n1it [00:05,  5.66s/it]\n2it [00:06,  2.73s/it]\n3it [00:06,  1.76s/it]\n4it [00:07,  1.34s/it]\n5it [00:08,  1.07s/it]\n6it [00:08,  1.09it/s]\n7it [00:09,  1.18it/s]\n8it [00:10,  1.30it/s]\n9it [00:10,  1.39it/s]\n10it [00:11,  1.40it/s]\n10it [00:11,  1.15s/it]"
+  },
+  "cache_te": {
+    "rc": 0,
+    "tail": ":HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/main/chat_template.jinja \"HTTP/1.1 404 Not Found\"\nINFO:httpx:HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-VL-4B-Instruct \"HTTP/1.1 200 OK\"\nINFO:httpx:HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/main/tokenizer_config.json \"HTTP/1.1 307 Temporary Redirect\"\nINFO:httpx:HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17/tokenizer_config.json?%2FQwen%2FQwen3-VL-4B-Instruct%2Fresolve%2Fmain%2Ftokenizer_config.json=&etag=%22d3d3763207692c78780f4bf42d4dadf49a5c8012%22 \"HTTP/1.1 200 OK\"\nINFO:httpx:HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-VL-4B-Instruct/tree/main/additional_chat_templates?recursive=false&expand=false \"HTTP/1.1 404 Not Found\"\nINFO:httpx:HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-VL-4B-Instruct/tree/main?recursive=true&expand=false \"HTTP/1.1 200 OK\"\nINFO:httpx:HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-VL-4B-Instruct \"HTTP/1.1 200 OK\"\nINFO:__main__:Encoding with Qwen3-VL\nINFO:musubi_tuner.cache_text_encoder_outputs:Encoding dataset [0]\n\n0it [00:00, ?it/s]\n1it [00:02,  2.24s/it]\n2it [00:03,  1.95s/it]\n3it [00:05,  1.86s/it]\n4it [00:07,  1.82s/it]\n5it [00:09,  1.80s/it]\n6it [00:11,  1.79s/it]\n7it [00:12,  1.78s/it]\n8it [00:14,  1.78s/it]\n9it [00:16,  1.78s/it]\n10it [00:18,  1.78s/it]\n10it [00:18,  1.81s/it]"
+  },
+  "train": {
+    "rc": 0,
+    "seconds": 6826.3,
+    "tail": "\nteps:  89%|████████▉ | 142/160 [1:38:01<12:30, 41.72s/it, avr_loss=0.097] \nsteps:  89%|████████▉ | 143/160 [1:38:43<11:49, 41.71s/it, avr_loss=0.097]\nsteps:  89%|████████▉ | 143/160 [1:38:43<11:49, 41.71s/it, avr_loss=0.0988]\nsteps:  90%|█████████ | 144/160 [1:39:25<11:07, 41.71s/it, avr_loss=0.0988]\nsteps:  90%|█████████ | 144/160 [1:39:25<11:07, 41.71s/it, avr_loss=0.103] \nsteps:  91%|█████████ | 145/160 [1:40:06<10:25, 41.71s/it, avr_loss=0.103]\nsteps:  91%|█████████ | 145/160 [1:40:06<10:25, 41.71s/it, avr_loss=0.103]\nsteps:  91%|█████████▏| 146/160 [1:40:48<09:43, 41.71s/it, avr_loss=0.103]\nsteps:  91%|█████████▏| 146/160 [1:40:48<09:43, 41.71s/it, avr_loss=0.109]\nsteps:  92%|█████████▏| 147/160 [1:41:30<09:02, 41.71s/it, avr_loss=0.109]\nsteps:  92%|█████████▏| 147/160 [1:41:30<09:02, 41.71s/it, avr_loss=0.113]\nsteps:  92%|█████████▎| 148/160 [1:42:11<08:20, 41.71s/it, avr_loss=0.113]\nsteps:  92%|█████████▎| 148/160 [1:42:11<08:20, 41.71s/it, avr_loss=0.109]\nsteps:  93%|█████████▎| 149/160 [1:42:53<07:38, 41.71s/it, avr_loss=0.109]\nsteps:  93%|█████████▎| 149/160 [1:42:53<07:38, 41.71s/it, avr_loss=0.11] \nsteps:  94%|█████████▍| 150/160 [1:43:35<06:57, 41.71s/it, avr_loss=0.11]\nsteps:  94%|█████████▍| 150/160 [1:43:35<06:57, 41.71s/it, avr_loss=0.109]INFO:musubi_tuner.dataset.cache_io:epoch is incremented. current_epoch: 15, epoch: 16\n\nsteps:  94%|█████████▍| 151/160 [1:44:16<06:15, 41.71s/it, avr_loss=0.109]\nsteps:  94%|█████████▍| 151/160 [1:44:16<06:15, 41.71s/it, avr_loss=0.107]\nsteps:  95%|█████████▌| 152/160 [1:44:58<05:33, 41.71s/it, avr_loss=0.107]\nsteps:  95%|█████████▌| 152/160 [1:44:58<05:33, 41.71s/it, avr_loss=0.102]\nsteps:  96%|█████████▌| 153/160 [1:45:40<04:51, 41.71s/it, avr_loss=0.102]\nsteps:  96%|█████████▌| 153/160 [1:45:40<04:51, 41.71s/it, avr_loss=0.106]\nsteps:  96%|█████████▋| 154/160 [1:46:21<04:10, 41.71s/it, avr_loss=0.106]\nsteps:  96%|█████████▋| 154/160 [1:46:21<04:10, 41.71s/it, avr_loss=0.102]\nsteps:  97%|█████████▋| 155/160 [1:47:03<03:28, 41.71s/it, avr_loss=0.102]\nsteps:  97%|█████████▋| 155/160 [1:47:03<03:28, 41.71s/it, avr_loss=0.108]\nsteps:  98%|█████████▊| 156/160 [1:47:45<02:46, 41.71s/it, avr_loss=0.108]\nsteps:  98%|█████████▊| 156/160 [1:47:45<02:46, 41.71s/it, avr_loss=0.0985]\nsteps:  98%|█████████▊| 157/160 [1:48:27<02:05, 41.71s/it, avr_loss=0.0985]\nsteps:  98%|█████████▊| 157/160 [1:48:27<02:05, 41.71s/it, avr_loss=0.0911]\nsteps:  99%|█████████▉| 158/160 [1:49:08<01:23, 41.71s/it, avr_loss=0.0911]\nsteps:  99%|█████████▉| 158/160 [1:49:08<01:23, 41.71s/it, avr_loss=0.0914]\nsteps:  99%|█████████▉| 159/160 [1:49:50<00:41, 41.71s/it, avr_loss=0.0914]\nsteps:  99%|█████████▉| 159/160 [1:49:50<00:41, 41.71s/it, avr_loss=0.0935]\nsteps: 100%|██████████| 160/160 [1:50:32<00:00, 41.71s/it, avr_loss=0.0935]\nsteps: 100%|██████████| 160/160 [1:50:32<00:00, 41.71s/it, avr_loss=0.101] INFO:musubi_tuner.training.trainer_base:model saved.\n\nsteps: 100%|██████████| 160/160 [1:50:34<00:00, 41.73s/it, avr_loss=0.101]"
+  },
+  "lora_files": [
+    {
+      "file": "bubu_lora_r32_448.safetensors",
+      "bytes": 469315344,
+      "delivered_in_git": false,
+      "sha256": "e2c4a72800eb32f2ac32e71b3964e35e149a13036cfd330110986e688af26b3a",
+      "chunks": 236,
+      "chunk_bytes": 1992294
+    }
+  ],
+  "stages": [
+    {
+      "stage": "clone",
+      "at_utc": "2026-12-11T08:59:55Z",
+      "rc": 0
+    },
+    {
+      "stage": "pip",
+      "at_utc": "2026-12-11T09:00:12Z",
+      "rc": 0
+    },
+    {
+      "stage": "download raw",
+      "at_utc": "2026-12-11T09:06:39Z",
+      "bytes": 26283332608,
+      "gib": 24.48
+    },
+    {
+      "stage": "download te",
+      "at_utc": "2026-12-11T09:07:28Z",
+      "bytes": 8875719384,
+      "gib": 8.27
+    },
+    {
+      "stage": "download vae",
+      "at_utc": "2026-12-11T09:07:30Z",
+      "bytes": 253806246,
+      "gib": 0.24
+    },
+    {
+      "stage": "inline dataset",
+      "at_utc": "2026-12-11T09:07:34Z",
+      "n": 10,
+      "dir": "/tmp/krea2/dataset/bubu"
+    },
+    {
+      "stage": "dataset ready",
+      "at_utc": "2026-12-11T09:07:34Z",
+      "images": 10,
+      "captions": 10
+    },
+    {
+      "stage": "cache latents",
+      "at_utc": "2026-12-11T09:08:21Z",
+      "rc": 0,
+      "seconds": 46.4
+    },
+    {
+      "stage": "cache TE",
+      "at_utc": "2026-12-11T09:08:54Z",
+      "rc": 0,
+      "seconds": 33.2
+    },
+    {
+      "stage": "train",
+      "at_utc": "2026-12-11T11:02:40Z",
+      "rc": 0,
+      "seconds": 6826.3
+    },
+    {
+      "stage": "lora chunked",
+      "at_utc": "2026-12-11T11:02:42Z",
+      "file": "bubu_lora_r32_448.safetensors",
+      "chunks": 236,
+      "sha256": "e2c4a72800eb32f2"
+    }
+  ],
+  "finished_at_utc": "2026-12-11T11:02:42Z"
+}
