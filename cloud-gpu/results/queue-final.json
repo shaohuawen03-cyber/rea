@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-11T00:53:13Z",
+  "updated_at_utc": "2026-12-11T00:55:02Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -26431,31 +26431,6 @@
       "finished_at_utc": "2026-12-11T00:43:28Z"
     },
     {
-      "id": "krea2-replica-20261210",
-      "provider": "kaggle",
-      "mode": "run",
-      "accelerator": "NvidiaTeslaT4",
-      "script_path": "cloud-gpu/jobs/krea2_replica.py",
-      "script_args": [],
-      "extra_pip": [],
-      "serve_minutes": 0,
-      "wait": false,
-      "timeout_sec": 10800,
-      "env": {
-        "K2_SIZE": "768",
-        "K2_STEPS": "8",
-        "K2_BLOCKS_TO_SWAP": "26",
-        "K2_SKIP_GEN": "1"
-      },
-      "status": "pushed_async",
-      "kernel_slug": "krea2-replica-20261210",
-      "credential_slot": 2,
-      "note": "v2: font inlined as base64 (relay does not ship sibling files); recompose the 10 bubbles over the already-generated raw PNGs.",
-      "created_at_utc": "2026-12-11T00:44:59Z",
-      "workflow_run": null,
-      "finished_at_utc": "2026-12-11T00:45:36Z"
-    },
-    {
       "id": "krea2-replica-st6",
       "provider": "kaggle",
       "mode": "status",
@@ -26496,6 +26471,30 @@
       "created_at_utc": "2026-12-11T00:53:13Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-11T00:53:50Z"
+    },
+    {
+      "id": "krea2-replica-20261210",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "NvidiaTeslaT4",
+      "script_path": "cloud-gpu/jobs/krea2_replica.py",
+      "script_args": [],
+      "extra_pip": [],
+      "serve_minutes": 0,
+      "wait": false,
+      "timeout_sec": 14400,
+      "env": {
+        "K2_SIZE": "768",
+        "K2_STEPS": "8",
+        "K2_BLOCKS_TO_SWAP": "26"
+      },
+      "status": "pushed_async",
+      "kernel_slug": "krea2-replica-20261210",
+      "credential_slot": 2,
+      "note": "v3: full end-to-end. Font inlined as base64, raw PNGs kept under /kaggle/working/raw so a resume never loses them, compose in the same run.",
+      "created_at_utc": "2026-12-11T00:55:02Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-11T00:55:41Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"
