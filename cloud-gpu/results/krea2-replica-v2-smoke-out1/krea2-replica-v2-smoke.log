@@ -1,0 +1,21 @@
+[{"stream_name":"stdout","time":3.198554433,"data":"[stage] clone {\"rc\": 0}\n"}
+,{"stream_name":"stdout","time":21.530622498,"data":"[stage] pip {\"rc\": 0}\n"}
+,{"stream_name":"stdout","time":283.510797846,"data":"[stage] download dit_turbo {\"bytes\": 26283332608, \"gib\": 24.48}\n"}
+,{"stream_name":"stdout","time":349.151987162,"data":"[stage] download text_encoder {\"bytes\": 8875719384, \"gib\": 8.27}\n"}
+,{"stream_name":"stdout","time":356.816619513,"data":"[stage] download vae {\"bytes\": 253806246, \"gib\": 0.24}\n"}
+,{"stream_name":"stdout","time":356.817071203,"data":"[stage] PATCHED_TILING tile=384 files=[{'path': '/tmp/krea2/musubi-tuner/src/musubi_tuner/qwen_image/qwen_image_autoencoder_kl.py', 'no_load_vae': True}]\n"}
+,{"stream_name":"stdout","time":357.064410776,"data":"[stage] lora download FAILED {\"error\": \"HTTP Error 401: Unauthorized\"}\n"}
+,{"stream_name":"stdout","time":1091.10031657,"data":"[stage] generate 121 noisy washing machine {\"rc\": 0, \"seconds\": 734.0}\n"}
+,{"stream_name":"stdout","time":1091.349888563,"data":"{\n"}
+,{"stream_name":"stdout","time":1091.34993293,"data":"  \"delivered\": [\n"}
+,{"stream_name":"stdout","time":1091.349939255,"data":"    \"121_noisy washing machine_K2复刻.jpg\"\n"}
+,{"stream_name":"stdout","time":1091.349945151,"data":"  ],\n"}
+,{"stream_name":"stdout","time":1091.34995016,"data":"  \"total_seconds\": 734.0\n"}
+,{"stream_name":"stdout","time":1091.349955381,"data":"}\n"}
+,{"stream_name":"stderr","time":1094.241718954,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1094.241748382,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1094.574076846,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1094.57410998,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1095.877337205,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1097.040111968,"data":"[NbConvertApp] Writing 357222 bytes to __results__.html\n"}
+]

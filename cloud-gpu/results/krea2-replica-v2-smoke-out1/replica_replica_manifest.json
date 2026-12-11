@@ -1,0 +1,97 @@
+{
+  "started_at_utc": "2026-12-11T12:07:03Z",
+  "config": {
+    "size": 768,
+    "steps": 8,
+    "blocks_to_swap": 26
+  },
+  "patch": {
+    "vae_tiling": {
+      "tile": 384,
+      "files": [
+        {
+          "path": "/tmp/krea2/musubi-tuner/src/musubi_tuner/qwen_image/qwen_image_autoencoder_kl.py",
+          "no_load_vae": true
+        }
+      ]
+    }
+  },
+  "lora": {
+    "download_error": "HTTP Error 401: Unauthorized",
+    "repo": "shaohuawen03-cyber/rea",
+    "file": "bubu_lora_r32_448.safetensors",
+    "multiplier": 1.0,
+    "loaded": false
+  },
+  "items": [
+    {
+      "num": "121",
+      "slug": "noisy washing machine",
+      "target": "768x1376",
+      "left": "烦恼洗掉！",
+      "right": "快乐烘干！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, tiny brown bow tie at the neck, short stubby arms and legs happily holding up a tangled ball of grey lint yarn, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs hugging a soft white cloud-like quilt, laundry room with a pastel washing machine, a pink detergent bottle, wicker baskets full of clothes, split pastel yellow and blue wall, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        768,
+        1376
+      ],
+      "gen_rc": 0,
+      "gen_seconds": 734.0,
+      "seed": 2121,
+      "finished_at_utc": "2026-12-11T12:25:13Z",
+      "raw_png": "/kaggle/working/raw/20261211-122503-544_2121.png",
+      "path": "121_noisy washing machine_K2复刻.jpg",
+      "size": [
+        768,
+        1376
+      ],
+      "bytes": 211590,
+      "composed_at_utc": "2026-12-11T12:25:13Z"
+    }
+  ],
+  "stages": [
+    {
+      "stage": "clone",
+      "at_utc": "2026-12-11T12:07:05Z",
+      "rc": 0
+    },
+    {
+      "stage": "pip",
+      "at_utc": "2026-12-11T12:07:23Z",
+      "rc": 0
+    },
+    {
+      "stage": "download dit_turbo",
+      "at_utc": "2026-12-11T12:11:45Z",
+      "bytes": 26283332608,
+      "gib": 24.48
+    },
+    {
+      "stage": "download text_encoder",
+      "at_utc": "2026-12-11T12:12:51Z",
+      "bytes": 8875719384,
+      "gib": 8.27
+    },
+    {
+      "stage": "download vae",
+      "at_utc": "2026-12-11T12:12:58Z",
+      "bytes": 253806246,
+      "gib": 0.24
+    },
+    {
+      "stage": "lora download FAILED",
+      "at_utc": "2026-12-11T12:12:59Z",
+      "error": "HTTP Error 401: Unauthorized"
+    },
+    {
+      "stage": "generate 121 noisy washing machine",
+      "at_utc": "2026-12-11T12:25:13Z",
+      "rc": 0,
+      "seconds": 734.0
+    }
+  ],
+  "finished_at_utc": "2026-12-11T12:25:13Z",
+  "delivered": [
+    "121_noisy washing machine_K2复刻.jpg"
+  ]
+}
