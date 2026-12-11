@@ -1,0 +1,8 @@
+{
+  "job_id": "krea2-lora-chunk-st1",
+  "provider": "kaggle",
+  "mode": "status",
+  "kernel_ref": "shaohuawen/krea2-lora-chunk",
+  "status_output": "shaohuawen/krea2-lora-chunk has status \"KernelWorkerStatus.ERROR\"",
+  "checked_at_utc": "2026-12-11T08:50:33Z"
+}
