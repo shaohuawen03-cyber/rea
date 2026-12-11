@@ -1,0 +1,8 @@
+{
+  "job_id": "krea2-hires-probe-st2",
+  "provider": "kaggle",
+  "mode": "status",
+  "kernel_ref": "shaohuawen/krea2-hires-probe",
+  "status_output": "shaohuawen/krea2-hires-probe has status \"KernelWorkerStatus.COMPLETE\"",
+  "checked_at_utc": "2026-12-11T03:21:08Z"
+}
