@@ -1,0 +1,28 @@
+[{"stream_name":"stdout","time":1.897203134,"data":"[stage] clone {\"rc\": 0}\n"}
+,{"stream_name":"stdout","time":18.833829703,"data":"[stage] pip {\"rc\": 0}\n"}
+,{"stream_name":"stdout","time":356.563702573,"data":"[stage] download raw {\"bytes\": 26283332608, \"gib\": 24.48}\n"}
+,{"stream_name":"stdout","time":434.669762883,"data":"[stage] download te {\"bytes\": 8875719384, \"gib\": 8.27}\n"}
+,{"stream_name":"stdout","time":436.452474694,"data":"[stage] download vae {\"bytes\": 253806246, \"gib\": 0.24}\n"}
+,{"stream_name":"stdout","time":437.163716803,"data":"[stage] dataset 121 failed {\"error\": \"UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/121_src.bin'\"}\n"}
+,{"stream_name":"stdout","time":437.539403173,"data":"[stage] dataset 122 failed {\"error\": \"UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/122_src.bin'\"}\n"}
+,{"stream_name":"stdout","time":437.918942414,"data":"[stage] dataset 123 failed {\"error\": \"UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/123_src.bin'\"}\n"}
+,{"stream_name":"stdout","time":438.318580702,"data":"[stage] dataset 124 failed {\"error\": \"UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/124_src.bin'\"}\n"}
+,{"stream_name":"stdout","time":438.640419248,"data":"[stage] dataset 125 failed {\"error\": \"UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/125_src.bin'\"}\n"}
+,{"stream_name":"stdout","time":438.954828401,"data":"[stage] dataset 126 failed {\"error\": \"UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/126_src.bin'\"}\n"}
+,{"stream_name":"stdout","time":439.321778994,"data":"[stage] dataset 127 failed {\"error\": \"UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/127_src.bin'\"}\n"}
+,{"stream_name":"stdout","time":439.705333639,"data":"[stage] dataset 128 failed {\"error\": \"UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/128_src.bin'\"}\n"}
+,{"stream_name":"stdout","time":440.050552317,"data":"[stage] dataset 129 failed {\"error\": \"UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/129_src.bin'\"}\n"}
+,{"stream_name":"stdout","time":440.406998561,"data":"[stage] dataset 130 failed {\"error\": \"UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/130_src.bin'\"}\n"}
+,{"stream_name":"stdout","time":440.407026713,"data":"[stage] drive dataset {\"ok\": 0, \"total\": 10, \"dir\": \"/tmp/krea2/dataset/bubu\"}\n"}
+,{"stream_name":"stdout","time":440.523751147,"data":"[stage] smoke dataset synthesized {\"n\": 4, \"dir\": \"/tmp/krea2/dataset/smoke\"}\n"}
+,{"stream_name":"stdout","time":440.524032936,"data":"[stage] dataset ready {\"images\": 4, \"captions\": 4}\n"}
+,{"stream_name":"stdout","time":492.873624373,"data":"[stage] cache latents {\"rc\": 0, \"seconds\": 52.3}\n"}
+,{"stream_name":"stdout","time":514.278754179,"data":"[stage] cache TE {\"rc\": 0, \"seconds\": 21.4}\n"}
+,{"stream_name":"stdout","time":671.583601865,"data":"[stage] train {\"rc\": 1, \"seconds\": 157.3}\n"}
+,{"stream_name":"stderr","time":673.904073097,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":673.904109499,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":674.159951408,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":674.159991642,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":675.516087663,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":676.443777362,"data":"[NbConvertApp] Writing 306230 bytes to __results__.html\n"}
+]

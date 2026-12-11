@@ -1,0 +1,148 @@
+{
+  "started_at_utc": "2026-12-11T02:58:28Z",
+  "config": {
+    "res": 768,
+    "blocks_to_swap": 26,
+    "epochs": 16,
+    "rank": 32,
+    "lr": "1e-4",
+    "smoke": false
+  },
+  "dataset": {
+    "image_dir": "/tmp/krea2/dataset/smoke",
+    "images": 4,
+    "captions": 4
+  },
+  "cache_latents": {
+    "rc": 0,
+    "tail": "pe: torch.Size([16, 1, 96, 96])\nINFO:numexpr.utils:NumExpr defaulting to 4 threads.\nINFO:__main__:Load dataset config from /tmp/krea2/dataset.toml\nINFO:musubi_tuner.dataset.datasources:glob images in /tmp/krea2/dataset/smoke\nINFO:musubi_tuner.dataset.datasources:found 4 images\nINFO:musubi_tuner.dataset.config_utils:[Dataset 0]\n  is_image_dataset: True\n  resolution: (768, 768)\n  batch_size: 1\n  num_repeats: 1\n  caption_extension: \".txt\"\n  enable_bucket: True\n  bucket_no_upscale: False\n  cache_directory: \"/tmp/krea2/cache\"\n  debug_dataset: False\n    image_directory: \"/tmp/krea2/dataset/smoke\"\n    image_jsonl_file: \"None\"\n    control_directory: \"None\"\n    multiple_target: False\n    fp_latent_window_size: 9\n    fp_1f_clean_indices: None\n    fp_1f_target_index: None\n    fp_1f_no_post: False\n    no_resize_control: False\n    control_resolution: None\n\n\nINFO:__main__:Loading VAE model from /tmp/krea2/models/qwen_image_vae.safetensors\nINFO:musubi_tuner.qwen_image.qwen_image_utils:Initializing VAE\nINFO:musubi_tuner.qwen_image.qwen_image_utils:Loading VAE from /tmp/krea2/models/qwen_image_vae.safetensors\nINFO:musubi_tuner.qwen_image.qwen_image_utils:Converted ComfyUI AutoencoderKL state dict keys to official format\nINFO:musubi_tuner.qwen_image.qwen_image_utils:Loaded VAE: <All keys matched successfully>\nINFO:musubi_tuner.cache_latents:Encoding dataset [0]\n\n0it [00:00, ?it/s]\n1it [00:03,  3.01s/it]\n2it [00:04,  2.27s/it]\n3it [00:06,  2.04s/it]\n4it [00:08,  1.97s/it]\n4it [00:08,  2.10s/it]"
+  },
+  "cache_te": {
+    "rc": 0,
+    "tail": "HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/main/special_tokens_map.json \"HTTP/1.1 404 Not Found\"\nINFO:httpx:HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/main/chat_template.jinja \"HTTP/1.1 404 Not Found\"\nINFO:httpx:HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-VL-4B-Instruct \"HTTP/1.1 200 OK\"\nINFO:httpx:HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/main/tokenizer_config.json \"HTTP/1.1 307 Temporary Redirect\"\nINFO:httpx:HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17/tokenizer_config.json?%2FQwen%2FQwen3-VL-4B-Instruct%2Fresolve%2Fmain%2Ftokenizer_config.json=&etag=%22d3d3763207692c78780f4bf42d4dadf49a5c8012%22 \"HTTP/1.1 200 OK\"\nINFO:httpx:HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-VL-4B-Instruct/tree/main/additional_chat_templates?recursive=false&expand=false \"HTTP/1.1 404 Not Found\"\nINFO:httpx:HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-VL-4B-Instruct/tree/main?recursive=true&expand=false \"HTTP/1.1 200 OK\"\nINFO:httpx:HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-VL-4B-Instruct \"HTTP/1.1 200 OK\"\nINFO:__main__:Encoding with Qwen3-VL\nINFO:musubi_tuner.cache_text_encoder_outputs:Encoding dataset [0]\n\n0it [00:00, ?it/s]\n1it [00:02,  2.36s/it]\n2it [00:04,  2.01s/it]\n3it [00:05,  1.90s/it]\n4it [00:07,  1.88s/it]\n4it [00:07,  1.94s/it]"
+  },
+  "train": {
+    "rc": 1,
+    "seconds": 157.3,
+    "tail": "\n~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank1]:   File \"/usr/local/lib/python3.13/dist-packages/triton/backends/nvidia/compiler.py\", line 316, in make_ttgir\n[rank1]:     pm.run(mod, 'make_ttgir')\n[rank1]:     ~~~~~~^^^^^^^^^^^^^^^^^^^\n[rank1]: RuntimeError: PassManager::run failed\n\nsteps:   0%|          | 0/32 [00:06<?, ?it/s]\n[rank0]:[W1211 03:09:34.274275669 ProcessGroupNCCL.cpp:1575] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())\nE1211 03:09:38.693000 92 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 0 (pid: 100) of binary: /usr/bin/python3\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/usr/local/lib/python3.13/dist-packages/accelerate/commands/launch.py\", line 1423, in <module>\n    main()\n    ~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/accelerate/commands/launch.py\", line 1419, in main\n    launch_command(args)\n    ~~~~~~~~~~~~~~^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/accelerate/commands/launch.py\", line 1404, in launch_command\n    multi_gpu_launcher(args)\n    ~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/accelerate/commands/launch.py\", line 1029, in multi_gpu_launcher\n    distrib_run.run(args)\n    ~~~~~~~~~~~~~~~^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py\", line 981, in run\n    elastic_launch(\n    ~~~~~~~~~~~~~~~\n        config=config,\n        ~~~~~~~~~~~~~~\n        entrypoint=cmd,\n        ~~~~~~~~~~~~~~~\n    )(*cmd_args)\n    ~^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py\", line 170, in __call__\n    return launch_agent(self._config, self._entrypoint, list(args))\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py\", line 317, in launch_agent\n    raise ChildFailedError(\n    ...<2 lines>...\n    )\ntorch.distributed.elastic.multiprocessing.errors.ChildFailedError: \n============================================================\n/tmp/krea2/musubi-tuner/src/musubi_tuner/krea2_train_network.py FAILED\n------------------------------------------------------------\nFailures:\n[1]:\n  time      : 2026-12-11_03:09:38\n  host      : 11174a2db547\n  rank      : 1 (local_rank: 1)\n  exitcode  : 1 (pid: 101)\n  error_file: <N/A>\n  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html\n------------------------------------------------------------\nRoot Cause (first observed failure):\n[0]:\n  time      : 2026-12-11_03:09:38\n  host      : 11174a2db547\n  rank      : 0 (local_rank: 0)\n  exitcode  : 1 (pid: 100)\n  error_file: <N/A>\n  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================"
+  },
+  "lora_files": [],
+  "stages": [
+    {
+      "stage": "clone",
+      "at_utc": "2026-12-11T02:58:29Z",
+      "rc": 0
+    },
+    {
+      "stage": "pip",
+      "at_utc": "2026-12-11T02:58:46Z",
+      "rc": 0
+    },
+    {
+      "stage": "download raw",
+      "at_utc": "2026-12-11T03:04:24Z",
+      "bytes": 26283332608,
+      "gib": 24.48
+    },
+    {
+      "stage": "download te",
+      "at_utc": "2026-12-11T03:05:42Z",
+      "bytes": 8875719384,
+      "gib": 8.27
+    },
+    {
+      "stage": "download vae",
+      "at_utc": "2026-12-11T03:05:44Z",
+      "bytes": 253806246,
+      "gib": 0.24
+    },
+    {
+      "stage": "dataset 121 failed",
+      "at_utc": "2026-12-11T03:05:44Z",
+      "error": "UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/121_src.bin'"
+    },
+    {
+      "stage": "dataset 122 failed",
+      "at_utc": "2026-12-11T03:05:45Z",
+      "error": "UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/122_src.bin'"
+    },
+    {
+      "stage": "dataset 123 failed",
+      "at_utc": "2026-12-11T03:05:45Z",
+      "error": "UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/123_src.bin'"
+    },
+    {
+      "stage": "dataset 124 failed",
+      "at_utc": "2026-12-11T03:05:45Z",
+      "error": "UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/124_src.bin'"
+    },
+    {
+      "stage": "dataset 125 failed",
+      "at_utc": "2026-12-11T03:05:46Z",
+      "error": "UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/125_src.bin'"
+    },
+    {
+      "stage": "dataset 126 failed",
+      "at_utc": "2026-12-11T03:05:46Z",
+      "error": "UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/126_src.bin'"
+    },
+    {
+      "stage": "dataset 127 failed",
+      "at_utc": "2026-12-11T03:05:46Z",
+      "error": "UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/127_src.bin'"
+    },
+    {
+      "stage": "dataset 128 failed",
+      "at_utc": "2026-12-11T03:05:47Z",
+      "error": "UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/128_src.bin'"
+    },
+    {
+      "stage": "dataset 129 failed",
+      "at_utc": "2026-12-11T03:05:47Z",
+      "error": "UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/129_src.bin'"
+    },
+    {
+      "stage": "dataset 130 failed",
+      "at_utc": "2026-12-11T03:05:48Z",
+      "error": "UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/130_src.bin'"
+    },
+    {
+      "stage": "drive dataset",
+      "at_utc": "2026-12-11T03:05:48Z",
+      "ok": 0,
+      "total": 10,
+      "dir": "/tmp/krea2/dataset/bubu"
+    },
+    {
+      "stage": "smoke dataset synthesized",
+      "at_utc": "2026-12-11T03:05:48Z",
+      "n": 4,
+      "dir": "/tmp/krea2/dataset/smoke"
+    },
+    {
+      "stage": "dataset ready",
+      "at_utc": "2026-12-11T03:05:48Z",
+      "images": 4,
+      "captions": 4
+    },
+    {
+      "stage": "cache latents",
+      "at_utc": "2026-12-11T03:06:40Z",
+      "rc": 0,
+      "seconds": 52.3
+    },
+    {
+      "stage": "cache TE",
+      "at_utc": "2026-12-11T03:07:01Z",
+      "rc": 0,
+      "seconds": 21.4
+    },
+    {
+      "stage": "train",
+      "at_utc": "2026-12-11T03:09:39Z",
+      "rc": 1,
+      "seconds": 157.3
+    }
+  ],
+  "finished_at_utc": "2026-12-11T03:09:39Z"
+}
