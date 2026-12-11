@@ -1,0 +1,91 @@
+{
+  "started_at_utc": "2026-12-11T04:40:56Z",
+  "config": {
+    "res": 448,
+    "blocks_to_swap": 26,
+    "epochs": 16,
+    "rank": 32,
+    "lr": "1e-4",
+    "smoke": false
+  },
+  "dataset": {
+    "image_dir": "/tmp/krea2/dataset/bubu",
+    "images": 10,
+    "captions": 10
+  },
+  "cache_latents": {
+    "rc": 0,
+    "tail": "et.toml\nINFO:musubi_tuner.dataset.datasources:glob images in /tmp/krea2/dataset/bubu\nINFO:musubi_tuner.dataset.datasources:found 10 images\nINFO:musubi_tuner.dataset.config_utils:[Dataset 0]\n  is_image_dataset: True\n  resolution: (448, 448)\n  batch_size: 1\n  num_repeats: 1\n  caption_extension: \".txt\"\n  enable_bucket: True\n  bucket_no_upscale: False\n  cache_directory: \"/tmp/krea2/cache\"\n  debug_dataset: False\n    image_directory: \"/tmp/krea2/dataset/bubu\"\n    image_jsonl_file: \"None\"\n    control_directory: \"None\"\n    multiple_target: False\n    fp_latent_window_size: 9\n    fp_1f_clean_indices: None\n    fp_1f_target_index: None\n    fp_1f_no_post: False\n    no_resize_control: False\n    control_resolution: None\n\n\nINFO:__main__:Loading VAE model from /tmp/krea2/models/qwen_image_vae.safetensors\nINFO:musubi_tuner.qwen_image.qwen_image_utils:Initializing VAE\nINFO:musubi_tuner.qwen_image.qwen_image_utils:Loading VAE from /tmp/krea2/models/qwen_image_vae.safetensors\nINFO:musubi_tuner.qwen_image.qwen_image_utils:Converted ComfyUI AutoencoderKL state dict keys to official format\nINFO:musubi_tuner.qwen_image.qwen_image_utils:Loaded VAE: <All keys matched successfully>\nINFO:musubi_tuner.cache_latents:Encoding dataset [0]\n\n0it [00:00, ?it/s]\n1it [00:03,  3.34s/it]\n2it [00:03,  1.71s/it]\n3it [00:04,  1.20s/it]\n4it [00:05,  1.01it/s]\n5it [00:05,  1.18it/s]\n6it [00:06,  1.32it/s]\n7it [00:07,  1.37it/s]\n8it [00:07,  1.47it/s]\n9it [00:08,  1.53it/s]\n10it [00:08,  1.51it/s]\n10it [00:08,  1.13it/s]"
+  },
+  "cache_te": {
+    "rc": 0,
+    "tail": ":HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/main/chat_template.jinja \"HTTP/1.1 404 Not Found\"\nINFO:httpx:HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-VL-4B-Instruct \"HTTP/1.1 200 OK\"\nINFO:httpx:HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/resolve/main/tokenizer_config.json \"HTTP/1.1 307 Temporary Redirect\"\nINFO:httpx:HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-VL-4B-Instruct/ebb281ec70b05090aa6165b016eac8ec08e71b17/tokenizer_config.json?%2FQwen%2FQwen3-VL-4B-Instruct%2Fresolve%2Fmain%2Ftokenizer_config.json=&etag=%22d3d3763207692c78780f4bf42d4dadf49a5c8012%22 \"HTTP/1.1 200 OK\"\nINFO:httpx:HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-VL-4B-Instruct/tree/main/additional_chat_templates?recursive=false&expand=false \"HTTP/1.1 404 Not Found\"\nINFO:httpx:HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-VL-4B-Instruct/tree/main?recursive=true&expand=false \"HTTP/1.1 200 OK\"\nINFO:httpx:HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-VL-4B-Instruct \"HTTP/1.1 200 OK\"\nINFO:__main__:Encoding with Qwen3-VL\nINFO:musubi_tuner.cache_text_encoder_outputs:Encoding dataset [0]\n\n0it [00:00, ?it/s]\n1it [00:02,  2.31s/it]\n2it [00:04,  1.95s/it]\n3it [00:05,  1.84s/it]\n4it [00:07,  1.79s/it]\n5it [00:09,  1.76s/it]\n6it [00:10,  1.75s/it]\n7it [00:12,  1.74s/it]\n8it [00:14,  1.74s/it]\n9it [00:16,  1.74s/it]\n10it [00:17,  1.74s/it]\n10it [00:17,  1.78s/it]"
+  },
+  "train": {
+    "rc": 1,
+    "seconds": 168.3,
+    "tail": "\nbase:Loading DiT model from /tmp/krea2/models/krea2_raw_bf16.safetensors\nINFO:musubi_tuner.krea2.krea2_utils:Loading Krea 2 DiT weights from /tmp/krea2/models/krea2_raw_bf16.safetensors\nINFO:musubi_tuner.training.trainer_base:enable swap 26 blocks to CPU from device: cuda, use pinned memory: False, H2D-only: False\nINFO:musubi_tuner.networks.lora:create LoRA network. base dim (rank): 32, alpha: 32.0\nINFO:musubi_tuner.networks.lora:neuron dropout: p=None, rank dropout: p=None, module dropout: p=None\nINFO:musubi_tuner.networks.lora:create LoRA for U-Net/DiT: 264 modules.\nINFO:musubi_tuner.networks.lora:enable LoRA for U-Net: 264 modules\nINFO:musubi_tuner.training.trainer_base:use 8-bit AdamW optimizer | {}\nINFO:musubi_tuner.training.trainer_base:set DiT model name for metadata: /tmp/krea2/models/krea2_raw_bf16.safetensors\nINFO:musubi_tuner.training.trainer_base:set VAE model name for metadata: /tmp/krea2/models/qwen_image_vae.safetensors\n\nsteps:   0%|          | 0/160 [00:00<?, ?it/s]INFO:musubi_tuner.training.trainer_base:network weights will be saved as torch.float32 (default)\nINFO:musubi_tuner.training.trainer_base:DiT dtype: torch.bfloat16, device: cuda:0\nINFO:musubi_tuner.dataset.cache_io:epoch is incremented. current_epoch: 0, epoch: 1\nINFO:musubi_tuner.dataset.cache_io:epoch is incremented. current_epoch: 0, epoch: 1\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/usr/local/lib/python3.13/dist-packages/accelerate/commands/launch.py\", line 1423, in <module>\n    main()\n    ~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/accelerate/commands/launch.py\", line 1419, in main\n    launch_command(args)\n    ~~~~~~~~~~~~~~^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/accelerate/commands/launch.py\", line 1413, in launch_command\n    simple_launcher(args)\n    ~~~~~~~~~~~~~~~^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/accelerate/commands/launch.py\", line 999, in simple_launcher\n    raise subprocess.CalledProcessError(returncode=process.returncode, cmd=cmd)\nsubprocess.CalledProcessError: Command '['/usr/bin/python3', '/tmp/krea2/musubi-tuner/src/musubi_tuner/krea2_train_network.py', '--dit', '/tmp/krea2/models/krea2_raw_bf16.safetensors', '--vae', '/tmp/krea2/models/qwen_image_vae.safetensors', '--dataset_config', '/tmp/krea2/dataset.toml', '--sdpa', '--mixed_precision', 'bf16', '--timestep_sampling', 'shift', '--weighting_scheme', 'none', '--discrete_flow_shift', '2.5', '--optimizer_type', 'adamw8bit', '--learning_rate', '1e-4', '--gradient_checkpointing', '--gradient_checkpointing_cpu_offload', '--max_data_loader_n_workers', '2', '--persistent_data_loader_workers', '--network_module', 'networks.lora_krea2', '--network_dim', '32', '--network_alpha', '32', '--max_train_epochs', '16', '--seed', '42', '--output_dir', '/tmp/krea2/lora_out', '--output_name', 'bubu_lora_r32_448', '--blocks_to_swap', '26']' died with <Signals.SIGKILL: 9>."
+  },
+  "lora_files": [],
+  "stages": [
+    {
+      "stage": "clone",
+      "at_utc": "2026-12-11T04:40:58Z",
+      "rc": 0
+    },
+    {
+      "stage": "pip",
+      "at_utc": "2026-12-11T04:41:19Z",
+      "rc": 0
+    },
+    {
+      "stage": "download raw",
+      "at_utc": "2026-12-11T04:46:42Z",
+      "bytes": 26283332608,
+      "gib": 24.48
+    },
+    {
+      "stage": "download te",
+      "at_utc": "2026-12-11T04:47:38Z",
+      "bytes": 8875719384,
+      "gib": 8.27
+    },
+    {
+      "stage": "download vae",
+      "at_utc": "2026-12-11T04:47:41Z",
+      "bytes": 253806246,
+      "gib": 0.24
+    },
+    {
+      "stage": "inline dataset",
+      "at_utc": "2026-12-11T04:47:44Z",
+      "n": 10,
+      "dir": "/tmp/krea2/dataset/bubu"
+    },
+    {
+      "stage": "dataset ready",
+      "at_utc": "2026-12-11T04:47:44Z",
+      "images": 10,
+      "captions": 10
+    },
+    {
+      "stage": "cache latents",
+      "at_utc": "2026-12-11T04:48:58Z",
+      "rc": 0,
+      "seconds": 74.4
+    },
+    {
+      "stage": "cache TE",
+      "at_utc": "2026-12-11T04:49:31Z",
+      "rc": 0,
+      "seconds": 32.8
+    },
+    {
+      "stage": "train",
+      "at_utc": "2026-12-11T04:52:19Z",
+      "rc": 1,
+      "seconds": 168.3
+    }
+  ],
+  "finished_at_utc": "2026-12-11T04:52:19Z"
+}
