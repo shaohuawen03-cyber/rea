@@ -42,6 +42,7 @@ RATIO_W = float(os.environ.get("K2_RATIO_W", "0.62"))
 STEPS = int(os.environ.get("K2_STEPS", "8"))
 # LoRA：留空则不挂（等于原版行为）。权重放 Hugging Face 才能跨内核复用，
 # 因为每次 Kaggle 运行都是全新容器，/kaggle/working 不会保留。
+LORA_MODE = os.environ.get("K2_LORA_MODE", "github").strip()   # github | hf | off
 LORA_REPO = os.environ.get("K2_LORA_REPO", "").strip()
 LORA_FILE = os.environ.get("K2_LORA_FILE", "bubu_lora_r32_448.safetensors").strip()
 LORA_PATH = ""
@@ -124,38 +125,109 @@ SCENES = [
 
 # ---------------------------------------------------------------- 工具
 def patch_vae_tiling(repo, rec):
-    """让 musubi 的 VAE 打开分块解码。
+    """让 Qwen-Image VAE（Krea 2 复用）打开分块解码。
 
-    根因：musubi 各模型共用的 load_vae() 写死了 use_tiling=False。解码
-    848x1264 时会一次性分配整幅 latent->pixel 张量，T4 的 14.56 GiB 直接
-    OOM，所以历史上被误判成"硬件只支持 768"。打开 ae.use_tiling 后
-    848x1264 原生解码可用（探针实测 rc 0，715 s）。
+    根因：musubi 的 load_vae() 在 src/musubi_tuner/qwen_image/qwen_image_utils.py
+    里构造 AutoencoderKLQwenImage，该类 __init__ 写死了 use_tiling = False，
+    而 tiled_decode 只在 use_tiling 为真且画面大于 tile 时才走。于是 848x1264
+    解码会一次性分配整幅 latent->pixel 张量，T4 的 14.56 GiB 必 OOM ——
+    历史上因此被误判成"硬件只支持 768"。
 
-    做法：在该模块末尾包一层 load_vae，构造完 VAE 就把分块参数设好。
-    relay 只送脚本源码，所以这里改的是内核里刚 clone 下来的那份源码。
+    做法：给该类包一层 decode()，每次解码前把分块参数设好。比包 load_vae 稳，
+    不依赖 load_vae 在哪个模块、是否被 re-export。
     """
-    wrapper = '\n\n# ---- PATCHED_TILING: 由 krea2_replica.py 注入 ----\ndef _patched_enable_tiling(vae):\n    try:\n        if hasattr(vae, "use_tiling"):\n            vae.use_tiling = True\n        if hasattr(vae, "tile_sample_min_height"):\n            vae.tile_sample_min_height = __TILE__\n            vae.tile_sample_min_width = __TILE__\n        if hasattr(vae, "tile_overlap_factor_height"):\n            vae.tile_overlap_factor_height = 0.25\n            vae.tile_overlap_factor_width = 0.25\n        if hasattr(vae, "tile_sample_stride_height"):\n            vae.tile_sample_stride_height = int(__TILE__ * 0.75)\n            vae.tile_sample_stride_width = int(__TILE__ * 0.75)\n    except Exception:\n        pass\n    return vae\n\n\n_orig_load_vae = load_vae\n\n\ndef load_vae(*a, **kw):  # noqa: F811  PATCHED_TILING\n    return _patched_enable_tiling(_orig_load_vae(*a, **kw))\n'.replace("__TILE__", str(TILE))
-    cands = [
-        os.path.join(repo, "src", "musubi_tuner", "qwen_image", "qwen_image_autoencoder_kl.py"),
-        os.path.join(repo, "src", "musubi_tuner", "krea2", "krea2_vae.py"),
-    ]
-    done = []
-    for path in cands:
-        if not os.path.exists(path):
-            continue
-        src = open(path, encoding="utf-8").read()
-        if "PATCHED_TILING" in src:
-            done.append({"path": path, "already": True})
-            continue
-        if "def load_vae(" not in src:
-            done.append({"path": path, "no_load_vae": True})
-            continue
-        with open(path, "w", encoding="utf-8") as fh:
-            fh.write(src.rstrip() + "\n" + wrapper)
-        done.append({"path": path, "patched": True})
-    rec.setdefault("patch", {})["vae_tiling"] = {"tile": TILE, "files": done}
-    print("[stage] PATCHED_TILING tile=%s files=%s" % (TILE, done), flush=True)
-    return done
+    path = os.path.join(repo, "src", "musubi_tuner", "qwen_image", "qwen_image_utils.py")
+    info = {"path": path}
+    if not os.path.exists(path):
+        info["error"] = "missing"
+        rec.setdefault("patch", {})["vae_tiling"] = info
+        print("[stage] PATCHED_TILING MISSING %s" % path, flush=True)
+        return info
+
+    src = open(path, encoding="utf-8").read()
+    if "PATCHED_TILING" in src:
+        info["already"] = True
+        rec.setdefault("patch", {})["vae_tiling"] = info
+        print("[stage] PATCHED_TILING already applied", flush=True)
+        return info
+
+    wrapper = (
+        "\n\n# ---- PATCHED_TILING: injected by krea2_replica.py ----\n"
+        "_K2_TILE = __TILE__\n"
+        "_k2_orig_decode = AutoencoderKLQwenImage.decode\n"
+        "\n"
+        "\n"
+        "def _k2_decode(self, *a, **kw):\n"
+        "    try:\n"
+        "        self.use_tiling = True\n"
+        "        self.tile_sample_min_height = _K2_TILE\n"
+        "        self.tile_sample_min_width = _K2_TILE\n"
+        "        self.tile_sample_stride_height = int(_K2_TILE * 0.75)\n"
+        "        self.tile_sample_stride_width = int(_K2_TILE * 0.75)\n"
+        "    except Exception:\n"
+        "        pass\n"
+        "    return _k2_orig_decode(self, *a, **kw)\n"
+        "\n"
+        "\n"
+        "AutoencoderKLQwenImage.decode = _k2_decode\n"
+    )
+    wrapper = wrapper.replace("__TILE__", str(TILE))
+
+    if "class AutoencoderKLQwenImage" not in src:
+        info["error"] = "class not in file"
+        rec.setdefault("patch", {})["vae_tiling"] = info
+        print("[stage] PATCHED_TILING class absent in %s" % path, flush=True)
+        return info
+
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(src.rstrip() + "\n" + wrapper)
+    info.update({"patched": True, "tile": TILE})
+    rec.setdefault("patch", {})["vae_tiling"] = info
+    print("[stage] PATCHED_TILING ok tile=%s -> %s" % (TILE, path), flush=True)
+    return info
+
+
+def fetch_lora_from_github(dest, rec):
+    """从公开仓库的分片把 LoRA 拼回来。
+
+    为什么不走 Release：沙箱到 uploads.github.com 的 TLS 被切断，469 MB
+    资产传不上去，Release 里至今是空的。而 relay 已经把训练产物以 1.9 MiB
+    分片提交进本仓库（公开可读），raw.githubusercontent.com 在内核里可达，
+    所以直接按序号拉取拼接，再用 sha256 校验——不需要任何第三方存储。
+    """
+    import hashlib
+    base = "https://raw.githubusercontent.com/shaohuawen03-cyber/rea/arena/c02e1a50-rea/cloud-gpu/results/krea2-lora-out9/"
+    tok = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
+    hdrs = {"User-Agent": "arena-krea2"}
+    if tok:
+        hdrs["Authorization"] = f"token {tok}"
+    expect_sha = os.environ.get("K2_LORA_SHA256", "").strip()
+    h = hashlib.sha256()
+    idx = 0
+    total = 0
+    with open(dest, "wb") as out:
+        while True:
+            name = "%s.part%03d" % (LORA_FILE, idx)
+            url = base + name
+            req = urllib.request.Request(url, headers=hdrs)
+            try:
+                with urllib.request.urlopen(req, timeout=180) as r:
+                    buf = r.read()
+            except Exception as exc:  # noqa: BLE001
+                if idx == 0:
+                    raise RuntimeError("first part failed: %s" % exc) from exc
+                break   # 后续 404 = 分片到头
+            if not buf:
+                break
+            out.write(buf)
+            h.update(buf)
+            total += len(buf)
+            idx += 1
+    got = h.hexdigest()
+    if expect_sha and got != expect_sha:
+        raise RuntimeError("sha256 mismatch: %s != %s" % (got, expect_sha))
+    return {"parts": idx, "bytes": total, "sha256": got,
+            "sha256_verified": bool(expect_sha and got == expect_sha)}
 
 
 def stage(rec: list, name: str, **extra) -> None:
@@ -171,11 +243,16 @@ def run(cmd, timeout=7200, cwd=None, env=None):
 
 
 def download(repo, filename, dest, approx):
-    if os.path.exists(dest) and os.path.getsize(dest) == approx:
+    if approx and os.path.exists(dest) and os.path.getsize(dest) == approx:
         return {"skipped": True}
+    # 带 token 时可以从私有/刚建的 repo 读；公开 repo 无需认证。
+    tok = os.environ.get("HF_TOKEN") or os.environ.get("HUGGING_FACE_HUB_TOKEN") or ""
+    hdrs = {"User-Agent": "arena-krea2"}
+    if tok:
+        hdrs["Authorization"] = f"Bearer {tok}"
     url = f"https://huggingface.co/{repo}/resolve/main/{filename}"
     have = os.path.getsize(dest) if os.path.exists(dest) else 0
-    req = urllib.request.Request(url, headers={"User-Agent": "arena-krea2",
+    req = urllib.request.Request(url, headers={**hdrs,
                                                **({"Range": f"bytes={have}-"} if have else {})})
     got = have
     with urllib.request.urlopen(req, timeout=120) as r, open(dest, "ab" if have else "wb") as f:
@@ -315,7 +392,18 @@ def main() -> int:
 
     # LoRA：优先从 Hugging Face 取（内核是全新容器，本地权重带不进来）
     global LORA_PATH
-    if LORA_REPO and not SKIP_GEN:
+    if LORA_MODE == "github" and not SKIP_GEN:
+        dest = os.path.join(CKPT, LORA_FILE)
+        try:
+            t0 = time.time()
+            info = fetch_lora_from_github(dest, report)
+            info["seconds"] = round(time.time() - t0, 1)
+            LORA_PATH = dest
+            stage(rec, "lora github", **info)
+        except Exception as exc:  # noqa: BLE001
+            report.setdefault("lora", {})["github_error"] = str(exc)[:300]
+            stage(rec, "lora github FAILED", error=str(exc)[:300])
+    elif LORA_REPO and not SKIP_GEN:
         dest = os.path.join(CKPT, LORA_FILE)
         try:
             info = download(LORA_REPO, LORA_FILE, dest, None)
@@ -326,7 +414,7 @@ def main() -> int:
             stage(rec, "lora download FAILED", error=str(exc)[:200])
     elif LORA_REPO:
         report.setdefault("lora", {})["skipped"] = "K2_SKIP_GEN=1"
-    report.setdefault("lora", {}).update({"repo": LORA_REPO, "file": LORA_FILE,
+    report.setdefault("lora", {}).update({"mode": LORA_MODE, "repo": LORA_REPO, "file": LORA_FILE,
                                           "multiplier": LORA_MULT,
                                           "loaded": bool(LORA_PATH)})
 
