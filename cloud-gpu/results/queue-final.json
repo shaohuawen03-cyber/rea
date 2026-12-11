@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-11T02:42:34Z",
+  "updated_at_utc": "2026-12-11T02:53:48Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -26621,6 +26621,56 @@
       "created_at_utc": "2026-12-11T02:42:34Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-11T02:43:24Z"
+    },
+    {
+      "id": "krea2-hires-probe",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "NvidiaTeslaT4",
+      "script_path": "cloud-gpu/jobs/krea2_probe_hires.py",
+      "script_args": [],
+      "extra_pip": [],
+      "serve_minutes": 0,
+      "wait": false,
+      "timeout_sec": 7200,
+      "env": {
+        "K2_PROBE_W": "848",
+        "K2_PROBE_H": "1264",
+        "K2_TILE": "512"
+      },
+      "status": "pushed_async",
+      "kernel_slug": "krea2-hires-probe",
+      "credential_slot": 2,
+      "note": "Probe: enable the VAE's tiled decode (musubi leaves use_tiling=False, which is why 848x1264 OOMed). If this works we generate native resolution instead of 576x1024 upscaled.",
+      "created_at_utc": "2026-12-11T02:53:48Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-11T02:54:33Z"
+    },
+    {
+      "id": "krea2-bubu-lora",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "NvidiaTeslaT4",
+      "script_path": "cloud-gpu/jobs/krea2_lora_train.py",
+      "script_args": [],
+      "extra_pip": [],
+      "serve_minutes": 0,
+      "wait": false,
+      "timeout_sec": 21600,
+      "env": {
+        "K2_RES": "768",
+        "K2_EPOCHS": "16",
+        "K2_BLOCKS_TO_SWAP": "26",
+        "K2_SMOKE": "0"
+      },
+      "status": "failed",
+      "kernel_slug": "krea2-bubu-lora",
+      "credential_slot": 2,
+      "note": "Train a bubu_style LoRA (rank 32, RAW DiT, 16 epochs) on the 10 source images with bubbles cropped out, so the characters and linework match the originals instead of being an approximation.",
+      "created_at_utc": "2026-12-11T02:53:48Z",
+      "workflow_run": null,
+      "error": "kaggle kernels push failed: 400 Client Error: Bad Request for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel",
+      "finished_at_utc": "2026-12-11T02:54:35Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"

@@ -1,1 +1,3 @@
-=== Running job krea2-replica-out3 (kaggle / output) ===
+=== Running job krea2-hires-probe (kaggle / run) ===
+=== Running job krea2-bubu-lora (kaggle / run) ===
+[ERROR] Job krea2-bubu-lora failed: kaggle kernels push failed: 400 Client Error: Bad Request for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel

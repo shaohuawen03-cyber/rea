@@ -1,0 +1,6 @@
+{
+  "job_id": "krea2-bubu-lora",
+  "status": "failed",
+  "error": "kaggle kernels push failed: 400 Client Error: Bad Request for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel",
+  "timestamp_utc": "2026-12-11T02:54:35Z"
+}
