@@ -61,11 +61,12 @@ STYLE = (
 )
 PANDA = (
     "a chubby pure white panda character with dark brown round ears, small black dot eyes, "
-    "pink cheek blush, tiny brown bow tie at the neck, short stubby arms and legs"
+    "pink cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs"
 )
 BEAR = (
     "a chubby milk-brown bear character with round brown ears, small black dot eyes, "
-    "yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs"
+    "yellow cheek blush, open smiling mouth with tiny pink tongue, "
+    "short stubby arms and legs"
 )
 NO_TEXT = ("no text, no letters, no words, no speech bubbles, no captions, "
            "no watermark, no signature")
@@ -127,31 +128,15 @@ SCENES = [
 def patch_vae_tiling(repo, rec):
     """让 Qwen-Image VAE（Krea 2 复用）打开分块解码。
 
-    根因：musubi 的 load_vae() 在 src/musubi_tuner/qwen_image/qwen_image_utils.py
-    里构造 AutoencoderKLQwenImage，该类 __init__ 写死了 use_tiling = False，
-    而 tiled_decode 只在 use_tiling 为真且画面大于 tile 时才走。于是 848x1264
+    根因：AutoencoderKLQwenImage.__init__ 写死 use_tiling = False，而
+    tiled_decode 只在 use_tiling 为真且画面大于 tile 时才走。于是 848x1264
     解码会一次性分配整幅 latent->pixel 张量，T4 的 14.56 GiB 必 OOM ——
     历史上因此被误判成"硬件只支持 768"。
 
-    做法：给该类包一层 decode()，每次解码前把分块参数设好。比包 load_vae 稳，
-    不依赖 load_vae 在哪个模块、是否被 re-export。
+    类定义在 qwen_image_autoencoder_kl.py，但 load_vae 在 qwen_image_utils.py
+    里 import 它，所以必须打在前者；两个文件都试一遍以防上游挪动位置。
     """
-    path = os.path.join(repo, "src", "musubi_tuner", "qwen_image", "qwen_image_utils.py")
-    info = {"path": path}
-    if not os.path.exists(path):
-        info["error"] = "missing"
-        rec.setdefault("patch", {})["vae_tiling"] = info
-        print("[stage] PATCHED_TILING MISSING %s" % path, flush=True)
-        return info
-
-    src = open(path, encoding="utf-8").read()
-    if "PATCHED_TILING" in src:
-        info["already"] = True
-        rec.setdefault("patch", {})["vae_tiling"] = info
-        print("[stage] PATCHED_TILING already applied", flush=True)
-        return info
-
-    wrapper = (
+    wrapper_tpl = (
         "\n\n# ---- PATCHED_TILING: injected by krea2_replica.py ----\n"
         "_K2_TILE = __TILE__\n"
         "_k2_orig_decode = AutoencoderKLQwenImage.decode\n"
@@ -170,21 +155,36 @@ def patch_vae_tiling(repo, rec):
         "\n"
         "\n"
         "AutoencoderKLQwenImage.decode = _k2_decode\n"
-    )
-    wrapper = wrapper.replace("__TILE__", str(TILE))
+    ).replace("__TILE__", str(TILE))
 
-    if "class AutoencoderKLQwenImage" not in src:
-        info["error"] = "class not in file"
-        rec.setdefault("patch", {})["vae_tiling"] = info
-        print("[stage] PATCHED_TILING class absent in %s" % path, flush=True)
-        return info
-
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(src.rstrip() + "\n" + wrapper)
-    info.update({"patched": True, "tile": TILE})
-    rec.setdefault("patch", {})["vae_tiling"] = info
-    print("[stage] PATCHED_TILING ok tile=%s -> %s" % (TILE, path), flush=True)
-    return info
+    cands = [
+        os.path.join(repo, "src", "musubi_tuner", "qwen_image", "qwen_image_autoencoder_kl.py"),
+        os.path.join(repo, "src", "musubi_tuner", "qwen_image", "qwen_image_utils.py"),
+    ]
+    done = []
+    patched_any = False
+    for path in cands:
+        info = {"path": path}
+        if not os.path.exists(path):
+            info["error"] = "missing"
+        else:
+            src = open(path, encoding="utf-8").read()
+            if "PATCHED_TILING" in src:
+                info["already"] = True
+                patched_any = True
+            elif "class AutoencoderKLQwenImage" not in src:
+                info["error"] = "class not in file"
+            else:
+                with open(path, "w", encoding="utf-8") as fh:
+                    fh.write(src.rstrip() + "\n" + wrapper_tpl)
+                info["patched"] = True
+                patched_any = True
+        done.append(info)
+    out = {"tile": TILE, "files": done, "applied": patched_any}
+    rec.setdefault("patch", {})["vae_tiling"] = out
+    print("[stage] PATCHED_TILING applied=%s tile=%s files=%s"
+          % (patched_any, TILE, done), flush=True)
+    return out
 
 
 def fetch_lora_from_github(dest, rec):
