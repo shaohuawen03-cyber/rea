@@ -45,6 +45,7 @@ VAE = ("Comfy-Org/Qwen-Image_ComfyUI", "split_files/vae/qwen_image_vae.safetenso
 
 RES = int(os.environ.get("K2_RES", "768"))          # 768 起步；OOM 就回落 640/512
 BLOCKS = int(os.environ.get("K2_BLOCKS_TO_SWAP", "26"))
+WINDOW = int(os.environ.get("K2_WINDOW", "0"))       # >0 开窗口注意力省显存
 EPOCHS = int(os.environ.get("K2_EPOCHS", "16"))      # docs 推荐 16 epoch
 RANK = int(os.environ.get("K2_LORA_RANK", "32"))
 LR = os.environ.get("K2_LR", "1e-4")
