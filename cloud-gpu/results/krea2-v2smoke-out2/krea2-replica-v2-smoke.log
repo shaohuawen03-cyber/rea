@@ -1,0 +1,21 @@
+[{"stream_name":"stdout","time":1.916627589,"data":"[stage] clone {\"rc\": 0}\n"}
+,{"stream_name":"stdout","time":19.019392859,"data":"[stage] pip {\"rc\": 0}\n"}
+,{"stream_name":"stdout","time":368.503617096,"data":"[stage] download dit_turbo {\"bytes\": 26283332608, \"gib\": 24.48}\n"}
+,{"stream_name":"stdout","time":424.963624689,"data":"[stage] download text_encoder {\"bytes\": 8875719384, \"gib\": 8.27}\n"}
+,{"stream_name":"stdout","time":427.189239378,"data":"[stage] download vae {\"bytes\": 253806246, \"gib\": 0.24}\n"}
+,{"stream_name":"stdout","time":428.416399784,"data":"[stage] PATCHED_TILING class absent in /tmp/krea2/musubi-tuner/src/musubi_tuner/qwen_image/qwen_image_utils.py\n"}
+,{"stream_name":"stdout","time":472.980217516,"data":"[stage] lora github {\"parts\": 236, \"bytes\": 469315344, \"sha256\": \"e2c4a72800eb32f2ac32e71b3964e35e149a13036cfd330110986e688af26b3a\", \"sha256_verified\": true, \"seconds\": 44.6}\n"}
+,{"stream_name":"stdout","time":1193.828811439,"data":"[stage] generate 121 noisy washing machine {\"rc\": 0, \"seconds\": 720.8}\n"}
+,{"stream_name":"stdout","time":1193.968839879,"data":"{\n"}
+,{"stream_name":"stdout","time":1193.968862892,"data":"  \"delivered\": [\n"}
+,{"stream_name":"stdout","time":1193.968868009,"data":"    \"121_noisy washing machine_K2复刻.jpg\"\n"}
+,{"stream_name":"stdout","time":1193.968873457,"data":"  ],\n"}
+,{"stream_name":"stdout","time":1193.968877387,"data":"  \"total_seconds\": 720.8\n"}
+,{"stream_name":"stdout","time":1193.968881449,"data":"}\n"}
+,{"stream_name":"stderr","time":1196.066622209,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1196.066652479,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1196.285111532,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1196.285138819,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1197.028565783,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1197.938633089,"data":"[NbConvertApp] Writing 364423 bytes to __results__.html\n"}
+]

@@ -1,0 +1,14 @@
+{
+  "job_id": "krea2-v2smoke-out2",
+  "provider": "kaggle",
+  "mode": "output",
+  "kernel_ref": "shaohuawen/krea2-replica-v2-smoke",
+  "copied_files": [
+    "krea2-replica-v2-smoke.log",
+    "raw_20261211-125129-634_2121.png",
+    "replica_121_noisy washing machine_K2复刻.jpg",
+    "replica_replica_manifest.json"
+  ],
+  "cli_output": "Downloading 20261211-125129-634_2121.png to /tmp/kag_out_d7t0396g/raw\n\nOutput file downloaded to /tmp/kag_out_d7t0396g/raw/20261211-125129-634_2121.png\nDownloading 121_noisy washing machine_K2复刻.jpg to /tmp/kag_out_d7t0396g/replica\n\nOutput file downloaded to /tmp/kag_out_d7t0396g/replica/121_noisy washing machine_K2复刻.jpg\nDownloading replica_manifest.json to /tmp/kag_out_d7t0396g/replica\n\nOutput file downloaded to /tmp/kag_out_d7t0396g/replica/replica_manifest.json\nKernel log downloaded to /tmp/kag_out_d7t0396g/krea2-replica-v2-smoke.log",
+  "fetched_at_utc": "2026-12-11T12:54:03Z"
+}

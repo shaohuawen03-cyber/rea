@@ -1,0 +1,96 @@
+{
+  "started_at_utc": "2026-12-11T12:31:43Z",
+  "config": {
+    "size": 768,
+    "steps": 8,
+    "blocks_to_swap": 26
+  },
+  "patch": {
+    "vae_tiling": {
+      "path": "/tmp/krea2/musubi-tuner/src/musubi_tuner/qwen_image/qwen_image_utils.py",
+      "error": "class not in file"
+    }
+  },
+  "lora": {
+    "mode": "github",
+    "repo": "",
+    "file": "bubu_lora_r32_448.safetensors",
+    "multiplier": 1.0,
+    "loaded": true
+  },
+  "items": [
+    {
+      "num": "121",
+      "slug": "noisy washing machine",
+      "target": "768x1376",
+      "left": "烦恼洗掉！",
+      "right": "快乐烘干！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, tiny brown bow tie at the neck, short stubby arms and legs happily holding up a tangled ball of grey lint yarn, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs hugging a soft white cloud-like quilt, laundry room with a pastel washing machine, a pink detergent bottle, wicker baskets full of clothes, split pastel yellow and blue wall, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        768,
+        1376
+      ],
+      "gen_rc": 0,
+      "gen_seconds": 720.8,
+      "seed": 2121,
+      "finished_at_utc": "2026-12-11T12:51:36Z",
+      "raw_png": "/kaggle/working/raw/20261211-125129-634_2121.png",
+      "path": "121_noisy washing machine_K2复刻.jpg",
+      "size": [
+        768,
+        1376
+      ],
+      "bytes": 194341,
+      "composed_at_utc": "2026-12-11T12:51:36Z"
+    }
+  ],
+  "stages": [
+    {
+      "stage": "clone",
+      "at_utc": "2026-12-11T12:31:44Z",
+      "rc": 0
+    },
+    {
+      "stage": "pip",
+      "at_utc": "2026-12-11T12:32:01Z",
+      "rc": 0
+    },
+    {
+      "stage": "download dit_turbo",
+      "at_utc": "2026-12-11T12:37:50Z",
+      "bytes": 26283332608,
+      "gib": 24.48
+    },
+    {
+      "stage": "download text_encoder",
+      "at_utc": "2026-12-11T12:38:47Z",
+      "bytes": 8875719384,
+      "gib": 8.27
+    },
+    {
+      "stage": "download vae",
+      "at_utc": "2026-12-11T12:38:49Z",
+      "bytes": 253806246,
+      "gib": 0.24
+    },
+    {
+      "stage": "lora github",
+      "at_utc": "2026-12-11T12:39:35Z",
+      "parts": 236,
+      "bytes": 469315344,
+      "sha256": "e2c4a72800eb32f2ac32e71b3964e35e149a13036cfd330110986e688af26b3a",
+      "sha256_verified": true,
+      "seconds": 44.6
+    },
+    {
+      "stage": "generate 121 noisy washing machine",
+      "at_utc": "2026-12-11T12:51:36Z",
+      "rc": 0,
+      "seconds": 720.8
+    }
+  ],
+  "finished_at_utc": "2026-12-11T12:51:36Z",
+  "delivered": [
+    "121_noisy washing machine_K2复刻.jpg"
+  ]
+}
