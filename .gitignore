@@ -101,3 +101,6 @@ DualAMP_Lite/mining/out/
 
 # Local Google Drive sync of source images (binaries stay in Drive)
 google_drive/
+
+# Staging dir for the Drive upload of the replica batch
+replica_publish/

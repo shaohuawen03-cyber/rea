@@ -204,43 +204,28 @@ def bubble(draw, xy, text, font, tail_dx=0, r=28, pad=(34, 24), fill=(255, 255, 
     return (x, y, x + w, y + h)
 
 
-def compose(bottom_png: str, target: str, left: str, right: str, out_path: str) -> dict:
-    """把 768×768 底图延展成竖版，再叠两个气泡。"""
+def compose(bottom_png: str, target: str, left_text: str, right_text: str, out_path: str) -> dict:
+    """把生成的底图按目标比例裁切，再叠两个中文气泡。"""
     from PIL import Image, ImageDraw, ImageFilter
 
     W, H = (int(v) for v in target.split("x"))
     base = Image.open(bottom_png).convert("RGB")
-    base = base.resize((W, int(round(base.height * W / base.width))), Image.LANCZOS)
-    canvas = Image.new("RGB", (W, H))
-
-    if H >= base.height:
-        # 原图铺在上面；下方余量用原图最后一行像素做竖向渐变，看不出接缝
-        canvas.paste(base, (0, 0))
-        if H > base.height:
-            # 取底部左右两个角的主色，做竖向渐变；扁平矢量图里这比拉伸像素自然得多
-            w, h = base.size
-            lc = base.getpixel((3, h - 2))
-            rc = base.getpixel((w - 4, h - 2))
-            fillimg = Image.new("RGB", (W, H - base.height))
-            fd = ImageDraw.Draw(fillimg)
-            fh = H - base.height
-            for yy in range(fh):
-                t = yy / max(1, fh - 1)
-                col = tuple(int(lc[i] + (rc[i] - lc[i]) * t) for i in range(3))
-                fd.line([(0, yy), (W, yy)], fill=col)
-            # 顶部 24 px 与原图做柔和混合，消掉硬接缝
-            canvas.paste(fillimg, (0, base.height))
-            band = canvas.crop((0, max(0, base.height - 24), W, base.height + 24))
-            canvas.paste(band.filter(ImageFilter.GaussianBlur(8)), (0, max(0, base.height - 24)))
-    else:
-        canvas.paste(base.crop((0, 0, W, H)), (0, 0))
+    # 等比缩放到铺满目标画布，再居中裁切。
+    # 旧做法是"铺满宽 + 底部补一条渐变"，目标比例比生成比例更高，补出来的渐变带
+    # 与原图之间必然留一条硬接缝（121 的检查图上肉眼可见）。裁切没有任何接缝。
+    scale = max(W / base.width, H / base.height)
+    base = base.resize((max(W, int(base.width * scale + 0.5)),
+                        max(H, int(base.height * scale + 0.5))), Image.LANCZOS)
+    ox = (base.width - W) // 2
+    oy = (base.height - H) // 2
+    canvas = base.crop((ox, oy, ox + W, oy + H)).copy()
 
     # 2) 气泡：左上一个、右上一个，尾巴朝下指向角色
     d = ImageDraw.Draw(canvas)
     fs = max(26, int(W * 0.052))
     font = load_font(fs)
-    bubble(d, (int(W * 0.045), int(H * 0.055)), left, font, tail_dx=-W * 0.06)
-    bubble(d, (int(W * 0.485), int(H * 0.135)), right, font, tail_dx=+W * 0.06)
+    bubble(d, (int(W * 0.045), int(H * 0.055)), left_text, font, tail_dx=-W * 0.06)
+    bubble(d, (int(W * 0.485), int(H * 0.135)), right_text, font, tail_dx=+W * 0.06)
 
     canvas.save(out_path, "JPEG", quality=94, optimize=True)
     return {"path": os.path.basename(out_path), "size": [W, H],
