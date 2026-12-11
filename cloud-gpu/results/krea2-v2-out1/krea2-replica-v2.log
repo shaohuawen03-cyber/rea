@@ -1,0 +1,39 @@
+[{"stream_name":"stdout","time":1.964129799,"data":"[stage] clone {\"rc\": 0}\n"}
+,{"stream_name":"stdout","time":17.730094567,"data":"[stage] pip {\"rc\": 0}\n"}
+,{"stream_name":"stdout","time":292.621696742,"data":"[stage] download dit_turbo {\"bytes\": 26283332608, \"gib\": 24.48}\n"}
+,{"stream_name":"stdout","time":350.71438924,"data":"[stage] download text_encoder {\"bytes\": 8875719384, \"gib\": 8.27}\n"}
+,{"stream_name":"stdout","time":353.222439157,"data":"[stage] download vae {\"bytes\": 253806246, \"gib\": 0.24}\n"}
+,{"stream_name":"stdout","time":353.23193199,"data":"[stage] PATCHED_TILING applied=True tile=384 files=[{'path': '/tmp/krea2/musubi-tuner/src/musubi_tuner/qwen_image/qwen_image_autoencoder_kl.py', 'patched': True}, {'path': '/tmp/krea2/musubi-tuner/src/musubi_tuner/qwen_image/qwen_image_utils.py', 'error': 'class not in file'}]\n"}
+,{"stream_name":"stdout","time":402.500925349,"data":"[stage] lora github {\"parts\": 236, \"bytes\": 469315344, \"sha256\": \"e2c4a72800eb32f2ac32e71b3964e35e149a13036cfd330110986e688af26b3a\", \"sha256_verified\": true, \"seconds\": 49.3}\n"}
+,{"stream_name":"stdout","time":1106.255949926,"data":"[stage] generate 121 noisy washing machine {\"rc\": 0, \"seconds\": 703.8}\n"}
+,{"stream_name":"stdout","time":1828.97298922,"data":"[stage] generate 122 cloud cotton candy {\"rc\": 0, \"seconds\": 722.6}\n"}
+,{"stream_name":"stdout","time":2579.250745033,"data":"[stage] generate 123 rainy delivery {\"rc\": 0, \"seconds\": 750.2}\n"}
+,{"stream_name":"stdout","time":3337.126537145,"data":"[stage] generate 124 bread pillow bakery {\"rc\": 0, \"seconds\": 757.8}\n"}
+,{"stream_name":"stdout","time":4065.465526358,"data":"[stage] generate 125 courage gachapon {\"rc\": 0, \"seconds\": 728.3}\n"}
+,{"stream_name":"stdout","time":4811.701404084,"data":"[stage] generate 126 strawberry toy train {\"rc\": 0, \"seconds\": 746.2}\n"}
+,{"stream_name":"stdout","time":5549.623026864,"data":"[stage] generate 127 moon charging station {\"rc\": 0, \"seconds\": 737.9}\n"}
+,{"stream_name":"stdout","time":6295.252171331,"data":"[stage] generate 128 rainbow repair shop {\"rc\": 0, \"seconds\": 745.6}\n"}
+,{"stream_name":"stdout","time":7044.170446726,"data":"[stage] generate 129 bubble submarine {\"rc\": 0, \"seconds\": 748.9}\n"}
+,{"stream_name":"stdout","time":7803.039404033,"data":"[stage] generate 130 goodnight vending machine {\"rc\": 0, \"seconds\": 758.8}\n"}
+,{"stream_name":"stdout","time":7803.087052509,"data":"{\n"}
+,{"stream_name":"stdout","time":7803.087079034,"data":"  \"delivered\": [\n"}
+,{"stream_name":"stdout","time":7803.087084286,"data":"    \"121_noisy washing machine_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":7803.087089771,"data":"    \"122_cloud cotton candy_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":7803.087093814,"data":"    \"123_rainy delivery_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":7803.087097769,"data":"    \"124_bread pillow bakery_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":7803.08710208,"data":"    \"125_courage gachapon_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":7803.087106016,"data":"    \"126_strawberry toy train_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":7803.087110473,"data":"    \"127_moon charging station_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":7803.087115358,"data":"    \"128_rainbow repair shop_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":7803.087119626,"data":"    \"129_bubble submarine_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":7803.087124058,"data":"    \"130_goodnight vending machine_K2复刻.jpg\"\n"}
+,{"stream_name":"stdout","time":7803.087128675,"data":"  ],\n"}
+,{"stream_name":"stdout","time":7803.087133791,"data":"  \"total_seconds\": 7400.1\n"}
+,{"stream_name":"stdout","time":7803.087150478,"data":"}\n"}
+,{"stream_name":"stderr","time":7805.264930245,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":7805.264958163,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":7805.487286897,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":7805.487314346,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7806.282338816,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":7807.207232552,"data":"[NbConvertApp] Writing 364222 bytes to __results__.html\n"}
+]

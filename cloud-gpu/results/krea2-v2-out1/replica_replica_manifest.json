@@ -1,0 +1,385 @@
+{
+  "started_at_utc": "2026-12-11T12:57:20Z",
+  "config": {
+    "size": 768,
+    "steps": 8,
+    "blocks_to_swap": 26
+  },
+  "patch": {
+    "vae_tiling": {
+      "tile": 384,
+      "files": [
+        {
+          "path": "/tmp/krea2/musubi-tuner/src/musubi_tuner/qwen_image/qwen_image_autoencoder_kl.py",
+          "patched": true
+        },
+        {
+          "path": "/tmp/krea2/musubi-tuner/src/musubi_tuner/qwen_image/qwen_image_utils.py",
+          "error": "class not in file"
+        }
+      ],
+      "applied": true
+    }
+  },
+  "lora": {
+    "mode": "github",
+    "repo": "",
+    "file": "bubu_lora_r32_448.safetensors",
+    "multiplier": 1.0,
+    "loaded": true
+  },
+  "items": [
+    {
+      "num": "121",
+      "slug": "noisy washing machine",
+      "target": "768x1376",
+      "left": "烦恼洗掉！",
+      "right": "快乐烘干！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs happily holding up a tangled ball of grey lint yarn, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs hugging a soft white cloud-like quilt, laundry room with a pastel washing machine, a pink detergent bottle, wicker baskets full of clothes, split pastel yellow and blue wall, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        768,
+        1376
+      ],
+      "gen_rc": 0,
+      "gen_seconds": 703.8,
+      "seed": 2121,
+      "finished_at_utc": "2026-12-11T13:15:45Z",
+      "raw_png": "/kaggle/working/raw/20261211-131538-856_2121.png",
+      "path": "121_noisy washing machine_K2复刻.jpg",
+      "size": [
+        768,
+        1376
+      ],
+      "bytes": 186792,
+      "composed_at_utc": "2026-12-11T13:15:45Z"
+    },
+    {
+      "num": "122",
+      "slug": "cloud cotton candy",
+      "target": "768x1376",
+      "left": "云朵能吃吗？",
+      "right": "先分我一口！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs standing on a little light blue market cart holding a fluffy pale blue cotton candy on a stick, {BEAR} standing in front holding a kraft paper bag, bright blue sky with big fluffy pastel clouds, small rooftops below, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        768,
+        1376
+      ],
+      "gen_rc": 0,
+      "gen_seconds": 722.6,
+      "seed": 2122,
+      "finished_at_utc": "2026-12-11T13:27:48Z",
+      "raw_png": "/kaggle/working/raw/20261211-132742-621_2122.png",
+      "path": "122_cloud cotton candy_K2复刻.jpg",
+      "size": [
+        768,
+        1376
+      ],
+      "bytes": 180746,
+      "composed_at_utc": "2026-12-11T13:27:48Z"
+    },
+    {
+      "num": "123",
+      "slug": "rainy delivery",
+      "target": "848x1264",
+      "left": "包裹下雨啦！",
+      "right": "小花猫喝饱啦！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs peeking out of a cardboard delivery box on the floor, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs standing beside it holding a transparent umbrella, apartment hallway with pastel doors, a potted plant, cozy warm indoor light, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        848,
+        1264
+      ],
+      "gen_rc": 0,
+      "gen_seconds": 750.2,
+      "seed": 2123,
+      "finished_at_utc": "2026-12-11T13:40:18Z",
+      "raw_png": "/kaggle/working/raw/20261211-134012-659_2123.png",
+      "path": "123_rainy delivery_K2复刻.jpg",
+      "size": [
+        848,
+        1264
+      ],
+      "bytes": 212326,
+      "composed_at_utc": "2026-12-11T13:40:18Z"
+    },
+    {
+      "num": "124",
+      "slug": "bread pillow bakery",
+      "target": "848x1264",
+      "left": "枕头好香！",
+      "right": "那是面包呀！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs sleeping face down with its head resting on a big loaf of bread, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs wearing a checkered apron standing next to the bakery counter, warm bakery interior with bread shelves, jars and an oven, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        848,
+        1264
+      ],
+      "gen_rc": 0,
+      "gen_seconds": 757.8,
+      "seed": 2124,
+      "finished_at_utc": "2026-12-11T13:52:56Z",
+      "raw_png": "/kaggle/working/raw/20261211-135250-549_2124.png",
+      "path": "124_bread pillow bakery_K2复刻.jpg",
+      "size": [
+        848,
+        1264
+      ],
+      "bytes": 207999,
+      "composed_at_utc": "2026-12-11T13:52:56Z"
+    },
+    {
+      "num": "125",
+      "slug": "courage gachapon",
+      "target": "848x1264",
+      "left": "抽到什么？",
+      "right": "一颗勇气！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs bending forward to catch a capsule toy from a big pastel gachapon machine full of white capsules, {BEAR} raising both arms cheering, mint green shop with triangle bunting flags and shop lights, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        848,
+        1264
+      ],
+      "gen_rc": 0,
+      "gen_seconds": 728.3,
+      "seed": 2125,
+      "finished_at_utc": "2026-12-11T14:05:05Z",
+      "raw_png": "/kaggle/working/raw/20261211-140458-861_2125.png",
+      "path": "125_courage gachapon_K2复刻.jpg",
+      "size": [
+        848,
+        1264
+      ],
+      "bytes": 224046,
+      "composed_at_utc": "2026-12-11T14:05:05Z"
+    },
+    {
+      "num": "126",
+      "slug": "strawberry toy train",
+      "target": "848x1264",
+      "left": "开往哪里？",
+      "right": "开往开心！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs sitting in the front car of a small wooden toy train, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs sitting in the wagon behind, children's room with wooden tracks on the floor, building blocks, a toy car, a small green sofa, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        848,
+        1264
+      ],
+      "gen_rc": 0,
+      "gen_seconds": 746.2,
+      "seed": 2126,
+      "finished_at_utc": "2026-12-11T14:17:31Z",
+      "raw_png": "/kaggle/working/raw/20261211-141725-013_2126.png",
+      "path": "126_strawberry toy train_K2复刻.jpg",
+      "size": [
+        848,
+        1264
+      ],
+      "bytes": 256248,
+      "composed_at_utc": "2026-12-11T14:17:31Z"
+    },
+    {
+      "num": "127",
+      "slug": "moon charging station",
+      "target": "768x1376",
+      "left": "月亮没电啦？",
+      "right": "让我充满爱！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs hugging a pink heart-shaped pillow sitting on a crescent moon, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs holding a charging cable plug hopefully, starry night sky with soft purple clouds, distant city skyline, glowing stars, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        768,
+        1376
+      ],
+      "gen_rc": 0,
+      "gen_seconds": 737.9,
+      "seed": 2127,
+      "finished_at_utc": "2026-12-11T14:29:49Z",
+      "raw_png": "/kaggle/working/raw/20261211-142943-322_2127.png",
+      "path": "127_moon charging station_K2复刻.jpg",
+      "size": [
+        768,
+        1376
+      ],
+      "bytes": 178663,
+      "composed_at_utc": "2026-12-11T14:29:49Z"
+    },
+    {
+      "num": "128",
+      "slug": "rainbow repair shop",
+      "target": "848x1264",
+      "left": "彩虹破啦！",
+      "right": "一起补好！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs pulling a broken rainbow ribbon, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs holding a small awl and thread to mend it, craft shop interior with wall shelves of thread spools, buttons, ribbons and round scissors, wooden stools, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        848,
+        1264
+      ],
+      "gen_rc": 0,
+      "gen_seconds": 745.6,
+      "seed": 2128,
+      "finished_at_utc": "2026-12-11T14:42:14Z",
+      "raw_png": "/kaggle/working/raw/20261211-144208-642_2128.png",
+      "path": "128_rainbow repair shop_K2复刻.jpg",
+      "size": [
+        848,
+        1264
+      ],
+      "bytes": 227306,
+      "composed_at_utc": "2026-12-11T14:42:14Z"
+    },
+    {
+      "num": "129",
+      "slug": "bubble submarine",
+      "target": "848x1264",
+      "left": "潜水出发！",
+      "right": "小鸭让路！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs driving a round glass bubble submarine with an antenna, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs swimming beside it, underwater scene with rising bubbles, a little yellow rubber duck, pale aqua background, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        848,
+        1264
+      ],
+      "gen_rc": 0,
+      "gen_seconds": 748.9,
+      "seed": 2129,
+      "finished_at_utc": "2026-12-11T14:54:43Z",
+      "raw_png": "/kaggle/working/raw/20261211-145437-639_2129.png",
+      "path": "129_bubble submarine_K2复刻.jpg",
+      "size": [
+        848,
+        1264
+      ],
+      "bytes": 190466,
+      "composed_at_utc": "2026-12-11T14:54:43Z"
+    },
+    {
+      "num": "130",
+      "slug": "goodnight vending machine",
+      "target": "848x1264",
+      "left": "晚安多少钱？",
+      "right": "一个抱抱！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs hugging a pink heart, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs holding a paper bag, night city street with a twinkling star street lamp, a pastel vending machine on the right, purple blue night tones, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        848,
+        1264
+      ],
+      "gen_rc": 0,
+      "gen_seconds": 758.8,
+      "seed": 2130,
+      "finished_at_utc": "2026-12-11T15:07:22Z",
+      "raw_png": "/kaggle/working/raw/20261211-150716-518_2130.png",
+      "path": "130_goodnight vending machine_K2复刻.jpg",
+      "size": [
+        848,
+        1264
+      ],
+      "bytes": 181743,
+      "composed_at_utc": "2026-12-11T15:07:22Z"
+    }
+  ],
+  "stages": [
+    {
+      "stage": "clone",
+      "at_utc": "2026-12-11T12:57:21Z",
+      "rc": 0
+    },
+    {
+      "stage": "pip",
+      "at_utc": "2026-12-11T12:57:37Z",
+      "rc": 0
+    },
+    {
+      "stage": "download dit_turbo",
+      "at_utc": "2026-12-11T13:02:12Z",
+      "bytes": 26283332608,
+      "gib": 24.48
+    },
+    {
+      "stage": "download text_encoder",
+      "at_utc": "2026-12-11T13:03:10Z",
+      "bytes": 8875719384,
+      "gib": 8.27
+    },
+    {
+      "stage": "download vae",
+      "at_utc": "2026-12-11T13:03:12Z",
+      "bytes": 253806246,
+      "gib": 0.24
+    },
+    {
+      "stage": "lora github",
+      "at_utc": "2026-12-11T13:04:02Z",
+      "parts": 236,
+      "bytes": 469315344,
+      "sha256": "e2c4a72800eb32f2ac32e71b3964e35e149a13036cfd330110986e688af26b3a",
+      "sha256_verified": true,
+      "seconds": 49.3
+    },
+    {
+      "stage": "generate 121 noisy washing machine",
+      "at_utc": "2026-12-11T13:15:45Z",
+      "rc": 0,
+      "seconds": 703.8
+    },
+    {
+      "stage": "generate 122 cloud cotton candy",
+      "at_utc": "2026-12-11T13:27:48Z",
+      "rc": 0,
+      "seconds": 722.6
+    },
+    {
+      "stage": "generate 123 rainy delivery",
+      "at_utc": "2026-12-11T13:40:18Z",
+      "rc": 0,
+      "seconds": 750.2
+    },
+    {
+      "stage": "generate 124 bread pillow bakery",
+      "at_utc": "2026-12-11T13:52:56Z",
+      "rc": 0,
+      "seconds": 757.8
+    },
+    {
+      "stage": "generate 125 courage gachapon",
+      "at_utc": "2026-12-11T14:05:05Z",
+      "rc": 0,
+      "seconds": 728.3
+    },
+    {
+      "stage": "generate 126 strawberry toy train",
+      "at_utc": "2026-12-11T14:17:31Z",
+      "rc": 0,
+      "seconds": 746.2
+    },
+    {
+      "stage": "generate 127 moon charging station",
+      "at_utc": "2026-12-11T14:29:49Z",
+      "rc": 0,
+      "seconds": 737.9
+    },
+    {
+      "stage": "generate 128 rainbow repair shop",
+      "at_utc": "2026-12-11T14:42:14Z",
+      "rc": 0,
+      "seconds": 745.6
+    },
+    {
+      "stage": "generate 129 bubble submarine",
+      "at_utc": "2026-12-11T14:54:43Z",
+      "rc": 0,
+      "seconds": 748.9
+    },
+    {
+      "stage": "generate 130 goodnight vending machine",
+      "at_utc": "2026-12-11T15:07:22Z",
+      "rc": 0,
+      "seconds": 758.8
+    }
+  ],
+  "finished_at_utc": "2026-12-11T15:07:22Z",
+  "delivered": [
+    "121_noisy washing machine_K2复刻.jpg",
+    "122_cloud cotton candy_K2复刻.jpg",
+    "123_rainy delivery_K2复刻.jpg",
+    "124_bread pillow bakery_K2复刻.jpg",
+    "125_courage gachapon_K2复刻.jpg",
+    "126_strawberry toy train_K2复刻.jpg",
+    "127_moon charging station_K2复刻.jpg",
+    "128_rainbow repair shop_K2复刻.jpg",
+    "129_bubble submarine_K2复刻.jpg",
+    "130_goodnight vending machine_K2复刻.jpg"
+  ]
+}
