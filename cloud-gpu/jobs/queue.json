@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-11T03:40:29Z",
+  "updated_at_utc": "2026-12-11T03:44:18Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -26710,31 +26710,6 @@
       "finished_at_utc": "2026-12-11T03:14:34Z"
     },
     {
-      "id": "krea2-bubu-lora",
-      "provider": "kaggle",
-      "mode": "run",
-      "accelerator": "NvidiaTeslaT4",
-      "script_path": "cloud-gpu/jobs/krea2_lora_train.py",
-      "script_args": [],
-      "extra_pip": [],
-      "serve_minutes": 0,
-      "wait": false,
-      "timeout_sec": 21600,
-      "env": {
-        "K2_RES": "768",
-        "K2_EPOCHS": "16",
-        "K2_BLOCKS_TO_SWAP": "26",
-        "K2_SMOKE": "0"
-      },
-      "status": "pushed_async",
-      "kernel_slug": "krea2-bubu-lora",
-      "credential_slot": 2,
-      "note": "v3: Drive confirm-token download fixed (was getting HTML, 10/10 UnidentifiedImageError) and --convrot_int8 dropped (Triton make_ttgir crashes on sm_75).",
-      "created_at_utc": "2026-12-11T03:17:04Z",
-      "workflow_run": null,
-      "finished_at_utc": "2026-12-11T03:17:56Z"
-    },
-    {
       "id": "krea2-hires-probe-st2",
       "provider": "kaggle",
       "mode": "status",
@@ -26859,6 +26834,30 @@
       "created_at_utc": "2026-12-11T03:40:29Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-11T03:41:15Z"
+    },
+    {
+      "id": "krea2-bubu-lora",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "NvidiaTeslaT4",
+      "script_path": "cloud-gpu/jobs/krea2_lora_train.py",
+      "script_args": [],
+      "extra_pip": [],
+      "serve_minutes": 0,
+      "wait": false,
+      "timeout_sec": 21600,
+      "env": {
+        "K2_RES": "512",
+        "K2_EPOCHS": "16",
+        "K2_BLOCKS_TO_SWAP": "26",
+        "K2_SMOKE": "0"
+      },
+      "status": "pending",
+      "kernel_slug": "krea2-bubu-lora",
+      "credential_slot": 2,
+      "note": "v4: dataset inlined as 512px JPEGs (713 KB base64, under the kernel size cap). Drive downloads kept returning HTML/401 inside Kaggle so network dependency is gone entirely.",
+      "created_at_utc": "2026-12-11T03:44:18Z",
+      "workflow_run": null
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"
