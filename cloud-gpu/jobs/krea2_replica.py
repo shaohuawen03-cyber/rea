@@ -40,6 +40,14 @@ SIZE = int(os.environ.get("K2_SIZE", "768"))
 # 按目标长宽比生成，避免 768×768 硬拉成 768×1376 导致画面变形
 RATIO_W = float(os.environ.get("K2_RATIO_W", "0.62"))
 STEPS = int(os.environ.get("K2_STEPS", "8"))
+# LoRA：留空则不挂（等于原版行为）。权重放 Hugging Face 才能跨内核复用，
+# 因为每次 Kaggle 运行都是全新容器，/kaggle/working 不会保留。
+LORA_REPO = os.environ.get("K2_LORA_REPO", "").strip()
+LORA_FILE = os.environ.get("K2_LORA_FILE", "bubu_lora_r32_448.safetensors").strip()
+LORA_PATH = ""
+LORA_MULT = float(os.environ.get("K2_LORA_MULT", "1.0"))
+# VAE 分块解码的 tile 边长。必须小于目标边长才会触发 tiled_decode。
+TILE = int(os.environ.get("K2_TILE", "384"))
 ONLY = os.environ.get("K2_ONLY", "")          # "121,124" 只跑指定编号
 SKIP_GEN = os.environ.get("K2_SKIP_GEN", "0") == "1"   # 复用已有底图，只重排版
 
@@ -115,6 +123,41 @@ SCENES = [
 
 
 # ---------------------------------------------------------------- 工具
+def patch_vae_tiling(repo, rec):
+    """让 musubi 的 VAE 打开分块解码。
+
+    根因：musubi 各模型共用的 load_vae() 写死了 use_tiling=False。解码
+    848x1264 时会一次性分配整幅 latent->pixel 张量，T4 的 14.56 GiB 直接
+    OOM，所以历史上被误判成"硬件只支持 768"。打开 ae.use_tiling 后
+    848x1264 原生解码可用（探针实测 rc 0，715 s）。
+
+    做法：在该模块末尾包一层 load_vae，构造完 VAE 就把分块参数设好。
+    relay 只送脚本源码，所以这里改的是内核里刚 clone 下来的那份源码。
+    """
+    wrapper = '\n\n# ---- PATCHED_TILING: 由 krea2_replica.py 注入 ----\ndef _patched_enable_tiling(vae):\n    try:\n        if hasattr(vae, "use_tiling"):\n            vae.use_tiling = True\n        if hasattr(vae, "tile_sample_min_height"):\n            vae.tile_sample_min_height = __TILE__\n            vae.tile_sample_min_width = __TILE__\n        if hasattr(vae, "tile_overlap_factor_height"):\n            vae.tile_overlap_factor_height = 0.25\n            vae.tile_overlap_factor_width = 0.25\n        if hasattr(vae, "tile_sample_stride_height"):\n            vae.tile_sample_stride_height = int(__TILE__ * 0.75)\n            vae.tile_sample_stride_width = int(__TILE__ * 0.75)\n    except Exception:\n        pass\n    return vae\n\n\n_orig_load_vae = load_vae\n\n\ndef load_vae(*a, **kw):  # noqa: F811  PATCHED_TILING\n    return _patched_enable_tiling(_orig_load_vae(*a, **kw))\n'.replace("__TILE__", str(TILE))
+    cands = [
+        os.path.join(repo, "src", "musubi_tuner", "qwen_image", "qwen_image_autoencoder_kl.py"),
+        os.path.join(repo, "src", "musubi_tuner", "krea2", "krea2_vae.py"),
+    ]
+    done = []
+    for path in cands:
+        if not os.path.exists(path):
+            continue
+        src = open(path, encoding="utf-8").read()
+        if "PATCHED_TILING" in src:
+            done.append({"path": path, "already": True})
+            continue
+        if "def load_vae(" not in src:
+            done.append({"path": path, "no_load_vae": True})
+            continue
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(src.rstrip() + "\n" + wrapper)
+        done.append({"path": path, "patched": True})
+    rec.setdefault("patch", {})["vae_tiling"] = {"tile": TILE, "files": done}
+    print("[stage] PATCHED_TILING tile=%s files=%s" % (TILE, done), flush=True)
+    return done
+
+
 def stage(rec: list, name: str, **extra) -> None:
     rec.append({"stage": name, "at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **extra})
     print(f"[stage] {name} {json.dumps(extra, ensure_ascii=False)}", flush=True)
@@ -266,6 +309,27 @@ def main() -> int:
             json.dump(report, open(os.path.join(OUT, "replica_manifest.json"), "w"), indent=2)
             return 1
 
+    # 必须在任何 generate 子进程之前打补丁，否则 VAE 还是 use_tiling=False
+    if not SKIP_GEN:
+        patch_vae_tiling(REPO, report)
+
+    # LoRA：优先从 Hugging Face 取（内核是全新容器，本地权重带不进来）
+    global LORA_PATH
+    if LORA_REPO and not SKIP_GEN:
+        dest = os.path.join(CKPT, LORA_FILE)
+        try:
+            info = download(LORA_REPO, LORA_FILE, dest, None)
+            LORA_PATH = dest
+            stage(rec, "lora download", **info)
+        except Exception as exc:  # noqa: BLE001
+            report.setdefault("lora", {})["download_error"] = str(exc)[:200]
+            stage(rec, "lora download FAILED", error=str(exc)[:200])
+    elif LORA_REPO:
+        report.setdefault("lora", {})["skipped"] = "K2_SKIP_GEN=1"
+    report.setdefault("lora", {}).update({"repo": LORA_REPO, "file": LORA_FILE,
+                                          "multiplier": LORA_MULT,
+                                          "loaded": bool(LORA_PATH)})
+
     gen_env = dict(os.environ)
     gen_env["PYTHONPATH"] = os.path.join(REPO, "src")
     gen_env["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
@@ -284,14 +348,11 @@ def main() -> int:
                 "prompt": prompt}
 
         if not SKIP_GEN:
-            # Krea 2 的宽高需为 16 的倍数；T4 上把总像素压在 768*768 附近
+            # 原生分辨率直出：以前按 SIZE*SIZE 像素预算缩放，导致 848x1264 的图
+            # 只能出 576x1024 再放大——线条和细节全糊。现在直接用目标尺寸。
+            # 之前以为 768 是 T4 上限，其实是 VAE 没开 tiled_decode（见 patch_vae_tiling）。
             tw, th = (int(v) for v in target.split("x"))
-            if th > tw:
-                gw = int(round(math.sqrt(SIZE * SIZE * tw / th) / 16) * 16)
-                gh = int(round(gw * th / tw / 16) * 16)
-            else:
-                gh = int(round(math.sqrt(SIZE * SIZE * th / tw) / 16) * 16)
-                gw = int(round(gh * tw / th / 16) * 16)
+            gw, gh = tw // 16 * 16, th // 16 * 16
             gw, gh = max(384, gw), max(384, gh)
             item["gen_size"] = [gw, gh]
             seed = 2000 + int(num)
@@ -305,6 +366,8 @@ def main() -> int:
                    "--fp8_scaled", "--blocks_to_swap", str(BLOCKS),
                    "--text_encoder_cpu", "--use_pinned_memory_for_block_swap",
                    "--block_swap_h2d_only", "--block_swap_ring_size", "1"]
+            if LORA_PATH:
+                cmd += ["--lora_weight", LORA_PATH, "--lora_multiplier", str(LORA_MULT)]
             t0 = time.time()
             r = run(cmd, timeout=5400, cwd=REPO, env=gen_env)
             item["gen_rc"] = r["rc"]

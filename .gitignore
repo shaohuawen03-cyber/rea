@@ -104,3 +104,7 @@ google_drive/
 
 # Staging dir for the Drive upload of the replica batch
 replica_publish/
+
+# Krea 2 训练权重：不入库（469 MB），走 GitHub Release + Drive
+cloud-gpu/krea2/weights/*.safetensors
+cloud-gpu/results/**/*.part[0-9][0-9][0-9]
