@@ -108,22 +108,85 @@ CAPTIONS = {
 }
 
 
-def materialize_drive_dataset() -> str | None:
+# 数据集直接从 Google Drive 拉原始 10 张图。
+# 不内联 base64：8 MB 会把脚本撑到 8.2 MB，Kaggle 内核 push 直接 400。
+DRIVE_FILES = {
+    "121": "1jWgLETPZ1fA8Dt2XXVoa8S8483HKPPTs", "122": "1L6CCADV9NujNI1nt2-LjfgAro37ho3fQ",
+    "123": "1pOfB2HalGYYwRo97_GC8kXa-GCBoCdUp", "124": "1eKwFgnqzIiabWEK1rJ6DWQMD82qORvPr",
+    "125": "15ovG0TJ2i9FrVtRjy9XKk3S-yeswt9T4", "126": "12nDDUWiDkMkrLP48O4Nhw5iOqzZYbDH6",
+    "127": "1hhCB0Fgo4wPAnXksqwGlKrlSSS9v8dBd", "128": "1p8c9iD-LP3qZ6HjBzjFWF-tGMB1mp2QJ",
+    "129": "11CqW03F9MCfVJ6b5354AIHoLo9fyzMLl", "130": "1dBRt_EQk89dHuJtt7bWbxUW_BUFwccyC",
+}
+
+# 字幕：统一触发词 + 两个角色的固定描述 + 该张场景。刻意不写气泡文字。
+CAPTIONS = {
+ "121": "bubu_style illustration, a chubby white panda with a brown bow tie and pink cheeks holding a ball of lint yarn, a brown bear with yellow cheeks hugging a white quilt, pastel laundry room with washing machines and wicker baskets",
+ "122": "bubu_style illustration, a chubby white panda with a brown bow tie and pink cheeks holding a cotton candy on a stick standing on a light blue cart, a brown bear with yellow cheeks holding a paper bag, blue sky with pastel clouds",
+ "123": "bubu_style illustration, a chubby white panda with a brown bow tie and pink cheeks peeking out of a cardboard box, a brown bear with yellow cheeks holding a clear umbrella, cozy apartment hallway with pastel doors",
+ "124": "bubu_style illustration, a chubby white panda with a brown bow tie and pink cheeks sleeping on a big loaf of bread, a brown bear with yellow cheeks in a checkered apron, warm bakery with bread shelves and an oven",
+ "125": "bubu_style illustration, a chubby white panda with a brown bow tie and pink cheeks reaching for a capsule toy from a pastel gachapon machine, a brown bear with yellow cheeks cheering with raised arms, mint green shop with bunting flags",
+ "126": "bubu_style illustration, a chubby white panda with a brown bow tie and pink cheeks riding a wooden toy train, a brown bear with yellow cheeks in the wagon behind, children's room with tracks and blocks",
+ "127": "bubu_style illustration, a chubby white panda with a brown bow tie and pink cheeks hugging a pink heart on a crescent moon, a brown bear with yellow cheeks holding a charging cable, starry night sky with purple clouds",
+ "128": "bubu_style illustration, a chubby white panda with a brown bow tie and pink cheeks pulling a rainbow ribbon, a brown bear with yellow cheeks mending it with an awl, craft shop with thread spools and buttons",
+ "129": "bubu_style illustration, a chubby white panda with a brown bow tie and pink cheeks driving a round bubble submarine, a brown bear with yellow cheeks swimming beside it, underwater with a yellow rubber duck",
+ "130": "bubu_style illustration, a chubby white panda with a brown bow tie and pink cheeks hugging a pink heart, a brown bear with yellow cheeks holding a paper bag, night city street with a star street lamp and a vending machine",
+}
+
+
+def _drive_download(fid, dst):
+    """下载 Drive 文件，兼容大文件的 HTML 确认页。
+
+    直接 GET /uc?id=... 时，超过阈值的文件会回一个确认页 HTML 而不是图片，
+    上一轮 10/10 都是这么拿到 HTML 的。这里先探测 Content-Type，是 HTML
+    就抓 confirm token，再用 usercontent 直链兜底。
+    """
+    import re as _re
+    ua = {"User-Agent": "arena-krea2"}
+    first = "https://drive.google.com/uc?export=download&id=" + fid
+    html = ""
+    with urllib.request.urlopen(urllib.request.Request(first, headers=ua), timeout=300) as r:
+        ctype = (r.headers.get("Content-Type") or "").lower()
+        if "text/html" not in ctype:
+            with open(dst, "wb") as f:
+                shutil.copyfileobj(r, f)
+            if os.path.getsize(dst) > 20000:
+                return
+        else:
+            html = r.read().decode("utf-8", "ignore")
+
+    token = None
+    for pat in (r'name="confirm"\s+value="([^"]+)"', r"confirm=([0-9A-Za-z_-]+)",
+                r'id="download-form"[^>]*action="([^"]+)"'):
+        m = _re.search(pat, html)
+        if m:
+            token = m.group(1)
+            break
+    if token and token.startswith("http"):
+        url = token
+    elif token:
+        url = ("https://drive.usercontent.google.com/download?id=" + fid
+               + "&export=download&confirm=" + token)
+    else:
+        url = "https://drive.usercontent.google.com/download?id=" + fid + "&export=download"
+    with urllib.request.urlopen(urllib.request.Request(url, headers=ua), timeout=600) as r, \
+            open(dst, "wb") as f:
+        shutil.copyfileobj(r, f)
+    if os.path.getsize(dst) < 20000:
+        raise RuntimeError("drive returned %d bytes (likely HTML)" % os.path.getsize(dst))
+
+
+def materialize_drive_dataset():
     """从 Drive 下载原图 -> 裁掉气泡区 -> 配字幕，得到干净训练集。"""
     from PIL import Image
     root = os.path.join(WORK, "dataset", "bubu")
     os.makedirs(root, exist_ok=True)
     done = 0
     for num, fid in DRIVE_FILES.items():
-        dst = os.path.join(root, f"{num}_bu.png")
+        dst = os.path.join(root, num + "_bu.png")
         try:
             if not os.path.exists(dst):
-                url = f"https://drive.google.com/uc?id={fid}&export=download"
-                raw = os.path.join(root, f"{num}_src.bin")
-                with urllib.request.urlopen(
-                        urllib.request.Request(url, headers={"User-Agent": "arena-krea2"}),
-                        timeout=300) as r, open(raw, "wb") as f:
-                    shutil.copyfileobj(r, f)
+                raw = os.path.join(root, num + "_src.bin")
+                _drive_download(fid, raw)
                 im = Image.open(raw).convert("RGB")
                 w, h = im.size
                 # 裁掉上方 42%（气泡带），居中裁成 2:3，让 LoRA 专注角色与场景
@@ -133,11 +196,12 @@ def materialize_drive_dataset() -> str | None:
                 x0 = (cw - tw) // 2
                 crop.crop((x0, 0, x0 + tw, ch)).save(dst)
                 os.remove(raw)
-            with open(os.path.join(root, f"{num}_bu.txt"), "w", encoding="utf-8") as f:
+            with open(os.path.join(root, num + "_bu.txt"), "w", encoding="utf-8") as f:
                 f.write(CAPTIONS[num])
             done += 1
         except Exception as exc:  # noqa: BLE001
-            stage(f"dataset {num} failed", error=f"{type(exc).__name__}: {str(exc)[:150]}")
+            stage("dataset %s failed" % num,
+                  error="%s: %s" % (type(exc).__name__, str(exc)[:150]))
     stage("drive dataset", ok=done, total=len(DRIVE_FILES), dir=root)
     return root if done >= 6 else None
 
@@ -297,8 +361,10 @@ def main() -> int:
         "--network_dim", str(RANK), "--network_alpha", str(RANK),
         "--max_train_epochs", str(EPOCHS), "--seed", "42",
         "--output_dir", out_dir, "--output_name", f"bubu_lora_r{RANK}_{RES}",
-        # T4 关键：无 fp8 硬件，用 ConvRot int8 + block swap
-        "--convrot_int8", "--blocks_to_swap", str(BLOCKS),
+        # T4：block swap 把主块换到 CPU。不要用 --convrot_int8：
+        # 它走 Triton kernel，在 T4(sm_75) 上 make_ttgir -> PassManager::run failed。
+        "--blocks_to_swap", str(BLOCKS),
+        *(["--window_attn_size", str(WINDOW)] if WINDOW > 0 else []),
     ]
     if SMOKE:
         train_cmd += ["--max_train_steps", "2"]

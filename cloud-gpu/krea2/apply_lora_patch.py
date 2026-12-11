@@ -1,21 +1,27 @@
 #!/usr/bin/env python3
-"""把 krea2_lora_train.py 改成「从 Drive 拉数据集」的正式训练版。
+"""把 krea2_lora_train.py 改成「从 Drive 拉数据集 + T4 可训练」的正式版。
 
-为什么需要这个补丁脚本：轮询/派发流程会 `git reset --hard origin/<branch>`，
-本地未提交的改动会被冲掉。把改造固化成脚本，重跑幂等。
+为什么需要补丁脚本：派发/轮询流程会 `git reset --hard origin/<branch>`，
+本地未提交的改动会被冲掉。把改造固化成幂等脚本，重跑安全。
+
+本脚本修掉两个实测故障（results/krea2-bubu-lora-out1/krea2_lora.json）：
+  1. Drive 直链对较大文件返回 HTML 确认页 -> 10/10 图 UnidentifiedImageError。
+     改为探测 Content-Type，是 HTML 就抓 confirm token，再走 usercontent 直链。
+  2. `--convrot_int8` 走 Triton，在 T4(sm_75) 上 make_ttgir -> PassManager::run
+     failed，训练 0/32 步即崩。去掉它，只用 block swap。
 
 用法：python3 cloud-gpu/krea2/apply_lora_patch.py
 """
 
 from __future__ import annotations
 
-import re
 import sys
 
 TARGET = "cloud-gpu/jobs/krea2_lora_train.py"
 
-DRIVE_BLOCK = '''# 数据集直接从 Google Drive 拉原始 10 张图（文件 ID 已公开可下载）。
-# 不在仓库里内联 base64：8 MB 会把脚本撑到 8.2 MB，Kaggle 内核 push 直接 400 拒绝。
+# --- 替换掉原来的「数据集来源」整块（从 materialize_* / fetch_dataset 起） ---
+DRIVE_BLOCK = r'''# 数据集直接从 Google Drive 拉原始 10 张图。
+# 不内联 base64：8 MB 会把脚本撑到 8.2 MB，Kaggle 内核 push 直接 400。
 DRIVE_FILES = {
     "121": "1jWgLETPZ1fA8Dt2XXVoa8S8483HKPPTs", "122": "1L6CCADV9NujNI1nt2-LjfgAro37ho3fQ",
     "123": "1pOfB2HalGYYwRo97_GC8kXa-GCBoCdUp", "124": "1eKwFgnqzIiabWEK1rJ6DWQMD82qORvPr",
@@ -39,22 +45,60 @@ CAPTIONS = {
 }
 
 
-def materialize_drive_dataset() -> str | None:
+def _drive_download(fid, dst):
+    """下载 Drive 文件，兼容大文件的 HTML 确认页。
+
+    直接 GET /uc?id=... 时，超过阈值的文件会回一个确认页 HTML 而不是图片，
+    上一轮 10/10 都是这么拿到 HTML 的。这里先探测 Content-Type，是 HTML
+    就抓 confirm token，再用 usercontent 直链兜底。
+    """
+    import re as _re
+    ua = {"User-Agent": "arena-krea2"}
+    first = "https://drive.google.com/uc?export=download&id=" + fid
+    html = ""
+    with urllib.request.urlopen(urllib.request.Request(first, headers=ua), timeout=300) as r:
+        ctype = (r.headers.get("Content-Type") or "").lower()
+        if "text/html" not in ctype:
+            with open(dst, "wb") as f:
+                shutil.copyfileobj(r, f)
+            if os.path.getsize(dst) > 20000:
+                return
+        else:
+            html = r.read().decode("utf-8", "ignore")
+
+    token = None
+    for pat in (r'name="confirm"\s+value="([^"]+)"', r"confirm=([0-9A-Za-z_-]+)",
+                r'id="download-form"[^>]*action="([^"]+)"'):
+        m = _re.search(pat, html)
+        if m:
+            token = m.group(1)
+            break
+    if token and token.startswith("http"):
+        url = token
+    elif token:
+        url = ("https://drive.usercontent.google.com/download?id=" + fid
+               + "&export=download&confirm=" + token)
+    else:
+        url = "https://drive.usercontent.google.com/download?id=" + fid + "&export=download"
+    with urllib.request.urlopen(urllib.request.Request(url, headers=ua), timeout=600) as r, \
+            open(dst, "wb") as f:
+        shutil.copyfileobj(r, f)
+    if os.path.getsize(dst) < 20000:
+        raise RuntimeError("drive returned %d bytes (likely HTML)" % os.path.getsize(dst))
+
+
+def materialize_drive_dataset():
     """从 Drive 下载原图 -> 裁掉气泡区 -> 配字幕，得到干净训练集。"""
     from PIL import Image
     root = os.path.join(WORK, "dataset", "bubu")
     os.makedirs(root, exist_ok=True)
     done = 0
     for num, fid in DRIVE_FILES.items():
-        dst = os.path.join(root, f"{num}_bu.png")
+        dst = os.path.join(root, num + "_bu.png")
         try:
             if not os.path.exists(dst):
-                url = f"https://drive.google.com/uc?id={fid}&export=download"
-                raw = os.path.join(root, f"{num}_src.bin")
-                with urllib.request.urlopen(
-                        urllib.request.Request(url, headers={"User-Agent": "arena-krea2"}),
-                        timeout=300) as r, open(raw, "wb") as f:
-                    shutil.copyfileobj(r, f)
+                raw = os.path.join(root, num + "_src.bin")
+                _drive_download(fid, raw)
                 im = Image.open(raw).convert("RGB")
                 w, h = im.size
                 # 裁掉上方 42%（气泡带），居中裁成 2:3，让 LoRA 专注角色与场景
@@ -64,78 +108,88 @@ def materialize_drive_dataset() -> str | None:
                 x0 = (cw - tw) // 2
                 crop.crop((x0, 0, x0 + tw, ch)).save(dst)
                 os.remove(raw)
-            with open(os.path.join(root, f"{num}_bu.txt"), "w", encoding="utf-8") as f:
+            with open(os.path.join(root, num + "_bu.txt"), "w", encoding="utf-8") as f:
                 f.write(CAPTIONS[num])
             done += 1
         except Exception as exc:  # noqa: BLE001
-            stage(f"dataset {num} failed", error=f"{type(exc).__name__}: {str(exc)[:150]}")
+            stage("dataset %s failed" % num,
+                  error="%s: %s" % (type(exc).__name__, str(exc)[:150]))
     stage("drive dataset", ok=done, total=len(DRIVE_FILES), dir=root)
     return root if done >= 6 else None
 
 
 '''
 
+SUBS = [
+    ('RES = int(os.environ.get("K2_RES", "512"))          # T4 上 512 起步，显存够了再抬',
+     'RES = int(os.environ.get("K2_RES", "768"))          # 768 起步；OOM 回落 640/512'),
+    ('EPOCHS = int(os.environ.get("K2_EPOCHS", "1"))       # 冒烟默认 1；正式跑由外部注入',
+     'EPOCHS = int(os.environ.get("K2_EPOCHS", "16"))      # docs 推荐 16 epoch'),
+    ('SMOKE = os.environ.get("K2_SMOKE", "1") == "1"',
+     'SMOKE = os.environ.get("K2_SMOKE", "0") == "1"       # 默认正式训练\n'
+     'WINDOW = int(os.environ.get("K2_WINDOW", "0"))        # >0 开窗口注意力省显存'),
+    ('"--output_dir", out_dir, "--output_name", "krea2_lora_smoke",',
+     '"--output_dir", out_dir, "--output_name", "bubu_lora_r%d_%d" % (RANK, RES),'),
+    # 去掉 Triton 崩溃源，并加窗口注意力开关
+    ('        # T4 关键：无 fp8 硬件，用 ConvRot int8 + block swap\n'
+     '        "--convrot_int8", "--blocks_to_swap", str(BLOCKS),\n    ]',
+     '        # T4：block swap 把主块换到 CPU。不要用 --convrot_int8：\n'
+     '        # 它走 Triton kernel，在 T4(sm_75) 上 make_ttgir -> PassManager::run failed。\n'
+     '        "--blocks_to_swap", str(BLOCKS),\n'
+     '        *(["--window_attn_size", str(WINDOW)] if WINDOW > 0 else []),\n    ]'),
+    ('    inline = materialize_inline_dataset()', '    inline = materialize_drive_dataset()'),
+]
+
 
 def main() -> int:
     s = open(TARGET, encoding="utf-8").read()
     changed = []
 
-    # 1) 去掉可能残留的内联数据集
-    if "DATASET_B64" in s:
-        s = re.sub(r'DATASET_B64 = """.*?"""\n\n', "", s, flags=re.S)
-        changed.append("drop inline dataset")
+    # 1) 数据集区块整块替换（把 _drive_download 一定带进去）
+    if "def _drive_download" not in s:
+        start = None
+        for cand in ("def materialize_inline_dataset()",
+                     "def materialize_drive_dataset()",
+                     "def fetch_dataset()"):
+            if cand in s:
+                start = s.index(cand)
+                break
+        if start is not None:
+            s = s[:start] + DRIVE_BLOCK + s[s.index("def fetch_dataset()"):]
+            changed.append("drive dataset + confirm-token download")
 
-    # 2) 正式训练默认值
-    subs = [
-        ('RES = int(os.environ.get("K2_RES", "512"))          # T4 上 512 起步，显存够了再抬',
-         'RES = int(os.environ.get("K2_RES", "768"))          # 768 起步；OOM 回落 640/512'),
-        ('EPOCHS = int(os.environ.get("K2_EPOCHS", "1"))       # 冒烟默认 1；正式跑由外部注入',
-         'EPOCHS = int(os.environ.get("K2_EPOCHS", "16"))      # docs 推荐 16 epoch'),
-        ('SMOKE = os.environ.get("K2_SMOKE", "1") == "1"',
-         'SMOKE = os.environ.get("K2_SMOKE", "0") == "1"       # 默认正式训练'),
-        ('"--output_dir", out_dir, "--output_name", "krea2_lora_smoke",',
-         '"--output_dir", out_dir, "--output_name", f"bubu_lora_r{RANK}_{RES}",'),
-    ]
-    for a, b in subs:
-        if a in s:
+    # 2) 其余定点替换
+    for a, b in SUBS:
+        if a in s and b not in s:
             s = s.replace(a, b)
-            changed.append(a[:40])
+            changed.append(a.strip().splitlines()[0][:44])
 
-    # 3) 数据集来源改为 Drive
-    if "materialize_drive_dataset" not in s:
-        start = s.index("def materialize_inline_dataset()") if "def materialize_inline_dataset()" in s \
-            else s.index("def fetch_dataset()")
-        end = s.index("def fetch_dataset()")
-        s = s[:start] + DRIVE_BLOCK + s[end:]
-        changed.append("drive dataset")
-    inline_call = re.search(r"    inline = materialize_\w+\(\)", s)
-    if inline_call and "materialize_drive_dataset()" not in inline_call.group(0):
-        s = s.replace(inline_call.group(0), "    inline = materialize_drive_dataset()")
-        changed.append("switch call")
-
-    # 4) 数据集校验（图/字幕配对）
+    # 3) 字幕配对校验
     if "captions missing" not in s:
-        old = '''    report["dataset"] = {"image_dir": image_dir,
-                         "images": len([f for f in os.listdir(image_dir)
-                                        if f.lower().endswith((".png", ".jpg", ".jpeg"))])}'''
-        new = '''    imgs = [f for f in os.listdir(image_dir) if f.lower().endswith((".png", ".jpg", ".jpeg"))]
-    caps = [f for f in os.listdir(image_dir) if f.endswith(".txt")]
-    report["dataset"] = {"image_dir": image_dir, "images": len(imgs), "captions": len(caps)}
-    stage("dataset ready", images=len(imgs), captions=len(caps))
-    if len(caps) < len(imgs):
-        report["error"] = "captions missing"
-        json.dump(report, open(os.path.join(OUT, "krea2_lora.json"), "w"), indent=2)
-        return 1'''
+        old = ('    report["dataset"] = {"image_dir": image_dir,\n'
+               '                         "images": len([f for f in os.listdir(image_dir)\n'
+               '                                        if f.lower().endswith((".png", ".jpg", ".jpeg"))])}')
+        new = ('    imgs = [f for f in os.listdir(image_dir) if f.lower().endswith((".png", ".jpg", ".jpeg"))]\n'
+               '    caps = [f for f in os.listdir(image_dir) if f.endswith(".txt")]\n'
+               '    report["dataset"] = {"image_dir": image_dir, "images": len(imgs), "captions": len(caps)}\n'
+               '    stage("dataset ready", images=len(imgs), captions=len(caps))\n'
+               '    if len(caps) < len(imgs):\n'
+               '        report["error"] = "captions missing"\n'
+               '        json.dump(report, open(os.path.join(OUT, "krea2_lora.json"), "w"), indent=2)\n'
+               '        return 1')
         if old in s:
             s = s.replace(old, new)
-            changed.append("dataset check")
+            changed.append("caption pairing check")
 
-    if "import base64" in s and "base64." not in s.replace("import base64", ""):
-        s = s.replace("import base64\n", "")
-        changed.append("drop unused base64 import")
+    # 4) 清掉不再需要的内联 base64
+    if "DATASET_B64" in s:
+        import re as _re
+        s = _re.sub(r'DATASET_B64 = """.*?"""\n\n', "", s, flags=_re.S)
+        changed.append("drop inline base64 blob")
 
     open(TARGET, "w", encoding="utf-8").write(s)
-    print(f"{TARGET}: {len(s)} bytes; changes: {changed or 'none (already patched)'}")
+    print("%s: %d bytes" % (TARGET, len(s)))
+    print("changes:", changed or "none (already patched)")
     return 0
 
 
