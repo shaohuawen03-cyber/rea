@@ -285,7 +285,8 @@ def main() -> int:
     gen_env["PYTHONPATH"] = os.path.join(REPO, "src")
     gen_env["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
     gen_script = os.path.join(REPO, "src", "musubi_tuner", "krea2_generate_image.py")
-    raw_dir = os.path.join(WORK, "raw")
+    # raw 图放 /kaggle/working：第二次运行是全新容器，/tmp 会被清空。
+    raw_dir = os.path.join("/kaggle/working", "raw")
     os.makedirs(raw_dir, exist_ok=True)
 
     want = {s.strip() for s in ONLY.split(",") if s.strip()}
