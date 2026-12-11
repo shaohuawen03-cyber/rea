@@ -27406,13 +27406,14 @@
       "wait": false,
       "timeout_sec": 900,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "kernel_slug": "krea2-replica-v2-smoke-st1",
       "credential_slot": 2,
       "target_kernel_slug": "krea2-replica-v2-smoke",
       "note": "poll 1",
       "created_at_utc": "2026-12-11T12:25:24Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-11T12:26:15Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"
