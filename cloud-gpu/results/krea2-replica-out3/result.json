@@ -1,0 +1,32 @@
+{
+  "job_id": "krea2-replica-out3",
+  "provider": "kaggle",
+  "mode": "output",
+  "kernel_ref": "shaohuawen/krea2-replica-20261210",
+  "copied_files": [
+    "krea2-replica-20261210.log",
+    "raw_20261211-011545-924_2121.png",
+    "raw_20261211-012459-010_2122.png",
+    "raw_20261211-013417-018_2123.png",
+    "raw_20261211-014329-553_2124.png",
+    "raw_20261211-015247-132_2125.png",
+    "raw_20261211-020204-278_2126.png",
+    "raw_20261211-021119-519_2127.png",
+    "raw_20261211-022033-641_2128.png",
+    "raw_20261211-022951-059_2129.png",
+    "raw_20261211-023911-480_2130.png",
+    "replica_121_noisy washing machine_K2复刻.jpg",
+    "replica_122_cloud cotton candy_K2复刻.jpg",
+    "replica_123_rainy delivery_K2复刻.jpg",
+    "replica_124_bread pillow bakery_K2复刻.jpg",
+    "replica_125_courage gachapon_K2复刻.jpg",
+    "replica_126_strawberry toy train_K2复刻.jpg",
+    "replica_127_moon charging station_K2复刻.jpg",
+    "replica_128_rainbow repair shop_K2复刻.jpg",
+    "replica_129_bubble submarine_K2复刻.jpg",
+    "replica_130_goodnight vending machine_K2复刻.jpg",
+    "replica_replica_manifest.json"
+  ],
+  "cli_output": "Downloading 20261211-011545-924_2121.png to /tmp/kag_out_3g1d_0s6/raw\n\nOutput file downloaded to /tmp/kag_out_3g1d_0s6/raw/20261211-011545-924_2121.png\nDownloading 20261211-012459-010_2122.png to /tmp/kag_out_3g1d_0s6/raw\n\nOutput file downloaded to /tmp/kag_out_3g1d_0s6/raw/20261211-012459-010_2122.png\nDownloading 20261211-013417-018_2123.png to /tmp/kag_out_3g1d_0s6/raw\n\nOutput file downloaded to /tmp/kag_out_3g1d_0s6/raw/20261211-013417-018_2123.png\nDownloading 20261211-014329-553_2124.png to /tmp/kag_out_3g1d_0s6/raw\n\nOutput file downloaded to /tmp/kag_out_3g1d_0s6/raw/20261211-014329-553_2",
+  "fetched_at_utc": "2026-12-11T02:43:24Z"
+}

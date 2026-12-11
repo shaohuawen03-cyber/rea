@@ -1,0 +1,37 @@
+[{"stream_name":"stdout","time":2.622084269,"data":"[stage] clone {\"rc\": 0}\n"}
+,{"stream_name":"stdout","time":18.592805654,"data":"[stage] pip {\"rc\": 0}\n"}
+,{"stream_name":"stdout","time":502.890395726,"data":"[stage] download dit_turbo {\"bytes\": 26283332608, \"gib\": 24.48}\n"}
+,{"stream_name":"stdout","time":667.872145358,"data":"[stage] download text_encoder {\"bytes\": 8875719384, \"gib\": 8.27}\n"}
+,{"stream_name":"stdout","time":672.912212301,"data":"[stage] download vae {\"bytes\": 253806246, \"gib\": 0.24}\n"}
+,{"stream_name":"stdout","time":1206.658056653,"data":"[stage] generate 121 noisy washing machine {\"rc\": 0, \"seconds\": 533.7}\n"}
+,{"stream_name":"stdout","time":1759.492083414,"data":"[stage] generate 122 cloud cotton candy {\"rc\": 0, \"seconds\": 552.7}\n"}
+,{"stream_name":"stdout","time":2317.593727067,"data":"[stage] generate 123 rainy delivery {\"rc\": 0, \"seconds\": 558.0}\n"}
+,{"stream_name":"stdout","time":2870.138174057,"data":"[stage] generate 124 bread pillow bakery {\"rc\": 0, \"seconds\": 552.5}\n"}
+,{"stream_name":"stdout","time":3427.784381579,"data":"[stage] generate 125 courage gachapon {\"rc\": 0, \"seconds\": 557.6}\n"}
+,{"stream_name":"stdout","time":3984.915363452,"data":"[stage] generate 126 strawberry toy train {\"rc\": 0, \"seconds\": 557.1}\n"}
+,{"stream_name":"stdout","time":4540.216062679,"data":"[stage] generate 127 moon charging station {\"rc\": 0, \"seconds\": 555.2}\n"}
+,{"stream_name":"stdout","time":5094.18352516,"data":"[stage] generate 128 rainbow repair shop {\"rc\": 0, \"seconds\": 553.9}\n"}
+,{"stream_name":"stdout","time":5651.658587444,"data":"[stage] generate 129 bubble submarine {\"rc\": 0, \"seconds\": 557.4}\n"}
+,{"stream_name":"stdout","time":6211.943393594,"data":"[stage] generate 130 goodnight vending machine {\"rc\": 0, \"seconds\": 560.2}\n"}
+,{"stream_name":"stdout","time":6212.002662427,"data":"{\n"}
+,{"stream_name":"stdout","time":6212.002687165,"data":"  \"delivered\": [\n"}
+,{"stream_name":"stdout","time":6212.002692456,"data":"    \"121_noisy washing machine_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":6212.002697773,"data":"    \"122_cloud cotton candy_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":6212.002707906,"data":"    \"123_rainy delivery_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":6212.002711349,"data":"    \"124_bread pillow bakery_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":6212.002714688,"data":"    \"125_courage gachapon_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":6212.002717618,"data":"    \"126_strawberry toy train_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":6212.002720497,"data":"    \"127_moon charging station_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":6212.002723452,"data":"    \"128_rainbow repair shop_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":6212.002726266,"data":"    \"129_bubble submarine_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":6212.002729083,"data":"    \"130_goodnight vending machine_K2复刻.jpg\"\n"}
+,{"stream_name":"stdout","time":6212.002731998,"data":"  ],\n"}
+,{"stream_name":"stdout","time":6212.002734857,"data":"  \"total_seconds\": 5538.3\n"}
+,{"stream_name":"stdout","time":6212.002737685,"data":"}\n"}
+,{"stream_name":"stderr","time":6214.131004587,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":6214.131048689,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":6214.339150568,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":6214.339174128,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":6215.121384368,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":6216.037298353,"data":"[NbConvertApp] Writing 350108 bytes to __results__.html\n"}
+]
