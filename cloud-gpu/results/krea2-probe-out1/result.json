@@ -1,0 +1,14 @@
+{
+  "job_id": "krea2-probe-out1",
+  "provider": "kaggle",
+  "mode": "output",
+  "kernel_ref": "shaohuawen/krea2-hires-probe",
+  "copied_files": [
+    "20261211-031231-517_2121.png",
+    "krea2-hires-probe.log",
+    "krea2_probe.json",
+    "probe_20261211-031231-517_2121.png"
+  ],
+  "cli_output": "Downloading 20261211-031231-517_2121.png to /tmp/kag_out_rk0g07av\n\nOutput file downloaded to /tmp/kag_out_rk0g07av/20261211-031231-517_2121.png\nDownloading krea2_probe.json to /tmp/kag_out_rk0g07av\n\nOutput file downloaded to /tmp/kag_out_rk0g07av/krea2_probe.json\nDownloading 20261211-031231-517_2121.png to /tmp/kag_out_rk0g07av/probe\n\nOutput file downloaded to /tmp/kag_out_rk0g07av/probe/20261211-031231-517_2121.png\nKernel log downloaded to /tmp/kag_out_rk0g07av/krea2-hires-probe.log",
+  "fetched_at_utc": "2026-12-11T03:23:17Z"
+}

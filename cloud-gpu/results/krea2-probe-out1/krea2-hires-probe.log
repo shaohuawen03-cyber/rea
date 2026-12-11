@@ -1,0 +1,20 @@
+[{"stream_name":"stdout","time":289.314838334,"data":"dit {'gib': 24.48}\n"}
+,{"stream_name":"stdout","time":366.628016341,"data":"te {'gib': 8.27}\n"}
+,{"stream_name":"stdout","time":368.801045354,"data":"vae {'gib': 0.24}\n"}
+,{"stream_name":"stdout","time":1083.804356165,"data":"{\n"}
+,{"stream_name":"stdout","time":1083.805367303,"data":" \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":1083.805380529,"data":" \"seconds\": 715.0,\n"}
+,{"stream_name":"stdout","time":1083.80538671,"data":" \"files\": [\n"}
+,{"stream_name":"stdout","time":1083.805393722,"data":"  {\n"}
+,{"stream_name":"stdout","time":1083.805396533,"data":"   \"file\": \"20261211-031231-517_2121.png\",\n"}
+,{"stream_name":"stdout","time":1083.805399539,"data":"   \"bytes\": 869220\n"}
+,{"stream_name":"stdout","time":1083.805402387,"data":"  }\n"}
+,{"stream_name":"stdout","time":1083.805428358,"data":" ]\n"}
+,{"stream_name":"stdout","time":1083.80543317,"data":"}\n"}
+,{"stream_name":"stderr","time":1086.220123782,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1086.22015518,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1086.507656533,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1086.507689788,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1087.348620513,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1088.479292165,"data":"[NbConvertApp] Writing 286459 bytes to __results__.html\n"}
+]
