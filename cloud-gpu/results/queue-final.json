@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-11T08:51:56Z",
+  "updated_at_utc": "2026-12-11T08:53:45Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -27046,32 +27046,6 @@
       "finished_at_utc": "2026-12-11T06:18:09Z"
     },
     {
-      "id": "krea2-bubu-lora",
-      "provider": "kaggle",
-      "mode": "run",
-      "accelerator": "NvidiaTeslaT4",
-      "script_path": "cloud-gpu/jobs/krea2_lora_train.py",
-      "script_args": [],
-      "extra_pip": [],
-      "serve_minutes": 0,
-      "wait": false,
-      "timeout_sec": 21600,
-      "env": {
-        "K2_RES": "448",
-        "K2_EPOCHS": "16",
-        "K2_BLOCKS_TO_SWAP": "26",
-        "K2_SMOKE": "0",
-        "K2_WINDOW": "0"
-      },
-      "status": "pushed_async",
-      "kernel_slug": "krea2-bubu-lora",
-      "credential_slot": 2,
-      "note": "v9: --fp8_base --fp8_scaled together (docs: both required) to halve DiT weight memory; avoids the Triton path that crashes on sm_75.",
-      "created_at_utc": "2026-12-11T06:19:25Z",
-      "workflow_run": null,
-      "finished_at_utc": "2026-12-11T06:20:01Z"
-    },
-    {
       "id": "krea2-bubu-lora-st10",
       "provider": "kaggle",
       "mode": "status",
@@ -27260,6 +27234,32 @@
       "created_at_utc": "2026-12-11T08:51:56Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-11T08:52:35Z"
+    },
+    {
+      "id": "krea2-bubu-lora",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "NvidiaTeslaT4",
+      "script_path": "cloud-gpu/jobs/krea2_lora_train.py",
+      "script_args": [],
+      "extra_pip": [],
+      "serve_minutes": 0,
+      "wait": false,
+      "timeout_sec": 21600,
+      "env": {
+        "K2_RES": "448",
+        "K2_EPOCHS": "16",
+        "K2_BLOCKS_TO_SWAP": "26",
+        "K2_SMOKE": "0",
+        "K2_WINDOW": "0"
+      },
+      "status": "pushed_async",
+      "kernel_slug": "krea2-bubu-lora",
+      "credential_slot": 2,
+      "note": "v10: identical recipe to the successful run, now also splitting the 469 MB LoRA into 1.9 MiB parts inline (a later kernel cannot see /kaggle/working from a previous run).",
+      "created_at_utc": "2026-12-11T08:53:45Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-11T08:54:18Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"
