@@ -319,6 +319,10 @@ def main() -> int:
         "--output_dir", out_dir, "--output_name", f"bubu_lora_r{RANK}_{RES}",
         # T4：block swap 把主块换到 CPU。不要用 --convrot_int8：
         # 它走 Triton kernel，在 T4(sm_75) 上 make_ttgir -> PassManager::run failed。
+        # fp8_base + fp8_scaled 必须成对出现（只给 fp8 会被拒：会把 norm 也降到 fp8）。
+        # 作用范围是 28 个主块，text-fusion 保持 bf16。显存砍半，且不依赖 Triton
+        # （--convrot_int8 在 T4/sm_75 上 make_ttgir 直接崩）。
+        "--fp8_base", "--fp8_scaled",
         "--blocks_to_swap", str(BLOCKS),
         *(["--window_attn_size", str(WINDOW)] if WINDOW > 0 else []),
     ]

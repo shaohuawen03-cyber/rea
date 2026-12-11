@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-11T06:17:29Z",
+  "updated_at_utc": "2026-12-11T06:19:25Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -27004,32 +27004,6 @@
       "finished_at_utc": "2026-12-11T05:45:12Z"
     },
     {
-      "id": "krea2-bubu-lora",
-      "provider": "kaggle",
-      "mode": "run",
-      "accelerator": "NvidiaTeslaT4",
-      "script_path": "cloud-gpu/jobs/krea2_lora_train.py",
-      "script_args": [],
-      "extra_pip": [],
-      "serve_minutes": 0,
-      "wait": false,
-      "timeout_sec": 21600,
-      "env": {
-        "K2_RES": "448",
-        "K2_EPOCHS": "16",
-        "K2_BLOCKS_TO_SWAP": "26",
-        "K2_SMOKE": "0",
-        "K2_WINDOW": "0"
-      },
-      "status": "pushed_async",
-      "kernel_slug": "krea2-bubu-lora",
-      "credential_slot": 2,
-      "note": "v8: swap capped at 26 (assert in krea2_mmdit.py forbids more than num_main_blocks-2). Host OOM was already fixed by dropping cpu_offload.",
-      "created_at_utc": "2026-12-11T05:46:14Z",
-      "workflow_run": null,
-      "finished_at_utc": "2026-12-11T05:46:53Z"
-    },
-    {
       "id": "krea2-bubu-lora-st9",
       "provider": "kaggle",
       "mode": "status",
@@ -27070,6 +27044,31 @@
       "created_at_utc": "2026-12-11T06:17:29Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-11T06:18:09Z"
+    },
+    {
+      "id": "krea2-bubu-lora",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "NvidiaTeslaT4",
+      "script_path": "cloud-gpu/jobs/krea2_lora_train.py",
+      "script_args": [],
+      "extra_pip": [],
+      "serve_minutes": 0,
+      "wait": false,
+      "timeout_sec": 21600,
+      "env": {
+        "K2_RES": "448",
+        "K2_EPOCHS": "16",
+        "K2_BLOCKS_TO_SWAP": "26",
+        "K2_SMOKE": "0",
+        "K2_WINDOW": "0"
+      },
+      "status": "pending",
+      "kernel_slug": "krea2-bubu-lora",
+      "credential_slot": 2,
+      "note": "v9: --fp8_base --fp8_scaled together (docs: both required) to halve DiT weight memory; avoids the Triton path that crashes on sm_75.",
+      "created_at_utc": "2026-12-11T06:19:25Z",
+      "workflow_run": null
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"
