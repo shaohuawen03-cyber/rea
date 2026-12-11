@@ -1,0 +1,292 @@
+{
+  "started_at_utc": "2026-12-10T12:15:27Z",
+  "config": {
+    "size": 768,
+    "steps": 8,
+    "blocks_to_swap": 26
+  },
+  "items": [
+    {
+      "num": "121",
+      "slug": "noisy washing machine",
+      "target": "768x1376",
+      "left": "烦恼洗掉！",
+      "right": "快乐烘干！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, tiny brown bow tie at the neck, short stubby arms and legs happily holding up a tangled ball of grey lint yarn, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs hugging a soft white cloud-like quilt, laundry room with a pastel washing machine, a pink detergent bottle, wicker baskets full of clothes, split pastel yellow and blue wall, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        576,
+        1024
+      ],
+      "gen_rc": 0,
+      "gen_seconds": 621.5,
+      "seed": 2121,
+      "finished_at_utc": "2026-12-10T12:32:08Z",
+      "raw_png": "/tmp/krea2/raw/20261210-123157-523_2121.png",
+      "compose_error": "RuntimeError: 中文字体缺失：需要 NotoSansSC-Bold.ttf",
+      "compose_traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 333, in main\n    item.update(compose(raw, item[\"target\"], item[\"left\"], item[\"right\"], out_path))\n                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/_payload.py\", line 229, in compose\n    font = load_font(fs)\n  File \"/tmp/_payload.py\", line 158, in load_font\n    raise RuntimeError(\"中文字体缺失：需要 NotoSansSC-Bold.ttf\")\nRuntimeError: 中文字体缺失：需要 NotoSansSC-Bold.ttf\n"
+    },
+    {
+      "num": "122",
+      "slug": "cloud cotton candy",
+      "target": "768x1376",
+      "left": "云朵能吃吗？",
+      "right": "先分我一口！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, tiny brown bow tie at the neck, short stubby arms and legs standing on a little light blue market cart holding a fluffy pale blue cotton candy on a stick, {BEAR} standing in front holding a kraft paper bag, bright blue sky with big fluffy pastel clouds, small rooftops below, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        576,
+        1024
+      ],
+      "gen_rc": 0,
+      "gen_seconds": 612.8,
+      "seed": 2122,
+      "finished_at_utc": "2026-12-10T12:42:22Z",
+      "raw_png": "/tmp/krea2/raw/20261210-124211-872_2122.png",
+      "compose_error": "RuntimeError: 中文字体缺失：需要 NotoSansSC-Bold.ttf",
+      "compose_traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 333, in main\n    item.update(compose(raw, item[\"target\"], item[\"left\"], item[\"right\"], out_path))\n                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/_payload.py\", line 229, in compose\n    font = load_font(fs)\n  File \"/tmp/_payload.py\", line 158, in load_font\n    raise RuntimeError(\"中文字体缺失：需要 NotoSansSC-Bold.ttf\")\nRuntimeError: 中文字体缺失：需要 NotoSansSC-Bold.ttf\n"
+    },
+    {
+      "num": "123",
+      "slug": "rainy delivery",
+      "target": "848x1264",
+      "left": "包裹下雨啦！",
+      "right": "小花猫喝饱啦！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, tiny brown bow tie at the neck, short stubby arms and legs peeking out of a cardboard delivery box on the floor, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs standing beside it holding a transparent umbrella, apartment hallway with pastel doors, a potted plant, cozy warm indoor light, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        624,
+        928
+      ],
+      "gen_rc": 0,
+      "gen_seconds": 598.4,
+      "seed": 2123,
+      "finished_at_utc": "2026-12-10T12:52:20Z",
+      "raw_png": "/tmp/krea2/raw/20261210-125210-507_2123.png",
+      "compose_error": "RuntimeError: 中文字体缺失：需要 NotoSansSC-Bold.ttf",
+      "compose_traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 333, in main\n    item.update(compose(raw, item[\"target\"], item[\"left\"], item[\"right\"], out_path))\n                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/_payload.py\", line 229, in compose\n    font = load_font(fs)\n  File \"/tmp/_payload.py\", line 158, in load_font\n    raise RuntimeError(\"中文字体缺失：需要 NotoSansSC-Bold.ttf\")\nRuntimeError: 中文字体缺失：需要 NotoSansSC-Bold.ttf\n"
+    },
+    {
+      "num": "124",
+      "slug": "bread pillow bakery",
+      "target": "848x1264",
+      "left": "枕头好香！",
+      "right": "那是面包呀！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, tiny brown bow tie at the neck, short stubby arms and legs sleeping face down with its head resting on a big loaf of bread, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs wearing a checkered apron standing next to the bakery counter, warm bakery interior with bread shelves, jars and an oven, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        624,
+        928
+      ],
+      "gen_rc": 0,
+      "gen_seconds": 585.2,
+      "seed": 2124,
+      "finished_at_utc": "2026-12-10T13:02:05Z",
+      "raw_png": "/tmp/krea2/raw/20261210-130155-920_2124.png",
+      "compose_error": "RuntimeError: 中文字体缺失：需要 NotoSansSC-Bold.ttf",
+      "compose_traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 333, in main\n    item.update(compose(raw, item[\"target\"], item[\"left\"], item[\"right\"], out_path))\n                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/_payload.py\", line 229, in compose\n    font = load_font(fs)\n  File \"/tmp/_payload.py\", line 158, in load_font\n    raise RuntimeError(\"中文字体缺失：需要 NotoSansSC-Bold.ttf\")\nRuntimeError: 中文字体缺失：需要 NotoSansSC-Bold.ttf\n"
+    },
+    {
+      "num": "125",
+      "slug": "courage gachapon",
+      "target": "848x1264",
+      "left": "抽到什么？",
+      "right": "一颗勇气！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, tiny brown bow tie at the neck, short stubby arms and legs bending forward to catch a capsule toy from a big pastel gachapon machine full of white capsules, {BEAR} raising both arms cheering, mint green shop with triangle bunting flags and shop lights, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        624,
+        928
+      ],
+      "gen_rc": 0,
+      "gen_seconds": 582.1,
+      "seed": 2125,
+      "finished_at_utc": "2026-12-10T13:11:47Z",
+      "raw_png": "/tmp/krea2/raw/20261210-131138-278_2125.png",
+      "compose_error": "RuntimeError: 中文字体缺失：需要 NotoSansSC-Bold.ttf",
+      "compose_traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 333, in main\n    item.update(compose(raw, item[\"target\"], item[\"left\"], item[\"right\"], out_path))\n                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/_payload.py\", line 229, in compose\n    font = load_font(fs)\n  File \"/tmp/_payload.py\", line 158, in load_font\n    raise RuntimeError(\"中文字体缺失：需要 NotoSansSC-Bold.ttf\")\nRuntimeError: 中文字体缺失：需要 NotoSansSC-Bold.ttf\n"
+    },
+    {
+      "num": "126",
+      "slug": "strawberry toy train",
+      "target": "848x1264",
+      "left": "开往哪里？",
+      "right": "开往开心！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, tiny brown bow tie at the neck, short stubby arms and legs sitting in the front car of a small wooden toy train, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs sitting in the wagon behind, children's room with wooden tracks on the floor, building blocks, a toy car, a small green sofa, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        624,
+        928
+      ],
+      "gen_rc": 0,
+      "gen_seconds": 594.0,
+      "seed": 2126,
+      "finished_at_utc": "2026-12-10T13:21:41Z",
+      "raw_png": "/tmp/krea2/raw/20261210-132132-227_2126.png",
+      "compose_error": "RuntimeError: 中文字体缺失：需要 NotoSansSC-Bold.ttf",
+      "compose_traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 333, in main\n    item.update(compose(raw, item[\"target\"], item[\"left\"], item[\"right\"], out_path))\n                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/_payload.py\", line 229, in compose\n    font = load_font(fs)\n  File \"/tmp/_payload.py\", line 158, in load_font\n    raise RuntimeError(\"中文字体缺失：需要 NotoSansSC-Bold.ttf\")\nRuntimeError: 中文字体缺失：需要 NotoSansSC-Bold.ttf\n"
+    },
+    {
+      "num": "127",
+      "slug": "moon charging station",
+      "target": "768x1376",
+      "left": "月亮没电啦？",
+      "right": "让我充满爱！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, tiny brown bow tie at the neck, short stubby arms and legs hugging a pink heart-shaped pillow sitting on a crescent moon, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs holding a charging cable plug hopefully, starry night sky with soft purple clouds, distant city skyline, glowing stars, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        576,
+        1024
+      ],
+      "gen_rc": 0,
+      "gen_seconds": 585.9,
+      "seed": 2127,
+      "finished_at_utc": "2026-12-10T13:31:27Z",
+      "raw_png": "/tmp/krea2/raw/20261210-133118-196_2127.png",
+      "compose_error": "RuntimeError: 中文字体缺失：需要 NotoSansSC-Bold.ttf",
+      "compose_traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 333, in main\n    item.update(compose(raw, item[\"target\"], item[\"left\"], item[\"right\"], out_path))\n                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/_payload.py\", line 229, in compose\n    font = load_font(fs)\n  File \"/tmp/_payload.py\", line 158, in load_font\n    raise RuntimeError(\"中文字体缺失：需要 NotoSansSC-Bold.ttf\")\nRuntimeError: 中文字体缺失：需要 NotoSansSC-Bold.ttf\n"
+    },
+    {
+      "num": "128",
+      "slug": "rainbow repair shop",
+      "target": "848x1264",
+      "left": "彩虹破啦！",
+      "right": "一起补好！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, tiny brown bow tie at the neck, short stubby arms and legs pulling a broken rainbow ribbon, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs holding a small awl and thread to mend it, craft shop interior with wall shelves of thread spools, buttons, ribbons and round scissors, wooden stools, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        624,
+        928
+      ],
+      "gen_rc": 0,
+      "gen_seconds": 585.3,
+      "seed": 2128,
+      "finished_at_utc": "2026-12-10T13:41:13Z",
+      "raw_png": "/tmp/krea2/raw/20261210-134102-848_2128.png",
+      "compose_error": "RuntimeError: 中文字体缺失：需要 NotoSansSC-Bold.ttf",
+      "compose_traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 333, in main\n    item.update(compose(raw, item[\"target\"], item[\"left\"], item[\"right\"], out_path))\n                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/_payload.py\", line 229, in compose\n    font = load_font(fs)\n  File \"/tmp/_payload.py\", line 158, in load_font\n    raise RuntimeError(\"中文字体缺失：需要 NotoSansSC-Bold.ttf\")\nRuntimeError: 中文字体缺失：需要 NotoSansSC-Bold.ttf\n"
+    },
+    {
+      "num": "129",
+      "slug": "bubble submarine",
+      "target": "848x1264",
+      "left": "潜水出发！",
+      "right": "小鸭让路！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, tiny brown bow tie at the neck, short stubby arms and legs driving a round glass bubble submarine with an antenna, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs swimming beside it, underwater scene with rising bubbles, a little yellow rubber duck, pale aqua background, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        624,
+        928
+      ],
+      "gen_rc": 0,
+      "gen_seconds": 591.1,
+      "seed": 2129,
+      "finished_at_utc": "2026-12-10T13:51:04Z",
+      "raw_png": "/tmp/krea2/raw/20261210-135054-384_2129.png",
+      "compose_error": "RuntimeError: 中文字体缺失：需要 NotoSansSC-Bold.ttf",
+      "compose_traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 333, in main\n    item.update(compose(raw, item[\"target\"], item[\"left\"], item[\"right\"], out_path))\n                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/_payload.py\", line 229, in compose\n    font = load_font(fs)\n  File \"/tmp/_payload.py\", line 158, in load_font\n    raise RuntimeError(\"中文字体缺失：需要 NotoSansSC-Bold.ttf\")\nRuntimeError: 中文字体缺失：需要 NotoSansSC-Bold.ttf\n"
+    },
+    {
+      "num": "130",
+      "slug": "goodnight vending machine",
+      "target": "848x1264",
+      "left": "晚安多少钱？",
+      "right": "一个抱抱！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, tiny brown bow tie at the neck, short stubby arms and legs hugging a pink heart, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs holding a paper bag, night city street with a twinkling star street lamp, a pastel vending machine on the right, purple blue night tones, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        624,
+        928
+      ],
+      "gen_rc": 0,
+      "gen_seconds": 586.1,
+      "seed": 2130,
+      "finished_at_utc": "2026-12-10T14:00:50Z",
+      "raw_png": "/tmp/krea2/raw/20261210-140040-544_2130.png",
+      "compose_error": "RuntimeError: 中文字体缺失：需要 NotoSansSC-Bold.ttf",
+      "compose_traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 333, in main\n    item.update(compose(raw, item[\"target\"], item[\"left\"], item[\"right\"], out_path))\n                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/_payload.py\", line 229, in compose\n    font = load_font(fs)\n  File \"/tmp/_payload.py\", line 158, in load_font\n    raise RuntimeError(\"中文字体缺失：需要 NotoSansSC-Bold.ttf\")\nRuntimeError: 中文字体缺失：需要 NotoSansSC-Bold.ttf\n"
+    }
+  ],
+  "stages": [
+    {
+      "stage": "clone",
+      "at_utc": "2026-12-10T12:15:29Z",
+      "rc": 0
+    },
+    {
+      "stage": "pip",
+      "at_utc": "2026-12-10T12:15:51Z",
+      "rc": 0
+    },
+    {
+      "stage": "download dit_turbo",
+      "at_utc": "2026-12-10T12:20:22Z",
+      "bytes": 26283332608,
+      "gib": 24.48
+    },
+    {
+      "stage": "download text_encoder",
+      "at_utc": "2026-12-10T12:21:45Z",
+      "bytes": 8875719384,
+      "gib": 8.27
+    },
+    {
+      "stage": "download vae",
+      "at_utc": "2026-12-10T12:21:47Z",
+      "bytes": 253806246,
+      "gib": 0.24
+    },
+    {
+      "stage": "generate 121 noisy washing machine",
+      "at_utc": "2026-12-10T12:32:08Z",
+      "rc": 0,
+      "seconds": 621.5
+    },
+    {
+      "stage": "generate 122 cloud cotton candy",
+      "at_utc": "2026-12-10T12:42:22Z",
+      "rc": 0,
+      "seconds": 612.8
+    },
+    {
+      "stage": "generate 123 rainy delivery",
+      "at_utc": "2026-12-10T12:52:20Z",
+      "rc": 0,
+      "seconds": 598.4
+    },
+    {
+      "stage": "generate 124 bread pillow bakery",
+      "at_utc": "2026-12-10T13:02:05Z",
+      "rc": 0,
+      "seconds": 585.2
+    },
+    {
+      "stage": "generate 125 courage gachapon",
+      "at_utc": "2026-12-10T13:11:47Z",
+      "rc": 0,
+      "seconds": 582.1
+    },
+    {
+      "stage": "generate 126 strawberry toy train",
+      "at_utc": "2026-12-10T13:21:41Z",
+      "rc": 0,
+      "seconds": 594.0
+    },
+    {
+      "stage": "generate 127 moon charging station",
+      "at_utc": "2026-12-10T13:31:27Z",
+      "rc": 0,
+      "seconds": 585.9
+    },
+    {
+      "stage": "generate 128 rainbow repair shop",
+      "at_utc": "2026-12-10T13:41:13Z",
+      "rc": 0,
+      "seconds": 585.3
+    },
+    {
+      "stage": "generate 129 bubble submarine",
+      "at_utc": "2026-12-10T13:51:04Z",
+      "rc": 0,
+      "seconds": 591.1
+    },
+    {
+      "stage": "generate 130 goodnight vending machine",
+      "at_utc": "2026-12-10T14:00:50Z",
+      "rc": 0,
+      "seconds": 586.1
+    }
+  ],
+  "finished_at_utc": "2026-12-10T14:00:50Z",
+  "delivered": []
+}
