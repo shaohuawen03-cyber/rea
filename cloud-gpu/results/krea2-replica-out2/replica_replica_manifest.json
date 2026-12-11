@@ -1,0 +1,124 @@
+{
+  "started_at_utc": "2026-12-11T00:45:41Z",
+  "config": {
+    "size": 768,
+    "steps": 8,
+    "blocks_to_swap": 26
+  },
+  "items": [
+    {
+      "num": "121",
+      "slug": "noisy washing machine",
+      "target": "768x1376",
+      "left": "烦恼洗掉！",
+      "right": "快乐烘干！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, tiny brown bow tie at the neck, short stubby arms and legs happily holding up a tangled ball of grey lint yarn, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs hugging a soft white cloud-like quilt, laundry room with a pastel washing machine, a pink detergent bottle, wicker baskets full of clothes, split pastel yellow and blue wall, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "compose_error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/krea2/raw/krea2_121.png'",
+      "compose_traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 345, in main\n    item.update(compose(raw, item[\"target\"], item[\"left\"], item[\"right\"], out_path))\n                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/_payload.py\", line 212, in compose\n    base = Image.open(bottom_png).convert(\"RGB\")\n           ~~~~~~~~~~^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/PIL/Image.py\", line 3654, in open\n    fp = builtins.open(filename, \"rb\")\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/krea2/raw/krea2_121.png'\n"
+    },
+    {
+      "num": "122",
+      "slug": "cloud cotton candy",
+      "target": "768x1376",
+      "left": "云朵能吃吗？",
+      "right": "先分我一口！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, tiny brown bow tie at the neck, short stubby arms and legs standing on a little light blue market cart holding a fluffy pale blue cotton candy on a stick, {BEAR} standing in front holding a kraft paper bag, bright blue sky with big fluffy pastel clouds, small rooftops below, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "compose_error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/krea2/raw/krea2_122.png'",
+      "compose_traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 345, in main\n    item.update(compose(raw, item[\"target\"], item[\"left\"], item[\"right\"], out_path))\n                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/_payload.py\", line 212, in compose\n    base = Image.open(bottom_png).convert(\"RGB\")\n           ~~~~~~~~~~^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/PIL/Image.py\", line 3654, in open\n    fp = builtins.open(filename, \"rb\")\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/krea2/raw/krea2_122.png'\n"
+    },
+    {
+      "num": "123",
+      "slug": "rainy delivery",
+      "target": "848x1264",
+      "left": "包裹下雨啦！",
+      "right": "小花猫喝饱啦！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, tiny brown bow tie at the neck, short stubby arms and legs peeking out of a cardboard delivery box on the floor, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs standing beside it holding a transparent umbrella, apartment hallway with pastel doors, a potted plant, cozy warm indoor light, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "compose_error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/krea2/raw/krea2_123.png'",
+      "compose_traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 345, in main\n    item.update(compose(raw, item[\"target\"], item[\"left\"], item[\"right\"], out_path))\n                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/_payload.py\", line 212, in compose\n    base = Image.open(bottom_png).convert(\"RGB\")\n           ~~~~~~~~~~^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/PIL/Image.py\", line 3654, in open\n    fp = builtins.open(filename, \"rb\")\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/krea2/raw/krea2_123.png'\n"
+    },
+    {
+      "num": "124",
+      "slug": "bread pillow bakery",
+      "target": "848x1264",
+      "left": "枕头好香！",
+      "right": "那是面包呀！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, tiny brown bow tie at the neck, short stubby arms and legs sleeping face down with its head resting on a big loaf of bread, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs wearing a checkered apron standing next to the bakery counter, warm bakery interior with bread shelves, jars and an oven, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "compose_error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/krea2/raw/krea2_124.png'",
+      "compose_traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 345, in main\n    item.update(compose(raw, item[\"target\"], item[\"left\"], item[\"right\"], out_path))\n                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/_payload.py\", line 212, in compose\n    base = Image.open(bottom_png).convert(\"RGB\")\n           ~~~~~~~~~~^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/PIL/Image.py\", line 3654, in open\n    fp = builtins.open(filename, \"rb\")\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/krea2/raw/krea2_124.png'\n"
+    },
+    {
+      "num": "125",
+      "slug": "courage gachapon",
+      "target": "848x1264",
+      "left": "抽到什么？",
+      "right": "一颗勇气！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, tiny brown bow tie at the neck, short stubby arms and legs bending forward to catch a capsule toy from a big pastel gachapon machine full of white capsules, {BEAR} raising both arms cheering, mint green shop with triangle bunting flags and shop lights, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "compose_error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/krea2/raw/krea2_125.png'",
+      "compose_traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 345, in main\n    item.update(compose(raw, item[\"target\"], item[\"left\"], item[\"right\"], out_path))\n                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/_payload.py\", line 212, in compose\n    base = Image.open(bottom_png).convert(\"RGB\")\n           ~~~~~~~~~~^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/PIL/Image.py\", line 3654, in open\n    fp = builtins.open(filename, \"rb\")\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/krea2/raw/krea2_125.png'\n"
+    },
+    {
+      "num": "126",
+      "slug": "strawberry toy train",
+      "target": "848x1264",
+      "left": "开往哪里？",
+      "right": "开往开心！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, tiny brown bow tie at the neck, short stubby arms and legs sitting in the front car of a small wooden toy train, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs sitting in the wagon behind, children's room with wooden tracks on the floor, building blocks, a toy car, a small green sofa, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "compose_error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/krea2/raw/krea2_126.png'",
+      "compose_traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 345, in main\n    item.update(compose(raw, item[\"target\"], item[\"left\"], item[\"right\"], out_path))\n                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/_payload.py\", line 212, in compose\n    base = Image.open(bottom_png).convert(\"RGB\")\n           ~~~~~~~~~~^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/PIL/Image.py\", line 3654, in open\n    fp = builtins.open(filename, \"rb\")\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/krea2/raw/krea2_126.png'\n"
+    },
+    {
+      "num": "127",
+      "slug": "moon charging station",
+      "target": "768x1376",
+      "left": "月亮没电啦？",
+      "right": "让我充满爱！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, tiny brown bow tie at the neck, short stubby arms and legs hugging a pink heart-shaped pillow sitting on a crescent moon, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs holding a charging cable plug hopefully, starry night sky with soft purple clouds, distant city skyline, glowing stars, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "compose_error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/krea2/raw/krea2_127.png'",
+      "compose_traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 345, in main\n    item.update(compose(raw, item[\"target\"], item[\"left\"], item[\"right\"], out_path))\n                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/_payload.py\", line 212, in compose\n    base = Image.open(bottom_png).convert(\"RGB\")\n           ~~~~~~~~~~^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/PIL/Image.py\", line 3654, in open\n    fp = builtins.open(filename, \"rb\")\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/krea2/raw/krea2_127.png'\n"
+    },
+    {
+      "num": "128",
+      "slug": "rainbow repair shop",
+      "target": "848x1264",
+      "left": "彩虹破啦！",
+      "right": "一起补好！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, tiny brown bow tie at the neck, short stubby arms and legs pulling a broken rainbow ribbon, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs holding a small awl and thread to mend it, craft shop interior with wall shelves of thread spools, buttons, ribbons and round scissors, wooden stools, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "compose_error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/krea2/raw/krea2_128.png'",
+      "compose_traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 345, in main\n    item.update(compose(raw, item[\"target\"], item[\"left\"], item[\"right\"], out_path))\n                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/_payload.py\", line 212, in compose\n    base = Image.open(bottom_png).convert(\"RGB\")\n           ~~~~~~~~~~^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/PIL/Image.py\", line 3654, in open\n    fp = builtins.open(filename, \"rb\")\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/krea2/raw/krea2_128.png'\n"
+    },
+    {
+      "num": "129",
+      "slug": "bubble submarine",
+      "target": "848x1264",
+      "left": "潜水出发！",
+      "right": "小鸭让路！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, tiny brown bow tie at the neck, short stubby arms and legs driving a round glass bubble submarine with an antenna, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs swimming beside it, underwater scene with rising bubbles, a little yellow rubber duck, pale aqua background, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "compose_error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/krea2/raw/krea2_129.png'",
+      "compose_traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 345, in main\n    item.update(compose(raw, item[\"target\"], item[\"left\"], item[\"right\"], out_path))\n                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/_payload.py\", line 212, in compose\n    base = Image.open(bottom_png).convert(\"RGB\")\n           ~~~~~~~~~~^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/PIL/Image.py\", line 3654, in open\n    fp = builtins.open(filename, \"rb\")\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/krea2/raw/krea2_129.png'\n"
+    },
+    {
+      "num": "130",
+      "slug": "goodnight vending machine",
+      "target": "848x1264",
+      "left": "晚安多少钱？",
+      "right": "一个抱抱！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, tiny brown bow tie at the neck, short stubby arms and legs hugging a pink heart, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs holding a paper bag, night city street with a twinkling star street lamp, a pastel vending machine on the right, purple blue night tones, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "compose_error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/krea2/raw/krea2_130.png'",
+      "compose_traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 345, in main\n    item.update(compose(raw, item[\"target\"], item[\"left\"], item[\"right\"], out_path))\n                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/_payload.py\", line 212, in compose\n    base = Image.open(bottom_png).convert(\"RGB\")\n           ~~~~~~~~~~^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/PIL/Image.py\", line 3654, in open\n    fp = builtins.open(filename, \"rb\")\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/krea2/raw/krea2_130.png'\n"
+    }
+  ],
+  "stages": [
+    {
+      "stage": "clone",
+      "at_utc": "2026-12-11T00:45:42Z",
+      "rc": 0
+    },
+    {
+      "stage": "pip",
+      "at_utc": "2026-12-11T00:46:01Z",
+      "rc": 0
+    }
+  ],
+  "finished_at_utc": "2026-12-11T00:46:02Z",
+  "delivered": []
+}

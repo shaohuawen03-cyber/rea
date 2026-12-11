@@ -1,0 +1,12 @@
+{
+  "job_id": "krea2-replica-out2",
+  "provider": "kaggle",
+  "mode": "output",
+  "kernel_ref": "shaohuawen/krea2-replica-20261210",
+  "copied_files": [
+    "krea2-replica-20261210.log",
+    "replica_replica_manifest.json"
+  ],
+  "cli_output": "Downloading replica_manifest.json to /tmp/kag_out_3c17iwef/replica\n\nOutput file downloaded to /tmp/kag_out_3c17iwef/replica/replica_manifest.json\nKernel log downloaded to /tmp/kag_out_3c17iwef/krea2-replica-20261210.log",
+  "fetched_at_utc": "2026-12-11T00:53:50Z"
+}
