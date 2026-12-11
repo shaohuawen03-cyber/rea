@@ -44,7 +44,7 @@ VAE = ("Comfy-Org/Qwen-Image_ComfyUI", "split_files/vae/qwen_image_vae.safetenso
        "qwen_image_vae.safetensors", 253_806_246)
 
 RES = int(os.environ.get("K2_RES", "448"))          # 448 起步；T4 主内存只有 31 GB
-BLOCKS = int(os.environ.get("K2_BLOCKS_TO_SWAP", "26"))
+BLOCKS = int(os.environ.get("K2_BLOCKS_TO_SWAP", "28"))
 WINDOW = int(os.environ.get("K2_WINDOW", "0"))       # >0 开窗口注意力省显存
 EPOCHS = int(os.environ.get("K2_EPOCHS", "16"))      # docs 推荐 16 epoch
 RANK = int(os.environ.get("K2_LORA_RANK", "32"))
@@ -311,8 +311,8 @@ def main() -> int:
         "--timestep_sampling", "shift", "--weighting_scheme", "none",
         "--discrete_flow_shift", "2.5",
         "--optimizer_type", "adamw8bit", "--learning_rate", LR,
-        "--gradient_checkpointing", "--gradient_checkpointing_cpu_offload",
-        "--max_data_loader_n_workers", "2", "--persistent_data_loader_workers",
+        "--gradient_checkpointing",
+        "--max_data_loader_n_workers", "1", "--persistent_data_loader_workers",
         "--network_module", "networks.lora_krea2",
         "--network_dim", str(RANK), "--network_alpha", str(RANK),
         "--max_train_epochs", str(EPOCHS), "--seed", "42",
