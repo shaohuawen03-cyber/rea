@@ -43,7 +43,7 @@ TE = ("Comfy-Org/Qwen3-VL", "text_encoders/qwen3vl_4b_bf16.safetensors",
 VAE = ("Comfy-Org/Qwen-Image_ComfyUI", "split_files/vae/qwen_image_vae.safetensors",
        "qwen_image_vae.safetensors", 253_806_246)
 
-RES = int(os.environ.get("K2_RES", "768"))          # 768 起步；OOM 就回落 640/512
+RES = int(os.environ.get("K2_RES", "448"))          # 448 起步；T4 主内存只有 31 GB
 BLOCKS = int(os.environ.get("K2_BLOCKS_TO_SWAP", "26"))
 WINDOW = int(os.environ.get("K2_WINDOW", "0"))       # >0 开窗口注意力省显存
 EPOCHS = int(os.environ.get("K2_EPOCHS", "16"))      # docs 推荐 16 epoch
@@ -301,6 +301,9 @@ def main() -> int:
     os.makedirs(out_dir, exist_ok=True)
     train_cmd = [
         sys.executable, "-m", "accelerate.commands.launch",
+        # 单进程。T4x2 在 Kaggle 上是两张独立 16 GB 卡，双进程各自装一份
+        # fp8 DiT + block swap 会把 31 GB 主内存打爆，killer 直接 SIGKILL(-9)。
+        "--num_processes", "1",
         "--num_cpu_threads_per_process", "1", "--mixed_precision", "bf16",
         os.path.join(REPO, "src", "musubi_tuner", "krea2_train_network.py"),
         "--dit", paths["raw"], "--vae", paths["vae"], "--dataset_config", toml,
