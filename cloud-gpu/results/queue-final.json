@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-11T08:36:43Z",
+  "updated_at_utc": "2026-12-11T08:38:53Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -27196,6 +27196,28 @@
       "created_at_utc": "2026-12-11T08:36:43Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-11T08:37:21Z"
+    },
+    {
+      "id": "krea2-lora-chunk",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "none",
+      "script_path": "cloud-gpu/jobs/krea2_lora_chunk.py",
+      "script_args": [],
+      "extra_pip": [],
+      "serve_minutes": 0,
+      "wait": false,
+      "timeout_sec": 3600,
+      "env": {
+        "K2_MAX_CHUNKS": "600"
+      },
+      "status": "pushed_async",
+      "kernel_slug": "krea2-lora-chunk",
+      "credential_slot": 2,
+      "note": "CPU-only: split the 469 MB trained LoRA into 1.9 MiB parts so the relay (2 MiB cap) can return it.",
+      "created_at_utc": "2026-12-11T08:38:53Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-11T08:39:31Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"

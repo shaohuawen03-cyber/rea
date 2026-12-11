@@ -1,0 +1,13 @@
+{
+  "job_id": "krea2-lora-chunk",
+  "provider": "kaggle",
+  "mode": "run",
+  "accelerator": "none",
+  "kernel_ref": "shaohuawen/krea2-lora-chunk",
+  "kernel_url": "https://www.kaggle.com/code/shaohuawen/krea2-lora-chunk",
+  "status": "pushed_async",
+  "copied_files": [],
+  "private_outputs_withheld": 0,
+  "push_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/shaohuawen/krea2-lora-chunk",
+  "updated_at_utc": "2026-12-11T08:39:31Z"
+}
