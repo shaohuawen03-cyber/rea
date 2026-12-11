@@ -1,0 +1,8 @@
+{
+  "job_id": "krea2-bubu-lora-st11",
+  "provider": "kaggle",
+  "mode": "status",
+  "kernel_ref": "shaohuawen/krea2-bubu-lora",
+  "status_output": "shaohuawen/krea2-bubu-lora has status \"KernelWorkerStatus.RUNNING\"",
+  "checked_at_utc": "2026-12-11T07:14:44Z"
+}
