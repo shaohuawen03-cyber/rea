@@ -26851,13 +26851,14 @@
       "wait": true,
       "timeout_sec": 1800,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "kernel_slug": "krea2-bubu-lora-out2",
       "credential_slot": 2,
       "target_kernel_slug": "krea2-bubu-lora",
       "note": "fetch lora log 2",
       "created_at_utc": "2026-12-11T03:40:29Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-11T03:41:15Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"

@@ -1,0 +1,49 @@
+[{"stream_name":"stdout","time":1.932414966,"data":"[stage] clone {\"rc\": 0}\n"}
+,{"stream_name":"stdout","time":19.591662013,"data":"[stage] pip {\"rc\": 0}\n"}
+,{"stream_name":"stdout","time":421.557144082,"data":"[stage] download raw {\"bytes\": 26283332608, \"gib\": 24.48}\n"}
+,{"stream_name":"stdout","time":492.703192582,"data":"[stage] download te {\"bytes\": 8875719384, \"gib\": 8.27}\n"}
+,{"stream_name":"stdout","time":495.129734648,"data":"[stage] download vae {\"bytes\": 253806246, \"gib\": 0.24}\n"}
+,{"stream_name":"stdout","time":496.225276415,"data":"[stage] dataset 121 failed {\"error\": \"UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/121_src.bin'\"}\n"}
+,{"stream_name":"stdout","time":496.947530326,"data":"[stage] dataset 122 failed {\"error\": \"UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/122_src.bin'\"}\n"}
+,{"stream_name":"stdout","time":497.601492476,"data":"[stage] dataset 123 failed {\"error\": \"UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/123_src.bin'\"}\n"}
+,{"stream_name":"stdout","time":498.272658978,"data":"[stage] dataset 124 failed {\"error\": \"UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/124_src.bin'\"}\n"}
+,{"stream_name":"stdout","time":498.945895132,"data":"[stage] dataset 125 failed {\"error\": \"UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/125_src.bin'\"}\n"}
+,{"stream_name":"stdout","time":499.665383047,"data":"[stage] dataset 126 failed {\"error\": \"UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/126_src.bin'\"}\n"}
+,{"stream_name":"stdout","time":500.419311272,"data":"[stage] dataset 127 failed {\"error\": \"UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/127_src.bin'\"}\n"}
+,{"stream_name":"stdout","time":501.145939158,"data":"[stage] dataset 128 failed {\"error\": \"UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/128_src.bin'\"}\n"}
+,{"stream_name":"stdout","time":501.928910618,"data":"[stage] dataset 129 failed {\"error\": \"UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/129_src.bin'\"}\n"}
+,{"stream_name":"stdout","time":502.838522817,"data":"[stage] dataset 130 failed {\"error\": \"UnidentifiedImageError: cannot identify image file '/tmp/krea2/dataset/bubu/130_src.bin'\"}\n"}
+,{"stream_name":"stdout","time":502.838551708,"data":"[stage] drive dataset {\"ok\": 0, \"total\": 10, \"dir\": \"/tmp/krea2/dataset/bubu\"}\n"}
+,{"stream_name":"stdout","time":502.950604923,"data":"[stage] smoke dataset synthesized {\"n\": 4, \"dir\": \"/tmp/krea2/dataset/smoke\"}\n"}
+,{"stream_name":"stdout","time":502.950910889,"data":"[stage] dataset ready {\"images\": 4, \"captions\": 4}\n"}
+,{"stream_name":"stdout","time":550.797970045,"data":"[stage] cache latents {\"rc\": 0, \"seconds\": 47.8}\n"}
+,{"stream_name":"stdout","time":571.805189562,"data":"[stage] cache TE {\"rc\": 0, \"seconds\": 21.0}\n"}
+,{"stream_name":"stderr","time":571.806519099,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":571.807061106,"data":"  File \"/tmp/_payload.py\", line 395, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":571.807079046,"data":"    sys.exit(main())\n"}
+,{"stream_name":"stderr","time":571.807084269,"data":"             ~~~~^^\n"}
+,{"stream_name":"stderr","time":571.807088554,"data":"  File \"/tmp/_payload.py\", line 367, in main\n"}
+,{"stream_name":"stderr","time":571.807092661,"data":"    *([\"--window_attn_size\", str(WINDOW)] if WINDOW \u003e 0 else []),\n"}
+,{"stream_name":"stderr","time":571.807097003,"data":"                                             ^^^^^^\n"}
+,{"stream_name":"stderr","time":571.807101113,"data":"NameError: name 'WINDOW' is not defined\n"}
+,{"stream_name":"stderr","time":571.80800893,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":571.808409688,"data":"  File \"/kaggle/src/script.py\", line 6, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":571.808421536,"data":"    runpy.run_path('/tmp/_payload.py', run_name='__main__')\n"}
+,{"stream_name":"stderr","time":571.808425612,"data":"    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":571.808429227,"data":"  File \"\u003cfrozen runpy\u003e\", line 294, in run_path\n"}
+,{"stream_name":"stderr","time":571.808433263,"data":"  File \"\u003cfrozen runpy\u003e\", line 98, in _run_module_code\n"}
+,{"stream_name":"stderr","time":571.808437256,"data":"  File \"\u003cfrozen runpy\u003e\", line 88, in _run_code\n"}
+,{"stream_name":"stderr","time":571.808440813,"data":"  File \"/tmp/_payload.py\", line 395, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":571.808444495,"data":"    sys.exit(main())\n"}
+,{"stream_name":"stderr","time":571.808447894,"data":"             ~~~~^^\n"}
+,{"stream_name":"stderr","time":571.808451159,"data":"  File \"/tmp/_payload.py\", line 367, in main\n"}
+,{"stream_name":"stderr","time":571.808454574,"data":"    *([\"--window_attn_size\", str(WINDOW)] if WINDOW \u003e 0 else []),\n"}
+,{"stream_name":"stderr","time":571.808458351,"data":"                                             ^^^^^^\n"}
+,{"stream_name":"stderr","time":571.808461926,"data":"NameError: name 'WINDOW' is not defined\n"}
+,{"stream_name":"stderr","time":573.786999148,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":573.787026893,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":573.994764776,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":573.994783973,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":574.735854994,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":575.631773474,"data":"[NbConvertApp] Writing 313850 bytes to __results__.html\n"}
+]
