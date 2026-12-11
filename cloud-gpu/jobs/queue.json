@@ -26571,13 +26571,14 @@
       "wait": false,
       "timeout_sec": 900,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "kernel_slug": "krea2-replica-st10",
       "credential_slot": 2,
       "target_kernel_slug": "krea2-replica-20261210",
       "note": "poll 10",
       "created_at_utc": "2026-12-11T02:23:43Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-11T02:24:17Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"
