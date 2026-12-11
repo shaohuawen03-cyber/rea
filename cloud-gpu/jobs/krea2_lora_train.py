@@ -30,6 +30,7 @@ import traceback
 import urllib.request
 import zipfile
 
+MAX_GIT_FILE = 2 * 1024 * 1024   # relay 只回传 <=2 MiB 的文件
 WORK = "/tmp/krea2"
 CKPT = os.path.join(WORK, "models")
 REPO = os.path.join(WORK, "musubi-tuner")
@@ -333,14 +334,38 @@ def main() -> int:
     report["train"] = {"rc": r["rc"], "seconds": r["seconds"], "tail": r["tail"][-3000:]}
 
     # 4) 收 LoRA 与小日志
+    # relay 只回传 <=2 MiB 的文件，而 rank32 全层 LoRA 是 ~469 MB。切成 1.9 MiB 分片，
+    # 每片都远在限额内，回到仓库后再 cat 拼回。同时给一份 sha256 便于校验。
+    import hashlib
+    CHUNK = int(1.9 * 1024 * 1024)
     produced = []
     for fn in sorted(os.listdir(out_dir)):
         src = os.path.join(out_dir, fn)
         size = os.path.getsize(src)
-        if size <= 2 * 1024 * 1024:
+        entry = {"file": fn, "bytes": size}
+        if size <= MAX_GIT_FILE:
             shutil.copy2(src, os.path.join(OUT, fn))
-        produced.append({"file": fn, "bytes": size,
-                         "delivered_in_git": size <= 2 * 1024 * 1024})
+            entry["delivered_in_git"] = True
+        else:
+            digest = hashlib.sha256(open(src, "rb").read()).hexdigest()
+            parts = []
+            with open(src, "rb") as f:
+                idx = 0
+                while True:
+                    buf = f.read(CHUNK)
+                    if not buf:
+                        break
+                    name = "%s.part%03d" % (fn, idx)
+                    with open(os.path.join(OUT, name), "wb") as g:
+                        g.write(buf)
+                    parts.append(name)
+                    idx += 1
+            entry.update({"delivered_in_git": False, "sha256": digest,
+                          "chunks": len(parts), "chunk_bytes": CHUNK})
+            with open(os.path.join(OUT, fn + ".sha256"), "w", encoding="utf-8") as g:
+                g.write("%s  %s\n" % (digest, fn))
+            stage("lora chunked", file=fn, chunks=len(parts), sha256=digest[:16])
+        produced.append(entry)
     report["lora_files"] = produced
     report["stages"] = STAGES
     report["finished_at_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
