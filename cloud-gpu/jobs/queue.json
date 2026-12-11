@@ -27063,12 +27063,13 @@
         "K2_SMOKE": "0",
         "K2_WINDOW": "0"
       },
-      "status": "pending",
+      "status": "pushed_async",
       "kernel_slug": "krea2-bubu-lora",
       "credential_slot": 2,
       "note": "v9: --fp8_base --fp8_scaled together (docs: both required) to halve DiT weight memory; avoids the Triton path that crashes on sm_75.",
       "created_at_utc": "2026-12-11T06:19:25Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-11T06:20:01Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"
