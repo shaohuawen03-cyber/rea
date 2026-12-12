@@ -1,0 +1,12 @@
+[{"stream_name":"stdout","time":3.610015027,"data":"[stage] clone {\"rc\": 0}\n"}
+,{"stream_name":"stdout","time":9.438919303,"data":"[stage] pip {\"rc\": 0}\n"}
+,{"stream_name":"stdout","time":9.64048078,"data":"[stage] download dit FAILED {\"error\": \"HTTP Error 404: Not Found\"}\n"}
+,{"stream_name":"stdout","time":11.836154426,"data":"[stage] download vae {\"bytes\": 253806246, \"gib\": 0.24}\n"}
+,{"stream_name":"stdout","time":72.684290151,"data":"[stage] download te {\"bytes\": 8875719384, \"gib\": 8.27}\n"}
+,{"stream_name":"stderr","time":86.288597577,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":86.288628749,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":86.717321976,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":86.717349114,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":87.915764559,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":89.317088717,"data":"[NbConvertApp] Writing 293352 bytes to __results__.html\n"}
+]

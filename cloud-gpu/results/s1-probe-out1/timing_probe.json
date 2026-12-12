@@ -1,0 +1,14 @@
+{
+  "tile": 384,
+  "overlap": 0.25,
+  "size": [
+    848,
+    1264
+  ],
+  "steps": 8,
+  "blocks_to_swap": 26,
+  "download_errors": {
+    "dit": "HTTP Error 404: Not Found"
+  },
+  "error": "weights incomplete"
+}

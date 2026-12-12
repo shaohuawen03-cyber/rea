@@ -1,0 +1,12 @@
+{
+  "job_id": "s1-probe-out1",
+  "provider": "kaggle",
+  "mode": "output",
+  "kernel_ref": "wsh1hky/krea2-timing-probe-s1",
+  "copied_files": [
+    "krea2-timing-probe-s1.log",
+    "timing_probe.json"
+  ],
+  "cli_output": "Downloading timing_probe.json to /tmp/kag_out_whkn457w\n\nOutput file downloaded to /tmp/kag_out_whkn457w/timing_probe.json\nKernel log downloaded to /tmp/kag_out_whkn457w/krea2-timing-probe-s1.log",
+  "fetched_at_utc": "2026-12-12T18:15:58Z"
+}
