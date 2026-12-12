@@ -1,0 +1,8 @@
+{
+  "job_id": "krea2-replica-v3-st3",
+  "provider": "kaggle",
+  "mode": "status",
+  "kernel_ref": "shaohuawen/krea2-replica-v3",
+  "status_output": "shaohuawen/krea2-replica-v3 has status \"KernelWorkerStatus.RUNNING\"",
+  "checked_at_utc": "2026-12-12T02:47:57Z"
+}
