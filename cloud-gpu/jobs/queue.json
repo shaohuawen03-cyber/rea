@@ -28372,13 +28372,14 @@
       "wait": false,
       "timeout_sec": 900,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "kernel_slug": "probe-s1v2-st6",
       "credential_slot": 1,
       "target_kernel_slug": "krea2-probe-s1-v2",
       "note": "poll",
       "created_at_utc": "2026-12-12T20:19:32Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-12T20:20:18Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"
