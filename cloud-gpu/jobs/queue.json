@@ -28073,13 +28073,14 @@
       "wait": false,
       "timeout_sec": 900,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "kernel_slug": "krea2-timing-probe-st4",
       "credential_slot": 2,
       "target_kernel_slug": "krea2-timing-probe",
       "note": "poll 4",
       "created_at_utc": "2026-12-12T15:34:54Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-12T15:35:42Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"
