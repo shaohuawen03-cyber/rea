@@ -1,0 +1,13 @@
+{
+  "job_id": "krea2-timing-probe",
+  "provider": "kaggle",
+  "mode": "run",
+  "accelerator": "NvidiaTeslaT4",
+  "kernel_ref": "shaohuawen/krea2-timing-probe",
+  "kernel_url": "https://www.kaggle.com/code/shaohuawen/krea2-timing-probe",
+  "status": "pushed_async",
+  "copied_files": [],
+  "private_outputs_withheld": 0,
+  "push_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/shaohuawen/krea2-timing-probe",
+  "updated_at_utc": "2026-12-12T13:30:51Z"
+}
