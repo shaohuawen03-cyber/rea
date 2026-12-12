@@ -1,0 +1,8 @@
+{
+  "job_id": "krea2-timing-probe-st6",
+  "provider": "kaggle",
+  "mode": "status",
+  "kernel_ref": "shaohuawen/krea2-timing-probe",
+  "status_output": "shaohuawen/krea2-timing-probe has status \"KernelWorkerStatus.QUEUED\"",
+  "checked_at_utc": "2026-12-12T16:40:15Z"
+}
