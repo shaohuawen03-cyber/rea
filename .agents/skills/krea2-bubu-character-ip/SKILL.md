@@ -98,7 +98,48 @@ AutoencoderKLQwenImage.decode = _decode
 - tile 必须小于目标边长，否则 `tiled_decode` 根本不触发，补丁等于没打。
 - 效果：848×1264 原生直出 `rc 0`，约 715–760 s/张，**全程无放大**。
 
-## 5 出图命令
+## 5 出图：一定要批处理（单张 564 s vs 855 s）
+
+**最大的时间陷阱是逐张起进程。** 每张图单独跑一次 `krea2_generate_image.py`，它都要
+重新下载并加载 24.5 GB 的 DiT、再做 block swap 布置 —— 这套动作 250–300 s，
+跟出图本身无关。十张就是 40 多分钟的纯浪费。
+
+`--from_file` 让 DiT / VAE / 文本编码器**只构建一次**，逐行读提示词：
+
+```bash
+# prompts.txt：每行一个提示词，` --` 之后是逐行覆盖项
+# <prompt text> --w 848 --h 1264 --d 2301
+# <prompt text> --w 768 --h 1376 --d 2302
+PYTHONPATH=<repo>/src PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+python3 -m musubi_tuner.krea2_generate_image \
+  --from_file prompts.txt \
+  --dit krea2_turbo_bf16.safetensors --vae qwen_image_vae.safetensors \
+  --text_encoder qwen3vl_4b_bf16.safetensors \
+  --lora_weight bubu_lora_r32_448.safetensors --lora_multiplier 1.0 \
+  --steps 8 --guidance_scale 1 --mu 1.15 \
+  --fp8_scaled --blocks_to_swap 26 --block_swap_ring_size 1 \
+  --text_encoder_cpu --use_pinned_memory_for_block_swap \
+  --block_swap_h2d_only --attn_mode torch \
+  --save_path ./out
+```
+
+支持的逐行覆盖：`--w` `--h` `--s` `--d`（种子）`--g`/`--l` `--n`（负向）`--mu` `--i`。
+注意 `--width/--height` 在 `--from_file` 模式下不生效，要用 `--w/--h`。
+
+实测（848×1264、8 步、T4）：
+
+| | 逐张 | 批处理 |
+|---|---|---|
+| 单张 | 855 s | **564 s** |
+| 10 张 | ~8500 s | **5641 s** |
+
+### 配对输出必须用种子，不能用文件顺序
+
+生成器把文件写成 `<时间戳>_<seed>.png`。**不要**按 mtime 或目录顺序把图配给提示词：
+只要有一张失败，后面所有文案就会整体错位一位，而且看起来还是"全部成功"。
+按文件名尾部的 seed 配对，再用 `gen_size` 校验尺寸对得上。
+
+## 5b 单张出图命令（调试用）
 
 ```bash
 PYTHONPATH=<repo>/src PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
@@ -139,6 +180,32 @@ python3 -m musubi_tuner.krea2_generate_image "PROMPT" \
 3. VAE 补丁落在**类定义所在文件**，且 tile < 目标边长。
 4. 训练/出图的 base 模型别搞混：**训练必须 RAW，出图用 turbo**。
 5. 宽高要 16 的倍数。
+
+## 7b VAE 解码耗时怎么量
+
+想知道单张 564 s 里解码占多少，不要去猜——给 `AutoencoderKLQwenImage.decode`
+包一层时间戳就行，顺带把 tiling 设好：
+
+```python
+_orig = kl.AutoencoderKLQwenImage.decode
+marks = []
+def _decode(self, *a, **kw):
+    self.use_tiling = True
+    self.tile_sample_min_height = self.tile_sample_min_width = TILE
+    stride = int(TILE * (1.0 - overlap))
+    self.tile_sample_stride_height = self.tile_sample_stride_width = stride
+    t0 = time.time()
+    out = _orig(self, *a, **kw)
+    marks.append(time.time() - t0)
+    return out
+kl.AutoencoderKLQwenImage.decode = _decode
+```
+
+`sum(marks)` 是解码总耗时，`generate_total - 解码` 就是去噪。
+本仓库的 `cloud-gpu/jobs/krea2_timing_probe.py` 是可直接用的版本。
+
+**动 tile 之前先量。** tile 变大/重叠变少确实能省时间，但会引入 tile 边界接缝；
+如果解码只占 15%，把 tile 从 384 调到 512 换来的那几秒不值得冒画质风险。
 
 ## 8 已知局限
 
