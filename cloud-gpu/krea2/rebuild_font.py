@@ -43,11 +43,13 @@ def collect_chars(payload: str) -> set[str]:
     mod_name = os.path.splitext(os.path.basename(payload))[0]
     mod = __import__(mod_name)
     chars: set[str] = set()
-    for attr in ("SCENES", "V3_SCENES", "VNEXT_SCENES"):
+    for attr in ("SCENES", "V3_SCENES", "V4_SCENES", "VNEXT_SCENES"):
         for row in getattr(mod, attr, None) or []:
             for cell in row:
                 if isinstance(cell, str):
-                    chars.update(cell)
+                    # 只收非 ASCII：场景描述是英文提示词，收进来会让字符集膨胀
+                    # 到几千个并对 layout 特性产生副作用（之前就是这样丢字形的）
+                    chars.update(c for c in cell if ord(c) > 127)
     return chars
 
 
@@ -114,20 +116,38 @@ def main() -> int:
     args = ap.parse_args()
 
     chars = collect_chars(args.payload) | set(EXTRA)
+    # 提示词是英文，ASCII 由 EXTRA 覆盖即可；非 ASCII 才是要渲染的
     cjk = {c for c in chars if "\u4e00" <= c <= "\u9fff"}
     print("需要字符 %d（汉字 %d）" % (len(chars), len(cjk)))
 
     info = build(chars, args.out)
     print("子集：%s" % info)
 
-    # 验证：每个汉字都要有字形
-    cmap = TTFont(args.out).getBestCmap() or {}
+    # 验证：cmap 要有，且字形必须真的画得出来（不能是 notdef 豆腐块）
+    font = TTFont(args.out)
+    cmap = font.getBestCmap() or {}
     gone = [c for c in sorted(cjk) if ord(c) not in cmap]
-    print("验证缺失汉字 %d %s" % (len(gone), "".join(gone[:60])))
-    if gone:
-        print("!! 仍有缺字，不要提交")
+    print("cmap 缺失汉字 %d %s" % (len(gone), "".join(gone[:60])))
+
+    # 真实渲染校验：PIL 画出来，和 .notdef 的位图逐像素比较
+    from PIL import Image, ImageDraw, ImageFont
+    img = Image.new("L", (64, 64), 255)
+    d = ImageDraw.Draw(img)
+    fnt = ImageFont.truetype(args.out, 40)
+    d.text((12, 8), "\uffff", font=fnt, fill=0)   # 一个必定不存在的码点 -> notdef 形态
+    notdef = img.tobytes()
+    blank = []
+    for ch in sorted(cjk):
+        img = Image.new("L", (64, 64), 255)
+        ImageDraw.Draw(img).text((12, 8), ch, font=fnt, fill=0)
+        px = img.tobytes()
+        if px == notdef or px.count(0) == 0:
+            blank.append(ch)
+    print("渲染为空白/豆腐块的汉字 %d %s" % (len(blank), "".join(blank[:60])))
+    if gone or blank:
+        print("!! 字体不完整，不要提交")
         return 1
-    print("✅ 全部汉字都有字形")
+    print("✅ 全部汉字都能正常渲染")
 
     if args.embed:
         b64 = base64.b64encode(open(args.out, "rb").read()).decode("ascii")

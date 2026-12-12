@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-12T05:07:52Z",
+  "updated_at_utc": "2026-12-12T07:43:39Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -27837,6 +27837,34 @@
       "created_at_utc": "2026-12-12T05:07:52Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-12T05:08:50Z"
+    },
+    {
+      "id": "krea2-replica-v4",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "NvidiaTeslaT4",
+      "script_path": "cloud-gpu/jobs/krea2_replica.py",
+      "script_args": [],
+      "extra_pip": [],
+      "serve_minutes": 0,
+      "wait": false,
+      "timeout_sec": 28800,
+      "env": {
+        "K2_SCENE_SET": "v4",
+        "K2_STEPS": "8",
+        "K2_BLOCKS_TO_SWAP": "26",
+        "K2_TILE": "384",
+        "K2_LORA_MODE": "github",
+        "K2_LORA_FILE": "bubu_lora_r32_448.safetensors",
+        "K2_LORA_MULT": "1.0",
+        "K2_LORA_SHA256": "e2c4a72800eb32f2ac32e71b3964e35e149a13036cfd330110986e688af26b3a"
+      },
+      "status": "pending",
+      "kernel_slug": "krea2-replica-v4",
+      "credential_slot": 2,
+      "note": "v4: 10 new scenes in ONE process via --from_file (weights load once). Font rebuilt for 129 CJK chars with pixel-level verification.",
+      "created_at_utc": "2026-12-12T07:43:39Z",
+      "workflow_run": null
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"
