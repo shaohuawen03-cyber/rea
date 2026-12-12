@@ -1,0 +1,31 @@
+[{"stream_name":"stdout","time":3.379848507,"data":"[stage] clone {\"rc\": 0}\n"}
+,{"stream_name":"stdout","time":21.624760681,"data":"[stage] pip {\"rc\": 0}\n"}
+,{"stream_name":"stdout","time":352.208785747,"data":"[stage] download dit_turbo {\"bytes\": 26283332608, \"gib\": 24.48}\n"}
+,{"stream_name":"stdout","time":439.358962097,"data":"[stage] download text_encoder {\"bytes\": 8875719384, \"gib\": 8.27}\n"}
+,{"stream_name":"stdout","time":442.940292499,"data":"[stage] download vae {\"bytes\": 253806246, \"gib\": 0.24}\n"}
+,{"stream_name":"stdout","time":442.94613371,"data":"[stage] PATCHED_TILING applied=True tile=384 files=[{'path': '/tmp/krea2/musubi-tuner/src/musubi_tuner/qwen_image/qwen_image_autoencoder_kl.py', 'patched': True}, {'path': '/tmp/krea2/musubi-tuner/src/musubi_tuner/qwen_image/qwen_image_utils.py', 'error': 'class not in file'}]\n"}
+,{"stream_name":"stdout","time":516.470822886,"data":"[stage] lora github {\"parts\": 236, \"bytes\": 469315344, \"sha256\": \"e2c4a72800eb32f2ac32e71b3964e35e149a13036cfd330110986e688af26b3a\", \"sha256_verified\": true, \"seconds\": 73.5}\n"}
+,{"stream_name":"stdout","time":6157.362111528,"data":"[stage] generate batch n=10 {\"rc\": 0, \"seconds\": 5640.9}\n"}
+,{"stream_name":"stdout","time":6157.366147366,"data":"[stage] batch match 10/10 {}\n"}
+,{"stream_name":"stdout","time":6157.990667996,"data":"{\n"}
+,{"stream_name":"stdout","time":6157.990695583,"data":"  \"delivered\": [\n"}
+,{"stream_name":"stdout","time":6157.990701954,"data":"    \"301_autumn leaf post office_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":6157.990708537,"data":"    \"302_snowy cabin hot cocoa_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":6157.990714157,"data":"    \"303_planetarium stargazing_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":6157.990719727,"data":"    \"304_tiny postcard souvenirs_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":6157.990725391,"data":"    \"305_library ladder bookworm_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":6157.990731021,"data":"    \"306_laundry rooftop breeze_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":6157.990736682,"data":"    \"307_tea ceremony little cups_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":6157.990742365,"data":"    \"308_pancake morning kitchen_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":6157.990748181,"data":"    \"309_kite festival hilltop_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":6157.990753696,"data":"    \"310_aquarium tunnel glow_K2复刻.jpg\"\n"}
+,{"stream_name":"stdout","time":6157.990758738,"data":"  ],\n"}
+,{"stream_name":"stdout","time":6157.990763645,"data":"  \"total_seconds\": 0\n"}
+,{"stream_name":"stdout","time":6157.990768571,"data":"}\n"}
+,{"stream_name":"stderr","time":6160.454742025,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":6160.45477228,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":6160.759649536,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":6160.759677508,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":6161.681221348,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":6162.791944611,"data":"[NbConvertApp] Writing 546776 bytes to __results__.html\n"}
+]

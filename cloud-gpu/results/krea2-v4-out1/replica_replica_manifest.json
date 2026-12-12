@@ -1,0 +1,347 @@
+{
+  "started_at_utc": "2026-12-12T07:44:27Z",
+  "config": {
+    "size": 768,
+    "steps": 8,
+    "blocks_to_swap": 26
+  },
+  "patch": {
+    "vae_tiling": {
+      "tile": 384,
+      "files": [
+        {
+          "path": "/tmp/krea2/musubi-tuner/src/musubi_tuner/qwen_image/qwen_image_autoencoder_kl.py",
+          "patched": true
+        },
+        {
+          "path": "/tmp/krea2/musubi-tuner/src/musubi_tuner/qwen_image/qwen_image_utils.py",
+          "error": "class not in file"
+        }
+      ],
+      "applied": true
+    }
+  },
+  "lora": {
+    "mode": "github",
+    "repo": "",
+    "file": "bubu_lora_r32_448.safetensors",
+    "multiplier": 1.0,
+    "loaded": true
+  },
+  "scene_set": "v4",
+  "scene_count": 10,
+  "batch": {
+    "n": 10,
+    "rc": 0,
+    "seconds": 5640.9,
+    "per_image": 564.1,
+    "produced": 10,
+    "seeds_found": [
+      2301,
+      2302,
+      2303,
+      2304,
+      2305,
+      2306,
+      2307,
+      2308,
+      2309,
+      2310
+    ],
+    "matched": 10
+  },
+  "items": [
+    {
+      "num": "301",
+      "slug": "autumn leaf post office",
+      "target": "848x1264",
+      "left": "寄一片秋天",
+      "right": "要贴什么邮票？",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs dropping a small orange envelope sealed with a leaf sticker into a tiny wooden postbox, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs holding a stack of letters and a stamp in its mouth, cozy autumn post office: foreground a wooden crate overflowing with colorful envelopes and pinecones, middle ground a counter with ink pots and a brass scale, background shelves of parcel boxes fading into warm yellow haze, tall window with falling maple leaves outside, slanted golden afternoon light casting leaf shadows, a small black cat asleep on the crate, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        848,
+        1264
+      ],
+      "seed": 2301,
+      "raw_png": "/kaggle/working/raw/20261212-080507-059_2301.png",
+      "gen_rc": 0,
+      "finished_at_utc": "2026-12-12T09:27:03Z",
+      "path": "301_autumn leaf post office_K2复刻.jpg",
+      "size": [
+        848,
+        1264
+      ],
+      "bytes": 283666,
+      "composed_at_utc": "2026-12-12T09:27:04Z"
+    },
+    {
+      "num": "302",
+      "slug": "snowy cabin hot cocoa",
+      "target": "848x1264",
+      "left": "外面下雪啦",
+      "right": "先暖暖手",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs wearing a tiny knitted scarf holding a mug with both arms, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs standing on a stool stirring a pot on a small stove, cozy wooden cabin in snow: foreground a rug with fluffy slippers and a basket of firewood, middle ground a low table with two mugs and a plate of cookies, background a frosted window showing falling snow and pine trees in blue haze, warm orange glow from a small fireplace on the left, a string of dried orange slices hanging above the window, steam rising from the mugs, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        848,
+        1264
+      ],
+      "seed": 2302,
+      "raw_png": "/kaggle/working/raw/20261212-081412-481_2302.png",
+      "gen_rc": 0,
+      "finished_at_utc": "2026-12-12T09:27:03Z",
+      "path": "302_snowy cabin hot cocoa_K2复刻.jpg",
+      "size": [
+        848,
+        1264
+      ],
+      "bytes": 282045,
+      "composed_at_utc": "2026-12-12T09:27:04Z"
+    },
+    {
+      "num": "303",
+      "slug": "planetarium stargazing",
+      "target": "848x1264",
+      "left": "这里看星星",
+      "right": "比天台还近！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs lying on its back on a big floor cushion pointing at the ceiling, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs sitting beside holding a small star chart, little planetarium at night: foreground a telescope and scattered pillows on a round rug, middle ground the two characters on cushions with a small lamp, background a domed ceiling projected with a glowing pastel galaxy and many stars, soft blue violet ambient light from the projection, a shooting star arc, faint constellation lines, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        848,
+        1264
+      ],
+      "seed": 2303,
+      "raw_png": "/kaggle/working/raw/20261212-082321-334_2303.png",
+      "gen_rc": 0,
+      "finished_at_utc": "2026-12-12T09:27:03Z",
+      "path": "303_planetarium stargazing_K2复刻.jpg",
+      "size": [
+        848,
+        1264
+      ],
+      "bytes": 243513,
+      "composed_at_utc": "2026-12-12T09:27:04Z"
+    },
+    {
+      "num": "304",
+      "slug": "tiny postcard souvenirs",
+      "target": "848x1264",
+      "left": "这张寄给你",
+      "right": "那这张我要",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs reaching up to pin a postcard on a corkboard, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs holding a bunch of small souvenir keychains and a paper bag, cozy travel souvenir shop: foreground a spinning rack of postcards and a bowl of seashells, middle ground a wooden counter with a rubber stamp and ink pad, background a wall densely covered with photos and postcards fading into warm haze, warm pendant lamp light from above, a small globe and a tiny plant on the counter, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        848,
+        1264
+      ],
+      "seed": 2304,
+      "raw_png": "/kaggle/working/raw/20261212-083230-219_2304.png",
+      "gen_rc": 0,
+      "finished_at_utc": "2026-12-12T09:27:03Z",
+      "path": "304_tiny postcard souvenirs_K2复刻.jpg",
+      "size": [
+        848,
+        1264
+      ],
+      "bytes": 293014,
+      "composed_at_utc": "2026-12-12T09:27:04Z"
+    },
+    {
+      "num": "305",
+      "slug": "library ladder bookworm",
+      "target": "848x1264",
+      "left": "这本好好看",
+      "right": "那本更高！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs sitting on the middle rung of a rolling library ladder reading a book, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs standing below holding up another book and pointing at a high shelf, old cozy library: foreground a stack of books on the floor and a small reading lamp, middle ground the wooden ladder and a round side table with a teacup, background tall bookshelves packed with books fading into golden haze, warm afternoon light through a tall arched window with dust motes, an armchair in the corner with a folded blanket, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        848,
+        1264
+      ],
+      "seed": 2305,
+      "raw_png": "/kaggle/working/raw/20261212-084134-253_2305.png",
+      "gen_rc": 0,
+      "finished_at_utc": "2026-12-12T09:27:03Z",
+      "path": "305_library ladder bookworm_K2复刻.jpg",
+      "size": [
+        848,
+        1264
+      ],
+      "bytes": 274183,
+      "composed_at_utc": "2026-12-12T09:27:04Z"
+    },
+    {
+      "num": "306",
+      "slug": "laundry rooftop breeze",
+      "target": "768x1376",
+      "left": "风好大呀",
+      "right": "衣服要飞啦",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs standing on tiptoe hanging a small shirt on a clothesline, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs holding a basket full of laundry clips, sunny rooftop on a breezy day: foreground a wicker basket with folded towels and a watering can, middle ground two clotheslines with shirts sheets and socks fluttering, background pastel city rooftops and a big clear blue sky with fluffy clouds, bright warm midday sun creating crisp shadows on the tiles, a small potted mint plant, laundry swaying in the wind, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        768,
+        1376
+      ],
+      "seed": 2306,
+      "raw_png": "/kaggle/working/raw/20261212-085036-068_2306.png",
+      "gen_rc": 0,
+      "finished_at_utc": "2026-12-12T09:27:03Z",
+      "path": "306_laundry rooftop breeze_K2复刻.jpg",
+      "size": [
+        768,
+        1376
+      ],
+      "bytes": 244730,
+      "composed_at_utc": "2026-12-12T09:27:04Z"
+    },
+    {
+      "num": "307",
+      "slug": "tea ceremony little cups",
+      "target": "848x1264",
+      "left": "很香的味道",
+      "right": "慢慢喝",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs sitting on a floor cushion holding a tiny tea cup with both hands, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs kneeling beside pouring from a small clay teapot, quiet tea room: foreground a tray with two cups a teapot and a small plate of sweets, middle ground a low wooden table and folded floor cushions, background a paper shoji screen with soft green branches outside fading into gentle haze, soft diffused daylight through the paper screen, a single flower in a vase, steam curling from the cups, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        848,
+        1264
+      ],
+      "seed": 2307,
+      "raw_png": "/kaggle/working/raw/20261212-085941-282_2307.png",
+      "gen_rc": 0,
+      "finished_at_utc": "2026-12-12T09:27:03Z",
+      "path": "307_tea ceremony little cups_K2复刻.jpg",
+      "size": [
+        848,
+        1264
+      ],
+      "bytes": 222043,
+      "composed_at_utc": "2026-12-12T09:27:04Z"
+    },
+    {
+      "num": "308",
+      "slug": "pancake morning kitchen",
+      "target": "848x1264",
+      "left": "煎好啦！",
+      "right": "再煎一个",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs standing on a little wooden step holding a plate of pancakes, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs flipping a pancake in a small pan with both arms, bright morning kitchen: foreground a table set with honey syrup berries and a small jug, middle ground a stove with the pan and a stack of plates, background open shelves of jars and bowls fading into warm haze, strong morning sun through a window on the right casting long shadows, steam and a floating pancake mid flip, a checkered towel on the counter, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        848,
+        1264
+      ],
+      "seed": 2308,
+      "raw_png": "/kaggle/working/raw/20261212-090844-772_2308.png",
+      "gen_rc": 0,
+      "finished_at_utc": "2026-12-12T09:27:03Z",
+      "path": "308_pancake morning kitchen_K2复刻.jpg",
+      "size": [
+        848,
+        1264
+      ],
+      "bytes": 231190,
+      "composed_at_utc": "2026-12-12T09:27:04Z"
+    },
+    {
+      "num": "309",
+      "slug": "kite festival hilltop",
+      "target": "768x1376",
+      "left": "飞起来啦",
+      "right": "再高一点！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs running with a kite string held tight, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs running behind holding a spare spool of string, grassy hilltop on a spring day: foreground wildflowers and a picnic mat with a basket, middle ground the two characters running on green grass with the kite above them, background rolling hills and a bright blue sky with big pastel clouds and two more kites, warm breezy afternoon light, petals blowing in the wind, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        768,
+        1376
+      ],
+      "seed": 2309,
+      "raw_png": "/kaggle/working/raw/20261212-091750-492_2309.png",
+      "gen_rc": 0,
+      "finished_at_utc": "2026-12-12T09:27:03Z",
+      "path": "309_kite festival hilltop_K2复刻.jpg",
+      "size": [
+        768,
+        1376
+      ],
+      "bytes": 226902,
+      "composed_at_utc": "2026-12-12T09:27:04Z"
+    },
+    {
+      "num": "310",
+      "slug": "aquarium tunnel glow",
+      "target": "848x1264",
+      "left": "它看我耶",
+      "right": "那条更大！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs pressing both paws against the glass watching a small fish, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs standing beside pointing at a big ray swimming overhead, aquarium tunnel: foreground a wet floor with reflected blue light and a dropped map, middle ground the glass tunnel curving overhead with fish and coral, background deep blue water with light rays fading into darkness, cool blue aqua glow from above contrasting with a warm exit light far behind, bubbles rising, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        848,
+        1264
+      ],
+      "seed": 2310,
+      "raw_png": "/kaggle/working/raw/20261212-092656-106_2310.png",
+      "gen_rc": 0,
+      "finished_at_utc": "2026-12-12T09:27:03Z",
+      "path": "310_aquarium tunnel glow_K2复刻.jpg",
+      "size": [
+        848,
+        1264
+      ],
+      "bytes": 239978,
+      "composed_at_utc": "2026-12-12T09:27:04Z"
+    }
+  ],
+  "stages": [
+    {
+      "stage": "clone",
+      "at_utc": "2026-12-12T07:44:29Z",
+      "rc": 0
+    },
+    {
+      "stage": "pip",
+      "at_utc": "2026-12-12T07:44:48Z",
+      "rc": 0
+    },
+    {
+      "stage": "download dit_turbo",
+      "at_utc": "2026-12-12T07:50:18Z",
+      "bytes": 26283332608,
+      "gib": 24.48
+    },
+    {
+      "stage": "download text_encoder",
+      "at_utc": "2026-12-12T07:51:45Z",
+      "bytes": 8875719384,
+      "gib": 8.27
+    },
+    {
+      "stage": "download vae",
+      "at_utc": "2026-12-12T07:51:49Z",
+      "bytes": 253806246,
+      "gib": 0.24
+    },
+    {
+      "stage": "lora github",
+      "at_utc": "2026-12-12T07:53:02Z",
+      "parts": 236,
+      "bytes": 469315344,
+      "sha256": "e2c4a72800eb32f2ac32e71b3964e35e149a13036cfd330110986e688af26b3a",
+      "sha256_verified": true,
+      "seconds": 73.5
+    },
+    {
+      "stage": "generate batch n=10",
+      "at_utc": "2026-12-12T09:27:03Z",
+      "rc": 0,
+      "seconds": 5640.9
+    },
+    {
+      "stage": "batch match 10/10",
+      "at_utc": "2026-12-12T09:27:03Z"
+    }
+  ],
+  "finished_at_utc": "2026-12-12T09:27:04Z",
+  "delivered": [
+    "301_autumn leaf post office_K2复刻.jpg",
+    "302_snowy cabin hot cocoa_K2复刻.jpg",
+    "303_planetarium stargazing_K2复刻.jpg",
+    "304_tiny postcard souvenirs_K2复刻.jpg",
+    "305_library ladder bookworm_K2复刻.jpg",
+    "306_laundry rooftop breeze_K2复刻.jpg",
+    "307_tea ceremony little cups_K2复刻.jpg",
+    "308_pancake morning kitchen_K2复刻.jpg",
+    "309_kite festival hilltop_K2复刻.jpg",
+    "310_aquarium tunnel glow_K2复刻.jpg"
+  ]
+}

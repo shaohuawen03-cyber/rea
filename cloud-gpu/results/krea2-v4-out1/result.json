@@ -1,0 +1,33 @@
+{
+  "job_id": "krea2-v4-out1",
+  "provider": "kaggle",
+  "mode": "output",
+  "kernel_ref": "shaohuawen/krea2-replica-v4",
+  "copied_files": [
+    "krea2-replica-v4.log",
+    "raw_20261212-080507-059_2301.png",
+    "raw_20261212-081412-481_2302.png",
+    "raw_20261212-082321-334_2303.png",
+    "raw_20261212-083230-219_2304.png",
+    "raw_20261212-084134-253_2305.png",
+    "raw_20261212-085036-068_2306.png",
+    "raw_20261212-085941-282_2307.png",
+    "raw_20261212-090844-772_2308.png",
+    "raw_20261212-091750-492_2309.png",
+    "raw_20261212-092656-106_2310.png",
+    "raw_prompts.txt",
+    "replica_301_autumn leaf post office_K2复刻.jpg",
+    "replica_302_snowy cabin hot cocoa_K2复刻.jpg",
+    "replica_303_planetarium stargazing_K2复刻.jpg",
+    "replica_304_tiny postcard souvenirs_K2复刻.jpg",
+    "replica_305_library ladder bookworm_K2复刻.jpg",
+    "replica_306_laundry rooftop breeze_K2复刻.jpg",
+    "replica_307_tea ceremony little cups_K2复刻.jpg",
+    "replica_308_pancake morning kitchen_K2复刻.jpg",
+    "replica_309_kite festival hilltop_K2复刻.jpg",
+    "replica_310_aquarium tunnel glow_K2复刻.jpg",
+    "replica_replica_manifest.json"
+  ],
+  "cli_output": "Downloading 20261212-080507-059_2301.png to /tmp/kag_out_oo53vxh8/raw\n\nOutput file downloaded to /tmp/kag_out_oo53vxh8/raw/20261212-080507-059_2301.png\nDownloading 20261212-081412-481_2302.png to /tmp/kag_out_oo53vxh8/raw\n\nOutput file downloaded to /tmp/kag_out_oo53vxh8/raw/20261212-081412-481_2302.png\nDownloading 20261212-082321-334_2303.png to /tmp/kag_out_oo53vxh8/raw\n\nOutput file downloaded to /tmp/kag_out_oo53vxh8/raw/20261212-082321-334_2303.png\nDownloading 20261212-083230-219_2304.png to /tmp/kag_out_oo53vxh8/raw\n\nOutput file downloaded to /tmp/kag_out_oo53vxh8/raw/20261212-083230-219_2",
+  "fetched_at_utc": "2026-12-12T09:58:31Z"
+}
