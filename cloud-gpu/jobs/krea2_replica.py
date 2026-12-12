@@ -49,6 +49,105 @@ LORA_PATH = ""
 LORA_MULT = float(os.environ.get("K2_LORA_MULT", "1.0"))
 # VAE 分块解码的 tile 边长。必须小于目标边长才会触发 tiled_decode。
 TILE = int(os.environ.get("K2_TILE", "384"))
+# 场景集合：v2 = 原 10 张复刻；v3 = 5 张场景质量测试
+SCENE_SET = os.environ.get("K2_SCENE_SET", "v2").strip()
+
+# ---- v3 场景集：内联，因为 relay 只把脚本源码送进内核，同目录附属文件不会跟随 ----
+PANDA_V3 = (
+    "a chubby pure white panda character with dark brown round ears, small black dot eyes, "
+    "pink cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs"
+)
+BEAR_V3 = (
+    "a chubby milk-brown bear character with round brown ears, small black dot eyes, "
+    "yellow cheek blush, open smiling mouth with tiny pink tongue, "
+    "short stubby arms and legs"
+)
+STYLE_V3 = (
+    "flat vector illustration, cute chibi kawaii style, thick dark brown outlines, "
+    "macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, "
+    "children's picture book illustration, wholesome cozy mood, vertical composition, "
+    "warm bright lighting, rich detailed background, clear depth layers, "
+    "foreground middle ground and background, filled composition, lots of cozy props"
+)
+V3_SCENES = [
+    (
+        "201",
+        "sunlit bakery morning",
+        "848x1264",
+        f"{PANDA_V3} holding a warm croissant with both stubby arms and blowing on it, "
+        f"{BEAR_V3} standing on tiptoe reaching for a tray of bread on a high wooden shelf, "
+        "cozy little bakery at morning: foreground a wicker basket brimming with round "
+        "golden bread rolls and a checkered cloth, middle ground a wooden counter with "
+        "stacked jars of jam and a small chalkboard, background shelves of baguettes and "
+        "buns fading into a warm haze, tall window on the left pouring in slanted golden "
+        "morning sunlight with visible dust motes, hanging pendant lamps, terracotta floor "
+        "tiles, every shelf densely packed with pastries",
+        "面包刚出炉！",
+        "先咬一口！",
+    ),
+    (
+        "202",
+        "rainy window reading nook",
+        "848x1264",
+        f"{PANDA_V3} sitting cross legged on a thick knitted blanket hugging a big picture book, "
+        f"{BEAR_V3} leaning on a cushion beside it holding a steaming mug with both arms, "
+        "cozy reading nook on a rainy day: foreground a stack of picture books and a small "
+        "potted succulent, middle ground a deep window seat with many cushions, background "
+        "a large rain streaked window showing blurred pastel city buildings and drooping "
+        "wet leaves, raindrops on the glass, soft grey blue daylight coming through the "
+        "window, a string of warm fairy lights along the shelf, a mug of cocoa and a plate "
+        "of cookies on a low stool",
+        "雨声好好听",
+        "故事更甜！",
+    ),
+    (
+        "203",
+        "flower shop watering",
+        "848x1264",
+        f"{PANDA_V3} holding a tiny watering can and tipping it over a pot of daisies, "
+        f"{BEAR_V3} hugging a huge bouquet of pastel tulips that is taller than it, "
+        "charming flower shop: foreground buckets overflowing with tulips daisies and "
+        "babys breath on the floor, middle ground a wooden workbench with ribbon spools "
+        "and brown paper wraps, background tall shelves of hanging plants and trailing "
+        "vines fading into soft green haze, warm afternoon sun through a glass storefront "
+        "casting long leaf shadows on the floor, a small black cat curled asleep on a "
+        "stack of empty flower pots",
+        "花开啦！",
+        "送你一朵！",
+    ),
+    (
+        "204",
+        "bubble bath spa night",
+        "848x1264",
+        f"{PANDA_V3} sitting inside a round tub of fluffy white bubbles wearing a folded towel "
+        f"on its head, {BEAR_V3} standing on a stool pouring from a tiny watering can into the "
+        "bubbles, "
+        "cozy bathroom at night: foreground a basket of rolled towels and a row of pastel "
+        "bottles, middle ground a round tub with an overflowing bubble tower, background "
+        "small tiled wall with a round mirror and a shelf of candles fading into warm haze, "
+        "soft candlelight glowing from three candles, floating soap bubbles catching the "
+        "light, a rubber duck on the tub rim, mint green tiles with cream grout, steam "
+        "curling upward",
+        "泡泡好多呀",
+        "都是给你的",
+    ),
+    (
+        "205",
+        "star picnic on rooftop",
+        "768x1376",
+        f"{PANDA_V3} lying on its back on a picnic blanket pointing up at the sky, {BEAR_V3} sitting "
+        "beside it holding a star shaped cookie up to the stars, "
+        "rooftop picnic at night: foreground a wicker picnic basket with a thermos and two "
+        "little cups and scattered star cookies, middle ground a checkered blanket with "
+        "cushions and a small lantern, background a deep blue night sky full of stars and a "
+        "large glowing crescent moon above distant pastel city rooftops with lit windows, "
+        "warm lantern glow pooling on the blanket, string lights strung between two poles, "
+        "a shooting star trail",
+        "星星掉下来",
+        "接住一颗！",
+    ),
+]
+
 ONLY = os.environ.get("K2_ONLY", "")          # "121,124" 只跑指定编号
 SKIP_GEN = os.environ.get("K2_SKIP_GEN", "0") == "1"   # 复用已有底图，只重排版
 
@@ -428,7 +527,16 @@ def main() -> int:
 
     want = {s.strip() for s in ONLY.split(",") if s.strip()}
     items = []
-    for num, slug, target, scene, left, right in SCENES:
+    scene_set = SCENE_SET
+    if scene_set == "v3":
+        # v3 场景测试：更密的布景、明确前中后景、方向光（见 scenes_v3 注释）
+        active = V3_SCENES
+    else:
+        active = SCENES
+    report["scene_set"] = scene_set
+    report["scene_count"] = len(active)
+
+    for num, slug, target, scene, left, right in active:
         if want and num not in want:
             continue
         prompt = f"{scene}, {STYLE}, {NO_TEXT}"
