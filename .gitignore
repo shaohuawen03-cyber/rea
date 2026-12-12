@@ -110,3 +110,4 @@ cloud-gpu/krea2/weights/*.safetensors
 cloud-gpu/results/**/*.part[0-9][0-9][0-9]
 replica_publish_v2/
 replica_publish_v3/
+replica_publish_v4/
