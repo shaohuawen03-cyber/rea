@@ -28158,12 +28158,13 @@
         "K2_PROBE_H": "1264",
         "K2_PROBE_STEPS": "8"
       },
-      "status": "pending",
+      "status": "pushed_async",
       "kernel_slug": "krea2-timing-probe-s1",
       "credential_slot": 1,
       "note": "timing probe on account 1 (slot 2 has been QUEUED >4h, likely weekly T4 quota spent).",
       "created_at_utc": "2026-12-12T17:47:57Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-12T17:48:59Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"

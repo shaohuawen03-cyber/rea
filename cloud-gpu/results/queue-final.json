@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-12T17:43:58Z",
+  "updated_at_utc": "2026-12-12T17:47:57Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -27973,32 +27973,6 @@
       "finished_at_utc": "2026-12-12T09:58:31Z"
     },
     {
-      "id": "krea2-timing-probe",
-      "provider": "kaggle",
-      "mode": "run",
-      "accelerator": "NvidiaTeslaT4",
-      "script_path": "cloud-gpu/jobs/krea2_timing_probe.py",
-      "script_args": [],
-      "extra_pip": [],
-      "serve_minutes": 0,
-      "wait": false,
-      "timeout_sec": 14400,
-      "env": {
-        "K2_PROBE_TILE": "384",
-        "K2_PROBE_OVERLAP": "0.25",
-        "K2_PROBE_W": "848",
-        "K2_PROBE_H": "1264",
-        "K2_PROBE_STEPS": "8"
-      },
-      "status": "pushed_async",
-      "kernel_slug": "krea2-timing-probe",
-      "credential_slot": 2,
-      "note": "timing probe: split load / denoise / VAE decode so we know whether tile tuning is worth it at all.",
-      "created_at_utc": "2026-12-12T13:29:57Z",
-      "workflow_run": null,
-      "finished_at_utc": "2026-12-12T13:30:51Z"
-    },
-    {
       "id": "krea2-timing-probe-st1",
       "provider": "kaggle",
       "mode": "status",
@@ -28165,6 +28139,32 @@
       "created_at_utc": "2026-12-12T17:43:58Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-12T17:44:45Z"
+    },
+    {
+      "id": "krea2-timing-probe-s1",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "NvidiaTeslaT4",
+      "script_path": "cloud-gpu/jobs/krea2_timing_probe.py",
+      "script_args": [],
+      "extra_pip": [],
+      "serve_minutes": 0,
+      "wait": false,
+      "timeout_sec": 14400,
+      "env": {
+        "K2_PROBE_TILE": "384",
+        "K2_PROBE_OVERLAP": "0.25",
+        "K2_PROBE_W": "848",
+        "K2_PROBE_H": "1264",
+        "K2_PROBE_STEPS": "8"
+      },
+      "status": "pushed_async",
+      "kernel_slug": "krea2-timing-probe-s1",
+      "credential_slot": 1,
+      "note": "timing probe on account 1 (slot 2 has been QUEUED >4h, likely weekly T4 quota spent).",
+      "created_at_utc": "2026-12-12T17:47:57Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-12T17:48:59Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"
