@@ -49,8 +49,9 @@ PROMPT = (
 )
 
 FILES = {
-    "dit": ("Comfy-Org/Krea-2", "split_files/diffusion_models/krea2_turbo_bf16.safetensors",
-            "krea2_turbo_bf16.safetensors", 24 * 2**30),
+    # 路径必须与主流程一致：DiT 在 diffusion_models/ 下，没有 split_files/ 前缀（那是 VAE 的）
+    "dit": ("Comfy-Org/Krea-2", "diffusion_models/krea2_turbo_bf16.safetensors",
+            "krea2_turbo_bf16.safetensors", 26_283_332_608),
     "vae": ("Comfy-Org/Qwen-Image_ComfyUI", "split_files/vae/qwen_image_vae.safetensors",
             "qwen_image_vae.safetensors", 200 * 2**20),
     "te": ("Comfy-Org/Qwen3-VL", "text_encoders/qwen3vl_4b_bf16.safetensors",
