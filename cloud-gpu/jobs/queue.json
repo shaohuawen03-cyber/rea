@@ -28199,13 +28199,14 @@
       "wait": false,
       "timeout_sec": 900,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "kernel_slug": "s1-probe-st2",
       "credential_slot": 1,
       "target_kernel_slug": "wsh1hky/krea2-timing-probe-s1",
       "note": "poll s1 probe",
       "created_at_utc": "2026-12-12T18:10:02Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-12T18:10:41Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"
