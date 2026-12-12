@@ -1,0 +1,22 @@
+{
+  "job_id": "krea2-v3-out1",
+  "provider": "kaggle",
+  "mode": "output",
+  "kernel_ref": "shaohuawen/krea2-replica-v3",
+  "copied_files": [
+    "krea2-replica-v3.log",
+    "raw_20261212-020126-833_2201.png",
+    "raw_20261212-021410-967_2202.png",
+    "raw_20261212-022642-194_2203.png",
+    "raw_20261212-023929-125_2204.png",
+    "raw_20261212-025210-148_2205.png",
+    "replica_201_sunlit bakery morning_K2复刻.jpg",
+    "replica_202_rainy window reading nook_K2复刻.jpg",
+    "replica_203_flower shop watering_K2复刻.jpg",
+    "replica_204_bubble bath spa night_K2复刻.jpg",
+    "replica_205_star picnic on rooftop_K2复刻.jpg",
+    "replica_replica_manifest.json"
+  ],
+  "cli_output": "Downloading 20261212-020126-833_2201.png to /tmp/kag_out_dbv0_tv_/raw\n\nOutput file downloaded to /tmp/kag_out_dbv0_tv_/raw/20261212-020126-833_2201.png\nDownloading 20261212-021410-967_2202.png to /tmp/kag_out_dbv0_tv_/raw\n\nOutput file downloaded to /tmp/kag_out_dbv0_tv_/raw/20261212-021410-967_2202.png\nDownloading 20261212-022642-194_2203.png to /tmp/kag_out_dbv0_tv_/raw\n\nOutput file downloaded to /tmp/kag_out_dbv0_tv_/raw/20261212-022642-194_2203.png\nDownloading 20261212-023929-125_2204.png to /tmp/kag_out_dbv0_tv_/raw\n\nOutput file downloaded to /tmp/kag_out_dbv0_tv_/raw/20261212-023929-125_2",
+  "fetched_at_utc": "2026-12-12T03:23:19Z"
+}

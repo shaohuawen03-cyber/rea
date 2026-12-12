@@ -1,0 +1,232 @@
+{
+  "started_at_utc": "2026-12-12T01:38:33Z",
+  "config": {
+    "size": 768,
+    "steps": 8,
+    "blocks_to_swap": 26
+  },
+  "patch": {
+    "vae_tiling": {
+      "tile": 384,
+      "files": [
+        {
+          "path": "/tmp/krea2/musubi-tuner/src/musubi_tuner/qwen_image/qwen_image_autoencoder_kl.py",
+          "patched": true
+        },
+        {
+          "path": "/tmp/krea2/musubi-tuner/src/musubi_tuner/qwen_image/qwen_image_utils.py",
+          "error": "class not in file"
+        }
+      ],
+      "applied": true
+    }
+  },
+  "lora": {
+    "mode": "github",
+    "repo": "",
+    "file": "bubu_lora_r32_448.safetensors",
+    "multiplier": 1.0,
+    "loaded": true
+  },
+  "scene_set": "v3",
+  "scene_count": 5,
+  "items": [
+    {
+      "num": "201",
+      "slug": "sunlit bakery morning",
+      "target": "848x1264",
+      "left": "面包刚出炉！",
+      "right": "先咬一口！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs holding a warm croissant with both stubby arms and blowing on it, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs standing on tiptoe reaching for a tray of bread on a high wooden shelf, cozy little bakery at morning: foreground a wicker basket brimming with round golden bread rolls and a checkered cloth, middle ground a wooden counter with stacked jars of jam and a small chalkboard, background shelves of baguettes and buns fading into a warm haze, tall window on the left pouring in slanted golden morning sunlight with visible dust motes, hanging pendant lamps, terracotta floor tiles, every shelf densely packed with pastries, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        848,
+        1264
+      ],
+      "gen_rc": 0,
+      "gen_seconds": 747.7,
+      "seed": 2201,
+      "finished_at_utc": "2026-12-12T02:01:33Z",
+      "raw_png": "/kaggle/working/raw/20261212-020126-833_2201.png",
+      "path": "201_sunlit bakery morning_K2复刻.jpg",
+      "size": [
+        848,
+        1264
+      ],
+      "bytes": 301822,
+      "composed_at_utc": "2026-12-12T02:01:34Z"
+    },
+    {
+      "num": "202",
+      "slug": "rainy window reading nook",
+      "target": "848x1264",
+      "left": "雨声好好听",
+      "right": "故事更甜！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs sitting cross legged on a thick knitted blanket hugging a big picture book, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs leaning on a cushion beside it holding a steaming mug with both arms, cozy reading nook on a rainy day: foreground a stack of picture books and a small potted succulent, middle ground a deep window seat with many cushions, background a large rain streaked window showing blurred pastel city buildings and drooping wet leaves, raindrops on the glass, soft grey blue daylight coming through the window, a string of warm fairy lights along the shelf, a mug of cocoa and a plate of cookies on a low stool, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        848,
+        1264
+      ],
+      "gen_rc": 0,
+      "gen_seconds": 762.9,
+      "seed": 2202,
+      "finished_at_utc": "2026-12-12T02:14:17Z",
+      "raw_png": "/kaggle/working/raw/20261212-021410-967_2202.png",
+      "path": "202_rainy window reading nook_K2复刻.jpg",
+      "size": [
+        848,
+        1264
+      ],
+      "bytes": 292450,
+      "composed_at_utc": "2026-12-12T02:14:17Z"
+    },
+    {
+      "num": "203",
+      "slug": "flower shop watering",
+      "target": "848x1264",
+      "left": "花开啦！",
+      "right": "送你一朵！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs holding a tiny watering can and tipping it over a pot of daisies, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs hugging a huge bouquet of pastel tulips that is taller than it, charming flower shop: foreground buckets overflowing with tulips daisies and babys breath on the floor, middle ground a wooden workbench with ribbon spools and brown paper wraps, background tall shelves of hanging plants and trailing vines fading into soft green haze, warm afternoon sun through a glass storefront casting long leaf shadows on the floor, a small black cat curled asleep on a stack of empty flower pots, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        848,
+        1264
+      ],
+      "gen_rc": 0,
+      "gen_seconds": 751.5,
+      "seed": 2203,
+      "finished_at_utc": "2026-12-12T02:26:48Z",
+      "raw_png": "/kaggle/working/raw/20261212-022642-194_2203.png",
+      "path": "203_flower shop watering_K2复刻.jpg",
+      "size": [
+        848,
+        1264
+      ],
+      "bytes": 359038,
+      "composed_at_utc": "2026-12-12T02:26:48Z"
+    },
+    {
+      "num": "204",
+      "slug": "bubble bath spa night",
+      "target": "848x1264",
+      "left": "泡泡好多呀",
+      "right": "都是给你的",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs sitting inside a round tub of fluffy white bubbles wearing a folded towel on its head, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs standing on a stool pouring from a tiny watering can into the bubbles, cozy bathroom at night: foreground a basket of rolled towels and a row of pastel bottles, middle ground a round tub with an overflowing bubble tower, background small tiled wall with a round mirror and a shelf of candles fading into warm haze, soft candlelight glowing from three candles, floating soap bubbles catching the light, a rubber duck on the tub rim, mint green tiles with cream grout, steam curling upward, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        848,
+        1264
+      ],
+      "gen_rc": 0,
+      "gen_seconds": 767.0,
+      "seed": 2204,
+      "finished_at_utc": "2026-12-12T02:39:35Z",
+      "raw_png": "/kaggle/working/raw/20261212-023929-125_2204.png",
+      "path": "204_bubble bath spa night_K2复刻.jpg",
+      "size": [
+        848,
+        1264
+      ],
+      "bytes": 245103,
+      "composed_at_utc": "2026-12-12T02:39:35Z"
+    },
+    {
+      "num": "205",
+      "slug": "star picnic on rooftop",
+      "target": "768x1376",
+      "left": "星星掉下来",
+      "right": "接住一颗！",
+      "prompt": "a chubby pure white panda character with dark brown round ears, small black dot eyes, pink cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs lying on its back on a picnic blanket pointing up at the sky, a chubby milk-brown bear character with round brown ears, small black dot eyes, yellow cheek blush, open smiling mouth with tiny pink tongue, short stubby arms and legs sitting beside it holding a star shaped cookie up to the stars, rooftop picnic at night: foreground a wicker picnic basket with a thermos and two little cups and scattered star cookies, middle ground a checkered blanket with cushions and a small lantern, background a deep blue night sky full of stars and a large glowing crescent moon above distant pastel city rooftops with lit windows, warm lantern glow pooling on the blanket, string lights strung between two poles, a shooting star trail, flat vector illustration, cute chibi kawaii style, thick dark brown outlines, macaron pastel palette, soft flat colors, no gradients, no shading, clean lineart, children's picture book illustration, wholesome cozy mood, vertical composition, warm bright lighting, no text, no letters, no words, no speech bubbles, no captions, no watermark, no signature",
+      "gen_size": [
+        768,
+        1376
+      ],
+      "gen_rc": 0,
+      "gen_seconds": 761.2,
+      "seed": 2205,
+      "finished_at_utc": "2026-12-12T02:52:16Z",
+      "raw_png": "/kaggle/working/raw/20261212-025210-148_2205.png",
+      "path": "205_star picnic on rooftop_K2复刻.jpg",
+      "size": [
+        768,
+        1376
+      ],
+      "bytes": 250822,
+      "composed_at_utc": "2026-12-12T02:52:16Z"
+    }
+  ],
+  "stages": [
+    {
+      "stage": "clone",
+      "at_utc": "2026-12-12T01:38:34Z",
+      "rc": 0
+    },
+    {
+      "stage": "pip",
+      "at_utc": "2026-12-12T01:38:50Z",
+      "rc": 0
+    },
+    {
+      "stage": "download dit_turbo",
+      "at_utc": "2026-12-12T01:47:02Z",
+      "bytes": 26283332608,
+      "gib": 24.48
+    },
+    {
+      "stage": "download text_encoder",
+      "at_utc": "2026-12-12T01:48:18Z",
+      "bytes": 8875719384,
+      "gib": 8.27
+    },
+    {
+      "stage": "download vae",
+      "at_utc": "2026-12-12T01:48:22Z",
+      "bytes": 253806246,
+      "gib": 0.24
+    },
+    {
+      "stage": "lora github",
+      "at_utc": "2026-12-12T01:49:06Z",
+      "parts": 236,
+      "bytes": 469315344,
+      "sha256": "e2c4a72800eb32f2ac32e71b3964e35e149a13036cfd330110986e688af26b3a",
+      "sha256_verified": true,
+      "seconds": 43.8
+    },
+    {
+      "stage": "generate 201 sunlit bakery morning",
+      "at_utc": "2026-12-12T02:01:33Z",
+      "rc": 0,
+      "seconds": 747.7
+    },
+    {
+      "stage": "generate 202 rainy window reading nook",
+      "at_utc": "2026-12-12T02:14:17Z",
+      "rc": 0,
+      "seconds": 762.9
+    },
+    {
+      "stage": "generate 203 flower shop watering",
+      "at_utc": "2026-12-12T02:26:48Z",
+      "rc": 0,
+      "seconds": 751.5
+    },
+    {
+      "stage": "generate 204 bubble bath spa night",
+      "at_utc": "2026-12-12T02:39:35Z",
+      "rc": 0,
+      "seconds": 767.0
+    },
+    {
+      "stage": "generate 205 star picnic on rooftop",
+      "at_utc": "2026-12-12T02:52:16Z",
+      "rc": 0,
+      "seconds": 761.2
+    }
+  ],
+  "finished_at_utc": "2026-12-12T02:52:16Z",
+  "delivered": [
+    "201_sunlit bakery morning_K2复刻.jpg",
+    "202_rainy window reading nook_K2复刻.jpg",
+    "203_flower shop watering_K2复刻.jpg",
+    "204_bubble bath spa night_K2复刻.jpg",
+    "205_star picnic on rooftop_K2复刻.jpg"
+  ]
+}
