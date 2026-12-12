@@ -1,0 +1,29 @@
+[{"stream_name":"stdout","time":2.07193094,"data":"[stage] clone {\"rc\": 0}\n"}
+,{"stream_name":"stdout","time":19.149383012,"data":"[stage] pip {\"rc\": 0}\n"}
+,{"stream_name":"stdout","time":469.638949025,"data":"[stage] download dit_turbo {\"bytes\": 26283332608, \"gib\": 24.48}\n"}
+,{"stream_name":"stdout","time":538.188494418,"data":"[stage] download text_encoder {\"bytes\": 8875719384, \"gib\": 8.27}\n"}
+,{"stream_name":"stdout","time":542.933575478,"data":"[stage] download vae {\"bytes\": 253806246, \"gib\": 0.24}\n"}
+,{"stream_name":"stdout","time":542.945686631,"data":"[stage] PATCHED_TILING applied=True tile=384 files=[{'path': '/tmp/krea2/musubi-tuner/src/musubi_tuner/qwen_image/qwen_image_autoencoder_kl.py', 'patched': True}, {'path': '/tmp/krea2/musubi-tuner/src/musubi_tuner/qwen_image/qwen_image_utils.py', 'error': 'class not in file'}]\n"}
+,{"stream_name":"stdout","time":585.428849783,"data":"[stage] lora github {\"parts\": 236, \"bytes\": 469315344, \"sha256\": \"e2c4a72800eb32f2ac32e71b3964e35e149a13036cfd330110986e688af26b3a\", \"sha256_verified\": true, \"seconds\": 42.5}\n"}
+,{"stream_name":"stdout","time":1419.469042608,"data":"[stage] generate 201 sunlit bakery morning {\"rc\": 0, \"seconds\": 834.0}\n"}
+,{"stream_name":"stdout","time":2277.158618222,"data":"[stage] generate 202 rainy window reading nook {\"rc\": 0, \"seconds\": 857.5}\n"}
+,{"stream_name":"stdout","time":3130.826877819,"data":"[stage] generate 203 flower shop watering {\"rc\": 0, \"seconds\": 853.6}\n"}
+,{"stream_name":"stdout","time":3989.637610286,"data":"[stage] generate 204 bubble bath spa night {\"rc\": 0, \"seconds\": 858.7}\n"}
+,{"stream_name":"stdout","time":4841.470211046,"data":"[stage] generate 205 star picnic on rooftop {\"rc\": 0, \"seconds\": 851.8}\n"}
+,{"stream_name":"stdout","time":4841.526194687,"data":"{\n"}
+,{"stream_name":"stdout","time":4841.526219296,"data":"  \"delivered\": [\n"}
+,{"stream_name":"stdout","time":4841.526224846,"data":"    \"201_sunlit bakery morning_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":4841.526229996,"data":"    \"202_rainy window reading nook_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":4841.526234397,"data":"    \"203_flower shop watering_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":4841.526244799,"data":"    \"204_bubble bath spa night_K2复刻.jpg\",\n"}
+,{"stream_name":"stdout","time":4841.526248579,"data":"    \"205_star picnic on rooftop_K2复刻.jpg\"\n"}
+,{"stream_name":"stdout","time":4841.526251463,"data":"  ],\n"}
+,{"stream_name":"stdout","time":4841.526254276,"data":"  \"total_seconds\": 4255.6\n"}
+,{"stream_name":"stdout","time":4841.526257278,"data":"}\n"}
+,{"stream_name":"stderr","time":4843.943778133,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4843.943823942,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4844.177333483,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4844.177360535,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4845.024609154,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4846.014903471,"data":"[NbConvertApp] Writing 508112 bytes to __results__.html\n"}
+]
