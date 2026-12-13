@@ -1,0 +1,11 @@
+{
+  "job_id": "s1-probe3-out1",
+  "provider": "kaggle",
+  "mode": "output",
+  "kernel_ref": "wsh1hky/krea2-probe-s1-v3",
+  "copied_files": [
+    "krea2-probe-s1-v3.log"
+  ],
+  "cli_output": "Kernel log downloaded to /tmp/kag_out_dv5gbshf/krea2-probe-s1-v3.log",
+  "fetched_at_utc": "2026-12-13T02:37:11Z"
+}
