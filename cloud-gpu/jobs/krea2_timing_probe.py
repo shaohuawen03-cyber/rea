@@ -189,7 +189,7 @@ def main() -> int:
     t0 = time.time()
     dit.eval().requires_grad_(False)
     if BLOCKS > 0:
-        swap_config = BlockSwapConfig("cuda", supports_backward=False)
+        swap_config = BlockSwapConfig(torch.device("cuda"), supports_backward=False)
         dit.enable_block_swap(BLOCKS, swap_config)
         dit.move_to_device_except_swap_blocks("cuda")
         dit.switch_block_swap_for_inference()
