@@ -1,0 +1,8 @@
+{
+  "job_id": "probe-s1v6-st2",
+  "provider": "kaggle",
+  "mode": "status",
+  "kernel_ref": "wsh1hky/krea2-probe-s1-v6",
+  "status_output": "wsh1hky/krea2-probe-s1-v6 has status \"KernelWorkerStatus.RUNNING\"",
+  "checked_at_utc": "2026-12-13T04:49:32Z"
+}
