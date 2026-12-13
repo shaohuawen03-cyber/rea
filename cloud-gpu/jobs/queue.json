@@ -28794,12 +28794,13 @@
         "K2_PROBE_STEPS": "8",
         "K2_BLOCKS_TO_SWAP": "26"
       },
-      "status": "pending",
+      "status": "pushed_async",
       "kernel_slug": "krea2-probe-s1-v6",
       "credential_slot": 1,
       "note": "VAE decode timing probe v6",
       "created_at_utc": "2026-12-13T04:33:34Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-13T04:34:18Z"
     },
     {
       "id": "probe-s1v6-st1",
@@ -28813,13 +28814,14 @@
       "wait": false,
       "timeout_sec": 900,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "kernel_slug": "probe-s1v6-st1",
       "credential_slot": 1,
       "target_kernel_slug": "krea2-probe-s1-v6",
       "note": "poll",
       "created_at_utc": "2026-12-13T04:33:37Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-13T04:34:19Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"

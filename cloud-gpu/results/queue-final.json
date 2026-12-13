@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-13T04:29:47Z",
+  "updated_at_utc": "2026-12-13T04:33:37Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -28774,6 +28774,54 @@
       "created_at_utc": "2026-12-13T04:29:47Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-13T04:30:32Z"
+    },
+    {
+      "id": "krea2-probe-s1-v6",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "nvidiaTeslaT4",
+      "script_path": "cloud-gpu/jobs/krea2_timing_probe.py",
+      "script_args": [],
+      "extra_pip": [],
+      "serve_minutes": 0,
+      "wait": false,
+      "timeout_sec": 14400,
+      "env": {
+        "K2_PROBE_TILE": "384",
+        "K2_PROBE_OVERLAP": "0.25",
+        "K2_PROBE_W": "848",
+        "K2_PROBE_H": "1264",
+        "K2_PROBE_STEPS": "8",
+        "K2_BLOCKS_TO_SWAP": "26"
+      },
+      "status": "pushed_async",
+      "kernel_slug": "krea2-probe-s1-v6",
+      "credential_slot": 1,
+      "note": "VAE decode timing probe v6",
+      "created_at_utc": "2026-12-13T04:33:34Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-13T04:34:18Z"
+    },
+    {
+      "id": "probe-s1v6-st1",
+      "provider": "kaggle",
+      "mode": "status",
+      "accelerator": "none",
+      "script_path": "",
+      "script_args": [],
+      "extra_pip": [],
+      "serve_minutes": 0,
+      "wait": false,
+      "timeout_sec": 900,
+      "env": {},
+      "status": "completed",
+      "kernel_slug": "probe-s1v6-st1",
+      "credential_slot": 1,
+      "target_kernel_slug": "krea2-probe-s1-v6",
+      "note": "poll",
+      "created_at_utc": "2026-12-13T04:33:37Z",
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-13T04:34:19Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"
