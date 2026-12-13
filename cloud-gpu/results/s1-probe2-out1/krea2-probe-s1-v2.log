@@ -1,0 +1,41 @@
+[{"stream_name":"stdout","time":2.280879677,"data":"[stage] clone {\"rc\": 0}\n"}
+,{"stream_name":"stdout","time":5.983315342,"data":"[stage] pip {\"rc\": 0}\n"}
+,{"stream_name":"stdout","time":250.562192741,"data":"[stage] download dit {\"bytes\": 26283332608, \"gib\": 24.48}\n"}
+,{"stream_name":"stdout","time":252.145194594,"data":"[stage] download vae {\"bytes\": 253806246, \"gib\": 0.24}\n"}
+,{"stream_name":"stdout","time":327.655756122,"data":"[stage] download te {\"bytes\": 8875719384, \"gib\": 8.27}\n"}
+,{"stream_name":"stderr","time":357.167125956,"data":"INFO:numexpr.utils:NumExpr defaulting to 4 threads.\n"}
+,{"stream_name":"stderr","time":362.665396303,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":362.665839113,"data":"  File \"/tmp/_payload.py\", line 222, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":362.665858418,"data":"    raise SystemExit(main())\n"}
+,{"stream_name":"stderr","time":362.665863499,"data":"                     ~~~~^^\n"}
+,{"stream_name":"stderr","time":362.665867714,"data":"  File \"/tmp/_payload.py\", line 123, in main\n"}
+,{"stream_name":"stderr","time":362.665872551,"data":"    from musubi_tuner.qwen_image import qwen_image_utils\n"}
+,{"stream_name":"stderr","time":362.665877043,"data":"  File \"/tmp/krea2/musubi-tuner/src/musubi_tuner/qwen_image/qwen_image_utils.py\", line 15, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":362.66588156,"data":"    from musubi_tuner.dataset.image_video_dataset import BucketSelector, ARCHITECTURE_QWEN_IMAGE_EDIT\n"}
+,{"stream_name":"stderr","time":362.6658856,"data":"  File \"/tmp/krea2/musubi-tuner/src/musubi_tuner/dataset/image_video_dataset.py\", line 14, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":362.665889882,"data":"    import av\n"}
+,{"stream_name":"stderr","time":362.665893955,"data":"ModuleNotFoundError: No module named 'av'\n"}
+,{"stream_name":"stderr","time":362.666360278,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":362.666888404,"data":"  File \"/kaggle/src/script.py\", line 6, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":362.666903124,"data":"    runpy.run_path('/tmp/_payload.py', run_name='__main__')\n"}
+,{"stream_name":"stderr","time":362.666908208,"data":"    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":362.666912277,"data":"  File \"\u003cfrozen runpy\u003e\", line 294, in run_path\n"}
+,{"stream_name":"stderr","time":362.66691661,"data":"  File \"\u003cfrozen runpy\u003e\", line 98, in _run_module_code\n"}
+,{"stream_name":"stderr","time":362.666920803,"data":"  File \"\u003cfrozen runpy\u003e\", line 88, in _run_code\n"}
+,{"stream_name":"stderr","time":362.66692492,"data":"  File \"/tmp/_payload.py\", line 222, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":362.666928977,"data":"    raise SystemExit(main())\n"}
+,{"stream_name":"stderr","time":362.666933127,"data":"                     ~~~~^^\n"}
+,{"stream_name":"stderr","time":362.666937299,"data":"  File \"/tmp/_payload.py\", line 123, in main\n"}
+,{"stream_name":"stderr","time":362.666941542,"data":"    from musubi_tuner.qwen_image import qwen_image_utils\n"}
+,{"stream_name":"stderr","time":362.666945937,"data":"  File \"/tmp/krea2/musubi-tuner/src/musubi_tuner/qwen_image/qwen_image_utils.py\", line 15, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":362.666950603,"data":"    from musubi_tuner.dataset.image_video_dataset import BucketSelector, ARCHITECTURE_QWEN_IMAGE_EDIT\n"}
+,{"stream_name":"stderr","time":362.666955212,"data":"  File \"/tmp/krea2/musubi-tuner/src/musubi_tuner/dataset/image_video_dataset.py\", line 14, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":362.666976503,"data":"    import av\n"}
+,{"stream_name":"stderr","time":362.666980348,"data":"ModuleNotFoundError: No module named 'av'\n"}
+,{"stream_name":"stderr","time":368.064698696,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":368.064729921,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":368.278125747,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":368.27815077,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":369.094922957,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":370.024512357,"data":"[NbConvertApp] Writing 293465 bytes to __results__.html\n"}
+]
