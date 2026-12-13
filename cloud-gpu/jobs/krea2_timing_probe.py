@@ -121,6 +121,9 @@ def main() -> int:
     os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 
     import torch
+    # BlockSwapConfig 必须在模块级 import：函数内 from ... import 会让它变成局部名，
+    # 后面 if BLOCKS>0 分支里引用会 UnboundLocalError。
+    from musubi_tuner.modules.custom_offloading_utils import BlockSwapConfig
     import musubi_tuner.qwen_image.qwen_image_autoencoder_kl as kl
     from musubi_tuner.krea2 import krea2_utils
     from musubi_tuner.qwen_image import qwen_image_utils
@@ -178,6 +181,24 @@ def main() -> int:
     )
     rec["load_dit_s"] = round(time.time() - t0, 1)
     rec["lora_merged"] = bool(lora_sd)
+
+    # block swap 必须手动开：load_krea2_dit 只负责建模型，不搬块。
+    # 不搬的话 26 GiB 模型压进 14.6 GiB 的 T4，第一次 forward 就 OOM。
+    # 顺序也照抄上游：先冻结，再 enable（offloader 构造时断言权重 requires_grad=False），
+    # 最后 switch_block_swap_for_inference()。
+    t0 = time.time()
+    dit.eval().requires_grad_(False)
+    if BLOCKS > 0:
+        swap_config = BlockSwapConfig("cuda", supports_backward=False)
+        dit.enable_block_swap(BLOCKS, swap_config)
+        dit.move_to_device_except_swap_blocks("cuda")
+        dit.switch_block_swap_for_inference()
+    else:
+        dit.to("cuda")
+    rec["block_swap_s"] = round(time.time() - t0, 1)
+    rec["blocks_swapped"] = BLOCKS
+    stage("swap_ready", block_swap_s=rec["block_swap_s"], gpu_alloc_gib=round(
+        __import__("torch").cuda.memory_allocated() / 2**30, 2))
     stage("loaded", load_te_s=rec["load_te_s"], load_vae_s=rec["load_vae_s"],
           load_dit_s=rec["load_dit_s"])
 
