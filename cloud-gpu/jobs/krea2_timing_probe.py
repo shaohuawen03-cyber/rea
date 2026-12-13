@@ -92,10 +92,13 @@ def main() -> int:
                             "https://github.com/kohya-ss/musubi-tuner.git", REPO],
                            capture_output=True, text=True, timeout=900)
         stage("clone", rc=r.returncode)
+    # 依赖清单必须与 krea2_replica.py 一致：musubi_tuner.dataset.image_video_dataset
+    # 顶层 import av，少了它 qwen_image_utils 直接 ModuleNotFoundError。
     r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-input",
-                        "transformers", "accelerate", "safetensors", "einops",
-                        "sentencepiece", "protobuf"], capture_output=True, text=True,
-                       timeout=1800)
+                        "av", "einops", "toml", "voluptuous", "easydict",
+                        "transformers==5.17.0", "sentencepiece", "ftfy",
+                        "accelerate", "tqdm", "rich", "safetensors", "protobuf"],
+                       capture_output=True, text=True, timeout=2400)
     stage("pip", rc=r.returncode)
 
     # ---- 权重 ----
