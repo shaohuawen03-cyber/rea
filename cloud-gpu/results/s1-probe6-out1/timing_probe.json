@@ -1,0 +1,24 @@
+{
+  "tile": 384,
+  "overlap": 0.25,
+  "size": [
+    848,
+    1264
+  ],
+  "steps": 8,
+  "blocks_to_swap": 26,
+  "load_te_s": 10.2,
+  "load_vae_s": 1.3,
+  "load_dit_s": 105.3,
+  "lora_merged": false,
+  "block_swap_s": 9.6,
+  "blocks_swapped": 26,
+  "generate_total_s": 539.4,
+  "decode_calls_s": [
+    9.4
+  ],
+  "decode_total_s": 9.4,
+  "decode_pct": 1.7,
+  "denoise_s": 530.0,
+  "wall_total_s": 1019.7
+}
