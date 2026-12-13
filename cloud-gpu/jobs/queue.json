@@ -28634,13 +28634,14 @@
       "wait": false,
       "timeout_sec": 900,
       "env": {},
-      "status": "pending",
+      "status": "completed",
       "kernel_slug": "s1-probe4-out1",
       "credential_slot": 1,
       "target_kernel_slug": "krea2-probe-s1-v4",
       "note": "fetch log",
       "created_at_utc": "2026-12-13T03:25:29Z",
-      "workflow_run": null
+      "workflow_run": null,
+      "finished_at_utc": "2026-12-13T03:26:28Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-10T06:54:25Z"
