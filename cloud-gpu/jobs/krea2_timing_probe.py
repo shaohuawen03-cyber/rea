@@ -171,7 +171,7 @@ def main() -> int:
     t0 = time.time()
     # 注意：load_krea2_dit 没有 blocks_to_swap 参数，block swap 在其后用
     # enable_block_swap 配置，这里为省事只测"无 swap"与主流程的差异由外部看
-    dit, _ = krea2_utils.load_krea2_dit(
+    dit = krea2_utils.load_krea2_dit(
         paths["dit"], device="cuda", dtype=torch.bfloat16,
         fp8_scaled=True, attn_mode="torch",
         lora_weights=lora_sd, lora_multipliers=[1.0] if lora_sd else None,
@@ -186,6 +186,7 @@ def main() -> int:
     args = argparse.Namespace(
         prompt=PROMPT, negative_prompt=None, num_images=1, seed=777,
         width=WIDTH, height=HEIGHT, steps=STEPS, guidance_scale=1.0, mu=1.15,
+        y1=0.5, y2=1.15,
         blocks_to_swap=BLOCKS, save_path=save_path, device="cuda",
     )
     t0 = time.time()
