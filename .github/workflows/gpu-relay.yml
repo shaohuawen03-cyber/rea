@@ -501,6 +501,21 @@ jobs:
             echo "credential: token found (length ${#TOK}), identified by its KGAT_ prefix"
             echo "credential: rename the secret to KAGGLE_API_TOKEN when convenient"
             chmod 600 ~/.kaggle/access_token
+            # Token auth carries no username, and the dataset id needs one:
+            # <owner>/<slug>. Take it from the secret the owner already filled in, but
+            # never treat a KGAT_ value as a username if the two boxes were swapped.
+            uname="${SECRET_KAGGLE_USERNAME:-}"
+            case "$uname" in KGAT_*|kgat_*) uname="" ;; esac
+            if [ -z "$uname" ]; then
+              alt="${S_HU:-}"
+              case "$alt" in KGAT_*|kgat_*|"") ;; *) uname="$alt" ;; esac
+            fi
+            if [ -n "$uname" ]; then
+              echo "KAGGLE_USERNAME=$uname" >> "$GITHUB_ENV"
+              echo "credential: username $uname (from the secret, as the token has none)"
+            else
+              echo "credential: WARNING no username available - add KAGGLE_USERNAME"
+            fi
             exit 0
           fi
           if [ -f ~/.gpu-relay/kaggle.json ]; then
