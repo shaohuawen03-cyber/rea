@@ -49,10 +49,13 @@ code="$(curl -sS -o /tmp/tree.json -w '%{http_code}' \
 echo "tree api: HTTP $code"
 case "$code" in
   200) ;;
-  404)
-    echo "ERROR: $SRC_REPO@$SRC_REF is not readable." >&2
-    echo "       The source is public only while the owner says so. Once it is private" >&2
-    echo "       this needs a token with read access (set ZEROAMP_TOKEN and pass it as GH_TOKEN)." >&2
+  401|403|404)
+    echo "ERROR: $SRC_REPO@$SRC_REF is not readable (HTTP $code)." >&2
+    echo "       The source repo is public only while its owner says so. A 403 with the" >&2
+    echo "       default GITHUB_TOKEN means it has gone private again - that token is scoped" >&2
+    echo "       to the consuming repo and cannot see another repo's contents." >&2
+    echo "       Either make the source public for the length of this run, or pass a token" >&2
+    echo "       that can read it as GH_TOKEN (ZEROAMP_TOKEN secret)." >&2
     exit 1 ;;
   *) echo "ERROR: tree api returned $code"; head -c 600 /tmp/tree.json; exit 1 ;;
 esac

@@ -454,11 +454,38 @@ jobs:
           # No credential means no publish, but the hash check still runs: it is the
           # part that can fail for a real reason, and its result is worth having even
           # when the upload cannot happen.
+          set -o pipefail
           if [ -f ~/.kaggle/kaggle.json ] || [ -f ~/.kaggle/access_token ]; then
-            bash cloud-gpu/infer/v6/ingest_from_github.sh
+            bash cloud-gpu/infer/v6/ingest_from_github.sh 2>&1 | tee /tmp/ingest.log
           else
-            DRY_RUN=1 bash cloud-gpu/infer/v6/ingest_from_github.sh
+            DRY_RUN=1 bash cloud-gpu/infer/v6/ingest_from_github.sh 2>&1 | tee /tmp/ingest.log
           fi
+
+      # Actions logs are served from *.blob.core.windows.net, which the machine that
+      # asked for this run cannot reach. So the log is committed into the repo, where
+      # api.github.com can read it back. Cheap, and it turns "the run failed" into an
+      # actual reason on the next look.
+      - name: Put the log in the repo, because the log host is unreachable here
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          mkdir -p cloud-gpu/results
+          f="cloud-gpu/results/fasta-ingest-run${{ github.run_number }}.log"
+          {
+            echo "# fasta-ingest run ${{ github.run_number }} on ${{ github.ref_name }}"
+            echo "# job status: ${{ job.status }}"
+            echo "# source: ${{ vars.FASTA_SRC_REPO || 'shaohuawen03-cyber/0amp' }}"
+            echo
+            tail -n 300 /tmp/ingest.log 2>/dev/null || echo "(no log captured)"
+          } > "$f"
+          cat "$f"
+          git config user.name "gpu-relay-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add "$f"
+          git commit -q -m "fasta-ingest: log for run ${{ github.run_number }}" || exit 0
+          git push origin "HEAD:${{ github.ref_name }}" || echo "push rejected - the log stays in the run only"
 
       - name: Summary
         if: always()
