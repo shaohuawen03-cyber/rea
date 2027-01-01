@@ -159,6 +159,95 @@ def ensure_modules(py: str) -> list[str]:
             if run([py, "-c", f"import {mod}"], check=False).returncode != 0]
 
 
+def calibrate(py: str, infer_dir: Path, fasta: Path, rel: Path, scaler: Path,
+              n: int, tmp: Path, report: dict) -> int:
+    """Time a small sample in each length band instead of extrapolating from the head.
+
+    The pilot scored 20,000 sequences at 3.05 ms each and projected 10.7 h for the file.
+    Those were the *first* 20,000 records, and ESM-2 cost grows with length, so that
+    projection is a floor. This measures the bands the file actually contains.
+    """
+    probe = int(os.environ.get("V6V_CALIBRATE_N", "1200"))
+    bands = [("head", 0), ("band2", int(n * 0.47)), ("band3", int(n * 0.90)),
+             ("tail", int(n * 0.98))]
+    rows = {}
+    for name, off in bands:
+        d = tmp / f"cal_{name}"
+        t0 = time.time()
+        p = run([py, str(infer_dir / "predict.py"), "--fasta", str(fasta),
+                 "--weights", str(rel), "--scaler", str(scaler), "--out-dir", str(d),
+                 "--device", "cuda", "--batch-size", "256", "--limit", str(probe),
+                 "--offset", str(off), "--compact", "--no-verify-sums"], check=False)
+        secs = time.time() - t0
+        if p.returncode != 0:
+            rows[name] = {"offset": off, "error": (p.stdout or "")[-600:]}
+            log(f"calibrate {name}: FAILED")
+            continue
+        import gzip
+        import csv
+        lens = []
+        for f in sorted(d.glob("part-*.csv.gz")):
+            with gzip.open(f, "rt") as fh:
+                for row in csv.DictReader(fh):
+                    lens.append(int(row["length"]))
+        lens.sort()
+        k = max(len(lens), 1)
+        med = lens[len(lens) // 2] if lens else 0
+        ms = secs * 1000.0 / k
+        rows[name] = {"offset": off, "n": len(lens), "seconds": round(secs, 1),
+                      "median_length": med, "max_length": lens[-1] if lens else 0,
+                      "ms_per_sequence": round(ms, 3),
+                      "projected_hours_for_this_band":
+                          round(ms * int(n / len(bands)) / 3.6e6, 2)}
+        log(f"calibrate {name}: off {off:,} | median len {med} | {ms:.2f} ms/seq"
+            f" | ~{rows[name]['projected_hours_for_this_band']} h per quarter of the file")
+    report["calibration"] = rows
+    total = sum(v.get("projected_hours_for_this_band", 0) for v in rows.values())
+    report["calibration_projected_full_hours"] = round(total, 2)
+    log(f"calibration: full pass ~{total:.1f} h (bands equally weighted)")
+    report["status"] = "CALIBRATED"
+    return 0
+
+
+def run_shard(py: str, infer_dir: Path, fasta: Path, rel: Path, scaler: Path,
+              n: int, tmp: Path, report: dict, index: int) -> int:
+    """Score one contiguous slice on its own, so a 12 h kernel cap cannot swallow the run."""
+    size = int(os.environ.get("V6V_SHARD_SIZE", "0") or "0")
+    if size <= 0:
+        raise RuntimeError("V6V_SHARD_INDEX needs V6V_SHARD_SIZE to know the slice")
+    offset = index * size
+    limit = max(0, min(size, n - offset))
+    report["shard"] = {"index": index, "offset": offset, "limit": limit, "of": n}
+    if limit == 0:
+        report["status"] = "SHARD_EMPTY"
+        log(f"shard {index}: offset {offset:,} is past the end of {n:,}")
+        return 0
+    log(f"shard {index}: records {offset:,}..{offset + limit:,} of {n:,}")
+    out_dir = tmp / f"scores_s{index}"
+    t0 = time.time()
+    p = run([py, str(infer_dir / "predict.py"), "--fasta", str(fasta),
+             "--weights", str(rel), "--scaler", str(scaler), "--out-dir", str(out_dir),
+             "--device", "cuda", "--batch-size", "256", "--offset", str(offset),
+             "--limit", str(limit), "--no-verify-sums"], check=False)
+    secs = time.time() - t0
+    if p.returncode != 0:
+        report["error"] = (p.stdout or "")[-3000:]
+        raise RuntimeError(f"shard {index} failed:\n{(p.stdout or '')[-3000:]}")
+    wrote = 0
+    for part in sorted(out_dir.glob("part-*.csv.gz")):
+        dst = OUT / f"part-s{index:02d}-{part.name.split('-', 1)[-1]}"
+        shutil.copy2(part, dst)
+        wrote += 1
+    man = json.loads((out_dir / "run_manifest.json").read_text())
+    shutil.copy2(out_dir / "run_manifest.json", OUT / f"run_manifest_s{index:02d}.json")
+    report["shard"].update({"seconds": round(secs, 1), "parts": wrote,
+                            "totals": man["totals"],
+                            "ms_per_sequence": round(secs * 1000 / max(limit, 1), 3)})
+    report["status"] = "OK"
+    log(f"shard {index} done: {man['totals']} in {secs/3600:.2f} h ({wrote} part(s))")
+    return 0
+
+
 def find_input() -> Path | None:
     explicit = os.environ.get("V6V_INPUT")
     if explicit:
@@ -283,6 +372,13 @@ def main() -> int:
         log(f"input: {fasta.name}, {fasta.stat().st_size/1e6:.1f} MB, {n_records:,} records")
         if n_records == 0:
             raise RuntimeError("input FASTA has no records")
+
+        # ------------------------------------------------- calibration / shard
+        if os.environ.get("V6V_CALIBRATE") == "1":
+            return calibrate(py, infer_dir, fasta, rel, scaler, n_records, tmp, report)
+        if os.environ.get("V6V_SHARD_INDEX") is not None:
+            return run_shard(py, infer_dir, fasta, rel, scaler, n_records, tmp, report,
+                             int(os.environ["V6V_SHARD_INDEX"]))
 
         # ----------------------------------------------------------- pilot
         pilot_n = int(os.environ.get("V6V_PILOT_N", "20000"))

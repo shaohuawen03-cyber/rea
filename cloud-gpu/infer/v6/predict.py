@@ -88,6 +88,9 @@ def main() -> int:
     ap.add_argument("--min-len", type=int, default=5)
     ap.add_argument("--max-len", type=int, default=512)
     ap.add_argument("--limit", type=int, default=None, help="score only the first N records")
+    ap.add_argument("--offset", type=int, default=0,
+                    help="skip the first N records: how a FASTA larger than one kernel "
+                         "session gets split into shards that each stand alone")
     ap.add_argument("--compact", action="store_true", help="ensembles only, no per-seed columns")
     ap.add_argument("--threshold-mode", default="checkpoint",
                     choices=("checkpoint", "raw", "quantile"))
@@ -125,6 +128,8 @@ def main() -> int:
     manifest = {
         "fasta": str(Path(args.fasta).resolve()),
         "fasta_bytes": Path(args.fasta).stat().st_size,
+        "offset": args.offset,
+        "limit": args.limit,
         "weights": [
             {"file": m["file"], "model": m["model_name"], "seed": m.get("seed"),
              "threshold": m.get("threshold"), "sha256": m["sha256"],
@@ -147,7 +152,16 @@ def main() -> int:
     part_index = 0
     t0 = time.time()
 
+    seen = 0
     for records in api.iter_fasta_blocks(args.fasta, block=args.block):
+        if args.offset and seen < args.offset:
+            drop = min(args.offset - seen, len(records))
+            seen += drop
+            records = records[drop:]
+            if not records:
+                continue
+        elif not args.offset:
+            seen += len(records)
         if args.limit is not None and processed >= args.limit:
             break
         if args.limit is not None:
