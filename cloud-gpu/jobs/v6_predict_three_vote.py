@@ -167,9 +167,11 @@ def calibrate(py: str, infer_dir: Path, fasta: Path, rel: Path, scaler: Path,
     Those were the *first* 20,000 records, and ESM-2 cost grows with length, so that
     projection is a floor. This measures the bands the file actually contains.
     """
-    probe = int(os.environ.get("V6V_CALIBRATE_N", "1200"))
-    bands = [("head", 0), ("band2", int(n * 0.47)), ("band3", int(n * 0.90)),
-             ("tail", int(n * 0.98))]
+    probe = int(os.environ.get("V6V_CALIBRATE_N", "3000"))
+    # head twice on purpose: if only the *second* invocation of predict.py fails, the
+    # cause is process/cache state, not the offset - and the offset was the first suspect.
+    bands = [("head", 0), ("head_again", 0), ("band2", int(n * 0.47)),
+             ("band3", int(n * 0.90)), ("tail", int(n * 0.98))]
     rows = {}
     for name, off in bands:
         d = tmp / f"cal_{name}"
@@ -179,9 +181,11 @@ def calibrate(py: str, infer_dir: Path, fasta: Path, rel: Path, scaler: Path,
                  "--device", "cuda", "--batch-size", "256", "--limit", str(probe),
                  "--offset", str(off), "--compact", "--no-verify-sums"], check=False)
         secs = time.time() - t0
+        # publish the child's whole output: the summary is too short to debug from
+        (OUT / f"cal_{name}.log").write_text(p.stdout or "")
         if p.returncode != 0:
-            rows[name] = {"offset": off, "error": (p.stdout or "")[-600:]}
-            log(f"calibrate {name}: FAILED")
+            rows[name] = {"offset": off, "error": (p.stdout or "")[-4000:]}
+            log(f"calibrate {name}: FAILED - full output in cal_{name}.log")
             continue
         import gzip
         import csv
@@ -194,13 +198,20 @@ def calibrate(py: str, infer_dir: Path, fasta: Path, rel: Path, scaler: Path,
         k = max(len(lens), 1)
         med = lens[len(lens) // 2] if lens else 0
         ms = secs * 1000.0 / k
+        # predict.py prints its own throughput, which excludes model load; prefer it,
+        # because a 1,200-sequence wall clock is mostly startup and says nothing useful
+        import re
+        m = re.search(r"(\d+) seq/s", p.stdout or "")
+        inner_ms = round(1000.0 / int(m.group(1)), 3) if m else None
         rows[name] = {"offset": off, "n": len(lens), "seconds": round(secs, 1),
+                      "seq_per_s_reported": int(m.group(1)) if m else None,
+                      "ms_per_sequence_warm": inner_ms,
                       "median_length": med, "max_length": lens[-1] if lens else 0,
                       "ms_per_sequence": round(ms, 3),
                       "projected_hours_for_this_band":
                           round(ms * int(n / len(bands)) / 3.6e6, 2)}
-        log(f"calibrate {name}: off {off:,} | median len {med} | {ms:.2f} ms/seq"
-            f" | ~{rows[name]['projected_hours_for_this_band']} h per quarter of the file")
+        log(f"calibrate {name}: off {off:,} | median len {med} | wall {ms:.2f} ms/seq"
+            f" | warm {inner_ms} ms/seq")
     report["calibration"] = rows
     total = sum(v.get("projected_hours_for_this_band", 0) for v in rows.values())
     report["calibration_projected_full_hours"] = round(total, 2)
