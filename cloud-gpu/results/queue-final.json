@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2027-01-01T15:46:24Z",
+  "updated_at_utc": "2027-01-01T15:52:07Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -25829,6 +25829,33 @@
       "created_at_utc": "2027-01-01T15:46:24Z",
       "note": "Calibration 4.",
       "finished_at_utc": "2027-01-01T15:50:54Z"
+    },
+    {
+      "id": "v6v-s0-20261123",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "NvidiaTeslaT4",
+      "script_path": "cloud-gpu/jobs/v6_predict_three_vote.py",
+      "script_args": [],
+      "extra_pip": [
+        "fair-esm",
+        "biopython",
+        "joblib"
+      ],
+      "serve_minutes": 300.0,
+      "wait": true,
+      "timeout_sec": 21000,
+      "env": {
+        "V6V_SHARD_INDEX": "0",
+        "V6V_SHARD_SIZE": "4222000"
+      },
+      "dataset_sources": [
+        "wsh1hky/amp-three-vote"
+      ],
+      "status": "completed",
+      "created_at_utc": "2027-01-01T15:52:07Z",
+      "note": "Full-pass shard 0.",
+      "finished_at_utc": "2027-01-01T17:01:34Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"

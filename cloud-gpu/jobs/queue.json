@@ -25852,9 +25852,10 @@
       "dataset_sources": [
         "wsh1hky/amp-three-vote"
       ],
-      "status": "pending",
+      "status": "completed",
       "created_at_utc": "2027-01-01T15:52:07Z",
-      "note": "Full-pass shard 0."
+      "note": "Full-pass shard 0.",
+      "finished_at_utc": "2027-01-01T17:01:34Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"

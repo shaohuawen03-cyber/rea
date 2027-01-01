@@ -1,0 +1,18 @@
+{
+  "job_id": "v6v-s0-20261123",
+  "provider": "kaggle",
+  "mode": "run",
+  "accelerator": "NvidiaTeslaT4",
+  "kernel_ref": "wsh1hky/gpu-job-v6v-s0-20261123",
+  "kernel_url": "https://www.kaggle.com/code/wsh1hky/gpu-job-v6v-s0-20261123",
+  "status": "completed",
+  "copied_files": [
+    "gpu-job-v6v-s0-20261123.log",
+    "part-s00-00021.csv.gz",
+    "run_manifest_s00.json",
+    "v6v_report.json"
+  ],
+  "private_outputs_withheld": 0,
+  "push_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/wsh1hky/gpu-job-v6v-s0-20261123",
+  "updated_at_utc": "2027-01-01T17:01:34Z"
+}

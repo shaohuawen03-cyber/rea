@@ -1,0 +1,71 @@
+{
+  "stage": "v6_predict_three_vote",
+  "status": "OK",
+  "release_tag": "v6.1-r5-20261130",
+  "started_utc": "2027-01-01T15:53:00Z",
+  "code_commit": "b33ab60d0a1612e2bac80cdba4546711ad26e595",
+  "weights": [
+    {
+      "file": "M1_seed1.pt",
+      "bytes": 496487
+    },
+    {
+      "file": "M1_seed2.pt",
+      "bytes": 496487
+    },
+    {
+      "file": "M1_seed3.pt",
+      "bytes": 496487
+    },
+    {
+      "file": "M2_seed1.pt",
+      "bytes": 1988851
+    },
+    {
+      "file": "M2_seed2.pt",
+      "bytes": 1988851
+    },
+    {
+      "file": "M2_seed3.pt",
+      "bytes": 1988851
+    },
+    {
+      "file": "M3_seed1.pt",
+      "bytes": 2033511
+    },
+    {
+      "file": "M3_seed2.pt",
+      "bytes": 2033511
+    },
+    {
+      "file": "M3_seed3.pt",
+      "bytes": 2033511
+    }
+  ],
+  "scaler_bytes": 1439,
+  "python": "/usr/bin/python3",
+  "selftest_tail": "OK - package is internally consistent.",
+  "esm_present": true,
+  "input": {
+    "path": "/kaggle/input/datasets/wsh1hky/amp-three-vote/three_vote.fasta",
+    "bytes": 480361087,
+    "records": 12665622
+  },
+  "shard": {
+    "index": 0,
+    "offset": 0,
+    "limit": 4222000,
+    "of": 12665622,
+    "seconds": 4034.7,
+    "parts": 22,
+    "totals": {
+      "total": 4222000,
+      "kept": 4222000,
+      "non_standard": 0,
+      "too_short": 0,
+      "too_long": 0
+    },
+    "ms_per_sequence": 0.956
+  },
+  "elapsed_seconds": 4077.0
+}
