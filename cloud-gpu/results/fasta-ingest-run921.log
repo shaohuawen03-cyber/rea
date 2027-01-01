@@ -1,0 +1,116 @@
+# fasta-ingest run 921 on arena/85a1409e-rea
+# job status: failure
+# source: shaohuawen03-cyber/rea@arena/85a1409e-rea
+## credential step
+--- secret name probe ---
+  KAGGLE_API_TOKEN       absent
+  KAGGLE_TOKEN           absent
+  KAGGLE_API_KEY         absent
+  KAGGLE_KEY             absent
+  KAGGLE_USERNAME        SET
+  KGAT                   absent
+  KGAT_TOKEN             absent
+  API_TOKEN              absent
+  KAGGLE                 absent
+  kaggle_username        SET
+  kaggle_api_token       absent
+--- variables (the other tab) ---
+  vars.KAGGLE_API_TOKEN  absent
+  vars.KAGGLE_KEY        absent
+  vars.KAGGLE_USERNAME   absent
+  vars.KGAT              absent
+--- non-standard names ---
+  hu                     SET
+  HU                     SET
+--- end probe ---
+--- which credential sources does this run actually see ---
+KAGGLE_USERNAME non-empty : yes
+KAGGLE_KEY non-empty      : NO
+KAGGLE_API_TOKEN non-empty: NO
+vault restored files      : key.pem 
+---
+credential: token found (length 37), identified by its KGAT_ prefix
+credential: rename the secret to KAGGLE_API_TOKEN when convenient
+credential: WARNING no username available - add KAGGLE_USERNAME
+
+## ingest step
+
+=== 1/5 resolve blobs in shaohuawen03-cyber/rea@arena/85a1409e-rea
+tree api: HTTP 200
+  part001                                    67,108,864  abc9171b7418
+  part002                                    67,108,864  75a3b0fbef2f
+  part003                                    34,073,659  9442bd25bd8a
+  total                                     168,291,387  (3 part(s))
+
+=== 2/5 download
+fetching part001 (67108864 bytes)
+fetching part002 (67108864 bytes)
+fetching part003 (34073659 bytes)
+-rw-r--r-- 1 runner runner 168291387 Jan  1 14:39 /tmp/tv/three_vote.fasta.gz
+
+=== 3/5 verify identity
+bytes  168291387   (expect 168291387)
+sha256 27cc7bb6723ee0e2a132fd4ca51e7eb7e2ab802f9e1d7bb6023d26de536b1e1d
+expect 27cc7bb6723ee0e2a132fd4ca51e7eb7e2ab802f9e1d7bb6023d26de536b1e1d
+gzip ok
+
+=== 4/5 preflight
+{
+  "file": "/tmp/tv/three_vote.fasta.gz",
+  "bytes": 168291387,
+  "records": 12665622,
+  "sha256": "27cc7bb6723ee0e2a132fd4ca51e7eb7e2ab802f9e1d7bb6023d26de536b1e1d",
+  "unique": 12665622,
+  "length": {
+    "min": 5,
+    "median": 13,
+    "p90": 30,
+    "p99": 48,
+    "max": 50,
+    "mean": 15.93
+  },
+  "buckets": {
+    "lt13": 6009092,
+    "13to30": 5431376,
+    "gt30": 1225154
+  },
+  "problem_counts": {
+    "empty": 0,
+    "non_standard": 0,
+    "duplicate_headers": 0,
+    "with_stop_codon": 0,
+    "with_lowercase": 0,
+    "wrapped_lines": 0
+  },
+  "non_standard_chars": {}
+}
+
+READY: file is usable. Next: upload it to a Kaggle dataset (see upload_to_kaggle.sh).
+records 12,665,622  unique 12,665,622
+buckets <13 6,009,092 | 13-30 5,431,376 | >30 1,225,154
+
+=== 5/5 publish to Kaggle
+credential: ~/.kaggle/access_token present
+publishing as hu/amp-three-vote
+{
+  "title": "AMP three-vote sORF candidates (R203)",
+  "id": "hu/amp-three-vote",
+  "licenses": [
+    {
+      "name": "other"
+    }
+  ]
+}Starting upload for file three_vote.fasta.gz
+  0%|          | 0.00/160M [00:00<?, ?B/s]  0%|          | 512k/160M [00:00<00:32, 5.09MB/s]  6%|▌         | 9.73M/160M [00:00<00:02, 55.5MB/s] 15%|█▌        | 24.5M/160M [00:00<00:01, 95.4MB/s] 21%|██        | 33.5M/160M [00:00<00:01, 81.3MB/s] 29%|██▉       | 46.6M/160M [00:00<00:01, 97.0MB/s] 36%|███▌      | 57.3M/160M [00:00<00:01, 99.4MB/s] 42%|████▏     | 67.0M/160M [00:00<00:00, 99.3MB/s] 48%|████▊     | 76.6M/160M [00:00<00:00, 99.1MB/s] 54%|█████▎    | 86.1M/160M [00:00<00:00, 95.5MB/s] 59%|█████▉    | 95.3M/160M [00:01<00:00, 88.1MB/s] 65%|██████▍   | 104M/160M [00:01<00:00, 80.2MB/s]  70%|██████▉   | 112M/160M [00:01<00:00, 75.2MB/s] 74%|███████▍  | 119M/160M [00:01<00:00, 74.4MB/s] 79%|███████▊  | 126M/160M [00:01<00:00, 72.7MB/s] 83%|████████▎ | 133M/160M [00:01<00:00, 72.6MB/s] 88%|████████▊ | 140M/160M [00:01<00:00, 71.9MB/s] 92%|█████████▏| 147M/160M [00:01<00:00, 68.8MB/s] 97%|█████████▋| 155M/160M [00:02<00:00, 69.5MB/s]100%|██████████| 160M/160M [00:02<00:00, 68.5MB/s]
+Dataset creation error: Invalid Owner Id
+Upload successful: three_vote.fasta.gz (160MB)
+create returned non-zero - trying version (dataset probably exists)
+Starting upload for file three_vote.fasta.gz
+  0%|          | 0.00/160M [00:00<?, ?B/s]  2%|▏         | 2.84M/160M [00:00<00:07, 23.3MB/s] 10%|█         | 16.2M/160M [00:00<00:01, 83.9MB/s] 21%|██        | 33.9M/160M [00:00<00:01, 123MB/s]  32%|███▏      | 51.2M/160M [00:00<00:00, 142MB/s] 43%|████▎     | 68.5M/160M [00:00<00:00, 152MB/s] 54%|█████▎    | 86.1M/160M [00:00<00:00, 160MB/s] 65%|██████▍   | 104M/160M [00:00<00:00, 165MB/s]  76%|███████▌  | 121M/160M [00:00<00:00, 168MB/s] 87%|████████▋ | 139M/160M [00:00<00:00, 171MB/s] 98%|█████████▊| 157M/160M [00:01<00:00, 172MB/s]100%|██████████| 160M/160M [00:01<00:00, 121MB/s]
+403 Client Error: Forbidden for url: https://api.kaggle.com/v1/datasets.DatasetApiService/CreateDatasetVersion
+
+You don't have access to this resource.
+If this is a competition, you may need to accept its rules first at
+  https://www.kaggle.com/competitions/<competition>/rules
+Upload successful: three_vote.fasta.gz (160MB)
+RESULT: failed - neither create nor version succeeded
