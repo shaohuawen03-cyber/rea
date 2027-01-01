@@ -61,6 +61,36 @@ gh workflow run gpu-relay.yml --ref arena/85a1409e-rea -f only_id=fasta-ingest
 日志会写进 `cloud-gpu/results/fasta-ingest-run<N>.log`，里面会有一行
 `RESULT: created <用户名>/amp-three-vote` 或 `RESULT: versioned ...`。
 
+## 为什么本沙箱没有 Kaggle 凭据（证据，避免反复追问）
+
+这个项目里所有调 Kaggle 的代码都不在沙箱里跑，而在 GitHub Actions 的 runner 上跑：
+
+| 检查 | 结果 |
+|---|---|
+| `runs-on` | `gpu-relay.yml` 与 `gpu-quota.yml` 全部是 `ubuntu-latest` |
+| 沙箱内 `~/.kaggle` | 不存在；全盘 `find / -name kaggle.json` 无结果 |
+| 沙箱环境变量 | 无 `KAGGLE_*` / `KGAT_*` |
+| 沙箱 `kaggle` CLI | 未安装 |
+| git 历史里的 token 字面量 | 无（`KGAT_` 只出现在注释和正则里） |
+| `www.kaggle.com` 从沙箱 | **HTTP 000**（2026-11-23 复测） |
+
+历史上的配额数字（如 16.7662 h）也不是沙箱读出来的，是 runner 跑完
+`kaggle_quota_report.py` 之后由 bot 提交回仓库的，提交前缀 `gpu-quota:`，
+例如 `43227b72` 改了 `quota-diag-65.json`（65 是 run number）。
+
+**所以凭据从来没有经过我的手，也没有丢过。** 它一直在 Actions 侧：
+repo secret，或 `cloud-gpu/secrets/*.enc` 信封 + 缓存里的私钥。
+
+## 为什么我这边取不到那份凭据
+
+- `cloud-gpu/secrets/` 只有 `.gitkeep`，没有信封可解；
+- relay 的私钥 `/home/runner/.gpu-relay/key.pem` 只在 Actions 缓存里，而那份缓存是在
+  `arena/c02e1a50-rea` 分支上创建的。**Actions 缓存不跨分支**，本分支恢复不到；
+- repo secrets 里没有 `KAGGLE_USERNAME` / `KAGGLE_KEY` / `KAGGLE_API_TOKEN`。
+
+一个常见误会值得记下来：**secret 不跨仓库**。如果当初是把 Kaggle 凭据加在 `0amp`（或其他仓库）
+的 Settings 里，它不会出现在 `rea` 上；同样，在某个分支上建立的缓存在别的分支也用不了。
+
 ## 历史上的三条弯路（都已封闭，不必再试）
 
 1. Release 资产：`uploads.github.com` 从沙箱返回 000，release 建得了但传不上去。
