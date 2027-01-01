@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2027-01-01T15:35:49Z",
+  "updated_at_utc": "2027-01-01T15:41:05Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -25775,6 +25775,33 @@
       "created_at_utc": "2027-01-01T15:35:49Z",
       "note": "Calibration 2: child output is published per band, head runs twice, and the rate comes from predict.py's own seq/s line instead of a wall clock dominated by model load. Calibration 1 lost three of four bands to a torch.load error it truncated.",
       "finished_at_utc": "2027-01-01T15:38:32Z"
+    },
+    {
+      "id": "v6v-calib3-20261123",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "NvidiaTeslaT4",
+      "script_path": "cloud-gpu/jobs/v6_predict_three_vote.py",
+      "script_args": [],
+      "extra_pip": [
+        "fair-esm",
+        "biopython",
+        "joblib"
+      ],
+      "serve_minutes": 45.0,
+      "wait": true,
+      "timeout_sec": 3600,
+      "env": {
+        "V6V_CALIBRATE": "1",
+        "V6V_CALIBRATE_N": "3000"
+      },
+      "dataset_sources": [
+        "wsh1hky/amp-three-vote"
+      ],
+      "status": "completed",
+      "created_at_utc": "2027-01-01T15:41:05Z",
+      "note": "Calibration 3.",
+      "finished_at_utc": "2027-01-01T15:45:34Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"

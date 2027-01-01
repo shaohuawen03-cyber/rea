@@ -1,0 +1,16 @@
+[15:44:28]   loaded M1_seed1.pt: M1 seed=1 123,393 params, threshold=0.776854
+[15:44:28]   loaded M1_seed2.pt: M1 seed=2 123,393 params, threshold=0.803844
+[15:44:28]   loaded M1_seed3.pt: M1 seed=3 123,393 params, threshold=0.769796
+[15:44:28]   loaded M2_seed1.pt: M2 seed=1 494,401 params, threshold=0.9316
+[15:44:28]   loaded M2_seed2.pt: M2 seed=2 494,401 params, threshold=0.893991
+[15:44:28]   loaded M2_seed3.pt: M2 seed=3 494,401 params, threshold=0.905345
+[15:44:28]   loaded M3_seed1.pt: M3 seed=1 505,031 params, threshold=0.855464
+[15:44:28]   loaded M3_seed2.pt: M3 seed=2 505,031 params, threshold=0.959034
+[15:44:28]   loaded M3_seed3.pt: M3 seed=3 505,031 params, threshold=0.952796
+[15:44:29]   encoder: fair-esm (dim=480), device=cuda
+[15:44:44]   scored 941/941
+[15:44:44]   wrote part-00000.csv.gz (941 rows) | kept 941 | 67 seq/s | elapsed 0.2 min
+[15:44:48]   scored 2059/2059
+[15:44:48]   wrote part-00001.csv.gz (2059 rows) | kept 3,000 | 165 seq/s | elapsed 0.3 min
+[15:44:48] done: kept 3,000/3,000 (non-standard 0, too short 0, too long 0)
+[15:44:48] manifest: /tmp/v6v-g870o8os/cal_band3/run_manifest.json
