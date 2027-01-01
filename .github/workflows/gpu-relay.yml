@@ -421,6 +421,13 @@ jobs:
           SECRET_KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
         run: |
           set -euo pipefail
+          exec > >(tee -a /tmp/cred.log) 2>&1
+          echo "--- which credential sources does this run actually see ---"
+          echo "KAGGLE_USERNAME non-empty : $([ -n "${SECRET_KAGGLE_USERNAME:-}" ] && echo yes || echo NO)"
+          echo "KAGGLE_KEY non-empty      : $([ -n "${SECRET_KAGGLE_KEY:-}" ] && echo yes || echo NO)"
+          echo "KAGGLE_API_TOKEN non-empty: $([ -n "${SECRET_KAGGLE_API_TOKEN:-}" ] && echo yes || echo NO)"
+          echo "vault restored files      : $(ls ~/.gpu-relay 2>/dev/null | tr '\n' ' ')"
+          echo "---"
           mkdir -p ~/.kaggle
           if [ -f ~/.gpu-relay/kaggle.json ]; then
             cp ~/.gpu-relay/kaggle.json ~/.kaggle/kaggle.json
@@ -485,7 +492,10 @@ jobs:
             echo "# fasta-ingest run ${{ github.run_number }} on ${{ github.ref_name }}"
             echo "# job status: ${{ job.status }}"
             echo "# source: ${{ github.repository }}@${{ github.ref_name }}"
+            echo "## credential step"
+            cat /tmp/cred.log 2>/dev/null || echo "(no credential log)"
             echo
+            echo "## ingest step"
             tail -n 300 /tmp/ingest.log 2>/dev/null || echo "(no log captured)"
           } > "$f"
           cat "$f"
