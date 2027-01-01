@@ -5,3 +5,4 @@ Target dataset: amp-three-vote (three-vote R203 sORF candidates, 12,665,622 reco
 Data source: cloud-gpu/data/three-vote-r203/ on branch arena/85a1409e-rea (same repo).
 
 2027-01-01: initial port from arena/85a1409e-rea to arena/c02e1a50-rea.
+2027-01-01 run 2: repo Kaggle secrets added by owner — re-run to publish amp-three-vote.
