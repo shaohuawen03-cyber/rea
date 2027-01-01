@@ -112,6 +112,32 @@ def fetch_release(tag: str, dest: Path) -> None:
         log(f"  {name}  {got:,} B")
 
 
+def python_with_deps(mods: str = "torch,esm,numpy,joblib") -> str:
+    """Return an interpreter that can import the stack, and say which one it picked.
+
+    A Kaggle image ships more than one Python - /usr/bin and /usr/local both exist and
+    they do not share site-packages. `pip` and `sys.executable` therefore need not be
+    the same interpreter, which is how the self-test died with a bare "exit status 1"
+    on a machine where torch was installed and importable.
+    """
+    cands = [sys.executable, shutil.which("python3") or "", "/usr/local/bin/python3",
+             "/opt/conda/bin/python3", "/usr/bin/python3"]
+    seen, tried = [], set()
+    for c in cands:
+        if not c or c in tried or not Path(c).exists():
+            continue
+        tried.add(c)
+        r = run([c, "-c", f"import {mods}"], check=False)
+        seen.append(f"{c}={'ok' if r.returncode == 0 else 'no'}")
+        if r.returncode == 0:
+            log("interpreters: " + " ".join(seen))
+            if c != sys.executable:
+                log(f"using {c} instead of {sys.executable}: it has the stack")
+            return c
+    log("interpreters: " + " ".join(seen) + f" - none imports {mods}")
+    return sys.executable
+
+
 def find_input() -> Path | None:
     explicit = os.environ.get("V6V_INPUT")
     if explicit:
@@ -174,19 +200,25 @@ def main() -> int:
         log(f"{len(pts)} checkpoints + scaler ({scaler.stat().st_size} B)")
 
         # ------------------------------------------------------- self-test
-        st = run([sys.executable, str(infer_dir / "selftest.py")])
-        report["selftest_tail"] = st.stdout.strip().splitlines()[-1]
+        # Pick the interpreter that actually holds the stack before asking it to work.
+        py = python_with_deps("torch,esm,numpy,joblib")
+        if py != sys.executable or not run(
+                [py, "-c", "import esm; print(esm.__version__)"], check=False).returncode == 0:
+            log("fair-esm missing for " + py + "; installing")
+            run([py, "-m", "pip", "install", "-q", "fair-esm"], check=False)
+            py = python_with_deps("torch,esm,numpy,joblib")
+
+        st = run([py, str(infer_dir / "selftest.py")], check=False)
+        out = (st.stdout or "") + (st.stderr or "")
         if st.returncode != 0:
-            raise RuntimeError(f"inference self-test failed:\n{st.stdout[-2000:]}")
+            # Keep the child's own words. "returned non-zero exit status 1" with the
+            # output thrown away is a failure that cannot be acted on.
+            report["selftest_output_tail"] = out[-3000:]
+            raise RuntimeError("inference self-test failed:\n" + out[-3000:])
+        tail = [ln for ln in out.strip().splitlines() if ln.strip()]
+        report["selftest_tail"] = tail[-1] if tail else ""
         log(f"self-test: {report['selftest_tail']}")
-        report["esm_present"] = run(
-            [sys.executable, "-c", "import esm; print(esm.__version__)"],
-            check=False).returncode == 0
-        if not report["esm_present"]:
-            run([sys.executable, "-m", "pip", "install", "-q", "fair-esm"])
-            report["esm_present"] = run(
-                [sys.executable, "-c", "import esm; print(esm.__version__)"],
-                check=False).returncode == 0
+        report["esm_present"] = True
         if not report["esm_present"]:
             raise RuntimeError("fair-esm unavailable: cannot compute ESM-2 features")
 
@@ -216,10 +248,9 @@ def main() -> int:
                 log(f"sha256 OK ({got.hexdigest()[:16]}...)")
             fasta = target
         if fasta is None and drive_id:
-            run([sys.executable, "-m", "pip", "install", "-q", "gdown"])
+            run([py, "-m", "pip", "install", "-q", "gdown"], check=False)
             target = tmp / "input.fasta.gz"
-            run([sys.executable, "-m", "gdown", "--id", drive_id,
-                 "-O", str(target)])
+            run([py, "-m", "gdown", "--id", drive_id, "-O", str(target)], check=False)
             fasta = target
         if fasta is None or not fasta.exists():
             raise RuntimeError(
@@ -235,7 +266,7 @@ def main() -> int:
         # ----------------------------------------------------------- pilot
         pilot_n = int(os.environ.get("V6V_PILOT_N", "20000"))
         pilot_dir = tmp / "scores_pilot"
-        cmd = [sys.executable, str(infer_dir / "predict.py"),
+        cmd = [py, str(infer_dir / "predict.py"),
                "--fasta", str(fasta), "--weights", str(rel), "--scaler", str(scaler),
                "--out-dir", str(pilot_dir), "--device", "cuda", "--batch-size", "256",
                "--limit", str(min(pilot_n, n_records)), "--compact",
@@ -274,7 +305,7 @@ def main() -> int:
 
         # ------------------------------------------------------------ full
         out_dir = tmp / "scores"
-        cmd = [sys.executable, str(infer_dir / "predict.py"),
+        cmd = [py, str(infer_dir / "predict.py"),
                "--fasta", str(fasta), "--weights", str(rel), "--scaler", str(scaler),
                "--out-dir", str(out_dir), "--device", "cuda", "--batch-size", "256",
                "--no-verify-sums"]
@@ -297,7 +328,7 @@ def main() -> int:
 
         # score distribution: the first thing that tells you whether the domain
         # shift broke the model (a bimodal collapse to 0 or 1 is the usual symptom)
-        run([sys.executable, "-c", f"""
+        run([py, "-c", f"""
 import gzip, glob, csv, statistics
 vals = []
 for f in sorted(glob.glob('{OUT}/part-*.csv.gz')):
