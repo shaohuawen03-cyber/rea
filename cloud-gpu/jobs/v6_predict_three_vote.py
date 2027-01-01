@@ -112,7 +112,7 @@ def fetch_release(tag: str, dest: Path) -> None:
         log(f"  {name}  {got:,} B")
 
 
-def python_with_deps(mods: str = "torch,esm,numpy,joblib") -> str:
+def python_with_deps(mods: str = "torch,numpy") -> str:
     """Return an interpreter that can import the stack, and say which one it picked.
 
     A Kaggle image ships more than one Python - /usr/bin and /usr/local both exist and
@@ -136,6 +136,27 @@ def python_with_deps(mods: str = "torch,esm,numpy,joblib") -> str:
             return c
     log("interpreters: " + " ".join(seen) + f" - none imports {mods}")
     return sys.executable
+
+
+# What the scoring path actually imports. `esm` is fair-esm; `Bio` is biopython, which
+# biophys.py needs for the instability index and which no Kaggle image ships by default.
+REQUIRED_MODULES = [("torch", "torch"), ("numpy", "numpy"), ("joblib", "joblib"),
+                    ("esm", "fair-esm"), ("Bio", "biopython")]
+
+
+def ensure_modules(py: str) -> list[str]:
+    """Install whatever the chosen interpreter cannot import, then say what is still missing."""
+    missing = [pkg for mod, pkg in REQUIRED_MODULES
+               if run([py, "-c", f"import {mod}"], check=False).returncode != 0]
+    if not missing:
+        log("dependencies: all present for " + py)
+        return []
+    log("installing into " + py + ": " + ", ".join(missing))
+    r = run([py, "-m", "pip", "install", "-q", "--no-input", *missing], check=False)
+    if r.returncode != 0:
+        log("pip said: " + (r.stdout or "")[-1200:])
+    return [pkg for mod, pkg in REQUIRED_MODULES
+            if run([py, "-c", f"import {mod}"], check=False).returncode != 0]
 
 
 def find_input() -> Path | None:
@@ -201,12 +222,12 @@ def main() -> int:
 
         # ------------------------------------------------------- self-test
         # Pick the interpreter that actually holds the stack before asking it to work.
-        py = python_with_deps("torch,esm,numpy,joblib")
-        if py != sys.executable or not run(
-                [py, "-c", "import esm; print(esm.__version__)"], check=False).returncode == 0:
-            log("fair-esm missing for " + py + "; installing")
-            run([py, "-m", "pip", "install", "-q", "fair-esm"], check=False)
-            py = python_with_deps("torch,esm,numpy,joblib")
+        py = python_with_deps("torch,numpy")
+        still = ensure_modules(py)
+        if still:
+            raise RuntimeError(f"{py} cannot import {', '.join(still)} even after pip; "
+                               f"the image may block installs")
+        report["python"] = py
 
         st = run([py, str(infer_dir / "selftest.py")], check=False)
         out = (st.stdout or "") + (st.stderr or "")

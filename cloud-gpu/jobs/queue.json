@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2027-01-01T15:20:45Z",
+  "updated_at_utc": "2027-01-01T15:25:01Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -25695,7 +25695,9 @@
       "script_path": "cloud-gpu/jobs/v6_predict_three_vote.py",
       "script_args": [],
       "extra_pip": [
-        "fair-esm"
+        "fair-esm",
+        "biopython",
+        "joblib"
       ],
       "serve_minutes": 60.0,
       "wait": true,
@@ -25707,11 +25709,9 @@
       "dataset_sources": [
         "wsh1hky/amp-three-vote"
       ],
-      "status": "failed",
-      "created_at_utc": "2027-01-01T15:20:45Z",
-      "note": "Pilot run 2: attempt 1 reached Kaggle, fetched all 9 checkpoints, then died in the self-test on an interpreter without torch/esm - and threw the child's output away, so there was nothing to read. The job now probes for an interpreter that imports the stack, uses it for every child, and keeps the self-test's own words on failure.",
-      "error": "Kaggle kernel wsh1hky/gpu-job-v6v-pilot-20261123 ended with error; inspect logs in /tmp/private-gpu-runs/v6v-pilot-20261123.",
-      "finished_at_utc": "2027-01-01T15:22:44Z"
+      "status": "pending",
+      "created_at_utc": "2027-01-01T15:25:01Z",
+      "note": "Pilot run 3: run 2 picked the right interpreter (torch 2.11.0+cu130) and got 35 biophysical features, then stopped because biopython is not in the image and biophys.py needs it for the instability index. biopython is now in extra_pip and the job installs any missing module itself before starting."
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
