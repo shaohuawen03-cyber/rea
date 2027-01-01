@@ -76,8 +76,22 @@ class FairESMEncoder:
     def __init__(self, device, model_name: str = "esm2_t12_35M_UR50D",
                  repr_layer: int = 12, max_residues: int = 512,
                  weights: str | None = None) -> None:
+        import argparse
+
         import esm  # type: ignore
         import torch
+
+        # fair-esm saves its checkpoints as a dict holding an argparse.Namespace, and
+        # torch >= 2.6 loads with weights_only=True by default. The first call downloads
+        # and works; every later call reads the hub cache and dies with
+        # "Unsupported global: GLOBAL argparse.Namespace". That asymmetry is invisible
+        # until something runs predict.py twice in one kernel - e.g. pilot then full run.
+        allow = getattr(getattr(torch, "serialization", None), "add_safe_globals", None)
+        if allow is not None:
+            try:
+                allow([argparse.Namespace])
+            except Exception:  # pragma: no cover - older/newer torch without support
+                pass
 
         self.torch = torch
         if weights:
