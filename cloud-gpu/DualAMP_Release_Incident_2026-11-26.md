@@ -48,14 +48,18 @@
    `dualamp-v2.1-weights-20261125`（3 个资产，tarball 形式）**保持原样不删**，
    以免破坏任何已有引用；新的 v4 release 使用**全新 tag**，不覆盖任何旧 tag。
 
-## 5. 尚未修复（需要用户决定）
+## 5. 处置结果（2026-12-28 已定）
 
-- 已发布的 `dualamp-v2.1-weights-15-files-20261126` 页面文字**目前仍是错的**。
-  可选方案：
-  - (a) 保留资产，仅替换 release 正文（推荐；不改任何 tag、不改任何文件）；
-  - (b) 新建一个 `…-corrected` tag 发布同批资产并加注指向；
-  - (c) 删除该 release 并重发（会破坏已有外链，不推荐）。
-- 在用户选定之前，本文档即为该 release 的更正声明，并已同步到 v4 交付文档。
+- **(a) 已执行**：`dualamp-v2.1-weights-15-files-20261126` 的正文已替换为与资产一致的
+  真实口径（positive_core_v2_1 / commit 36c8bd3b… / SHA 9ca0d407… / AUROC M1 0.9832 /
+  M2 0.9889 / M3 0.9893），资产未动。
+- **(b) 已执行**：应用户要求新建全新发布版
+  `dualamp-v2.1-weights-15-files-20261228`（2026-12-28T02:14:23Z，Pre-release），
+  正文为同一口径，tag 与时间戳全新；15 个 `.pt` + `SHA256SUMS.txt` + `export_manifest.json`
+  由用户在本地以 `gh release upload` 附上（发布沙箱到 uploads.github.com 与
+  release-assets.githubusercontent.com 均被网络白名单拦截，资产无法在 release 间自动迁移）。
+- (c) 不采用：删除重发会破坏已有外链。
+- 旧 release 保留不删，任何已有引用不受影响。
 
 ## 6. 教训（写进交付文档，不写进 release）
 
