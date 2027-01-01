@@ -474,6 +474,11 @@ jobs:
           ALT_TOKEN: ${{ secrets.KAGGLE_TOKEN }}
           ALT_API_KEY: ${{ secrets.KAGGLE_API_KEY }}
           VAR_TOKEN: ${{ vars.KAGGLE_API_TOKEN }}
+          # The owner's username ended up under a secret named after the username itself,
+          # while the token went into the KAGGLE_USERNAME box. Both are offered here so
+          # the value can be identified by shape rather than by which field it sits in.
+          S_HU: ${{ secrets.hu }}
+          S_HU_UC: ${{ secrets.HU }}
         run: |
           set -euo pipefail
           exec >> /tmp/cred.log 2>&1
