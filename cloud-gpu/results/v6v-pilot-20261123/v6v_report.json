@@ -1,0 +1,49 @@
+{
+  "stage": "v6_predict_three_vote",
+  "status": "FAILED",
+  "release_tag": "v6.1-r5-20261130",
+  "started_utc": "2027-01-01T15:15:40Z",
+  "code_commit": "57921373b45875031aaee88797d6e4c0a6313b43",
+  "weights": [
+    {
+      "file": "M1_seed1.pt",
+      "bytes": 496487
+    },
+    {
+      "file": "M1_seed2.pt",
+      "bytes": 496487
+    },
+    {
+      "file": "M1_seed3.pt",
+      "bytes": 496487
+    },
+    {
+      "file": "M2_seed1.pt",
+      "bytes": 1988851
+    },
+    {
+      "file": "M2_seed2.pt",
+      "bytes": 1988851
+    },
+    {
+      "file": "M2_seed3.pt",
+      "bytes": 1988851
+    },
+    {
+      "file": "M3_seed1.pt",
+      "bytes": 2033511
+    },
+    {
+      "file": "M3_seed2.pt",
+      "bytes": 2033511
+    },
+    {
+      "file": "M3_seed3.pt",
+      "bytes": 2033511
+    }
+  ],
+  "scaler_bytes": 1439,
+  "error": "CalledProcessError: Command '['/usr/bin/python3', '/tmp/v6v-bnuecn0q/rea/cloud-gpu/infer/v6/selftest.py']' returned non-zero exit status 1.",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/_payload.py\", line 177, in main\n    st = run([sys.executable, str(infer_dir / \"selftest.py\")])\n  File \"/tmp/_payload.py\", line 75, in run\n    return subprocess.run(cmd, **kw)\n           ~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"/usr/lib/python3.13/subprocess.py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['/usr/bin/python3', '/tmp/v6v-bnuecn0q/rea/cloud-gpu/infer/v6/selftest.py']' returned non-zero exit status 1.\n",
+  "elapsed_seconds": 19.1
+}

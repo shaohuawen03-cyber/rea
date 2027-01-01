@@ -1,2 +1,4 @@
 === Running job v6v-pilot-20261123 (kaggle / run) ===
-[ERROR] Job v6v-pilot-20261123 failed: Kaggle credentials not configured. Set GitHub Secret `KAGGLE_API_TOKEN` (from https://www.kaggle.com/settings/api) or encrypt `KAGGLE_API_TOKEN.enc`.
+[poll] wsh1hky/gpu-job-v6v-pilot-20261123 state=RUNNING
+[poll] wsh1hky/gpu-job-v6v-pilot-20261123 state=ERROR
+[ERROR] Job v6v-pilot-20261123 failed: Kaggle kernel wsh1hky/gpu-job-v6v-pilot-20261123 ended with error; inspect logs in /tmp/private-gpu-runs/v6v-pilot-20261123.

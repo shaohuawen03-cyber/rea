@@ -25707,9 +25707,11 @@
       "dataset_sources": [
         "wsh1hky/amp-three-vote"
       ],
-      "status": "pending",
+      "status": "failed",
       "created_at_utc": "2027-01-01T15:14:52Z",
-      "note": "Pilot before the full pass: proves dataset mount, release weights over HTTPS, self-test, and scoring on 20k sequences. First attempt never reached Kaggle - the dispatcher looks for a secret named KAGGLE_API_TOKEN, but the token lives in secrets called KAGGLE_USERNAME and hu. The workflow now finds it by its KGAT_ prefix."
+      "note": "Pilot before the full pass: proves dataset mount, release weights over HTTPS, self-test, and scoring on 20k sequences. First attempt never reached Kaggle - the dispatcher looks for a secret named KAGGLE_API_TOKEN, but the token lives in secrets called KAGGLE_USERNAME and hu. The workflow now finds it by its KGAT_ prefix.",
+      "error": "Kaggle kernel wsh1hky/gpu-job-v6v-pilot-20261123 ended with error; inspect logs in /tmp/private-gpu-runs/v6v-pilot-20261123.",
+      "finished_at_utc": "2027-01-01T15:16:34Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"

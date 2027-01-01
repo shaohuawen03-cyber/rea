@@ -1,0 +1,13 @@
+[{"stream_name":"stdout","time":4.616236856,"data":"[pip] fair-esm: rc=0\n"}
+,{"stream_name":"stdout","time":14.498857805,"data":"[v6v 15:15:50] code at 57921373b458\n"}
+,{"stream_name":"stdout","time":16.236076586,"data":"[v6v 15:15:52] release v6.1-r5-20261130 fetched with gh\n"}
+,{"stream_name":"stdout","time":16.236905814,"data":"[v6v 15:15:52] 9 checkpoints + scaler (1439 B)\n"}
+,{"stream_name":"stdout","time":23.679655207,"data":"[v6v 15:15:59] FAILED: CalledProcessError: Command '['/usr/bin/python3', '/tmp/v6v-bnuecn0q/rea/cloud-gpu/infer/v6/selftest.py']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stdout","time":23.680006356,"data":"[v6v 15:15:59] report: /kaggle/working/v6v_report.json (FAILED)\n"}
+,{"stream_name":"stderr","time":25.732393456,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":25.732440492,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":25.952497557,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":25.95251961,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":26.699702209,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":27.604627636,"data":"[NbConvertApp] Writing 309701 bytes to __results__.html\n"}
+]
