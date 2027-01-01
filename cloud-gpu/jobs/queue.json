@@ -25825,9 +25825,10 @@
       "dataset_sources": [
         "wsh1hky/amp-three-vote"
       ],
-      "status": "pending",
+      "status": "completed",
       "created_at_utc": "2027-01-01T15:46:24Z",
-      "note": "Calibration 4."
+      "note": "Calibration 4.",
+      "finished_at_utc": "2027-01-01T15:50:54Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"

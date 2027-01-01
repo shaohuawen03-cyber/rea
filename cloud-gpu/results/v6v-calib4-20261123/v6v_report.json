@@ -1,0 +1,113 @@
+{
+  "stage": "v6_predict_three_vote",
+  "status": "CALIBRATED",
+  "release_tag": "v6.1-r5-20261130",
+  "started_utc": "2027-01-01T15:47:25Z",
+  "code_commit": "4fd17fd31141518dd8560ed72d63c570b419b290",
+  "weights": [
+    {
+      "file": "M1_seed1.pt",
+      "bytes": 496487
+    },
+    {
+      "file": "M1_seed2.pt",
+      "bytes": 496487
+    },
+    {
+      "file": "M1_seed3.pt",
+      "bytes": 496487
+    },
+    {
+      "file": "M2_seed1.pt",
+      "bytes": 1988851
+    },
+    {
+      "file": "M2_seed2.pt",
+      "bytes": 1988851
+    },
+    {
+      "file": "M2_seed3.pt",
+      "bytes": 1988851
+    },
+    {
+      "file": "M3_seed1.pt",
+      "bytes": 2033511
+    },
+    {
+      "file": "M3_seed2.pt",
+      "bytes": 2033511
+    },
+    {
+      "file": "M3_seed3.pt",
+      "bytes": 2033511
+    }
+  ],
+  "scaler_bytes": 1439,
+  "python": "/usr/bin/python3",
+  "selftest_tail": "OK - package is internally consistent.",
+  "esm_present": true,
+  "input": {
+    "path": "/kaggle/input/datasets/wsh1hky/amp-three-vote/three_vote.fasta",
+    "bytes": 480361087,
+    "records": 12665622
+  },
+  "calibration": {
+    "head": {
+      "offset": 0,
+      "n": 20000,
+      "seconds": 30.6,
+      "seq_per_s_reported": 921,
+      "ms_per_sequence_warm": 1.086,
+      "median_length": 12,
+      "max_length": 50,
+      "ms_per_sequence": 1.529,
+      "projected_hours_for_this_band": 1.08
+    },
+    "head_again": {
+      "offset": 0,
+      "n": 20000,
+      "seconds": 22.7,
+      "seq_per_s_reported": 108,
+      "ms_per_sequence_warm": 9.259,
+      "median_length": 12,
+      "max_length": 50,
+      "ms_per_sequence": 1.134,
+      "projected_hours_for_this_band": 0.8
+    },
+    "band2": {
+      "offset": 5952842,
+      "n": 20000,
+      "seconds": 28.4,
+      "seq_per_s_reported": 835,
+      "ms_per_sequence_warm": 1.198,
+      "median_length": 12,
+      "max_length": 50,
+      "ms_per_sequence": 1.422,
+      "projected_hours_for_this_band": 1.0
+    },
+    "band3": {
+      "offset": 11399059,
+      "n": 20000,
+      "seconds": 35.9,
+      "seq_per_s_reported": 74,
+      "ms_per_sequence_warm": 13.514,
+      "median_length": 14,
+      "max_length": 50,
+      "ms_per_sequence": 1.797,
+      "projected_hours_for_this_band": 1.26
+    },
+    "tail": {
+      "offset": 12412309,
+      "n": 20000,
+      "seconds": 36.2,
+      "seq_per_s_reported": 628,
+      "ms_per_sequence_warm": 1.592,
+      "median_length": 14,
+      "max_length": 50,
+      "ms_per_sequence": 1.811,
+      "projected_hours_for_this_band": 1.27
+    }
+  },
+  "calibration_projected_full_hours": 5.41,
+  "elapsed_seconds": 188.1
+}

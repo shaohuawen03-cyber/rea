@@ -1,0 +1,17 @@
+[15:48:01]   loaded M1_seed1.pt: M1 seed=1 123,393 params, threshold=0.776854
+[15:48:01]   loaded M1_seed2.pt: M1 seed=2 123,393 params, threshold=0.803844
+[15:48:01]   loaded M1_seed3.pt: M1 seed=3 123,393 params, threshold=0.769796
+[15:48:01]   loaded M2_seed1.pt: M2 seed=1 494,401 params, threshold=0.9316
+[15:48:01]   loaded M2_seed2.pt: M2 seed=2 494,401 params, threshold=0.893991
+[15:48:01]   loaded M2_seed3.pt: M2 seed=3 494,401 params, threshold=0.905345
+[15:48:01]   loaded M3_seed1.pt: M3 seed=1 505,031 params, threshold=0.855464
+[15:48:01]   loaded M3_seed2.pt: M3 seed=2 505,031 params, threshold=0.959034
+[15:48:01]   loaded M3_seed3.pt: M3 seed=3 505,031 params, threshold=0.952796
+Downloading: "https://dl.fbaipublicfiles.com/fair-esm/models/esm2_t12_35M_UR50D.pt" to /root/.cache/torch/hub/checkpoints/esm2_t12_35M_UR50D.pt
+Downloading: "https://dl.fbaipublicfiles.com/fair-esm/regression/esm2_t12_35M_UR50D-contact-regression.pt" to /root/.cache/torch/hub/checkpoints/esm2_t12_35M_UR50D-contact-regression.pt
+[15:48:02]   encoder: fair-esm (dim=480), device=cuda
+[15:48:18]   scored 12800/20000
+[15:48:26]   scored 20000/20000
+[15:48:26]   wrote part-00000.csv.gz (20000 rows) | kept 20,000 | 921 seq/s | elapsed 0.4 min
+[15:48:26] done: kept 20,000/20,000 (non-standard 0, too short 0, too long 0)
+[15:48:26] manifest: /tmp/v6v-ntwjij2g/cal_head/run_manifest.json

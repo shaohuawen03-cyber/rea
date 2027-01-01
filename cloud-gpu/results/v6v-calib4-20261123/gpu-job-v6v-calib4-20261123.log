@@ -1,0 +1,24 @@
+[{"stream_name":"stdout","time":6.162251163,"data":"[pip] fair-esm: rc=0\n"}
+,{"stream_name":"stdout","time":9.588578558,"data":"[pip] biopython: rc=0\n"}
+,{"stream_name":"stdout","time":11.308431829,"data":"[pip] joblib: rc=0\n"}
+,{"stream_name":"stdout","time":22.785516282,"data":"[v6v 15:47:36] code at 4fd17fd31141\n"}
+,{"stream_name":"stdout","time":24.176417676,"data":"[v6v 15:47:37] release v6.1-r5-20261130 fetched with gh\n"}
+,{"stream_name":"stdout","time":24.177329805,"data":"[v6v 15:47:37] 9 checkpoints + scaler (1439 B)\n"}
+,{"stream_name":"stdout","time":33.241200555,"data":"[v6v 15:47:46] interpreters: /usr/bin/python3=ok\n"}
+,{"stream_name":"stdout","time":38.003005879,"data":"[v6v 15:47:51] dependencies: all present for /usr/bin/python3\n"}
+,{"stream_name":"stdout","time":40.566635482,"data":"[v6v 15:47:54] self-test: OK - package is internally consistent.\n"}
+,{"stream_name":"stdout","time":45.238744862,"data":"[v6v 15:47:58] input: three_vote.fasta, 480.4 MB, 12,665,622 records\n"}
+,{"stream_name":"stdout","time":75.872253843,"data":"[v6v 15:48:29] calibrate head: off 0 | median len 12 | wall 1.53 ms/seq | warm 1.086 ms/seq\n"}
+,{"stream_name":"stdout","time":98.598678349,"data":"[v6v 15:48:52] calibrate head_again: off 0 | median len 12 | wall 1.13 ms/seq | warm 9.259 ms/seq\n"}
+,{"stream_name":"stdout","time":127.101173751,"data":"[v6v 15:49:20] calibrate band2: off 5,952,842 | median len 12 | wall 1.42 ms/seq | warm 1.198 ms/seq\n"}
+,{"stream_name":"stdout","time":163.104776895,"data":"[v6v 15:49:56] calibrate band3: off 11,399,059 | median len 14 | wall 1.80 ms/seq | warm 13.514 ms/seq\n"}
+,{"stream_name":"stdout","time":199.38763072,"data":"[v6v 15:50:33] calibrate tail: off 12,412,309 | median len 14 | wall 1.81 ms/seq | warm 1.592 ms/seq\n"}
+,{"stream_name":"stdout","time":199.387680271,"data":"[v6v 15:50:33] calibration: full pass ~5.4 h (bands equally weighted)\n"}
+,{"stream_name":"stdout","time":199.38803324,"data":"[v6v 15:50:33] report: /kaggle/working/v6v_report.json (CALIBRATED)\n"}
+,{"stream_name":"stderr","time":201.600535553,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":201.600588158,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":201.867742139,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":201.867768219,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":202.649107952,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":203.684215383,"data":"[NbConvertApp] Writing 327261 bytes to __results__.html\n"}
+]
