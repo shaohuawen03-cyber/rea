@@ -25744,9 +25744,10 @@
       "dataset_sources": [
         "wsh1hky/amp-three-vote"
       ],
-      "status": "pending",
+      "status": "completed",
       "created_at_utc": "2027-01-01T15:30:06Z",
-      "note": "Calibration: time 1,200 sequences at four points of the file to get the real cost per length band. The pilot's 3.05 ms/seq came from the first 20k records, which are the shortest, so its 10.7 h projection is a floor - and 10.7 h is already close to the 12 h kernel cap and to the 16.77 h account balance."
+      "note": "Calibration: time 1,200 sequences at four points of the file to get the real cost per length band. The pilot's 3.05 ms/seq came from the first 20k records, which are the shortest, so its 10.7 h projection is a floor - and 10.7 h is already close to the 12 h kernel cap and to the 16.77 h account balance.",
+      "finished_at_utc": "2027-01-01T15:33:17Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"

@@ -1,0 +1,79 @@
+{
+  "stage": "v6_predict_three_vote",
+  "status": "CALIBRATED",
+  "release_tag": "v6.1-r5-20261130",
+  "started_utc": "2027-01-01T15:31:45Z",
+  "code_commit": "e26d4dac16c793465687118ba5e0c18b248a834d",
+  "weights": [
+    {
+      "file": "M1_seed1.pt",
+      "bytes": 496487
+    },
+    {
+      "file": "M1_seed2.pt",
+      "bytes": 496487
+    },
+    {
+      "file": "M1_seed3.pt",
+      "bytes": 496487
+    },
+    {
+      "file": "M2_seed1.pt",
+      "bytes": 1988851
+    },
+    {
+      "file": "M2_seed2.pt",
+      "bytes": 1988851
+    },
+    {
+      "file": "M2_seed3.pt",
+      "bytes": 1988851
+    },
+    {
+      "file": "M3_seed1.pt",
+      "bytes": 2033511
+    },
+    {
+      "file": "M3_seed2.pt",
+      "bytes": 2033511
+    },
+    {
+      "file": "M3_seed3.pt",
+      "bytes": 2033511
+    }
+  ],
+  "scaler_bytes": 1439,
+  "python": "/usr/bin/python3",
+  "selftest_tail": "OK - package is internally consistent.",
+  "esm_present": true,
+  "input": {
+    "path": "/kaggle/input/datasets/wsh1hky/amp-three-vote/three_vote.fasta",
+    "bytes": 480361087,
+    "records": 12665622
+  },
+  "calibration": {
+    "head": {
+      "offset": 0,
+      "n": 1200,
+      "seconds": 17.9,
+      "median_length": 12,
+      "max_length": 50,
+      "ms_per_sequence": 14.9,
+      "projected_hours_for_this_band": 13.11
+    },
+    "band2": {
+      "offset": 5952842,
+      "error": "2) Alternatively, to load with `weights_only=True` please check the recommended steps in the following error message.\n\tWeightsUnpickler error: Unsupported global: GLOBAL argparse.Namespace was not an allowed global by default. Please use `torch.serialization.add_safe_globals([argparse.Namespace])` or the `torch.serialization.safe_globals([argparse.Namespace])` context manager to allowlist this global if you trust this class/function.\n\nCheck the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.\n"
+    },
+    "band3": {
+      "offset": 11399059,
+      "error": "2) Alternatively, to load with `weights_only=True` please check the recommended steps in the following error message.\n\tWeightsUnpickler error: Unsupported global: GLOBAL argparse.Namespace was not an allowed global by default. Please use `torch.serialization.add_safe_globals([argparse.Namespace])` or the `torch.serialization.safe_globals([argparse.Namespace])` context manager to allowlist this global if you trust this class/function.\n\nCheck the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.\n"
+    },
+    "tail": {
+      "offset": 12412309,
+      "error": "2) Alternatively, to load with `weights_only=True` please check the recommended steps in the following error message.\n\tWeightsUnpickler error: Unsupported global: GLOBAL argparse.Namespace was not an allowed global by default. Please use `torch.serialization.add_safe_globals([argparse.Namespace])` or the `torch.serialization.safe_globals([argparse.Namespace])` context manager to allowlist this global if you trust this class/function.\n\nCheck the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.\n"
+    }
+  },
+  "calibration_projected_full_hours": 13.11,
+  "elapsed_seconds": 59.8
+}
