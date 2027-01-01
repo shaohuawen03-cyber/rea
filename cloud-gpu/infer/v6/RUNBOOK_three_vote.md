@@ -18,7 +18,74 @@
 
 ---
 
-## 1. 两种执行路径
+## 0.5 数据怎么从你的服务器到 Kaggle（2026-12-05 核实）
+
+### 这条链上每一段的网络可达性，都实测过了
+
+| 一跳 | 能否 | 证据 |
+|---|---|---|
+| Arena 沙箱 → 你的 CPU 服务器 | ❌ **不通** | `curl` 对 example.com / google.com / 1.1.1.1 全部返回 `000`；DNS 能解析，出网被拦。仅有 5 个主机白名单 |
+| Arena 沙箱 → kaggle.com | ❌ **不通** | 同上，`000`。所以不能在沙箱里 `kaggle datasets create` |
+| Arena 沙箱 → `0amp` 分支 | ❌ **读不到** | 私有仓库，我的 GitHub App token 只授到 `rea`；clone 403，codeload 404 |
+| GitHub Actions runner → Kaggle | ✅ **通** | `gpu-relay.yml` 最近一次成功运行 `2026-12-13`（分支 `arena/c02e1a50-rea`） |
+| Kaggle kernel → 外网 | ✅ **通** | 现有作业能 pip 装 fair-esm、`gh release download` |
+| Kaggle kernel → 你的服务器 | ❌ 不通 | 同理，你的服务器不在公网 |
+
+**结论：没有任何一条路能让"我"直接拿到你服务器上的文件。** 也不存在"打通服务器"这个动作——沙箱没有到任何内网/公网主机的路由。唯一可行的起点是在**你的服务器上执行一条命令**。
+
+### 最短路径：服务器 → Kaggle dataset（推荐）
+
+在你服务器上：
+
+```bash
+pip install kaggle
+mkdir -p ~/.kaggle && cp kaggle.json ~/.kaggle/ && chmod 600 ~/.kaggle/kaggle.json
+# kaggle.json 从 Kaggle → 头像 → Settings → API → Create New API Token 拿
+
+git clone --depth 1 -b arena/85a1409e-rea https://github.com/shaohuawen03-cyber/rea
+cd rea/cloud-gpu/infer/v6
+./upload_to_kaggle.sh /你的路径/three_vote.fasta.gz amp-three-vote
+```
+
+脚本会**先做 preflight**（`preflight_fasta.py`，零依赖）：数记录数、去重数、长度分位数、非标准氨基酸、空记录、重复 header、换行包裹。**不合格就拒绝上传**——1266 万条跑一天再发现文件错了，代价太高。
+
+preflight 的期望值默认就是你这套数据：12,665,622 条 / 中位 11 / P90 27 / P99 46。
+
+脚本最后会打印一个 `用户名/amp-three-vote`，把它给我。
+
+### 备选：服务器 → Google Drive
+
+如果 Kaggle 凭据不方便，Drive 也行（kernel 用 gdown 拉）。你告诉我 Drive file id，我在作业里换成 `V6V_DRIVE_ID`。
+
+### 关于 `arena/28d8da92-0amp`
+
+我读不到。如果那个分支里有你服务器上的中继/桥接方案，**把那个文件内容贴给我**，或者把仓库临时设为可读或把我加进去，我再判断能不能复用。但要注意：即使有现成的隧道，**沙箱这端仍然出不了网**，所以隧道对我没用——它对 GitHub Actions runner 或对你的服务器才有意义。
+
+### 上传完成后我做什么
+
+```json
+{
+  "id": "v6v-three-vote-20261205",
+  "provider": "kaggle",
+  "mode": "run",
+  "accelerator": "NvidiaTeslaT4",
+  "script_path": "cloud-gpu/jobs/v6_predict_three_vote.py",
+  "script_args": [],
+  "extra_pip": ["fair-esm"],
+  "dataset_sources": ["<用户名>/amp-three-vote"],
+  "serve_minutes": 720,
+  "wait": true,
+  "status": "queued",
+  "created_at_utc": "2026-12-05T00:00:00Z",
+  "note": "AD stage 2: v6 打分三票 1266 万条。先 2 万条 pilot 测吞吐与分数分布，超预算自动停。"
+}
+```
+
+`dataset_sources` 由 relay 写进 `kernel-metadata.json`（`gpu_ctl.py` L706 支持），kernel 里就出现在 `/kaggle/input/amp-three-vote/`，而 `v6_predict_three_vote.py` 会递归搜 `/kaggle/input`。**不用再传第二遍。**
+
+---
+
+## 1. 执行路径（在 dataset 就绪之后）
 
 ### 路径 A：GPU 作业（推荐，走 relay）
 
