@@ -58,3 +58,40 @@ secret 里那个 token **在对话里明文出现过**，等于已暴露。当�
  "serve_minutes":720,"wait":true}
 ```
 
+---
+
+## 进展（同日，v6 真正入队之后）
+
+「下一步」那段 JSON 里的 `gh` 假设是错的，实际跑起来又挖出四个问题。逐个留证：
+
+| # | 现象 | 原因 | 处置 |
+|---|---|---|---|
+| 1 | pilot 未到 Kaggle 就被判 `Kaggle credentials not configured` | 派发器按名字找 `KAGGLE_API_TOKEN`，而 token 存在 `KAGGLE_USERNAME` 和 `hu` 里 | `gpu-relay.yml` 的 vault 步骤改成按 `KGAT_` 前缀认值，命中即 mask |
+| 2 | kernel 里 `self-test: exit status 1`，没有别的信息 | 同一镜像里 `/usr/bin/python3` 与 `/usr/local/bin/python3` 不共享 site-packages；子进程输出被丢弃 | 脚本探测能 `import torch,numpy` 的解释器，所有子进程都用它；失败时把子进程输出写进报告 |
+| 3 | `No module named 'Bio'` | `biophys.py` 的不稳定指数要 biopython，镜像不带 | 脚本按 `torch/numpy/joblib/esm/Bio` 逐项体检并 `pip install` 缺的；`extra_pip` 也加上 |
+| 4 | 同一 kernel 里**第二次**调 `predict.py` 必崩：`Unsupported global: GLOBAL argparse.Namespace` | fair-esm 的权重 pickle 了 `argparse.Namespace`，torch ≥ 2.6 默认 `weights_only=True`；首次是从下载处加载，之后都读 hub 缓存 | `encoders.py` 里 `add_safe_globals([argparse.Namespace])` |
+
+第 4 条的取证最硬：同一份权重、同一个 offset 0，`head` 成功而紧接着的 `head_again` 失败
+（`cloud-gpu/results/v6v-calib2-20261123/`）。这直接决定了不能把 pilot 和全量放在同一个 kernel 里跑。
+
+### 量速结论（`v6v-calib3` / `v6v-calib4`，每段 2 万条）
+
+`runner.py` 原来只对每个 256 条的小批内部按长度排序——批要按最长的那条补零，所以
+混进一条长肽就让整批陪跑。改成**整体**按长度排序、结果按原下标散回（逐条独立，分数不变）：
+
+| 段 | 修前 warm ms/seq | 修后 warm ms/seq |
+|---|---|---|
+| head（offset 0） | 3.08 | **1.09**（921 条/秒） |
+| band2（47%） | 3.89 | **1.20**（835 条/秒） |
+| tail（98%） | 6.33 | **1.59**（628 条/秒） |
+
+同一轮里 `head_again` 只有 108 条/秒、`band3` 74 条/秒，输入完全相同——T4 会话本身不稳定。
+所以全量**分片**跑，不赌单次 12 h：每片 4,222,000 条，约两小时，各自独立 commit 产物
+（`part-sNN-*.csv.gz`），某片被限速只损失那一片。
+
+`predict.py` 为此新增 `--offset`，作业侧对应 `V6V_SHARD_INDEX` / `V6V_SHARD_SIZE`。
+
+### 当前状态
+
+- pilot、calib1–4 全部 `completed`；**shard 0 正在跑**（records 0..4,222,000）。
+- 全量共需 3 片（12,666,000 / 4,222,000），后两片按 shard 0 实测速度再入队，避免盲花额度。
