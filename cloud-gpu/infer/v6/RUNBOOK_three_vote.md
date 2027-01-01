@@ -4,6 +4,11 @@
 
 ---
 
+## dataset 引用
+
+**`wsh1hky/amp-three-vote`** —— 12,665,622 条，168,291,387 B，SHA-256 `27cc7bb6…6b1e1d`。
+直接用作 `dataset_sources`。
+
 ## 0. 前置条件核对
 
 | 项 | 状态 | 证据 |
