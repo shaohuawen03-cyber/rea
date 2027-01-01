@@ -1,0 +1,93 @@
+# fasta-ingest run 912 on arena/85a1409e-rea
+# job status: failure
+# source: shaohuawen03-cyber/rea@arena/85a1409e-rea
+## credential step
+--- secret name probe ---
+  KAGGLE_API_TOKEN       absent
+  KAGGLE_TOKEN           absent
+  KAGGLE_API_KEY         absent
+  KAGGLE_KEY             absent
+  KAGGLE_USERNAME        SET
+  KGAT                   absent
+  KGAT_TOKEN             absent
+  API_TOKEN              absent
+  KAGGLE                 absent
+  kaggle_username        SET
+  kaggle_api_token       absent
+--- variables (the other tab) ---
+  vars.KAGGLE_API_TOKEN  absent
+  vars.KAGGLE_KEY        absent
+  vars.KAGGLE_USERNAME   absent
+  vars.KGAT              absent
+--- non-standard names ---
+  hu                     SET
+  HU                     SET
+--- end probe ---
+--- which credential sources does this run actually see ---
+KAGGLE_USERNAME non-empty : yes
+KAGGLE_KEY non-empty      : NO
+KAGGLE_API_TOKEN non-empty: NO
+vault restored files      : key.pem 
+---
+credential: token found (length 37), identified by its KGAT_ prefix
+credential: rename the secret to KAGGLE_API_TOKEN when convenient
+
+## ingest step
+
+=== 1/5 resolve blobs in shaohuawen03-cyber/rea@arena/85a1409e-rea
+tree api: HTTP 200
+  part001                                    67,108,864  abc9171b7418
+  part002                                    67,108,864  75a3b0fbef2f
+  part003                                    34,073,659  9442bd25bd8a
+  total                                     168,291,387  (3 part(s))
+
+=== 2/5 download
+fetching part001 (67108864 bytes)
+fetching part002 (67108864 bytes)
+fetching part003 (34073659 bytes)
+-rw-r--r-- 1 runner runner 168291387 Jan  1 14:25 /tmp/tv/three_vote.fasta.gz
+
+=== 3/5 verify identity
+bytes  168291387   (expect 168291387)
+sha256 27cc7bb6723ee0e2a132fd4ca51e7eb7e2ab802f9e1d7bb6023d26de536b1e1d
+expect 27cc7bb6723ee0e2a132fd4ca51e7eb7e2ab802f9e1d7bb6023d26de536b1e1d
+gzip ok
+
+=== 4/5 preflight
+{
+  "file": "/tmp/tv/three_vote.fasta.gz",
+  "bytes": 168291387,
+  "records": 12665622,
+  "sha256": "27cc7bb6723ee0e2a132fd4ca51e7eb7e2ab802f9e1d7bb6023d26de536b1e1d",
+  "unique": 12665622,
+  "length": {
+    "min": 5,
+    "median": 13,
+    "p90": 30,
+    "p99": 48,
+    "max": 50,
+    "mean": 15.93
+  },
+  "buckets": {
+    "lt13": 6009092,
+    "13to30": 5431376,
+    "gt30": 1225154
+  },
+  "problem_counts": {
+    "empty": 0,
+    "non_standard": 0,
+    "duplicate_headers": 0,
+    "with_stop_codon": 0,
+    "with_lowercase": 0,
+    "wrapped_lines": 0
+  },
+  "non_standard_chars": {}
+}
+
+READY: file is usable. Next: upload it to a Kaggle dataset (see upload_to_kaggle.sh).
+records 12,665,622  unique 12,665,622
+buckets <13 6,009,092 | 13-30 5,431,376 | >30 1,225,154
+
+=== 5/5 publish to Kaggle
+credential: ~/.kaggle/access_token present
+ERROR: cannot resolve the Kaggle username from the credential
