@@ -91,6 +91,37 @@ repo secret，或 `cloud-gpu/secrets/*.enc` 信封 + 缓存里的私钥。
 一个常见误会值得记下来：**secret 不跨仓库**。如果当初是把 Kaggle 凭据加在 `0amp`（或其他仓库）
 的 Settings 里，它不会出现在 `rea` 上；同样，在某个分支上建立的缓存在别的分支也用不了。
 
+## 凭据曾经是怎么工作的，为什么现在恢复不了
+
+三条注入路径，按优先级：
+
+1. **repo secrets**：`KAGGLE_API_TOKEN`，或 `KAGGLE_USERNAME` + `KAGGLE_KEY`，workflow 直接写 `~/.kaggle/`
+2. **一次性信封**：`cloud-gpu/secrets/KAGGLE_API_TOKEN.enc`，用仓库里的 `relay_pubkey.pem` 加密；
+   runner 用缓存里的 `key.pem` 解密 → 写入 `~/.gpu-relay/kaggle_token` → **并把 .enc 从仓库删掉**
+3. **缓存 vault** `gpu-relay-vault-*`：把 `key.pem` 与 token 跨 run 持久化
+
+git 里的时间线：
+
+| 提交 | 日期 | 发生了什么 |
+|---|---|---|
+| `530253bc` | 2026-12-03 | 加入 `KAGGLE_API_TOKEN.enc`（897 B），一次性信封 |
+| `ce869bd5` / `ec81b878` | 11-23 / 12-03 | 信封被消费并从树上删除 |
+| 最后一次 relay 用凭据 | 2026-12-13 | 之后 Actions 被整体关闭，不再有 run |
+| `d15d6550` | 2026-11-23（今天） | 本分支的 run **重新生成**了 `relay_pubkey.pem`，即新密钥对 |
+
+**为什么恢复不了**，四步都成立才算不可恢复：
+
+1. 信封是一次性的，已从树上删除（blob 仍可从 `530253bc` 取回，897 B）；
+2. 解密需要旧私钥，而私钥**从未进过 git**（搜 `BEGIN PRIVATE KEY` / `BEGIN RSA PRIVATE KEY` 零命中）；
+3. 私钥只活在 Actions 缓存，缓存 7 天不访问即淘汰，最后一次有效 run 是 2026-12-13；
+4. 今天本分支的 run 已生成**新**密钥对，旧私钥即使还在也对不上旧信封了。
+
+现存缓存只剩一个：`gpu-relay-vault-53143854900`（ref 为本分支，今天 13:35 写入），
+里面是**新**的 `key.pem`，没有 token。
+
+**没有发生过强推。** 事件 API 里 `forced` 全为 null；`git reset --hard` 只用过两次，
+目标都是远端当时的最新提交（即本会话自己的提交），只影响本地工作树。
+
 ## 历史上的三条弯路（都已封闭，不必再试）
 
 1. Release 资产：`uploads.github.com` 从沙箱返回 000，release 建得了但传不上去。
