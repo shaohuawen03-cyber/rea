@@ -493,7 +493,18 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add "$f"
           git commit -q -m "fasta-ingest: log for run ${{ github.run_number }}" || exit 0
-          git push origin "HEAD:${{ github.ref_name }}" || echo "push rejected - the log stays in the run only"
+          # The relay's own publish step races this, so retry on a rebase instead of
+          # letting a rejected push hide the only readable copy of the log.
+          for i in 1 2 3 4 5; do
+            if git push origin "HEAD:${{ github.ref_name }}"; then
+              echo "log pushed on attempt $i"
+              break
+            fi
+            echo "push attempt $i rejected, rebasing onto the branch tip"
+            git pull --rebase --autostash origin "${{ github.ref_name }}" || true
+            sleep 5
+          done
+          git ls-tree -r --name-only origin/"${{ github.ref_name }}" -- cloud-gpu/results 2>/dev/null | tail -3 || true
 
       - name: Summary
         if: always()

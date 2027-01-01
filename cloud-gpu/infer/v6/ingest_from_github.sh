@@ -124,7 +124,7 @@ PY
 
 if [ "$DRY_RUN" = "1" ]; then
   say "5/5 dry run - stopping before Kaggle"
-  echo "verified only; nothing published"
+  echo "RESULT: dry-run - data verified, nothing published"
   exit 0
 fi
 
@@ -136,6 +136,7 @@ elif [ -f "$HOME/.kaggle/access_token" ]; then
 else
   echo "ERROR: no Kaggle credential in \$HOME/.kaggle" >&2
   echo "       add KAGGLE_USERNAME+KAGGLE_KEY or KAGGLE_API_TOKEN as repo secrets" >&2
+  echo "RESULT: no-credential - data verified, nothing published"
   exit 1
 fi
 
@@ -160,12 +161,16 @@ cat "$DS/dataset-metadata.json"
 
 # create the first time, version afterwards; "already exists" is not a failure
 if kaggle datasets create -p "$DS" --dir-mode zip; then
-  echo "created $user/$DATASET_SLUG"
+  echo "RESULT: created $user/$DATASET_SLUG"
 else
   echo "create returned non-zero - trying version (dataset probably exists)"
-  kaggle datasets version -p "$DS" --dir-mode zip \
-    -m "R203 three-vote, 12,665,622 sequences, sha256 ${EXPECT_SHA256:0:12}"
-  echo "versioned $user/$DATASET_SLUG"
+  if kaggle datasets version -p "$DS" --dir-mode zip \
+      -m "R203 three-vote, 12,665,622 sequences, sha256 ${EXPECT_SHA256:0:12}"; then
+    echo "RESULT: versioned $user/$DATASET_SLUG"
+  else
+    echo "RESULT: failed - neither create nor version succeeded" >&2
+    exit 1
+  fi
 fi
 
 echo
