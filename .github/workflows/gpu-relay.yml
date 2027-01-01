@@ -517,6 +517,7 @@ jobs:
             fi
             if [ -n "$uname" ]; then
               echo "KAGGLE_USERNAME=$uname" >> "$GITHUB_ENV"
+              echo "DATASET_OWNER=$uname" >> "$GITHUB_ENV"
               echo "credential: username $uname (from the secret, as the token has none)"
             else
               echo "credential: WARNING no username available - add KAGGLE_USERNAME"
@@ -562,6 +563,9 @@ jobs:
 
       - name: Download, verify, publish
         env:
+          # Token auth names no owner. This is the account's own username, supplied by
+          # the owner; override with a repository variable if it is ever different.
+          DATASET_OWNER: ${{ vars.KAGGLE_OWNER || 'hu' }}
           # Reading from this repository itself: GITHUB_TOKEN is scoped to it, so this
           # works whether the repo is public or private, and needs no other repo to be
           # open. The chunks live in cloud-gpu/data/three-vote-r203/ on this ref.

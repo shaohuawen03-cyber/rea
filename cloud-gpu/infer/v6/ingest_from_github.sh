@@ -34,6 +34,10 @@ PARTS_DIR="${PARTS_DIR:-cloud-gpu/data/three-vote-r203}"
 EXPECT_BYTES="${EXPECT_BYTES:-168291387}"
 EXPECT_SHA256="${EXPECT_SHA256:-27cc7bb6723ee0e2a132fd4ca51e7eb7e2ab802f9e1d7bb6023d26de536b1e1d}"
 DATASET_SLUG="${DATASET_SLUG:-amp-three-vote}"
+# A KGAT_ token authenticates without naming its owner, and the dataset id needs
+# <owner>/<slug>, so the owner has to come from somewhere. Explicit wins, then the
+# CLI, then the environment.
+DATASET_OWNER="${DATASET_OWNER:-}"
 DATASET_TITLE="${DATASET_TITLE:-AMP three-vote sORF candidates (R203)}"
 LICENCE="${LICENCE:-other}"
 DRY_RUN="${DRY_RUN:-0}"
@@ -144,9 +148,10 @@ DS="$WORK_DIR/ds"
 mkdir -p "$DS"
 cp "$F" "$DS/"
 
-user="$(kaggle config view 2>/dev/null | awk -F': *' '/^username/{print $2; exit}' || true)"
-user="${user:-${KAGGLE_USERNAME:-}}"
-[ -n "$user" ] || { echo "ERROR: cannot resolve the Kaggle username from the credential" >&2; exit 1; }
+user="${DATASET_OWNER}"
+[ -n "$user" ] || user="$(kaggle config view 2>/dev/null | awk -F': *' '/^username/{print $2; exit}' || true)"
+[ -n "$user" ] || user="${KAGGLE_USERNAME:-}"
+[ -n "$user" ] || { echo "ERROR: cannot resolve the Kaggle username - set DATASET_OWNER" >&2; exit 1; }
 echo "publishing as $user/$DATASET_SLUG"
 
 TITLE="$DATASET_TITLE" ID="$user/$DATASET_SLUG" LIC="$LICENCE" python3 - <<'PY'
