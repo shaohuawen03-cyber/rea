@@ -109,6 +109,9 @@ jobs:
           SRC_REPO: ${{ github.repository }}
           # Data chunks live on this branch of the same repository.
           SRC_REF: arena/85a1409e-rea
+          # Fallback for resolving the dataset owner when auth is a bare API token
+          # (kaggle config view cannot tell the username in that case).
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
         run: |
           set -o pipefail
           # No credential means no publish, but the hash check still runs: it is the
