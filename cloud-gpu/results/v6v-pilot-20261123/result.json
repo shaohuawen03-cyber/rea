@@ -1,6 +1,18 @@
 {
   "job_id": "v6v-pilot-20261123",
-  "status": "failed",
-  "error": "Kaggle kernel wsh1hky/gpu-job-v6v-pilot-20261123 ended with error; inspect logs in /tmp/private-gpu-runs/v6v-pilot-20261123.",
-  "timestamp_utc": "2027-01-01T15:22:44Z"
+  "provider": "kaggle",
+  "mode": "run",
+  "accelerator": "NvidiaTeslaT4",
+  "kernel_ref": "wsh1hky/gpu-job-v6v-pilot-20261123",
+  "kernel_url": "https://www.kaggle.com/code/wsh1hky/gpu-job-v6v-pilot-20261123",
+  "status": "completed",
+  "copied_files": [
+    "gpu-job-v6v-pilot-20261123.log",
+    "scores_pilot_part-00000.csv.gz",
+    "scores_pilot_run_manifest.json",
+    "v6v_report.json"
+  ],
+  "private_outputs_withheld": 0,
+  "push_output": "Kernel version 3 successfully pushed.  Please check progress at https://www.kaggle.com/code/wsh1hky/gpu-job-v6v-pilot-20261123",
+  "updated_at_utc": "2027-01-01T15:28:30Z"
 }

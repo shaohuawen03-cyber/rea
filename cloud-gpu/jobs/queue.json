@@ -25709,9 +25709,10 @@
       "dataset_sources": [
         "wsh1hky/amp-three-vote"
       ],
-      "status": "pending",
+      "status": "completed",
       "created_at_utc": "2027-01-01T15:25:01Z",
-      "note": "Pilot run 3: run 2 picked the right interpreter (torch 2.11.0+cu130) and got 35 biophysical features, then stopped because biopython is not in the image and biophys.py needs it for the instability index. biopython is now in extra_pip and the job installs any missing module itself before starting."
+      "note": "Pilot run 3: run 2 picked the right interpreter (torch 2.11.0+cu130) and got 35 biophysical features, then stopped because biopython is not in the image and biophys.py needs it for the instability index. biopython is now in extra_pip and the job installs any missing module itself before starting.",
+      "finished_at_utc": "2027-01-01T15:28:30Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"

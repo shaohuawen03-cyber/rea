@@ -1,4 +1,3 @@
 === Running job v6v-pilot-20261123 (kaggle / run) ===
 [poll] wsh1hky/gpu-job-v6v-pilot-20261123 state=RUNNING
-[poll] wsh1hky/gpu-job-v6v-pilot-20261123 state=ERROR
-[ERROR] Job v6v-pilot-20261123 failed: Kaggle kernel wsh1hky/gpu-job-v6v-pilot-20261123 ended with error; inspect logs in /tmp/private-gpu-runs/v6v-pilot-20261123.
+[poll] wsh1hky/gpu-job-v6v-pilot-20261123 state=COMPLETE
