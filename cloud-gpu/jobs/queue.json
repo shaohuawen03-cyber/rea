@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2027-01-01T15:30:14Z",
+  "updated_at_utc": "2027-01-01T15:35:49Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -25748,6 +25748,32 @@
       "created_at_utc": "2027-01-01T15:30:06Z",
       "note": "Calibration: time 1,200 sequences at four points of the file to get the real cost per length band. The pilot's 3.05 ms/seq came from the first 20k records, which are the shortest, so its 10.7 h projection is a floor - and 10.7 h is already close to the 12 h kernel cap and to the 16.77 h account balance.",
       "finished_at_utc": "2027-01-01T15:33:17Z"
+    },
+    {
+      "id": "v6v-calib2-20261123",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "NvidiaTeslaT4",
+      "script_path": "cloud-gpu/jobs/v6_predict_three_vote.py",
+      "script_args": [],
+      "extra_pip": [
+        "fair-esm",
+        "biopython",
+        "joblib"
+      ],
+      "serve_minutes": 45.0,
+      "wait": true,
+      "timeout_sec": 3600,
+      "env": {
+        "V6V_CALIBRATE": "1",
+        "V6V_CALIBRATE_N": "3000"
+      },
+      "dataset_sources": [
+        "wsh1hky/amp-three-vote"
+      ],
+      "status": "pending",
+      "created_at_utc": "2027-01-01T15:35:49Z",
+      "note": "Calibration 2: child output is published per band, head runs twice, and the rate comes from predict.py's own seq/s line instead of a wall clock dominated by model load. Calibration 1 lost three of four bands to a torch.load error it truncated."
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
