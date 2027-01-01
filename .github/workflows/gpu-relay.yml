@@ -448,7 +448,10 @@ jobs:
 
       - name: Download, verify, publish
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # GITHUB_TOKEN is scoped to this repository, so it can only read the source
+          # while that source is public. A token with read access to it can be added as
+          # ZEROAMP_TOKEN and it takes over automatically - no code change needed then.
+          GH_TOKEN: ${{ secrets.ZEROAMP_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           # No credential means no publish, but the hash check still runs: it is the
