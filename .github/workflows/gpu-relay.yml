@@ -432,6 +432,10 @@ jobs:
           S_KAGGLE: ${{ secrets.KAGGLE }}
           S_USERNAME_LC: ${{ secrets.kaggle_username }}
           S_API_TOKEN_LC: ${{ secrets.kaggle_api_token }}
+          V_API_TOKEN: ${{ vars.KAGGLE_API_TOKEN }}
+          V_KEY: ${{ vars.KAGGLE_KEY }}
+          V_USER: ${{ vars.KAGGLE_USERNAME }}
+          V_KGAT: ${{ vars.KGAT }}
         run: |
           set -uo pipefail
           mkdir -p /tmp; : > /tmp/cred.log
@@ -449,6 +453,12 @@ jobs:
           probe KAGGLE             "${S_KAGGLE:-}"
           probe kaggle_username    "${S_USERNAME_LC:-}"
           probe kaggle_api_token   "${S_API_TOKEN_LC:-}"
+          echo "--- variables (the other tab) ---"
+          vprobe() { printf '  vars.%-17s %s\n' "$1" "$([ -n "${2:-}" ] && echo SET || echo absent)"; }
+          vprobe KAGGLE_API_TOKEN  "${V_API_TOKEN:-}"
+          vprobe KAGGLE_KEY        "${V_KEY:-}"
+          vprobe KAGGLE_USERNAME   "${V_USER:-}"
+          vprobe KGAT              "${V_KGAT:-}"
           echo "--- end probe ---"
 
       - name: Prepare credentials (presence reported, never values)
@@ -458,6 +468,7 @@ jobs:
           SECRET_KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
           ALT_TOKEN: ${{ secrets.KAGGLE_TOKEN }}
           ALT_API_KEY: ${{ secrets.KAGGLE_API_KEY }}
+          VAR_TOKEN: ${{ vars.KAGGLE_API_TOKEN }}
         run: |
           set -euo pipefail
           exec >> /tmp/cred.log 2>&1
@@ -485,6 +496,14 @@ jobs:
           elif [ -n "${SECRET_KAGGLE_USERNAME:-}" ] && [ -n "${SECRET_KAGGLE_KEY:-}" ]; then
             printf '{"username":"%s","key":"%s"}\n' "$SECRET_KAGGLE_USERNAME" "$SECRET_KAGGLE_KEY" > ~/.kaggle/kaggle.json
             echo "credential: repo secrets (username + key)"
+          elif [ -n "${VAR_TOKEN:-}" ]; then
+            # A token in a repository *variable* is not encrypted at rest and is visible
+            # to anyone who can see the repo settings. Used because it is presumably the
+            # one already created, but this must move to Secrets and be rotated after.
+            printf '%s\n' "$VAR_TOKEN" > ~/.kaggle/access_token
+            echo "KAGGLE_API_TOKEN=$VAR_TOKEN" >> "$GITHUB_ENV"
+            echo "credential: WARNING - token came from a repository VARIABLE, not a secret"
+            echo "credential: rotate it and store it under Secrets"
           elif [ -n "${SECRET_KAGGLE_API_TOKEN:-}${ALT_TOKEN:-}${ALT_API_KEY:-}" ]; then
             # whichever spelling the owner used, the newest non-empty one wins
             tok="${SECRET_KAGGLE_API_TOKEN:-${ALT_TOKEN:-${ALT_API_KEY:-}}}"
