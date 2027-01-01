@@ -66,6 +66,16 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p ~/.kaggle
+          # Diagnostics: presence only, never values. Written to /tmp/cred.log so the
+          # committed run log shows exactly which credential source was visible.
+          {
+            echo "--- credential diagnostics (presence only) ---"
+            if [ -d ~/.gpu-relay ]; then ls -la ~/.gpu-relay; else echo "vault dir: absent"; fi
+            for v in SECRET_KAGGLE_USERNAME SECRET_KAGGLE_KEY SECRET_KAGGLE_API_TOKEN; do
+              eval "val=\${$v:-}"
+              if [ -n "$val" ]; then echo "$v: set (length ${#val})"; else echo "$v: UNSET"; fi
+            done
+          } 2>&1 | tee /tmp/cred.log
           if [ -f ~/.gpu-relay/kaggle.json ]; then
             cp ~/.gpu-relay/kaggle.json ~/.kaggle/kaggle.json
             echo "credential: vault kaggle.json"
@@ -125,6 +135,8 @@ jobs:
             echo "# fasta-ingest run ${{ github.run_number }} on ${{ github.ref_name }}"
             echo "# job status: ${{ job.status }}"
             echo "# data source: ${{ github.repository }}@arena/85a1409e-rea"
+            echo
+            cat /tmp/cred.log 2>/dev/null || echo "(no credential diagnostics captured)"
             echo
             tail -n 300 /tmp/ingest.log 2>/dev/null || echo "(no log captured)"
           } > "$f"

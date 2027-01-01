@@ -6,3 +6,4 @@ Data source: cloud-gpu/data/three-vote-r203/ on branch arena/85a1409e-rea (same 
 
 2027-01-01: initial port from arena/85a1409e-rea to arena/c02e1a50-rea.
 2027-01-01 run 2: repo Kaggle secrets added by owner — re-run to publish amp-three-vote.
+2027-01-01 run 3: added credential-presence diagnostics to the committed log; re-run to see which source is visible.
