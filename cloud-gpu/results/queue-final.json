@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-05T07:12:58Z",
+  "updated_at_utc": "2027-01-01T15:09:19Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -25686,6 +25686,32 @@
       "created_at_utc": "2026-12-05T07:12:58Z",
       "workflow_run": null,
       "finished_at_utc": "2026-12-05T07:13:38Z"
+    },
+    {
+      "id": "v6v-pilot-20261123",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "NvidiaTeslaT4",
+      "script_path": "cloud-gpu/jobs/v6_predict_three_vote.py",
+      "script_args": [],
+      "extra_pip": [
+        "fair-esm"
+      ],
+      "serve_minutes": 60.0,
+      "wait": true,
+      "timeout_sec": 5400,
+      "env": {
+        "V6V_PILOT_ONLY": "1",
+        "V6V_PILOT_N": "20000"
+      },
+      "dataset_sources": [
+        "wsh1hky/amp-three-vote"
+      ],
+      "status": "failed",
+      "created_at_utc": "2027-01-01T15:09:19Z",
+      "note": "Pilot before the full pass: proves dataset mount, release weights over HTTPS, self-test, and scoring on 20k sequences. Cheap insurance against spending 10 h of quota on a broken path.",
+      "error": "Kaggle credentials not configured. Set GitHub Secret `KAGGLE_API_TOKEN` (from https://www.kaggle.com/settings/api) or encrypt `KAGGLE_API_TOKEN.enc`.",
+      "finished_at_utc": "2027-01-01T15:10:06Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"

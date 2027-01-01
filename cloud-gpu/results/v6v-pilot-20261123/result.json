@@ -1,0 +1,6 @@
+{
+  "job_id": "v6v-pilot-20261123",
+  "status": "failed",
+  "error": "Kaggle credentials not configured. Set GitHub Secret `KAGGLE_API_TOKEN` (from https://www.kaggle.com/settings/api) or encrypt `KAGGLE_API_TOKEN.enc`.",
+  "timestamp_utc": "2027-01-01T15:10:06Z"
+}

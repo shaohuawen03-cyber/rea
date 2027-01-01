@@ -25707,9 +25707,11 @@
       "dataset_sources": [
         "wsh1hky/amp-three-vote"
       ],
-      "status": "pending",
+      "status": "failed",
       "created_at_utc": "2027-01-01T15:09:19Z",
-      "note": "Pilot before the full pass: proves dataset mount, release weights over HTTPS, self-test, and scoring on 20k sequences. Cheap insurance against spending 10 h of quota on a broken path."
+      "note": "Pilot before the full pass: proves dataset mount, release weights over HTTPS, self-test, and scoring on 20k sequences. Cheap insurance against spending 10 h of quota on a broken path.",
+      "error": "Kaggle credentials not configured. Set GitHub Secret `KAGGLE_API_TOKEN` (from https://www.kaggle.com/settings/api) or encrypt `KAGGLE_API_TOKEN.enc`.",
+      "finished_at_utc": "2027-01-01T15:10:06Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
