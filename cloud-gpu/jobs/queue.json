@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2027-01-01T15:41:05Z",
+  "updated_at_utc": "2027-01-01T15:46:24Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -25802,6 +25802,32 @@
       "created_at_utc": "2027-01-01T15:41:05Z",
       "note": "Calibration 3.",
       "finished_at_utc": "2027-01-01T15:45:34Z"
+    },
+    {
+      "id": "v6v-calib4-20261123",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "NvidiaTeslaT4",
+      "script_path": "cloud-gpu/jobs/v6_predict_three_vote.py",
+      "script_args": [],
+      "extra_pip": [
+        "fair-esm",
+        "biopython",
+        "joblib"
+      ],
+      "serve_minutes": 60.0,
+      "wait": true,
+      "timeout_sec": 3600,
+      "env": {
+        "V6V_CALIBRATE": "1",
+        "V6V_CALIBRATE_N": "20000"
+      },
+      "dataset_sources": [
+        "wsh1hky/amp-three-vote"
+      ],
+      "status": "pending",
+      "created_at_utc": "2027-01-01T15:46:24Z",
+      "note": "Calibration 4."
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"

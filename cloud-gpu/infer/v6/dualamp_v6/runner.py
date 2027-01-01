@@ -70,11 +70,17 @@ def score_sequences(
 
     out = {key: np.zeros(n, dtype=np.float32) for key in models}
 
+    # Sort the whole set by length, not each 256-slice on its own. A batch is padded to
+    # its longest member, so one 200-aa peptide among 255 short ones makes all 256 pay
+    # 200 positions; sorting inside the slice cannot fix that, because the long one is
+    # already in it. Every sequence is scored independently, so the order only changes
+    # which sequences share padding - results are scattered back by index below.
+    order = np.argsort(lengths, kind="stable") if sort_by_length else np.arange(n)
+    ordered = [seqs[i] for i in order] if sort_by_length else seqs
+
     for start, stop in _chunks(n, batch_size):
-        idx = np.arange(start, stop)
-        if sort_by_length:
-            idx = idx[np.argsort(lengths[start:stop], kind="stable")]
-        chunk = [seqs[i] for i in idx]
+        idx = order[start:stop]
+        chunk = ordered[start:stop]
 
         residue, mask, mean = encoder.encode(chunk, batch_size=len(chunk))
         residue_t = torch.from_numpy(residue).to(device)
