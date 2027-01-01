@@ -64,8 +64,12 @@ d = sys.argv[1].rstrip('/')
 tree = json.load(open('/tmp/tree.json'))
 if tree.get('truncated'):
     print('WARNING: tree listing truncated; using what came back')
+# Only the chunks. Anything else sitting in that directory - a README, a checksum
+# file - would be concatenated into the archive and shift every byte after it. That
+# is exactly how the first run failed, with the total 2,020 bytes over.
 parts = sorted((t['path'], t['sha'], t['size']) for t in tree['tree']
-               if t['type'] == 'blob' and t['path'].startswith(d + '/'))
+               if t['type'] == 'blob' and t['path'].startswith(d + '/')
+               and os.path.basename(t['path']).startswith('part'))
 if not parts:
     sys.exit(f'ERROR: no blobs under {d}/')
 total = 0
