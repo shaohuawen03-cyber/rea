@@ -75,6 +75,43 @@ def run(cmd, **kw):
     return subprocess.run(cmd, **kw)
 
 
+def fetch_release(tag: str, dest: Path) -> None:
+    """Fetch the release assets without assuming a tool that is not there.
+
+    `gh` is on a workstation, not in a Kaggle image. The unauthenticated GitHub API
+    is the path that actually works inside a kernel, and the repo is public, so no
+    token is needed. `gh` is still tried first because it is one call when present.
+    """
+    dest.mkdir(parents=True, exist_ok=True)
+    slug = REPO.removesuffix(".git").split("github.com/")[-1]
+    if shutil.which("gh"):
+        p = run(["gh", "release", "download", tag, "--repo", slug, "--dir", str(dest)],
+                check=False)
+        if p.returncode == 0 and any(dest.iterdir()):
+            log(f"release {tag} fetched with gh")
+            return
+
+    import json as _json
+    import urllib.request
+    api = f"https://api.github.com/repos/{slug}/releases/tags/{tag}"
+    req = urllib.request.Request(api, headers={
+        "Accept": "application/vnd.github+json", "User-Agent": "v6v-predict"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        meta = _json.load(r)
+    assets = meta.get("assets") or []
+    if not assets:
+        raise RuntimeError(f"release {tag} in {slug} has no assets")
+    for a in assets:
+        name, url = a["name"], a["browser_download_url"]
+        out = dest / name
+        with urllib.request.urlopen(url, timeout=600) as src, open(out, "wb") as fh:
+            shutil.copyfileobj(src, fh, 1 << 20)
+        got = out.stat().st_size
+        if a.get("size") and got != a["size"]:
+            raise RuntimeError(f"{name}: downloaded {got:,} bytes, expected {a['size']:,}")
+        log(f"  {name}  {got:,} B")
+
+
 def find_input() -> Path | None:
     explicit = os.environ.get("V6V_INPUT")
     if explicit:
@@ -122,9 +159,7 @@ def main() -> int:
 
         # ---------------------------------------------------------- weights
         rel = tmp / "rel"
-        rel.mkdir()
-        run(["gh", "release", "download", TAG, "--repo", "shaohuawen03-cyber/rea",
-             "--dir", str(rel)], stdout=subprocess.DEVNULL)
+        fetch_release(TAG, rel)
         pts = sorted(rel.glob("*.pt"))
         if len(pts) != EXPECTED_PT:
             raise RuntimeError(f"expected {EXPECTED_PT} checkpoints in {TAG}, "
