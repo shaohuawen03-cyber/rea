@@ -26,6 +26,11 @@ set -euo pipefail
 
 FASTA="${1:-}"
 DATASET_SLUG="${2:-amp-three-vote}"
+# The licence stamped on the Kaggle dataset. Defaults to "other" on purpose: assigning
+# CC0 to someone else's unpublished research data is a licensing decision this script
+# has no business making. Set DATASET_LICENSE=CC0-1.0 (or any Kaggle licence id) only
+# if you actually want that.
+DATASET_LICENSE="${DATASET_LICENSE:-other}"
 EXPECT_RECORDS="${EXPECT_RECORDS:-12665622}"
 # Measured on the 2026-12-05 export (Slurm 127787): median 13, P90 30, P99 48.
 # These differ from the 11/27/46 of the 160M-sequence deduplicated set - the
@@ -88,7 +93,7 @@ cat > "$DATA_DIR/dataset-metadata.json" <<EOF
 {
   "title": "$DATASET_SLUG",
   "id": "$REF",
-  "licenses": [{"name": "CC0-1.0"}]
+  "licenses": [{"name": "$DATASET_LICENSE"}]
 }
 EOF
 

@@ -90,6 +90,12 @@ kaggle.com → Datasets → New Dataset → 拖进去 → 标题 amp-three-vote 
 `gh` 用来发 release 附件，`rclone` 用来同步 Drive。**两条都不需要**：
 Kaggle dataset 走 `kaggle` CLI 或浏览器。别为了这两条去装工具。
 
+### 授权：数据集默认标 `other`，不是 CC0
+
+Kaggle 的 `dataset-metadata.json` 要求一个 license 字段。脚本默认填 **`other`**，
+不填 CC0——给别人的未发表研究数据指定开放许可，是脚本不该替你做的决定。
+要 CC0 就显式传 `DATASET_LICENSE=CC0-1.0`。
+
 ### 关于「给 rea 写权限」
 
 那条回执判断有偏差，说明一下：
