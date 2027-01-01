@@ -14,74 +14,91 @@
 | 架构 state_dict 与上游一致 | ✅ | M1 4 / M2 27 / M3 33 个张量，顺序与形状全同 |
 | 输入过滤、断点续跑、阈值模式 | ✅ | 端到端实测通过 |
 | 9 个 .pt + scaler 存在 | ✅ | release `v6.1-r5-20261130`，`gh release view` 可查 |
-| **候选 FASTA** | ⬜ **缺** | 需要 12,665,622 条三票序列 |
+| **候选 FASTA** | 🟡 **已导出、未上传** | 12,665,622 条唯一序列，168.3 MB，服务器 `/mnt/hpc/.../r203_three_vote_20270101-184251_20549/data/three_vote.fasta.gz`；卡在"服务器 → Kaggle"一段，见 §0.6 |
 
 ---
 
-## 0.5 数据怎么从你的服务器到 Kaggle（2026-12-05 核实）
+## 0.5 数据现状（2026-12-05 服务器导出，实测）
 
-### 这条链上每一段的网络可达性，都实测过了
-
-| 一跳 | 能否 | 证据 |
+| 项 | 值 | 来源 |
 |---|---|---|
-| Arena 沙箱 → 你的 CPU 服务器 | ❌ **不通** | `curl` 对 example.com / google.com / 1.1.1.1 全部返回 `000`；DNS 能解析，出网被拦。仅有 5 个主机白名单 |
-| Arena 沙箱 → kaggle.com | ❌ **不通** | 同上，`000`。所以不能在沙箱里 `kaggle datasets create` |
-| Arena 沙箱 → `0amp` 分支 | ❌ **读不到** | 私有仓库，我的 GitHub App token 只授到 `rea`；clone 403，codeload 404 |
-| GitHub Actions runner → Kaggle | ✅ **通** | `gpu-relay.yml` 最近一次成功运行 `2026-12-13`（分支 `arena/c02e1a50-rea`） |
-| Kaggle kernel → 外网 | ✅ **通** | 现有作业能 pip 装 fair-esm、`gh release download` |
-| Kaggle kernel → 你的服务器 | ❌ 不通 | 同理，你的服务器不在公网 |
+| 记录数 | **12,665,622，全部唯一** | Slurm 127787，`COMPLETED / 0:0`，2 分 54 秒 |
+| 压缩体积 | **168.3 MB** | 服务器实测 |
+| 非标准氨基酸 / 空记录 / 重复 header | **0 / 0 / 0** | 服务器校验 |
+| 长度 | **中位 13 / P90 30 / P99 48** | 服务器实测 |
+| 服务器路径 | `/mnt/hpc/home/25menglei/25wenshaohua/amp_analysis/r203_three_vote_20270101-184251_20549/data/three_vote.fasta.gz` | R203 回执 |
 
-**结论：没有任何一条路能让"我"直接拿到你服务器上的文件。** 也不存在"打通服务器"这个动作——沙箱没有到任何内网/公网主机的路由。唯一可行的起点是在**你的服务器上执行一条命令**。
+### 长度分布修正：13/30/48，不是 11/27/46
 
-### 最短路径：服务器 → Kaggle dataset（推荐）
+这是本次交接最重要的一条，直接改变了两个结论。
 
-在你服务器上：
+**为什么不同**：11/27/46 是 **160,215,813 条去重全集**的分布；13/30/48 是**三票一致子集**的分布。
+子集长度系统性偏长——因为长肽更容易同时满足三个模型。这是选择效应，不是错误。
+
+**我之前的 preflight 会把你的文件判为不合格**，因为它把 11/27/46 写成了硬失败条件。
+已修（`e823` 之后的版本）：
+
+- 长度分位数偏离 → **警告**，不阻断
+- 记录数偏离 → **警告**，不阻断
+- 只有「空记录」「非标准氨基酸超阈值」才**阻断**
+- `--strict` 才会把所有警告升级为错误
+
+理由写进代码注释了：分位数是**描述性事实**，不是缺陷。用描述性事实拒绝一份好数据，本身就是 bug。
+
+---
+
+## 0.6 服务器 → Kaggle：三条路，按可行性排序
+
+沙箱这一端出不了网（`curl` 对任何白名单外主机返回 `000`），所以上传必须从服务器发起。
+
+### 路径 A：服务器有 pip（推荐，全自动）
 
 ```bash
-pip install kaggle
+python3 -m pip install --user kaggle
+export PATH="$HOME/.local/bin:$PATH"
 mkdir -p ~/.kaggle && cp kaggle.json ~/.kaggle/ && chmod 600 ~/.kaggle/kaggle.json
-# kaggle.json 从 Kaggle → 头像 → Settings → API → Create New API Token 拿
 
-git clone --depth 1 -b arena/85a1409e-rea https://github.com/shaohuawen03-cyber/rea
-cd rea/cloud-gpu/infer/v6
-./upload_to_kaggle.sh /你的路径/three_vote.fasta.gz amp-three-vote
+cd /path/to/rea/cloud-gpu/infer/v6
+./upload_to_kaggle.sh \
+  /mnt/hpc/home/25menglei/25wenshaohua/amp_analysis/r203_three_vote_20270101-184251_20549/data/three_vote.fasta.gz \
+  amp-three-vote
 ```
 
-脚本会**先做 preflight**（`preflight_fasta.py`，零依赖）：数记录数、去重数、长度分位数、非标准氨基酸、空记录、重复 header、换行包裹。**不合格就拒绝上传**——1266 万条跑一天再发现文件错了，代价太高。
+`kaggle.json`：Kaggle → 头像 → Settings → API → Create New API Token（浏览器，30 秒）。
+无 root 也可，`--user` 装到 `~/.local`。HPC 登录节点通常不允许 `pip install` 到系统目录，但不拦 `--user`。
 
-preflight 的期望值默认就是你这套数据：12,665,622 条 / 中位 11 / P90 27 / P99 46。
+脚本先跑 preflight（期望值已改为 13/30/48），再 push。最后打印 `用户名/amp-three-vote`，把它给我。
 
-脚本最后会打印一个 `用户名/amp-three-vote`，把它给我。
+### 路径 B：服务器没有 pip（零工具，最稳）
 
-### 备选：服务器 → Google Drive
-
-如果 Kaggle 凭据不方便，Drive 也行（kernel 用 gdown 拉）。你告诉我 Drive file id，我在作业里换成 `V6V_DRIVE_ID`。
-
-### 关于 `arena/28d8da92-0amp`
-
-我读不到。如果那个分支里有你服务器上的中继/桥接方案，**把那个文件内容贴给我**，或者把仓库临时设为可读或把我加进去，我再判断能不能复用。但要注意：即使有现成的隧道，**沙箱这端仍然出不了网**，所以隧道对我没用——它对 GitHub Actions runner 或对你的服务器才有意义。
-
-### 上传完成后我做什么
-
-```json
-{
-  "id": "v6v-three-vote-20261205",
-  "provider": "kaggle",
-  "mode": "run",
-  "accelerator": "NvidiaTeslaT4",
-  "script_path": "cloud-gpu/jobs/v6_predict_three_vote.py",
-  "script_args": [],
-  "extra_pip": ["fair-esm"],
-  "dataset_sources": ["<用户名>/amp-three-vote"],
-  "serve_minutes": 720,
-  "wait": true,
-  "status": "queued",
-  "created_at_utc": "2026-12-05T00:00:00Z",
-  "note": "AD stage 2: v6 打分三票 1266 万条。先 2 万条 pilot 测吞吐与分数分布，超预算自动停。"
-}
+```bash
+# 服务器上
+scp /mnt/hpc/.../three_vote.fasta.gz 你的电脑:/tmp/
+# 浏览器里
+kaggle.com → Datasets → New Dataset → 拖进去 → 标题 amp-three-vote → Create
 ```
 
-`dataset_sources` 由 relay 写进 `kernel-metadata.json`（`gpu_ctl.py` L706 支持），kernel 里就出现在 `/kaggle/input/amp-three-vote/`，而 `v6_predict_three_vote.py` 会递归搜 `/kaggle/input`。**不用再传第二遍。**
+**服务器上一个包都不用装，任何密钥都不离开你的电脑。** 168 MB 浏览器上传完全在 Kaggle 限制内。
+这条路的成本只有一次 scp，比在 HPC 上折腾 pip 源更快。
+
+### 路径 C：已经有能出网的 URL
+
+作业支持 `V6V_URL`（任意 HTTP(S)，可配 `V6V_SHA256` 校验）。你给我链接即可。
+
+### 服务器没有 gh / rclone 不是问题
+
+`gh` 用来发 release 附件，`rclone` 用来同步 Drive。**两条都不需要**：
+Kaggle dataset 走 `kaggle` CLI 或浏览器。别为了这两条去装工具。
+
+### 关于「给 rea 写权限」
+
+那条回执判断有偏差，说明一下：
+
+- **我这边对 `rea` 有写权限**，本轮已推送 3 个提交（`40683c48`、`f24b889e`、`e8385489`）
+- 403 是**另一个会话的 GitHub 集成**拿到的，它的作用域不含写，不是仓库设置问题
+- **而且即使有写权限也不解决问题**：release 附件需要从**服务器**上传，而服务器没有 gh、也没有 `rea` 的凭据。写权限在这条链上不是瓶颈
+
+所以**不需要去 Arena 重连 GitHub**。瓶颈是服务器到 Kaggle 那一段，而它只需要一个浏览器或一次 `pip install --user`。
 
 ---
 
@@ -154,9 +171,13 @@ ESM 前向降到约 1.1 h，且不损失家族覆盖——这是文献标准做�
 | M3 分数分布 | 若 P50 > 0.9 或 < 0.1 | 双峰塌缩说明域偏移，模型没在"犹豫" |
 | 三模型一致性 | M1/M2/M3 的均值两两 Spearman | 若 > 0.95，"四个模型"实质是一个 |
 | 与三票的一致性 | v6 通过的序列里三票通过比例 | 用来量化"同源集成漏检了多少" |
-| 长度分布 | 中位 11 / P90 27 | 与用户提供的一致 |
+| 长度分布 | 中位 **13** / P90 **30** / P99 **48** | 三票子集的实测值。若与 11/27/46 比对会误判——那组是 160M 去重全集的 |
 
 **第一条和第四条是论文的核心结果**，不是质检步骤。
+
+> 注意：pilot 之后要做的第一件事，是把 M3 分数按**长度分层**看（<13 / 13–30 / >30）。
+> P90 到了 30 aa，意味着至少 10% 的候选在质谱 21 aa 检出下限之上，
+> 这与"中位 11 aa 基本测不到"是两回事。分层是唯一能说清这件事的方法。
 
 ---
 

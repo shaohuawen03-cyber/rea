@@ -34,10 +34,11 @@ OUT = ROOT / "cloud-gpu/thesis_ad/DualAMP_AD_技术方案与证据链_2026-12-05
 #: section, which is the failure mode that matters for a document people will cite
 REQUIRED = [
     "第一部分", "第二部分", "第三部分", "第四部分", "第五部分", "第六部分",
-    "第七部分", "第八部分",
+    "第七部分", "第八部分", "第九部分",
     "0.3746", "0.96–0.97", "12,665,622", "2,033,511", "2,032,320",
     "ANCOM-BC2", "异构集成", "MCL-AMP", "答辩",
     "0.9224", "15,381", "RUNBOOK", "leanrea", "断点续跑",
+    "21 aa", "生态关联", "13 aa", "95% identity",
 ]
 
 

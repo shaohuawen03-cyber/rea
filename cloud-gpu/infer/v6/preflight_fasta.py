@@ -17,14 +17,31 @@ It counts, it does not trust:
   * non-standard residues, with the offending alphabet listed
   * duplicate headers, empty records, NCBI-style wrapped lines
 
-Expected values for the three-vote set are passed in, not assumed:
-    --expect-records 12665622 --expect-median 11 --expect-p90 27 --expect-p99 46
+Two kinds of finding are reported, and the difference is deliberate:
 
-Exit 0 when the file is usable, 1 when something must be fixed, 2 on a bad path.
-No dependencies beyond the standard library, because the server may be bare.
+  **blocking** - the file would waste a GPU pass. Empty records, a record set that is
+  mostly non-standard residues, or nothing parseable at all.
 
-    python preflight_fasta.py three_vote.fasta.gz \
-        --expect-records 12665622 --expect-median 11 --expect-p90 27
+  **warning**  - the file differs from expectation but is still usable. Record count,
+  length percentiles, or a few short peptides. These are descriptive facts, not
+  defects, and rejecting on them means rejecting valid data.
+
+That distinction exists because it was got wrong once. The first version of this
+script hard-failed on a median-length mismatch against 11/27/46, a figure taken from
+the 160M-sequence deduplicated set. The actual three-vote export measured median 13,
+P90 30, P99 48 - a legitimate, longer distribution, because longer peptides are more
+likely to satisfy three models at once. The script would have rejected a good file.
+Percentile drift is reported, never fatal, unless --strict is passed.
+
+Established values for the three-vote set (2026-12-05 export, Slurm 127787):
+    12,665,622 records, all unique, ~168 MB gzipped
+    median 13 aa, P90 30, P99 48
+
+Exit 0 when usable (warnings allowed), 1 when blocking, 2 on a bad path.
+Standard library only, because the server may be bare.
+
+    python preflight_fasta.py three_vote.fasta.gz
+    python preflight_fasta.py candidate.fa.gz --expect-records 5000000 --strict
 """
 
 from __future__ import annotations
@@ -119,10 +136,13 @@ def scan(path: Path, max_records: int | None, keep_unique: bool) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("fasta")
-    ap.add_argument("--expect-records", type=int, default=None)
-    ap.add_argument("--expect-median", type=int, default=None)
-    ap.add_argument("--expect-p90", type=int, default=None)
-    ap.add_argument("--expect-p99", type=int, default=None)
+    ap.add_argument("--expect-records", type=int, default=12_665_622)
+    ap.add_argument("--expect-median", type=int, default=13)
+    ap.add_argument("--expect-p90", type=int, default=30)
+    ap.add_argument("--expect-p99", type=int, default=48)
+    ap.add_argument("--strict", action="store_true",
+                    help="treat every warning as blocking (use when re-running the "
+                         "same cohort and the counts must match exactly)")
     ap.add_argument("--max-records", type=int, default=None,
                     help="stop after N records (a quick sample of a huge file)")
     ap.add_argument("--no-unique", action="store_true",
@@ -182,28 +202,47 @@ def main() -> int:
         if report["non_standard_chars"]:
             print(f"  odd residues: {report['non_standard_chars']}")
 
-    failures: list[str] = []
-    if args.expect_records is not None and n != args.expect_records:
-        failures.append(f"record count {n:,} != expected {args.expect_records:,}")
     L = report["length"]
+    blocking: list[str] = []
+    warnings: list[str] = []
+
+    # --- blocking: the file would waste the GPU pass
+    pct = 100.0 * stats["non_standard"] / n
+    if pct > args.max_nonstandard_pct:
+        blocking.append(f"{pct:.2f}% of records contain non-standard residues "
+                        f"(limit {args.max_nonstandard_pct}%)")
+    if stats["empty"]:
+        blocking.append(f"{stats['empty']:,} empty records")
+
+    # --- warnings: different from expectation, but not broken
+    if args.expect_records is not None and n != args.expect_records:
+        warnings.append(f"record count {n:,} != expectation {args.expect_records:,}")
     for key, want in (("median", args.expect_median), ("p90", args.expect_p90),
                       ("p99", args.expect_p99)):
         if want is not None and abs(L[key] - want) > max(1, 0.1 * want):
-            failures.append(f"{key} length {L[key]} differs from expected {want}")
-    pct = 100.0 * stats["non_standard"] / n
-    if pct > args.max_nonstandard_pct:
-        failures.append(f"{pct:.2f}% of records contain non-standard residues "
-                        f"(limit {args.max_nonstandard_pct}%)")
-    if stats["empty"]:
-        failures.append(f"{stats['empty']:,} empty records")
+            warnings.append(f"{key} length is {L[key]} (expectation {want}) - "
+                            f"descriptive, not a defect")
     if L["min"] < 5:
-        failures.append(f"shortest sequence is {L['min']} aa; the models need >= 5")
+        warnings.append(f"shortest sequence is {L['min']} aa; those records are "
+                        f"dropped upstream by predict.py, not here")
+    if stats["duplicate_headers"]:
+        warnings.append(f"{stats['duplicate_headers']:,} duplicate headers "
+                        f"(sequence content may still be unique)")
+    if stats["unique"] is not None and stats["unique"] < n:
+        warnings.append(f"{n - stats['unique']:,} duplicate sequences; predict.py "
+                        f"will score them twice unless deduplicated first")
+
+    if args.strict:
+        blocking += [f"(strict) {w}" for w in warnings]
+        warnings = []
 
     print()
-    if failures:
+    for w in warnings:
+        print(f"WARN: {w}")
+    if blocking:
         print("NOT READY:")
-        for f in failures:
-            print(f"  - {f}")
+        for b in blocking:
+            print(f"  - {b}")
         return 1
     print("READY: file is usable. Next: upload it to a Kaggle dataset "
           "(see upload_to_kaggle.sh).")

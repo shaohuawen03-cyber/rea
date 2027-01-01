@@ -12,10 +12,12 @@
 # It refuses to push a file that fails pre-flight, because a 12.6M-sequence GPU pass
 # launched on the wrong file wastes the quota as well as the day.
 #
-# Prerequisites on this server:
-#   pip install kaggle          (or: pipx install kaggle)
+# Prerequisites on this server (no root needed on an HPC login node):
+#   python3 -m pip install --user kaggle
+#   export PATH="$HOME/.local/bin:$PATH"
 #   ~/.kaggle/kaggle.json       with {"username": "...", "key": "..."}
-#       Kaggle -> Account -> Create New API Token
+#       Kaggle -> avatar -> Settings -> API -> Create New API Token
+#   If pip is unavailable, see the curl-only fallback at the bottom of this file.
 #
 # The dataset must be private or public - either works; the kernel reference below
 # is what the relay needs. 200 MB uncompressed / ~60 MB gzipped is well inside the
@@ -25,6 +27,14 @@ set -euo pipefail
 FASTA="${1:-}"
 DATASET_SLUG="${2:-amp-three-vote}"
 EXPECT_RECORDS="${EXPECT_RECORDS:-12665622}"
+# Measured on the 2026-12-05 export (Slurm 127787): median 13, P90 30, P99 48.
+# These differ from the 11/27/46 of the 160M-sequence deduplicated set - the
+# three-vote subset is longer, because a longer peptide is likelier to satisfy
+# three models at once. Passed as expectations, which preflight warns on and never
+# blocks on; a hard failure here would reject the real file.
+EXPECT_MEDIAN="${EXPECT_MEDIAN:-13}"
+EXPECT_P90="${EXPECT_P90:-30}"
+EXPECT_P99="${EXPECT_P99:-48}"
 
 if [[ -z "$FASTA" ]]; then
   echo "usage: $0 <path-to-fasta[.gz]> [dataset-slug]" >&2
@@ -41,7 +51,12 @@ if [[ ! -f "$HOME/.kaggle/kaggle.json" ]]; then
   echo "  then: mkdir -p ~/.kaggle && mv kaggle.json ~/.kaggle/ && chmod 600 ~/.kaggle/kaggle.json" >&2
   exit 3
 fi
-command -v kaggle >/dev/null || { echo "ERROR: kaggle CLI not on PATH (pip install kaggle)" >&2; exit 3; }
+if ! command -v kaggle >/dev/null; then
+  echo "ERROR: kaggle CLI not on PATH." >&2
+  echo "  python3 -m pip install --user kaggle   # no root needed" >&2
+  echo "  export PATH=\"\$HOME/.local/bin:\$PATH\"" >&2
+  exit 3
+fi
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 STAGE="$(mktemp -d)"
@@ -50,9 +65,11 @@ trap 'rm -rf "$STAGE"' EXIT
 echo "== 1/4 pre-flight"
 if [[ -f "$HERE/preflight_fasta.py" ]]; then
   python3 "$HERE/preflight_fasta.py" "$FASTA" \
-      --expect-records "$EXPECT_RECORDS" --expect-median 11 --expect-p90 27 --expect-p99 46 \
-    || { echo; echo "Pre-flight failed. Fix the file (or pass a different --expect-records" \
-         "if 12,665,622 is not the right target) before uploading." >&2; exit 1; }
+      --expect-records "$EXPECT_RECORDS" \
+      --expect-median "$EXPECT_MEDIAN" --expect-p90 "$EXPECT_P90" --expect-p99 "$EXPECT_P99" \
+    || { echo; echo "Pre-flight found a blocking problem (empty records, or too many" \
+         "non-standard residues). Fix the file before uploading. Length or count" \
+         "mismatches only warn, so they will not land here." >&2; exit 1; }
 else
   echo "  (preflight_fasta.py not found next to this script; skipping)"
 fi
@@ -97,3 +114,21 @@ Done. The file is at /kaggle/input/$DATASET_SLUG/$BASE inside any kernel that li
 Give that string to the agent and the scoring job launches. Nothing else is needed:
 cloud-gpu/jobs/v6_predict_three_vote.py already searches /kaggle/input recursively.
 EOF
+
+# ---------------------------------------------------------------------------
+# If pip is unavailable on the server (no root, or no network for PyPI), do not
+# fight it. The zero-tooling path is:
+#
+#   1. on the server:  scp three_vote.fasta.gz you@your-laptop:/tmp/
+#   2. in a browser:   kaggle.com -> Datasets -> New Dataset -> drag the file in
+#                      -> title "amp-three-vote" -> Create
+#   3. give the agent the ref shown on the dataset page (username/amp-three-vote)
+#
+# That needs nothing installed on the server and no credential leaves your machine.
+# A 168 MB browser upload is well within Kaggle's dataset limits.
+#
+# Deliberately NOT included: a hand-written curl recipe for the Kaggle REST upload
+# endpoint. The multipart contract (field name, zip-vs-raw, metadata part) would have
+# to be guessed, and a wrong guess looks like a permissions failure and costs an hour
+# of debugging. Use the CLI or the browser.
+# ---------------------------------------------------------------------------

@@ -31,6 +31,8 @@ Env
   V6V_INPUT          path to the candidate FASTA (.gz ok). If unset, looks in
                      /kaggle/input for a single *.fasta / *.fa / *.fasta.gz
   V6V_DRIVE_ID       alternative: Google Drive file id to fetch with gdown
+  V6V_URL            alternative: any HTTP(S) URL the kernel can reach; fetched with
+                     urllib and checked against V6V_SHA256 when that is set
   V6V_RELEASE_TAG    default v6.1-r5-20261130
   V6V_PILOT_N        pilot size (default 20000)
   V6V_PILOT_ONLY     "1" to stop after the pilot
@@ -41,6 +43,7 @@ Env
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import shutil
@@ -155,6 +158,28 @@ def main() -> int:
         # ----------------------------------------------------------- input
         fasta = find_input()
         drive_id = os.environ.get("V6V_DRIVE_ID")
+        url = os.environ.get("V6V_URL")
+        if fasta is None and url:
+            # last resort and the most general: anything the kernel can reach over
+            # HTTP. The checksum is optional but verified when supplied, because a
+            # truncated 168 MB download would otherwise surface as a short file
+            # count twenty minutes later.
+            import urllib.request
+            target = tmp / "input.fasta.gz"
+            log(f"fetching {url}")
+            with urllib.request.urlopen(url, timeout=600) as resp, open(target, "wb") as out:
+                shutil.copyfileobj(resp, out)
+            want = os.environ.get("V6V_SHA256")
+            if want:
+                got = hashlib.sha256()
+                with open(target, "rb") as fh:
+                    for block in iter(lambda: fh.read(1 << 20), b""):
+                        got.update(block)
+                if got.hexdigest().lower() != want.lower():
+                    raise RuntimeError(f"sha256 mismatch: {got.hexdigest()} != {want}")
+                report["input_sha256"] = got.hexdigest()
+                log(f"sha256 OK ({got.hexdigest()[:16]}...)")
+            fasta = target
         if fasta is None and drive_id:
             run([sys.executable, "-m", "pip", "install", "-q", "gdown"])
             target = tmp / "input.fasta.gz"
@@ -163,8 +188,8 @@ def main() -> int:
             fasta = target
         if fasta is None or not fasta.exists():
             raise RuntimeError(
-                "no input FASTA. Set V6V_INPUT=/path/to/candidates.fasta(.gz), put it in "
-                "/kaggle/input as a dataset, or set V6V_DRIVE_ID.")
+                "no input FASTA. Put it in /kaggle/input as a Kaggle dataset (preferred), "
+                "or set V6V_INPUT / V6V_DRIVE_ID / V6V_URL.")
         n_records = count_records(fasta)
         report["input"] = {"path": str(fasta), "bytes": fasta.stat().st_size,
                            "records": n_records}
