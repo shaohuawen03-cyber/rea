@@ -1,0 +1,19 @@
+# Inference dependencies for the released v6 weights.
+#
+# torch: CPU wheel is enough to run selftest.py; a CUDA build is needed for the
+#        full 12.6M-sequence pass (any 2.x version; the package was verified on 2.16).
+# fair-esm: provides esm2_t12_35M_UR50D, the backbone the heads were trained on.
+# biopython: required by biophys.py for the ProtParam instability index. Non-optional:
+#        substituting a different formula would break comparability with the shipped
+#        biophys_scaler.joblib.
+# scikit-learn/joblib: to unpickle that scaler.
+torch>=2.0
+numpy>=1.24
+scikit-learn>=1.3
+joblib>=1.3
+biopython>=1.81
+fair-esm>=0.4.2
+
+# optional: HuggingFace backend (--backend transformers), same weights, different
+# tokeniser. Not the path that produced the training features; validate before use.
+# transformers>=4.30

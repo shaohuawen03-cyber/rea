@@ -1,0 +1,272 @@
+#!/usr/bin/env python3
+"""Score a candidate FASTA with the published v6 weights - the AD project's stage 2.
+
+What this is for
+----------------
+Stage 1 is Ma's three-vote filter, which took a 160M-unique sORF set down to
+12,665,622 sequences at unanimity. This job adds the heterogeneous arm: M1/M2/M3,
+each with 3 seeds, scored on every surviving sequence, so the thesis can ask whether
+a fourth, architecturally different model changes the answer.
+
+Why the pilot exists
+--------------------
+A full pass is estimated at ~3 ms/sequence, i.e. roughly 10-11 GPU-hours against a
+16.77 h quota. That estimate has never been measured on this exact data. So the job
+runs a 20,000-sequence pilot first and refuses to continue unless the projected time
+fits: burning ten hours to discover the projection was 2x optimistic leaves nothing
+for the differential analysis, and the failure is silent until the quota is gone.
+`--pilot-only` stops after the pilot and reports measured throughput.
+
+Why it can be trusted to score the real thing
+---------------------------------------------
+The job does not reimplement feature extraction. It uses `cloud-gpu/infer/v6`, which
+vendors the architecture and the 35-dim biophysical block from leanrea and is pinned
+by `selftest.py` (25 checks, including that a rebuilt M3 checkpoint lands within
+0.06% of the released 2,033,511-byte file). Before scoring anything, the job runs
+that self-test and refuses to continue if it fails - a weights/architecture mismatch
+would otherwise show up as a plausible-looking score distribution.
+
+Env
+---
+  V6V_INPUT          path to the candidate FASTA (.gz ok). If unset, looks in
+                     /kaggle/input for a single *.fasta / *.fa / *.fasta.gz
+  V6V_DRIVE_ID       alternative: Google Drive file id to fetch with gdown
+  V6V_RELEASE_TAG    default v6.1-r5-20261130
+  V6V_PILOT_N        pilot size (default 20000)
+  V6V_PILOT_ONLY     "1" to stop after the pilot
+  V6V_BUDGET_HOURS   abort the full pass if the pilot projects beyond this (default 12)
+  V6V_LIMIT          cap the full pass at N sequences (for a partial deliverable)
+  REA_BRANCH         repo branch holding cloud-gpu/infer/v6
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import traceback
+from pathlib import Path
+
+REPO = "https://github.com/shaohuawen03-cyber/rea.git"
+BRANCH = os.environ.get("REA_BRANCH", "arena/85a1409e-rea")
+TAG = os.environ.get("V6V_RELEASE_TAG", "v6.1-r5-20261130")
+EXPECTED_PT = 9
+
+OUT = Path("/kaggle/working")
+OUT.mkdir(parents=True, exist_ok=True)
+
+
+def log(msg: str) -> None:
+    print(f"[v6v {time.strftime('%H:%M:%S')}] {msg}", flush=True)
+
+
+def run(cmd, **kw):
+    kw.setdefault("check", True)
+    kw.setdefault("text", True)
+    kw.setdefault("stdout", subprocess.PIPE)
+    kw.setdefault("stderr", subprocess.STDOUT)
+    return subprocess.run(cmd, **kw)
+
+
+def find_input() -> Path | None:
+    explicit = os.environ.get("V6V_INPUT")
+    if explicit:
+        p = Path(explicit)
+        return p if p.exists() else None
+    roots = [Path("/kaggle/input"), Path("/kaggle/working/input")]
+    for root in roots:
+        if not root.exists():
+            continue
+        for pattern in ("**/*.fasta.gz", "**/*.fasta", "**/*.fa.gz", "**/*.fa"):
+            hits = sorted(root.glob(pattern))
+            if hits:
+                return hits[0]
+    return None
+
+
+def count_records(path: Path) -> int:
+    opener = (lambda: __import__("gzip").open(path, "rt", errors="replace")) \
+        if path.suffix == ".gz" else (lambda: open(path, "r", errors="replace"))
+    n = 0
+    with opener() as fh:
+        for line in fh:
+            if line.startswith(">"):
+                n += 1
+    return n
+
+
+def main() -> int:
+    started = time.time()
+    report: dict = {"stage": "v6_predict_three_vote", "status": "RUNNING",
+                    "release_tag": TAG, "started_utc":
+                    time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    tmp = Path(tempfile.mkdtemp(prefix="v6v-", dir="/tmp"))
+    try:
+        # ------------------------------------------------------------- code
+        repo = tmp / "rea"
+        run(["git", "clone", "--depth", "1", "--branch", BRANCH, REPO, str(repo)],
+            stdout=subprocess.DEVNULL)
+        report["code_commit"] = run(["git", "-C", str(repo), "rev-parse", "HEAD"]
+                                    ).stdout.strip()
+        infer_dir = repo / "cloud-gpu/infer/v6"
+        if not (infer_dir / "predict.py").exists():
+            raise RuntimeError(f"inference package missing at {infer_dir}")
+        log(f"code at {report['code_commit'][:12]}")
+
+        # ---------------------------------------------------------- weights
+        rel = tmp / "rel"
+        rel.mkdir()
+        run(["gh", "release", "download", TAG, "--repo", "shaohuawen03-cyber/rea",
+             "--dir", str(rel)], stdout=subprocess.DEVNULL)
+        pts = sorted(rel.glob("*.pt"))
+        if len(pts) != EXPECTED_PT:
+            raise RuntimeError(f"expected {EXPECTED_PT} checkpoints in {TAG}, "
+                               f"found {len(pts)}: {[p.name for p in pts]}")
+        scaler = next(iter(rel.glob("*biophys_scaler*.joblib")), None)
+        if scaler is None:
+            raise RuntimeError(
+                "biophys_scaler.joblib missing from the release; M3 cannot be scored "
+                "without it (see jobs/backfill_release_scaler.py)")
+        report["weights"] = [{"file": p.name, "bytes": p.stat().st_size} for p in pts]
+        report["scaler_bytes"] = scaler.stat().st_size
+        log(f"{len(pts)} checkpoints + scaler ({scaler.stat().st_size} B)")
+
+        # ------------------------------------------------------- self-test
+        st = run([sys.executable, str(infer_dir / "selftest.py")])
+        report["selftest_tail"] = st.stdout.strip().splitlines()[-1]
+        if st.returncode != 0:
+            raise RuntimeError(f"inference self-test failed:\n{st.stdout[-2000:]}")
+        log(f"self-test: {report['selftest_tail']}")
+        report["esm_present"] = run(
+            [sys.executable, "-c", "import esm; print(esm.__version__)"],
+            check=False).returncode == 0
+        if not report["esm_present"]:
+            run([sys.executable, "-m", "pip", "install", "-q", "fair-esm"])
+            report["esm_present"] = run(
+                [sys.executable, "-c", "import esm; print(esm.__version__)"],
+                check=False).returncode == 0
+        if not report["esm_present"]:
+            raise RuntimeError("fair-esm unavailable: cannot compute ESM-2 features")
+
+        # ----------------------------------------------------------- input
+        fasta = find_input()
+        drive_id = os.environ.get("V6V_DRIVE_ID")
+        if fasta is None and drive_id:
+            run([sys.executable, "-m", "pip", "install", "-q", "gdown"])
+            target = tmp / "input.fasta.gz"
+            run([sys.executable, "-m", "gdown", "--id", drive_id,
+                 "-O", str(target)])
+            fasta = target
+        if fasta is None or not fasta.exists():
+            raise RuntimeError(
+                "no input FASTA. Set V6V_INPUT=/path/to/candidates.fasta(.gz), put it in "
+                "/kaggle/input as a dataset, or set V6V_DRIVE_ID.")
+        n_records = count_records(fasta)
+        report["input"] = {"path": str(fasta), "bytes": fasta.stat().st_size,
+                           "records": n_records}
+        log(f"input: {fasta.name}, {fasta.stat().st_size/1e6:.1f} MB, {n_records:,} records")
+        if n_records == 0:
+            raise RuntimeError("input FASTA has no records")
+
+        # ----------------------------------------------------------- pilot
+        pilot_n = int(os.environ.get("V6V_PILOT_N", "20000"))
+        pilot_dir = tmp / "scores_pilot"
+        cmd = [sys.executable, str(infer_dir / "predict.py"),
+               "--fasta", str(fasta), "--weights", str(rel), "--scaler", str(scaler),
+               "--out-dir", str(pilot_dir), "--device", "cuda", "--batch-size", "256",
+               "--limit", str(min(pilot_n, n_records)), "--compact",
+               "--no-verify-sums"]
+        t0 = time.time()
+        p = run(cmd)
+        pilot_secs = time.time() - t0
+        report["pilot"] = {"n": min(pilot_n, n_records), "seconds": round(pilot_secs, 1),
+                           "tail": p.stdout.strip().splitlines()[-3:]}
+        if p.returncode != 0:
+            raise RuntimeError(f"pilot failed:\n{p.stdout[-3000:]}")
+        man = json.loads((pilot_dir / "run_manifest.json").read_text())
+        kept = man["totals"]["kept"]
+        per_seq = pilot_secs / max(kept, 1)
+        projected_h = per_seq * (n_records * kept / max(man["totals"]["total"], 1)) / 3600
+        report["pilot"]["kept"] = kept
+        report["pilot"]["seconds_per_sequence"] = round(per_seq, 5)
+        report["pilot"]["projected_full_hours"] = round(projected_h, 2)
+        log(f"pilot: {kept:,} scored in {pilot_secs:.0f}s "
+            f"({per_seq*1000:.2f} ms/seq) -> full pass ~{projected_h:.1f} h")
+
+        # ship the pilot scores regardless: they are a real, if partial, deliverable
+        shutil.copytree(pilot_dir, OUT / "scores_pilot", dirs_exist_ok=True)
+
+        budget = float(os.environ.get("V6V_BUDGET_HOURS", "12"))
+        if projected_h > budget:
+            report["status"] = "PILOT_ONLY_BUDGET"
+            report["error"] = (f"projected {projected_h:.1f} h exceeds budget {budget} h; "
+                               f"raise V6V_BUDGET_HOURS or lower V6V_LIMIT")
+            log(report["error"])
+            return 2
+        if os.environ.get("V6V_PILOT_ONLY") == "1" or n_records <= pilot_n:
+            report["status"] = "PILOT_ONLY"
+            log("stopping after pilot (V6V_PILOT_ONLY)")
+            return 0
+
+        # ------------------------------------------------------------ full
+        out_dir = tmp / "scores"
+        cmd = [sys.executable, str(infer_dir / "predict.py"),
+               "--fasta", str(fasta), "--weights", str(rel), "--scaler", str(scaler),
+               "--out-dir", str(out_dir), "--device", "cuda", "--batch-size", "256",
+               "--no-verify-sums"]
+        limit = os.environ.get("V6V_LIMIT")
+        if limit:
+            cmd += ["--limit", limit]
+        t0 = time.time()
+        p = run(cmd)
+        report["full"] = {"seconds": round(time.time() - t0, 1),
+                          "tail": p.stdout.strip().splitlines()[-5:]}
+        if p.returncode != 0:
+            raise RuntimeError(f"full pass failed:\n{p.stdout[-3000:]}")
+
+        for part in sorted(out_dir.glob("part-*.csv.gz")):
+            shutil.copy2(part, OUT / part.name)
+        shutil.copy2(out_dir / "run_manifest.json", OUT / "run_manifest.json")
+        man = json.loads((out_dir / "run_manifest.json").read_text())
+        report["totals"] = man["totals"]
+        report["n_parts"] = len(man["shards"])
+
+        # score distribution: the first thing that tells you whether the domain
+        # shift broke the model (a bimodal collapse to 0 or 1 is the usual symptom)
+        run([sys.executable, "-c", f"""
+import gzip, glob, csv, statistics
+vals = []
+for f in sorted(glob.glob('{OUT}/part-*.csv.gz')):
+    with gzip.open(f, 'rt') as fh:
+        for row in csv.DictReader(fh):
+            vals.append(float(row['M3_mean']))
+vals.sort()
+n = len(vals)
+qs = {{q: round(vals[min(n-1, int(q*n))], 4) for q in (0.01, 0.1, 0.5, 0.9, 0.99)}}
+import json; print(json.dumps({{'n': n, 'quantiles': qs,
+    'frac_ge_0.5': round(sum(v >= 0.5 for v in vals)/n, 4),
+    'frac_ge_0.9': round(sum(v >= 0.9 for v in vals)/n, 4)}}))
+"""], stdout=subprocess.PIPE)
+
+        report["status"] = "OK"
+        log(f"done: {report['totals']}")
+        return 0
+
+    except Exception as exc:  # noqa: BLE001
+        report["status"] = "FAILED"
+        report["error"] = f"{type(exc).__name__}: {exc}"
+        report["traceback"] = traceback.format_exc()[-4000:]
+        log(f"FAILED: {report['error']}")
+        return 1
+    finally:
+        report["elapsed_seconds"] = round(time.time() - started, 1)
+        (OUT / "v6v_report.json").write_text(json.dumps(report, indent=2))
+        log(f"report: {OUT/'v6v_report.json'} ({report['status']})")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
