@@ -12,9 +12,9 @@
 # never touched.
 #
 # Environment:
-#   SRC_REPO        owner/repo            (default shaohuawen03-cyber/0amp)
-#   SRC_REF         branch or tag         (default three-vote-r203-handoff)
-#   PARTS_DIR       directory in repo     (default .cache/three-vote-handoff)
+#   SRC_REPO        owner/repo            (default: this repo, so no external dependency)
+#   SRC_REF         branch or tag         (default: the ref being built)
+#   PARTS_DIR       directory in repo     (default cloud-gpu/data/three-vote-r203)
 #   EXPECT_BYTES    exact size            (default 168291387)
 #   EXPECT_SHA256   exact sha256          (default 27cc7bb6...)
 #   DATASET_SLUG    slug without owner    (default amp-three-vote)
@@ -28,9 +28,9 @@
 # ~/.kaggle/kaggle.json or ~/.kaggle/access_token.
 set -euo pipefail
 
-SRC_REPO="${SRC_REPO:-shaohuawen03-cyber/0amp}"
-SRC_REF="${SRC_REF:-three-vote-r203-handoff}"
-PARTS_DIR="${PARTS_DIR:-.cache/three-vote-handoff}"
+SRC_REPO="${SRC_REPO:-shaohuawen03-cyber/rea}"
+SRC_REF="${SRC_REF:-main}"
+PARTS_DIR="${PARTS_DIR:-cloud-gpu/data/three-vote-r203}"
 EXPECT_BYTES="${EXPECT_BYTES:-168291387}"
 EXPECT_SHA256="${EXPECT_SHA256:-27cc7bb6723ee0e2a132fd4ca51e7eb7e2ab802f9e1d7bb6023d26de536b1e1d}"
 DATASET_SLUG="${DATASET_SLUG:-amp-three-vote}"
@@ -51,11 +51,9 @@ case "$code" in
   200) ;;
   401|403|404)
     echo "ERROR: $SRC_REPO@$SRC_REF is not readable (HTTP $code)." >&2
-    echo "       The source repo is public only while its owner says so. A 403 with the" >&2
-    echo "       default GITHUB_TOKEN means it has gone private again - that token is scoped" >&2
-    echo "       to the consuming repo and cannot see another repo's contents." >&2
-    echo "       Either make the source public for the length of this run, or pass a token" >&2
-    echo "       that can read it as GH_TOKEN (ZEROAMP_TOKEN secret)." >&2
+    echo "       GITHUB_TOKEN only sees this repository. If SRC_REPO points somewhere else," >&2
+    echo "       that repo must be public or a token with read access must be passed as" >&2
+    echo "       GH_TOKEN. Reading from this repo needs neither." >&2
     exit 1 ;;
   *) echo "ERROR: tree api returned $code"; head -c 600 /tmp/tree.json; exit 1 ;;
 esac

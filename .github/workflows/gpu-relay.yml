@@ -448,10 +448,12 @@ jobs:
 
       - name: Download, verify, publish
         env:
-          # GITHUB_TOKEN is scoped to this repository, so it can only read the source
-          # while that source is public. A token with read access to it can be added as
-          # ZEROAMP_TOKEN and it takes over automatically - no code change needed then.
-          GH_TOKEN: ${{ secrets.ZEROAMP_TOKEN || secrets.GITHUB_TOKEN }}
+          # Reading from this repository itself: GITHUB_TOKEN is scoped to it, so this
+          # works whether the repo is public or private, and needs no other repo to be
+          # open. The chunks live in cloud-gpu/data/three-vote-r203/ on this ref.
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SRC_REPO: ${{ github.repository }}
+          SRC_REF: ${{ github.ref_name }}
         run: |
           set -euo pipefail
           # No credential means no publish, but the hash check still runs: it is the
@@ -479,7 +481,7 @@ jobs:
           {
             echo "# fasta-ingest run ${{ github.run_number }} on ${{ github.ref_name }}"
             echo "# job status: ${{ job.status }}"
-            echo "# source: ${{ vars.FASTA_SRC_REPO || 'shaohuawen03-cyber/0amp' }}"
+            echo "# source: ${{ github.repository }}@${{ github.ref_name }}"
             echo
             tail -n 300 /tmp/ingest.log 2>/dev/null || echo "(no log captured)"
           } > "$f"
