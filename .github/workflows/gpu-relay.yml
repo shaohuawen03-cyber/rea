@@ -565,7 +565,9 @@ jobs:
         env:
           # Token auth names no owner. This is the account's own username, supplied by
           # the owner; override with a repository variable if it is ever different.
-          DATASET_OWNER: ${{ vars.KAGGLE_OWNER || 'hu' }}
+          # Empty by default: the script learns the owner from the token's own
+          # published artefacts. Set the variable only to override.
+          DATASET_OWNER: ${{ vars.KAGGLE_OWNER }}
           # Reading from this repository itself: GITHUB_TOKEN is scoped to it, so this
           # works whether the repo is public or private, and needs no other repo to be
           # open. The chunks live in cloud-gpu/data/three-vote-r203/ on this ref.

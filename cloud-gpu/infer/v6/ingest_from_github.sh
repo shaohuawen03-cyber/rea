@@ -151,7 +151,26 @@ cp "$F" "$DS/"
 user="${DATASET_OWNER}"
 [ -n "$user" ] || user="$(kaggle config view 2>/dev/null | awk -F': *' '/^username/{print $2; exit}' || true)"
 [ -n "$user" ] || user="${KAGGLE_USERNAME:-}"
-[ -n "$user" ] || { echo "ERROR: cannot resolve the Kaggle username - set DATASET_OWNER" >&2; exit 1; }
+
+# Last resort, and the only one that needs no cooperation: the token authenticates, so
+# whatever it has published already carries the owner in its ref. Both listings print
+# ref as <owner>/<slug>, so one existing item of any kind names the account. A guessed
+# name produces "Invalid Owner Id", which is worse than asking.
+if [ -z "$user" ]; then
+  for listing in "datasets list -m --csv" "kernels list -m --csv"; do
+    ref="$(kaggle $listing 2>/dev/null | tail -n +2 | head -n 1 | cut -d, -f1)"
+    case "$ref" in
+      */*) user="${ref%%/*}"; echo "owner discovered from an existing $ref: $user"; break ;;
+    esac
+  done
+fi
+
+[ -n "$user" ] || {
+  echo "ERROR: cannot resolve the Kaggle owner - pass DATASET_OWNER, or ensure the" >&2
+  echo "       account has at least one published dataset or kernel to learn it from" >&2
+  echo "RESULT: failed - owner unknown" >&2
+  exit 1
+}
 echo "publishing as $user/$DATASET_SLUG"
 
 TITLE="$DATASET_TITLE" ID="$user/$DATASET_SLUG" LIC="$LICENCE" python3 - <<'PY'
