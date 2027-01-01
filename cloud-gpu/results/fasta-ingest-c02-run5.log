@@ -1,94 +1,0 @@
-# fasta-ingest run 5 on arena/c02e1a50-rea
-# job status: failure
-# data source: shaohuawen03-cyber/rea@arena/85a1409e-rea
-
---- credential diagnostics (presence only) ---
-total 16
-drwx------  2 runner runner 4096 Jan  1 14:33 .
-drwxr-x--- 15 runner runner 4096 Jan  1 14:35 ..
--rw-------  1 runner runner   37 Jan  1 14:33 kaggle_token
--rw-------  1 runner runner 3272 Jan  1 14:31 key.pem
-SECRET_KAGGLE_USERNAME: set (length 37)
-SECRET_KAGGLE_KEY: UNSET
-SECRET_KAGGLE_API_TOKEN: UNSET
-
-
-=== 1/5 resolve blobs in shaohuawen03-cyber/rea@arena/85a1409e-rea
-tree api: HTTP 200
-  part001                                    67,108,864  abc9171b7418
-  part002                                    67,108,864  75a3b0fbef2f
-  part003                                    34,073,659  9442bd25bd8a
-  total                                     168,291,387  (3 part(s))
-
-=== 2/5 download
-fetching part001 (67108864 bytes)
-fetching part002 (67108864 bytes)
-fetching part003 (34073659 bytes)
--rw-r--r-- 1 runner runner 168291387 Jan  1 14:35 /tmp/tv/three_vote.fasta.gz
-
-=== 3/5 verify identity
-bytes  168291387   (expect 168291387)
-sha256 27cc7bb6723ee0e2a132fd4ca51e7eb7e2ab802f9e1d7bb6023d26de536b1e1d
-expect 27cc7bb6723ee0e2a132fd4ca51e7eb7e2ab802f9e1d7bb6023d26de536b1e1d
-gzip ok
-
-=== 4/5 preflight
-{
-  "file": "/tmp/tv/three_vote.fasta.gz",
-  "bytes": 168291387,
-  "records": 12665622,
-  "sha256": "27cc7bb6723ee0e2a132fd4ca51e7eb7e2ab802f9e1d7bb6023d26de536b1e1d",
-  "unique": 12665622,
-  "length": {
-    "min": 5,
-    "median": 13,
-    "p90": 30,
-    "p99": 48,
-    "max": 50,
-    "mean": 15.93
-  },
-  "buckets": {
-    "lt13": 6009092,
-    "13to30": 5431376,
-    "gt30": 1225154
-  },
-  "problem_counts": {
-    "empty": 0,
-    "non_standard": 0,
-    "duplicate_headers": 0,
-    "with_stop_codon": 0,
-    "with_lowercase": 0,
-    "wrapped_lines": 0
-  },
-  "non_standard_chars": {}
-}
-
-READY: file is usable. Next: upload it to a Kaggle dataset (see upload_to_kaggle.sh).
-records 12,665,622  unique 12,665,622
-buckets <13 6,009,092 | 13-30 5,431,376 | >30 1,225,154
-
-=== 5/5 publish to Kaggle
-credential: ~/.kaggle/access_token present
-publishing as KGAT_6b214772365b084b663f2c7391c48fa0/amp-three-vote
-{
-  "title": "AMP three-vote sORF candidates (R203)",
-  "id": "KGAT_6b214772365b084b663f2c7391c48fa0/amp-three-vote",
-  "licenses": [
-    {
-      "name": "other"
-    }
-  ]
-}Starting upload for file three_vote.fasta.gz
-  0%|          | 0.00/160M [00:00<?, ?B/s]  1%|          | 1.67M/160M [00:00<00:12, 13.7MB/s] 12%|█▏        | 18.9M/160M [00:00<00:01, 100MB/s]  21%|██        | 33.0M/160M [00:00<00:01, 118MB/s] 28%|██▊       | 44.7M/160M [00:00<00:01, 105MB/s] 34%|███▍      | 55.2M/160M [00:00<00:01, 104MB/s] 43%|████▎     | 69.0M/160M [00:00<00:00, 109MB/s] 50%|████▉     | 79.5M/160M [00:00<00:00, 105MB/s] 57%|█████▋    | 90.7M/160M [00:00<00:00, 99.5MB/s] 63%|██████▎   | 100M/160M [00:01<00:00, 98.4MB/s]  70%|███████   | 113M/160M [00:01<00:00, 107MB/s]  77%|███████▋  | 123M/160M [00:01<00:00, 101MB/s] 85%|████████▌ | 137M/160M [00:01<00:00, 112MB/s] 92%|█████████▏| 148M/160M [00:01<00:00, 107MB/s] 99%|█████████▉| 159M/160M [00:01<00:00, 103MB/s]100%|██████████| 160M/160M [00:02<00:00, 74.1MB/s]
-Dataset creation error: Invalid Owner Id
-Upload successful: three_vote.fasta.gz (160MB)
-create returned non-zero - trying version (dataset probably exists)
-Starting upload for file three_vote.fasta.gz
-  0%|          | 0.00/160M [00:00<?, ?B/s]  1%|          | 1.73M/160M [00:00<00:12, 13.1MB/s] 12%|█▏        | 18.8M/160M [00:00<00:01, 97.1MB/s] 21%|██▏       | 34.4M/160M [00:00<00:01, 102MB/s]  31%|███       | 49.6M/160M [00:00<00:00, 120MB/s] 38%|███▊      | 61.7M/160M [00:00<00:01, 97.3MB/s] 45%|████▍     | 71.8M/160M [00:00<00:00, 98.1MB/s] 51%|█████     | 81.8M/160M [00:00<00:00, 93.5MB/s] 57%|█████▋    | 91.1M/160M [00:01<00:00, 83.2MB/s] 62%|██████▏   | 99.4M/160M [00:01<00:00, 83.7MB/s] 69%|██████▉   | 111M/160M [00:01<00:00, 92.2MB/s]  75%|███████▌  | 121M/160M [00:01<00:00, 94.5MB/s] 83%|████████▎ | 132M/160M [00:01<00:00, 100MB/s]  89%|████████▉ | 143M/160M [00:01<00:00, 100MB/s] 95%|█████████▌| 153M/160M [00:01<00:00, 99.4MB/s]100%|██████████| 160M/160M [00:02<00:00, 70.1MB/s]
-403 Client Error: Forbidden for url: https://api.kaggle.com/v1/datasets.DatasetApiService/CreateDatasetVersion
-
-You don't have access to this resource.
-If this is a competition, you may need to accept its rules first at
-  https://www.kaggle.com/competitions/<competition>/rules
-Upload successful: three_vote.fasta.gz (160MB)
-RESULT: failed - neither create nor version succeeded
