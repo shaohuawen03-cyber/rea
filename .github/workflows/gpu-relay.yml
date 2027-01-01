@@ -436,6 +436,8 @@ jobs:
           V_KEY: ${{ vars.KAGGLE_KEY }}
           V_USER: ${{ vars.KAGGLE_USERNAME }}
           V_KGAT: ${{ vars.KGAT }}
+          S_HU: ${{ secrets.hu }}
+          S_HU_UC: ${{ secrets.HU }}
         run: |
           set -uo pipefail
           mkdir -p /tmp; : > /tmp/cred.log
@@ -459,6 +461,9 @@ jobs:
           vprobe KAGGLE_KEY        "${V_KEY:-}"
           vprobe KAGGLE_USERNAME   "${V_USER:-}"
           vprobe KGAT              "${V_KGAT:-}"
+          echo "--- non-standard names ---"
+          probe hu                 "${S_HU:-}"
+          probe HU                 "${S_HU_UC:-}"
           echo "--- end probe ---"
 
       - name: Prepare credentials (presence reported, never values)
@@ -479,6 +484,25 @@ jobs:
           echo "vault restored files      : $(ls ~/.gpu-relay 2>/dev/null | tr '\n' ' ')"
           echo "---"
           mkdir -p ~/.kaggle
+          # A token can land under whatever name the owner typed, and the *username* and
+          # *token* boxes get swapped often enough to be worth handling: the value is
+          # identified by its prefix, not by the field it was put in.
+          TOK=""
+          for cand in "${SECRET_KAGGLE_API_TOKEN:-}" "${ALT_TOKEN:-}" "${ALT_API_KEY:-}" \
+                      "${VAR_TOKEN:-}" "${S_HU:-}" "${S_HU_UC:-}" "${SECRET_KAGGLE_USERNAME:-}" \
+                      "${SECRET_KAGGLE_KEY:-}"; do
+            case "$cand" in
+              KGAT_*|kgat_*) TOK="$cand"; break ;;
+            esac
+          done
+          if [ -n "$TOK" ]; then
+            printf '%s\n' "$TOK" > ~/.kaggle/access_token
+            echo "KAGGLE_API_TOKEN=$TOK" >> "$GITHUB_ENV"
+            echo "credential: token found (length ${#TOK}), identified by its KGAT_ prefix"
+            echo "credential: rename the secret to KAGGLE_API_TOKEN when convenient"
+            chmod 600 ~/.kaggle/access_token
+            exit 0
+          fi
           if [ -f ~/.gpu-relay/kaggle.json ]; then
             cp ~/.gpu-relay/kaggle.json ~/.kaggle/kaggle.json
             echo "credential: vault kaggle.json"
