@@ -1,5 +1,6 @@
 {
  "label": "v10-done-2",
- "requested_at_utc": "2026-12-04T06:23:21Z",
- "run_smoke": false
+ "requested_at_utc": "2027-01-01T13:12:46Z",
+ "run_smoke": false,
+ "note": "fasta-ingest run - see gpu-quota.yml fasta_ingest job"
 }
