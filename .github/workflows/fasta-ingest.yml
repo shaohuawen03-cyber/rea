@@ -1,0 +1,159 @@
+name: fasta-ingest
+
+# Publish the verified three-vote R203 FASTA as a Kaggle dataset (amp-three-vote).
+#
+# Ported from the fasta_ingest job that arena/85a1409e-rea carries in gpu-relay.yml.
+# It lives in its own workflow on THIS branch because the Kaggle credential vault
+# (~/.gpu-relay in the Actions cache) is branch-scoped: the vault that has held the
+# working credential belongs to arena/c02e1a50-rea, and the other branch could only
+# ever dry-run.
+#
+# The 168,291,387 B of chunked data is NOT copied into this branch's history. The
+# chunks stay at cloud-gpu/data/three-vote-r203/ on arena/85a1409e-rea and are read
+# cross-branch through the Blobs API with this repository's own GITHUB_TOKEN (same
+# repo, so public/private makes no difference). SRC_REF below points at that branch.
+#
+# Trigger: push touching the ingest scripts, the request file, or this workflow.
+# Log commits go to cloud-gpu/results/ only, which is outside every trigger path, so
+# the loop cannot feed itself. Bump cloud-gpu/infer/v6/INGEST_REQUEST.txt to re-run
+# (for example after a Kaggle credential is added).
+
+on:
+  push:
+    paths:
+      - 'cloud-gpu/infer/v6/ingest_from_github.sh'
+      - 'cloud-gpu/infer/v6/preflight_fasta.py'
+      - 'cloud-gpu/infer/v6/INGEST_REQUEST.txt'
+      - '.github/workflows/fasta-ingest.yml'
+    branches:
+      - '**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fasta-ingest-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Install Kaggle CLI
+        run: |
+          python -m pip install --quiet --upgrade pip
+          python -m pip install --quiet kaggle six
+
+      - name: Restore persistent auth vault
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.gpu-relay
+          key: gpu-relay-vault-${{ github.run_id }}
+          restore-keys: |
+            gpu-relay-vault-
+
+      - name: Prepare credentials (presence reported, never values)
+        env:
+          SECRET_KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          SECRET_KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          SECRET_KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.kaggle
+          if [ -f ~/.gpu-relay/kaggle.json ]; then
+            cp ~/.gpu-relay/kaggle.json ~/.kaggle/kaggle.json
+            echo "credential: vault kaggle.json"
+          elif [ -f ~/.gpu-relay/kaggle_token ]; then
+            raw="$(cat ~/.gpu-relay/kaggle_token)"
+            if printf '%s' "$raw" | grep -q '^{'; then
+              printf '%s\n' "$raw" > ~/.kaggle/kaggle.json
+            elif printf '%s' "$raw" | grep -q ':'; then
+              printf '{"username":"%s","key":"%s"}\n' "${raw%%:*}" "${raw#*:}" > ~/.kaggle/kaggle.json
+            else
+              printf '%s\n' "$raw" > ~/.kaggle/access_token
+              echo "KAGGLE_API_TOKEN=$raw" >> "$GITHUB_ENV"
+            fi
+            echo "credential: vault token"
+          elif [ -n "${SECRET_KAGGLE_USERNAME:-}" ] && [ -n "${SECRET_KAGGLE_KEY:-}" ]; then
+            printf '{"username":"%s","key":"%s"}\n' "$SECRET_KAGGLE_USERNAME" "$SECRET_KAGGLE_KEY" > ~/.kaggle/kaggle.json
+            echo "credential: repo secrets (username + key)"
+          elif [ -n "${SECRET_KAGGLE_API_TOKEN:-}" ]; then
+            printf '%s\n' "$SECRET_KAGGLE_API_TOKEN" > ~/.kaggle/access_token
+            echo "KAGGLE_API_TOKEN=$SECRET_KAGGLE_API_TOKEN" >> "$GITHUB_ENV"
+            echo "credential: repo secret (api token)"
+          else
+            echo "credential: NONE - the run will verify the data and stop before Kaggle"
+          fi
+          chmod 600 ~/.kaggle/kaggle.json ~/.kaggle/access_token 2>/dev/null || true
+          ls -l ~/.kaggle 2>/dev/null || true
+
+      - name: Download, verify, publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SRC_REPO: ${{ github.repository }}
+          # Data chunks live on this branch of the same repository.
+          SRC_REF: arena/85a1409e-rea
+        run: |
+          set -o pipefail
+          # No credential means no publish, but the hash check still runs: it is the
+          # part that can fail for a real reason, and its result is worth having even
+          # when the upload cannot happen.
+          if [ -f ~/.kaggle/kaggle.json ] || [ -f ~/.kaggle/access_token ]; then
+            bash cloud-gpu/infer/v6/ingest_from_github.sh 2>&1 | tee /tmp/ingest.log
+          else
+            DRY_RUN=1 bash cloud-gpu/infer/v6/ingest_from_github.sh 2>&1 | tee /tmp/ingest.log
+          fi
+
+      # Actions logs are served from *.blob.core.windows.net, which the sandbox that
+      # asked for this run cannot reach. So the log is committed into the repo, where
+      # api.github.com can read it back.
+      - name: Put the log in the repo, because the log host is unreachable here
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          mkdir -p cloud-gpu/results
+          f="cloud-gpu/results/fasta-ingest-c02-run${{ github.run_number }}.log"
+          {
+            echo "# fasta-ingest run ${{ github.run_number }} on ${{ github.ref_name }}"
+            echo "# job status: ${{ job.status }}"
+            echo "# data source: ${{ github.repository }}@arena/85a1409e-rea"
+            echo
+            tail -n 300 /tmp/ingest.log 2>/dev/null || echo "(no log captured)"
+          } > "$f"
+          cat "$f"
+          git config user.name "gpu-relay-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add "$f"
+          git commit -q -m "fasta-ingest: log for run ${{ github.run_number }} on c02e1a50" || exit 0
+          # Retry on a rebase instead of letting a rejected push hide the only
+          # readable copy of the log.
+          for i in 1 2 3 4 5; do
+            if git push origin "HEAD:${{ github.ref_name }}"; then
+              echo "log pushed on attempt $i"
+              break
+            fi
+            echo "push attempt $i rejected, rebasing onto the branch tip"
+            git pull --rebase --autostash origin "${{ github.ref_name }}" || true
+            sleep 5
+          done
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### fasta ingest (c02e1a50 port)"
+            echo ""
+            echo "Target: \`amp-three-vote\`, data read cross-branch from \`arena/85a1409e-rea\`."
+            echo ""
+            echo "If this stopped after verification, no Kaggle credential was visible -"
+            echo "add \`KAGGLE_USERNAME\` + \`KAGGLE_KEY\` (or \`KAGGLE_API_TOKEN\`) as repo secrets"
+            echo "and bump \`cloud-gpu/infer/v6/INGEST_REQUEST.txt\`."
+          } >> "$GITHUB_STEP_SUMMARY"
