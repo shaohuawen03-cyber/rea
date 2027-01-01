@@ -414,14 +414,53 @@ jobs:
           restore-keys: |
             gpu-relay-vault-
 
+      # Names are the whole problem: a secret called KAGGLE_API_TOKENS, or one created
+      # in the Variables tab instead of Secrets, is invisible here and indistinguishable
+      # from "not added". So probe the likely spellings and report which exist. Values
+      # are never printed - only whether the name resolves.
+      - name: Probe which secret names exist (presence only)
+        id: probe
+        env:
+          S_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          S_TOKEN: ${{ secrets.KAGGLE_TOKEN }}
+          S_API_KEY: ${{ secrets.KAGGLE_API_KEY }}
+          S_KEY: ${{ secrets.KAGGLE_KEY }}
+          S_USER: ${{ secrets.KAGGLE_USERNAME }}
+          S_KGAT: ${{ secrets.KGAT }}
+          S_KGAT_TOKEN: ${{ secrets.KGAT_TOKEN }}
+          S_API_TOKEN_PLAIN: ${{ secrets.API_TOKEN }}
+          S_KAGGLE: ${{ secrets.KAGGLE }}
+          S_USERNAME_LC: ${{ secrets.kaggle_username }}
+          S_API_TOKEN_LC: ${{ secrets.kaggle_api_token }}
+        run: |
+          set -uo pipefail
+          mkdir -p /tmp; : > /tmp/cred.log
+          exec >> /tmp/cred.log 2>&1
+          echo "--- secret name probe ---"
+          probe() { printf '  %-22s %s\n' "$1" "$([ -n "${2:-}" ] && echo SET || echo absent)"; }
+          probe KAGGLE_API_TOKEN   "${S_API_TOKEN:-}"
+          probe KAGGLE_TOKEN       "${S_TOKEN:-}"
+          probe KAGGLE_API_KEY     "${S_API_KEY:-}"
+          probe KAGGLE_KEY         "${S_KEY:-}"
+          probe KAGGLE_USERNAME    "${S_USER:-}"
+          probe KGAT               "${S_KGAT:-}"
+          probe KGAT_TOKEN         "${S_KGAT_TOKEN:-}"
+          probe API_TOKEN          "${S_API_TOKEN_PLAIN:-}"
+          probe KAGGLE             "${S_KAGGLE:-}"
+          probe kaggle_username    "${S_USERNAME_LC:-}"
+          probe kaggle_api_token   "${S_API_TOKEN_LC:-}"
+          echo "--- end probe ---"
+
       - name: Prepare credentials (presence reported, never values)
         env:
           SECRET_KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           SECRET_KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           SECRET_KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          ALT_TOKEN: ${{ secrets.KAGGLE_TOKEN }}
+          ALT_API_KEY: ${{ secrets.KAGGLE_API_KEY }}
         run: |
           set -euo pipefail
-          exec > >(tee -a /tmp/cred.log) 2>&1
+          exec >> /tmp/cred.log 2>&1
           echo "--- which credential sources does this run actually see ---"
           echo "KAGGLE_USERNAME non-empty : $([ -n "${SECRET_KAGGLE_USERNAME:-}" ] && echo yes || echo NO)"
           echo "KAGGLE_KEY non-empty      : $([ -n "${SECRET_KAGGLE_KEY:-}" ] && echo yes || echo NO)"
@@ -446,10 +485,12 @@ jobs:
           elif [ -n "${SECRET_KAGGLE_USERNAME:-}" ] && [ -n "${SECRET_KAGGLE_KEY:-}" ]; then
             printf '{"username":"%s","key":"%s"}\n' "$SECRET_KAGGLE_USERNAME" "$SECRET_KAGGLE_KEY" > ~/.kaggle/kaggle.json
             echo "credential: repo secrets (username + key)"
-          elif [ -n "${SECRET_KAGGLE_API_TOKEN:-}" ]; then
-            printf '%s\n' "$SECRET_KAGGLE_API_TOKEN" > ~/.kaggle/access_token
-            echo "KAGGLE_API_TOKEN=$SECRET_KAGGLE_API_TOKEN" >> "$GITHUB_ENV"
-            echo "credential: repo secret (api token)"
+          elif [ -n "${SECRET_KAGGLE_API_TOKEN:-}${ALT_TOKEN:-}${ALT_API_KEY:-}" ]; then
+            # whichever spelling the owner used, the newest non-empty one wins
+            tok="${SECRET_KAGGLE_API_TOKEN:-${ALT_TOKEN:-${ALT_API_KEY:-}}}"
+            printf '%s\n' "$tok" > ~/.kaggle/access_token
+            echo "KAGGLE_API_TOKEN=$tok" >> "$GITHUB_ENV"
+            echo "credential: repo secret, token length ${#tok} chars"
           else
             echo "credential: NONE - the run will verify the data and stop before Kaggle"
           fi
