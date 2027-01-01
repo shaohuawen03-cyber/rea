@@ -25,7 +25,10 @@
 | 记录数 | **12,665,622，全部唯一** | Slurm 127787，`COMPLETED / 0:0`，2 分 54 秒 |
 | 压缩体积 | **168.3 MB** | 服务器实测 |
 | 非标准氨基酸 / 空记录 / 重复 header | **0 / 0 / 0** | 服务器校验 |
-| 长度 | **中位 13 / P90 30 / P99 48** | 服务器实测 |
+| 长度 | **min 5 / 中位 13 / P90 30 / P99 48 / max 50** | 服务器实测 |
+| **长度分层（实数，非估算）** | **<13 aa: 6,009,092（47.4441%）· 13–30: 5,431,376（42.8828%）· >30: 1,225,154（9.6731%）** | R203 实际序列统计，三层闭合到 12,665,622 |
+| SHA-256 | `27cc7bb6723ee0e2a132fd4ca51e7eb7e2ab802f9e1d7bb6023d26de536b1e1d` | 服务器导出 |
+| 精确字节数 | 168,291,387 | 服务器导出 |
 | 服务器路径 | `/mnt/hpc/home/25menglei/25wenshaohua/amp_analysis/r203_three_vote_20270101-184251_20549/data/three_vote.fasta.gz` | R203 回执 |
 
 ### 长度分布修正：13/30/48，不是 11/27/46
@@ -50,6 +53,25 @@
 ## 0.6 服务器 → Kaggle：三条路，按可行性排序
 
 沙箱这一端出不了网（`curl` 对任何白名单外主机返回 `000`），所以上传必须从服务器发起。
+
+### 先跑一次诊断：`check_transfer_paths.sh`
+
+在你服务器上（不是这里）：
+
+```bash
+cd /path/to/rea/cloud-gpu/infer/v6 && ./check_transfer_paths.sh
+```
+
+它回答三个决定性问题，**且不打印任何凭据**（remote URL 会被 sed 打码，token 只进 header）：
+
+1. remote 是 `https://` 还是 `git@`（SSH）——**SSH 意味着 git push 能用但 GitHub API 不通，Release 建不了也填不了**
+2. `api.github.com` / `uploads.github.com` 从这台机器通不通——**push 成功不代表这两个通**
+3. 现有认证是否真带写权限（读 `permissions.push`，不是从"曾经 push 成功"推断）
+
+输出贴回来即可，里面没有密钥。
+
+> 顺带纠正我自己的一个推断：我之前说"HTTPS remote 就能传 Release"——**这个推断不成立**。
+> git push 与 Release API 是两个不同的端点、不同的权限面。必须实测。
 
 ### 路径 A：服务器有 pip（推荐，全自动）
 
@@ -115,9 +137,9 @@ kaggle.com → Datasets → New Dataset → 拖进去 → 标题 amp-three-vote 
 
 1. **在 `rea` → Settings → Secrets and variables → Actions 添加 `ZEROAMP_TOKEN`**
    （fine-grained PAT，只给 `0amp` 的 `Contents: Read`）。**不要**贴到聊天里，也不要提交进仓库。
-2. **确认服务器能调 GitHub API**：在服务器上 `git remote -v` 看是 `https://` 还是 `git@`。
-   - `https://` + URL 里带 token → 能 `curl` 建 release、传 asset，这条路通
-   - 只有 SSH deploy key → **只能 push，不能建 release**，168 MB 又超过单文件 100 MB 限制，这条路走不通，回退到路径 A/B
+2. **确认服务器能调 GitHub API**：跑 `check_transfer_paths.sh`，看 protocol、两个端点可达性、`permissions.push`。
+   - `https://` + `uploads.github.com` 可达 + `push: true` → 这条路通
+   - SSH-only，或 `uploads.github.com` 不通，或 `push: false` → **这条路走不通**，回退到 A/B
 
 工作流已写好并验证 YAML：`.github/workflows/fasta-ingest.yml`。
 默认 `dry_run: true`，第一次只下载+校验不建 dataset——**先确认这 168 MB 完整到位，再谈上传**。

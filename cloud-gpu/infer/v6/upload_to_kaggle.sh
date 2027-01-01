@@ -40,6 +40,14 @@ EXPECT_RECORDS="${EXPECT_RECORDS:-12665622}"
 EXPECT_MEDIAN="${EXPECT_MEDIAN:-13}"
 EXPECT_P90="${EXPECT_P90:-30}"
 EXPECT_P99="${EXPECT_P99:-48}"
+# Exact bucket counts from the R203 export. These are counted, not estimated, and
+# they are the strongest identity check available before the bytes move: percentiles
+# say "a file with a similar distribution", these say "this file".
+EXPECT_LT13="${EXPECT_LT13:-6009092}"
+EXPECT_13_30="${EXPECT_13_30:-5431376}"
+EXPECT_GT30="${EXPECT_GT30:-1225154}"
+# sha256 of the verified export; set EXPECT_SHA256="" to skip the check
+EXPECT_SHA256="${EXPECT_SHA256:-27cc7bb6723ee0e2a132fd4ca51e7eb7e2ab802f9e1d7bb6023d26de536b1e1d}"
 
 if [[ -z "$FASTA" ]]; then
   echo "usage: $0 <path-to-fasta[.gz]> [dataset-slug]" >&2
@@ -72,6 +80,8 @@ if [[ -f "$HERE/preflight_fasta.py" ]]; then
   python3 "$HERE/preflight_fasta.py" "$FASTA" \
       --expect-records "$EXPECT_RECORDS" \
       --expect-median "$EXPECT_MEDIAN" --expect-p90 "$EXPECT_P90" --expect-p99 "$EXPECT_P99" \
+      --expect-lt13 "$EXPECT_LT13" --expect-13-30 "$EXPECT_13_30" --expect-gt30 "$EXPECT_GT30" \
+      ${EXPECT_SHA256:+--expect-sha256 "$EXPECT_SHA256"} \
     || { echo; echo "Pre-flight found a blocking problem (empty records, or too many" \
          "non-standard residues). Fix the file before uploading. Length or count" \
          "mismatches only warn, so they will not land here." >&2; exit 1; }

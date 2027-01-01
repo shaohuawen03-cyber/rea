@@ -33,9 +33,20 @@ P90 30, P99 48 - a legitimate, longer distribution, because longer peptides are 
 likely to satisfy three models at once. The script would have rejected a good file.
 Percentile drift is reported, never fatal, unless --strict is passed.
 
-Established values for the three-vote set (2026-12-05 export, Slurm 127787):
-    12,665,622 records, all unique, ~168 MB gzipped
+Established values for the three-vote set (R203 export, Slurm 127787), counted from
+the actual sequences rather than estimated from percentiles:
+    12,665,622 records, all unique, 168,291,387 bytes gzipped
+    sha256 27cc7bb6723ee0e2a132fd4ca51e7eb7e2ab802f9e1d7bb6023d26de536b1e1d
     median 13 aa, P90 30, P99 48
+    <13 aa        6,009,092   (47.4441%)
+    13-30 aa      5,431,376   (42.8828%)
+    >30 aa        1,225,154   ( 9.6731%)
+
+The three-bucket counts are checked by default and are the strongest identity test
+available without transferring the data: percentiles say "a file with a similar
+distribution", exact bucket counts say "this file". A mismatch warns rather than
+blocks, but it is worth stopping over - it usually means a different export, not a
+different rounding.
 
 Exit 0 when usable (warnings allowed), 1 when blocking, 2 on a bad path.
 Standard library only, because the server may be bare.
@@ -48,6 +59,7 @@ from __future__ import annotations
 
 import argparse
 import gzip
+import hashlib
 import sys
 from collections import Counter
 from pathlib import Path
@@ -74,6 +86,7 @@ def scan(path: Path, max_records: int | None, keep_unique: bool) -> dict:
         "non_standard": 0, "non_standard_chars": Counter(),
         "duplicate_headers": 0, "wrapped_records": 0,
         "lengths": [], "unique": None, "seq_hash_sum": 0,
+        "bucket_lt13": 0, "bucket_13_30": 0, "bucket_gt30": 0,
     }
     seen_headers: set[str] = set()
     unique: set[str] = set()
@@ -102,7 +115,14 @@ def scan(path: Path, max_records: int | None, keep_unique: bool) -> dict:
             if bad:
                 stats["non_standard"] += 1
                 stats["non_standard_chars"].update(bad)
-            stats["lengths"].append(len(seq))
+            n_aa = len(seq)
+            stats["lengths"].append(n_aa)
+            if n_aa < 13:
+                stats["bucket_lt13"] += 1
+            elif n_aa <= 30:
+                stats["bucket_13_30"] += 1
+            else:
+                stats["bucket_gt30"] += 1
             stats["seq_hash_sum"] += hash(seq) & 0xFFFFFFFF
             if keep_unique:
                 unique.add(seq)
@@ -140,6 +160,11 @@ def main() -> int:
     ap.add_argument("--expect-median", type=int, default=13)
     ap.add_argument("--expect-p90", type=int, default=30)
     ap.add_argument("--expect-p99", type=int, default=48)
+    ap.add_argument("--expect-lt13", type=int, default=6_009_092)
+    ap.add_argument("--expect-13-30", dest="expect_13_30", type=int, default=5_431_376)
+    ap.add_argument("--expect-gt30", type=int, default=1_225_154)
+    ap.add_argument("--expect-sha256", default=None,
+                    help="if set, compute and compare the file's sha256")
     ap.add_argument("--strict", action="store_true",
                     help="treat every warning as blocking (use when re-running the "
                          "same cohort and the counts must match exactly)")
@@ -158,6 +183,14 @@ def main() -> int:
         return 2
 
     size = path.stat().st_size
+    digest = None
+    if args.expect_sha256:
+        h = hashlib.sha256()
+        with open(path, "rb") as fh:
+            for block in iter(lambda: fh.read(1 << 20), b""):
+                h.update(block)
+        digest = h.hexdigest()
+
     stats = scan(path, args.max_records, keep_unique=not args.no_unique)
     lens = stats["lengths"]
     n = stats["records"]
@@ -167,11 +200,17 @@ def main() -> int:
 
     report = {
         "file": str(path), "bytes": size, "records": n,
+        "sha256": digest,
         "unique": stats["unique"],
         "length": {
             "min": lens[0], "median": percentile(lens, 0.5),
             "p90": percentile(lens, 0.90), "p99": percentile(lens, 0.99),
             "max": lens[-1], "mean": round(sum(lens) / n, 2),
+        },
+        "buckets": {
+            "lt13": stats["bucket_lt13"],
+            "13to30": stats["bucket_13_30"],
+            "gt30": stats["bucket_gt30"],
         },
         "problem_counts": {
             "empty": stats["empty"],
@@ -189,6 +228,8 @@ def main() -> int:
         print(json.dumps(report, indent=2))
     else:
         print(f"file      : {path}  ({size/1e6:.1f} MB)")
+        if digest:
+            print(f"sha256    : {digest}")
         print(f"records   : {n:,}")
         if stats["unique"] is not None:
             dup = n - stats["unique"]
@@ -197,6 +238,8 @@ def main() -> int:
         L = report["length"]
         print(f"length    : min {L['min']} | median {L['median']} | P90 {L['p90']} | "
               f"P99 {L['p99']} | max {L['max']} | mean {L['mean']}")
+        b = report["buckets"]
+        print(f"buckets   : <13 {b['lt13']:,} | 13-30 {b['13to30']:,} | >30 {b['gt30']:,}")
         flagged = ", ".join(f"{k}={v}" for k, v in report["problem_counts"].items() if v)
         print("problems  : " + (flagged or "none"))
         if report["non_standard_chars"]:
@@ -213,6 +256,9 @@ def main() -> int:
                         f"(limit {args.max_nonstandard_pct}%)")
     if stats["empty"]:
         blocking.append(f"{stats['empty']:,} empty records")
+    if args.expect_sha256 and digest != args.expect_sha256.lower():
+        blocking.append(f"sha256 is {digest}, not {args.expect_sha256} - these are not "
+                        f"the bytes that were verified")
 
     # --- warnings: different from expectation, but not broken
     if args.expect_records is not None and n != args.expect_records:
@@ -222,6 +268,16 @@ def main() -> int:
         if want is not None and abs(L[key] - want) > max(1, 0.1 * want):
             warnings.append(f"{key} length is {L[key]} (expectation {want}) - "
                             f"descriptive, not a defect")
+    b = report["buckets"]
+    for label, got, want in (
+        ("<13 aa", b["lt13"], args.expect_lt13),
+        ("13-30 aa", b["13to30"], args.expect_13_30),
+        (">30 aa", b["gt30"], args.expect_gt30),
+    ):
+        if want is not None and got != want:
+            warnings.append(f"{label} count is {got:,} (expectation {want:,}, "
+                            f"diff {got - want:+,}) - a different export, or a "
+                            f"different filter upstream")
     if L["min"] < 5:
         warnings.append(f"shortest sequence is {L['min']} aa; those records are "
                         f"dropped upstream by predict.py, not here")
