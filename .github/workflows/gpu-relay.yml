@@ -109,6 +109,9 @@ jobs:
           SECRET_KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           SECRET_KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           SECRET_KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          SECRET_KAGGLE_API_TOKENS: ${{ secrets.KAGGLE_API_TOKENS }}
+          SECRET_HU: ${{ secrets.hu }}
+          SECRET_HU_UC: ${{ secrets.HU }}
         run: |
           set -euo pipefail
           mkdir -p ~/.gpu-relay
@@ -131,12 +134,31 @@ jobs:
             printf '%s\n' "$SECRET_COLAB_ADC_JSON" > ~/.gpu-relay/colab_adc.json
             chmod 600 ~/.gpu-relay/colab_adc.json
           fi
-          if [ -n "$SECRET_KAGGLE_API_TOKEN" ]; then
+          # Find the credential by its *shape*, never by the name someone guessed.
+          # This repo's token sits in a secret called KAGGLE_USERNAME and in one called
+          # hu; neither name says "token", so every named lookup came back empty even
+          # though the credential was right there. A Kaggle API token starts with KGAT_.
+          TOK=""
+          for cand in "${SECRET_KAGGLE_API_TOKEN:-}" "${SECRET_KAGGLE_KEY:-}" \
+                      "${SECRET_KAGGLE_USERNAME:-}" "${SECRET_KAGGLE_API_TOKENS:-}" \
+                      "${SECRET_HU:-}" "${SECRET_HU_UC:-}"; do
+            case "$cand" in
+              KGAT_*|kgat_*) TOK="$cand"; break ;;
+            esac
+          done
+          if [ -n "$TOK" ]; then
+            echo "::add-mask::$TOK"
+            printf '%s\n' "$TOK" > ~/.gpu-relay/kaggle_token
+            chmod 600 ~/.gpu-relay/kaggle_token
+            echo "kaggle credential: token recognized by its KGAT_ prefix"
+          elif [ -n "$SECRET_KAGGLE_API_TOKEN" ]; then
             printf '%s\n' "$SECRET_KAGGLE_API_TOKEN" > ~/.gpu-relay/kaggle_token
             chmod 600 ~/.gpu-relay/kaggle_token
           elif [ -n "$SECRET_KAGGLE_USERNAME" ] && [ -n "$SECRET_KAGGLE_KEY" ]; then
             printf '%s:%s\n' "$SECRET_KAGGLE_USERNAME" "$SECRET_KAGGLE_KEY" > ~/.gpu-relay/kaggle_token
             chmod 600 ~/.gpu-relay/kaggle_token
+          else
+            echo "kaggle credential: nothing token-shaped found; the queue dispatch will report it"
           fi
 
           # Consume one-time envelopes: KAGGLE_API_TOKEN.enc / KAGGLE_API_JSON.enc /
