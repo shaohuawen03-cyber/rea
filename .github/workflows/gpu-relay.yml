@@ -83,7 +83,11 @@ jobs:
           # A push that *only* touches cloud-gpu/secrets/* is an envelope top-up, not a
           # dispatch: replaying the queue there would re-run finished work. Any push that
           # also changes queue.json is a real dispatch and must run.
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ -n "${{ inputs.only_id }}" ]; then
+          if [ "${{ inputs.only_id }}" = "fasta-ingest" ]; then
+            # The ingest job below has its own runner work; replaying the GPU queue
+            # alongside it would spend a slot for nothing.
+            echo "run_queue=false" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ -n "${{ inputs.only_id }}" ]; then
             echo "run_queue=true" >> "$GITHUB_OUTPUT"
           elif [ "${{ github.event_name }}" = "push" ]; then
             changed="$(git show --pretty=format: --name-only HEAD 2>/dev/null | sed '/^$/d')"
@@ -370,3 +374,100 @@ jobs:
       - name: Propagate job exit status
         if: steps.run_jobs.outcome == 'failure'
         run: exit 1
+
+  # Publish the three-vote FASTA as a Kaggle dataset.
+  #
+  # Why this job lives in this file: `workflow_dispatch` only works for workflows
+  # that already exist on the default branch. A new workflow file on a feature
+  # branch returns 404 from the dispatch API and never appears in the actions
+  # registry, and a push made by an App identity does not trigger anything. This
+  # file is registered, so `gh workflow run gpu-relay.yml --ref <branch>` dispatches
+  # it with that branch's content.
+  #
+  # The switch is `only_id=fasta-ingest` rather than a new boolean input, because
+  # the input schema itself comes from the default branch, which does not have one.
+  #
+  # The work is in cloud-gpu/infer/v6/ingest_from_github.sh, which was run end to
+  # end locally before this job existed.
+  fasta_ingest:
+    if: inputs.only_id == 'fasta-ingest'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Install Kaggle CLI
+        run: |
+          python -m pip install --quiet --upgrade pip
+          python -m pip install --quiet kaggle six
+
+      - name: Restore persistent auth vault
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.gpu-relay
+          key: gpu-relay-vault-${{ github.run_id }}
+          restore-keys: |
+            gpu-relay-vault-
+
+      - name: Prepare credentials (presence reported, never values)
+        env:
+          SECRET_KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          SECRET_KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          SECRET_KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.kaggle
+          if [ -f ~/.gpu-relay/kaggle.json ]; then
+            cp ~/.gpu-relay/kaggle.json ~/.kaggle/kaggle.json
+            echo "credential: vault kaggle.json"
+          elif [ -f ~/.gpu-relay/kaggle_token ]; then
+            raw="$(cat ~/.gpu-relay/kaggle_token)"
+            if printf '%s' "$raw" | grep -q '^{'; then
+              printf '%s\n' "$raw" > ~/.kaggle/kaggle.json
+            elif printf '%s' "$raw" | grep -q ':'; then
+              printf '{"username":"%s","key":"%s"}\n' "${raw%%:*}" "${raw#*:}" > ~/.kaggle/kaggle.json
+            else
+              printf '%s\n' "$raw" > ~/.kaggle/access_token
+              echo "KAGGLE_API_TOKEN=$raw" >> "$GITHUB_ENV"
+            fi
+            echo "credential: vault token"
+          elif [ -n "${SECRET_KAGGLE_USERNAME:-}" ] && [ -n "${SECRET_KAGGLE_KEY:-}" ]; then
+            printf '{"username":"%s","key":"%s"}\n' "$SECRET_KAGGLE_USERNAME" "$SECRET_KAGGLE_KEY" > ~/.kaggle/kaggle.json
+            echo "credential: repo secrets (username + key)"
+          elif [ -n "${SECRET_KAGGLE_API_TOKEN:-}" ]; then
+            printf '%s\n' "$SECRET_KAGGLE_API_TOKEN" > ~/.kaggle/access_token
+            echo "KAGGLE_API_TOKEN=$SECRET_KAGGLE_API_TOKEN" >> "$GITHUB_ENV"
+            echo "credential: repo secret (api token)"
+          else
+            echo "credential: NONE - the run will verify the data and stop before Kaggle"
+          fi
+          chmod 600 ~/.kaggle/kaggle.json ~/.kaggle/access_token 2>/dev/null || true
+          ls -l ~/.kaggle 2>/dev/null || true
+
+      - name: Download, verify, publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          # No credential means no publish, but the hash check still runs: it is the
+          # part that can fail for a real reason, and its result is worth having even
+          # when the upload cannot happen.
+          if [ -f ~/.kaggle/kaggle.json ] || [ -f ~/.kaggle/access_token ]; then
+            bash cloud-gpu/infer/v6/ingest_from_github.sh
+          else
+            DRY_RUN=1 bash cloud-gpu/infer/v6/ingest_from_github.sh
+          fi
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### fasta ingest"
+            echo ""
+            echo "Target: \`amp-three-vote\`, licence \`other\` (the owner decides, not us)."
+            echo ""
+            echo "If this stopped after verification, the repo holds no Kaggle credential -"
+            echo "add \`KAGGLE_USERNAME\` + \`KAGGLE_KEY\` (or \`KAGGLE_API_TOKEN\`) and dispatch again."
+          } >> "$GITHUB_STEP_SUMMARY"
