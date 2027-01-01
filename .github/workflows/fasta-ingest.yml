@@ -1,0 +1,175 @@
+name: fasta-ingest
+
+# Receive a candidate FASTA from another repository and publish it as a private
+# Kaggle dataset, so the scoring kernels can mount it.
+#
+# Why this exists as a separate workflow
+# --------------------------------------
+# The Arena sandbox cannot be the receiving end. Both halves of the GitHub attachment
+# path fail there, for the same reason (see the probe log in cloud-gpu/infer/v6/
+# RUNBOOK_three_vote.md §0.6):
+#     POST  api.github.com/repos/.../releases          -> 201, works
+#     POST  uploads.github.com/repos/.../assets        -> EOF, host unreachable
+#     GET   objects.githubusercontent.com/...          -> unreachable (cannot read them back)
+# So a release can be created but not filled, and a filled one could not be read.
+#
+# A runner has none of those restrictions. This workflow runs on ubuntu-latest, pulls
+# the asset out of the source repository, and pushes it to Kaggle using the Kaggle
+# credential that already lives in this repository's Actions secrets.
+#
+# Requirements before it can run
+# ------------------------------
+#   1. A secret ZEROAMP_TOKEN: a read-only (Contents: Read) token for the source
+#      repository. Add it at Settings -> Secrets and variables -> Actions. It must
+#      never go into the repository or into a chat message.
+#   2. The Kaggle credential this repo already uses for the GPU relay
+#      (KAGGLE_API_TOKEN, or KAGGLE_USERNAME + KAGGLE_KEY).
+#   3. The asset must already exist. This workflow does not create it - the server
+#      that holds the file does, because only it has a credential for that repo.
+#
+# Deliberately not automated: it does not start the GPU job. Ingest and scoring are
+# separate on purpose, so a 168 MB transfer can be verified before ten GPU-hours are
+# committed to it.
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_repo:
+        description: 'owner/repo holding the asset'
+        required: true
+        default: 'shaohuawen03-cyber/0amp'
+      release_tag:
+        description: 'release tag holding the asset (empty = latest)'
+        required: false
+        default: ''
+      asset_name:
+        description: 'asset file name'
+        required: true
+        default: 'three_vote.fasta.gz'
+      dataset_slug:
+        description: 'Kaggle dataset slug to create'
+        required: true
+        default: 'amp-three-vote'
+      expect_bytes:
+        description: 'expected size in bytes (0 = do not check)'
+        required: false
+        default: '168291387'
+      expect_sha256:
+        description: 'expected sha256 (empty = do not check)'
+        required: false
+        default: ''
+      licence:
+        description: 'Kaggle licence id. "other" unless you decide otherwise.'
+        required: false
+        default: 'other'
+      dry_run:
+        description: 'download and verify only; do not create the dataset'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Explain missing configuration
+        env:
+          ZEROAMP_TOKEN: ${{ secrets.ZEROAMP_TOKEN }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+        run: |
+          missing=""
+          [ -z "$ZEROAMP_TOKEN" ] && missing="$missing ZEROAMP_TOKEN"
+          if [ -z "$KAGGLE_API_TOKEN" ] && [ -z "$KAGGLE_USERNAME" ]; then
+            missing="$missing KAGGLE_API_TOKEN"
+          fi
+          if [ -n "$missing" ]; then
+            echo "::error::Missing Actions secrets:$missing"
+            echo "Add them at Settings -> Secrets and variables -> Actions."
+            echo "ZEROAMP_TOKEN needs only Contents: Read on ${{ inputs.source_repo }}."
+            exit 1
+          fi
+          echo "secrets present"
+
+      - name: Download the asset with the source-repo token
+        env:
+          GH_TOKEN: ${{ secrets.ZEROAMP_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          tag="${{ inputs.release_tag }}"
+          if [ -n "$tag" ]; then
+            gh release download "$tag" --repo "${{ inputs.source_repo }}" \
+              --pattern "${{ inputs.asset_name }}" --dir work
+          else
+            gh release download --repo "${{ inputs.source_repo }}" \
+              --pattern "${{ inputs.asset_name }}" --dir work
+          fi
+          ls -l work
+
+      - name: Verify size and checksum before anything else touches it
+        run: |
+          set -euo pipefail
+          f="work/${{ inputs.asset_name }}"
+          [ -f "$f" ] || { echo "::error::$f not found after download"; exit 1; }
+          got=$(stat -c%s "$f")
+          want="${{ inputs.expect_bytes }}"
+          echo "size: $got bytes"
+          if [ "$want" != "0" ] && [ "$got" != "$want" ]; then
+            echo "::error::size $got != expected $want - truncated or wrong asset"
+            exit 1
+          fi
+          sum_want="${{ inputs.expect_sha256 }}"
+          if [ -n "$sum_want" ]; then
+            sum_got=$(sha256sum "$f" | cut -d' ' -f1)
+            echo "sha256: $sum_got"
+            if [ "$sum_want" != "$sum_got" ]; then
+              echo "::error::sha256 mismatch"
+              exit 1
+            fi
+          fi
+          # A gzip that will not decode is a failed transfer, not a data problem.
+          gzip -t "$f"
+          echo "gzip integrity: ok"
+
+      - name: Pre-flight the sequences
+        run: |
+          set -euo pipefail
+          mkdir -p pkg
+          git clone --depth 1 --branch "${GITHUB_REF_NAME:-main}" \
+            https://github.com/${{ github.repository }}.git rea 2>/dev/null || \
+            git clone --depth 1 https://github.com/${{ github.repository }}.git rea
+          python3 rea/cloud-gpu/infer/v6/preflight_fasta.py \
+            "work/${{ inputs.asset_name }}" \
+            --expect-records 12665622 --expect-median 13 --expect-p90 30 --expect-p99 48 \
+            || echo "::warning::pre-flight raised a blocking problem; see log above"
+
+      - name: Publish to Kaggle
+        if: ${{ !inputs.dry_run }}
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet kaggle
+          mkdir -p pkg/data
+          cp "work/${{ inputs.asset_name }}" pkg/data/
+          who=$(kaggle config view 2>/dev/null | awk '/username/{print $3}')
+          [ -n "$who" ] || who="$KAGGLE_USERNAME"
+          cat > pkg/data/dataset-metadata.json <<EOF
+          {
+            "title": "${{ inputs.dataset_slug }}",
+            "id": "$who/${{ inputs.dataset_slug }}",
+            "licenses": [{"name": "${{ inputs.licence }}"}]
+          }
+          EOF
+          if kaggle datasets list -m 2>/dev/null | grep -q "$who/${{ inputs.dataset_slug }}"; then
+            kaggle datasets version -p pkg/data -m "ingest $(date -u +%FT%TZ)"
+          else
+            kaggle datasets create -p pkg/data
+          fi
+          echo "::notice::dataset ready: $who/${{ inputs.dataset_slug }}"

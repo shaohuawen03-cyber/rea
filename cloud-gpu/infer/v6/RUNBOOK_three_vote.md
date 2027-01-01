@@ -85,6 +85,50 @@ kaggle.com → Datasets → New Dataset → 拖进去 → 标题 amp-three-vote 
 
 作业支持 `V6V_URL`（任意 HTTP(S)，可配 `V6V_SHA256` 校验）。你给我链接即可。
 
+### 路径 D：0amp release → Actions → 私有 Kaggle dataset（两个会话协作的正规解）
+
+这条路的形状是对的，但**卡点不在我这边能不能收，而在两处硬约束**。先给实测结论：
+
+| 尝试 | 结果 |
+|---|---|
+| `gh release create`（api.github.com） | ✅ 成功（已建并删除试探用的 draft） |
+| `gh release upload`（uploads.github.com） | ❌ **EOF**，`curl` 直接 `000` |
+| 读回 release 资产（objects.githubusercontent.com） | ❌ `000` |
+
+**我能建一个空容器，但字节进不去，也读不出来。** 这跟之前 weights-release 两次失败是同一个根因，不是权限问题。
+
+**第二个约束更硬**：即使端点可用，**服务器也没有 `rea` 的凭据**。往 `rea` 的 release 上传需要 `rea` 的 token；服务器手上只有 `0amp` 的。所以这条路本来就需要一个新的、指向 `rea` 的凭据——而那正是不能放进聊天或仓库的东西。
+
+**可行的形态（凭据放在 Actions secrets，两处都不违反"密钥不落地"）**：
+
+```
+服务器（有 0amp 写权限）
+   └─ 把 three_vote.fasta.gz 传到 0amp 的 release asset
+        └─ rea 的 Actions（.github/workflows/fasta-ingest.yml）
+             ├─ 用 ZEROAMP_TOKEN（只读 Contents）下载
+             ├─ 校验 size / sha256 / gzip 完整性 / 序列 preflight
+             └─ 用已有的 Kaggle 凭据创建私有 dataset
+                  └─ 我入队打分作业，dataset_sources 挂载
+```
+
+要跑通，需要你做两件事：
+
+1. **在 `rea` → Settings → Secrets and variables → Actions 添加 `ZEROAMP_TOKEN`**
+   （fine-grained PAT，只给 `0amp` 的 `Contents: Read`）。**不要**贴到聊天里，也不要提交进仓库。
+2. **确认服务器能调 GitHub API**：在服务器上 `git remote -v` 看是 `https://` 还是 `git@`。
+   - `https://` + URL 里带 token → 能 `curl` 建 release、传 asset，这条路通
+   - 只有 SSH deploy key → **只能 push，不能建 release**，168 MB 又超过单文件 100 MB 限制，这条路走不通，回退到路径 A/B
+
+工作流已写好并验证 YAML：`.github/workflows/fasta-ingest.yml`。
+默认 `dry_run: true`，第一次只下载+校验不建 dataset——**先确认这 168 MB 完整到位，再谈上传**。
+
+### 为什么我还是推荐路径 A/B
+
+路径 D 需要：服务器能调 API + 一个新 secret + 一次 workflow 运行。路径 A 只需要一个 `kaggle.json`，路径 B 只需要一次 `scp`。
+**两条都少一个环节，且不涉及第三方仓库中转。** 路径 D 的价值在于"不需要你动笔记本"。
+
+---
+
 ### 服务器没有 gh / rclone 不是问题
 
 `gh` 用来发 release 附件，`rclone` 用来同步 Drive。**两条都不需要**：
