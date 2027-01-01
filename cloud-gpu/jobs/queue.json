@@ -25771,9 +25771,10 @@
       "dataset_sources": [
         "wsh1hky/amp-three-vote"
       ],
-      "status": "pending",
+      "status": "completed",
       "created_at_utc": "2027-01-01T15:35:49Z",
-      "note": "Calibration 2: child output is published per band, head runs twice, and the rate comes from predict.py's own seq/s line instead of a wall clock dominated by model load. Calibration 1 lost three of four bands to a torch.load error it truncated."
+      "note": "Calibration 2: child output is published per band, head runs twice, and the rate comes from predict.py's own seq/s line instead of a wall clock dominated by model load. Calibration 1 lost three of four bands to a torch.load error it truncated.",
+      "finished_at_utc": "2027-01-01T15:38:32Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"

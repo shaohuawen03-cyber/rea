@@ -1,0 +1,39 @@
+[15:38:07]   loaded M1_seed1.pt: M1 seed=1 123,393 params, threshold=0.776854
+[15:38:07]   loaded M1_seed2.pt: M1 seed=2 123,393 params, threshold=0.803844
+[15:38:07]   loaded M1_seed3.pt: M1 seed=3 123,393 params, threshold=0.769796
+[15:38:07]   loaded M2_seed1.pt: M2 seed=1 494,401 params, threshold=0.9316
+[15:38:07]   loaded M2_seed2.pt: M2 seed=2 494,401 params, threshold=0.893991
+[15:38:07]   loaded M2_seed3.pt: M2 seed=3 494,401 params, threshold=0.905345
+[15:38:07]   loaded M3_seed1.pt: M3 seed=1 505,031 params, threshold=0.855464
+[15:38:07]   loaded M3_seed2.pt: M3 seed=2 505,031 params, threshold=0.959034
+[15:38:07]   loaded M3_seed3.pt: M3 seed=3 505,031 params, threshold=0.952796
+Traceback (most recent call last):
+  File "/tmp/v6v-zug8ac0g/rea/cloud-gpu/infer/v6/predict.py", line 208, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/tmp/v6v-zug8ac0g/rea/cloud-gpu/infer/v6/predict.py", line 111, in main
+    bundle = api.load_bundle(
+        args.weights, args.scaler, backend=args.backend, device=args.device,
+    ...<2 lines>...
+        verify_sums=not args.no_verify_sums, log=_log,
+    )
+  File "/tmp/v6v-zug8ac0g/rea/cloud-gpu/infer/v6/dualamp_v6/api.py", line 198, in load_bundle
+    enc = encoders.build_encoder(backend, dev, max_residues=max_residues,
+                                 weights=esm_weights or encoders.esm_checkpoint_path(
+                                     Path.home() / ".cache/torch/hub/checkpoints"))
+  File "/tmp/v6v-zug8ac0g/rea/cloud-gpu/infer/v6/dualamp_v6/encoders.py", line 182, in build_encoder
+    return FairESMEncoder(device, model_name=model_name, repr_layer=repr_layer,
+                          max_residues=max_residues, weights=weights)
+  File "/tmp/v6v-zug8ac0g/rea/cloud-gpu/infer/v6/dualamp_v6/encoders.py", line 84, in __init__
+    self.model, self.alphabet = esm.pretrained.load_model_and_alphabet_local(weights)
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/esm/pretrained.py", line 70, in load_model_and_alphabet_local
+    model_data = torch.load(str(model_location), map_location="cpu")
+  File "/usr/local/lib/python3.13/dist-packages/torch/serialization.py", line 1578, in load
+    raise pickle.UnpicklingError(_get_wo_message(str(e))) from None
+_pickle.UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you trust the source of the checkpoint[0m. 
+	(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
+	(2) Alternatively, to load with `weights_only=True` please check the recommended steps in the following error message.
+	WeightsUnpickler error: Unsupported global: GLOBAL argparse.Namespace was not an allowed global by default. Please use `torch.serialization.add_safe_globals([argparse.Namespace])` or the `torch.serialization.safe_globals([argparse.Namespace])` context manager to allowlist this global if you trust this class/function.
+
+Check the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.

@@ -1,0 +1,21 @@
+{
+  "job_id": "v6v-calib2-20261123",
+  "provider": "kaggle",
+  "mode": "run",
+  "accelerator": "NvidiaTeslaT4",
+  "kernel_ref": "wsh1hky/gpu-job-v6v-calib2-20261123",
+  "kernel_url": "https://www.kaggle.com/code/wsh1hky/gpu-job-v6v-calib2-20261123",
+  "status": "completed",
+  "copied_files": [
+    "cal_band2.log",
+    "cal_band3.log",
+    "cal_head.log",
+    "cal_head_again.log",
+    "cal_tail.log",
+    "gpu-job-v6v-calib2-20261123.log",
+    "v6v_report.json"
+  ],
+  "private_outputs_withheld": 0,
+  "push_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/wsh1hky/gpu-job-v6v-calib2-20261123",
+  "updated_at_utc": "2027-01-01T15:38:32Z"
+}
