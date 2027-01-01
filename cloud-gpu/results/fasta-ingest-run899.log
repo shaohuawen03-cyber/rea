@@ -1,0 +1,25 @@
+# fasta-ingest run 899 on arena/85a1409e-rea
+# job status: failure
+# source: shaohuawen03-cyber/rea@arena/85a1409e-rea
+
+
+=== 1/5 resolve blobs in shaohuawen03-cyber/rea@arena/85a1409e-rea
+tree api: HTTP 200
+  README.md                                       2,020  767a2d8fd45c
+  part001                                    67,108,864  abc9171b7418
+  part002                                    67,108,864  75a3b0fbef2f
+  part003                                    34,073,659  9442bd25bd8a
+  total                                     168,293,407  (4 part(s))
+
+=== 2/5 download
+fetching README.md (2020 bytes)
+fetching part001 (67108864 bytes)
+fetching part002 (67108864 bytes)
+fetching part003 (34073659 bytes)
+-rw-r--r-- 1 runner runner 168293407 Jan  1 13:29 /tmp/tv/three_vote.fasta.gz
+
+=== 3/5 verify identity
+bytes  168293407   (expect 168291387)
+sha256 d460eb9842181bc47a7719d5d62e9a9225751f16cb10218b1eb013ec0066e921
+expect 27cc7bb6723ee0e2a132fd4ca51e7eb7e2ab802f9e1d7bb6023d26de536b1e1d
+ERROR: byte count mismatch
