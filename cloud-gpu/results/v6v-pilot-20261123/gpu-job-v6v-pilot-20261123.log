@@ -1,13 +1,42 @@
-[{"stream_name":"stdout","time":4.616236856,"data":"[pip] fair-esm: rc=0\n"}
-,{"stream_name":"stdout","time":14.498857805,"data":"[v6v 15:15:50] code at 57921373b458\n"}
-,{"stream_name":"stdout","time":16.236076586,"data":"[v6v 15:15:52] release v6.1-r5-20261130 fetched with gh\n"}
-,{"stream_name":"stdout","time":16.236905814,"data":"[v6v 15:15:52] 9 checkpoints + scaler (1439 B)\n"}
-,{"stream_name":"stdout","time":23.679655207,"data":"[v6v 15:15:59] FAILED: CalledProcessError: Command '['/usr/bin/python3', '/tmp/v6v-bnuecn0q/rea/cloud-gpu/infer/v6/selftest.py']' returned non-zero exit status 1.\n"}
-,{"stream_name":"stdout","time":23.680006356,"data":"[v6v 15:15:59] report: /kaggle/working/v6v_report.json (FAILED)\n"}
-,{"stream_name":"stderr","time":25.732393456,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
-,{"stream_name":"stderr","time":25.732440492,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
-,{"stream_name":"stderr","time":25.952497557,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
-,{"stream_name":"stderr","time":25.95251961,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
-,{"stream_name":"stderr","time":26.699702209,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
-,{"stream_name":"stderr","time":27.604627636,"data":"[NbConvertApp] Writing 309701 bytes to __results__.html\n"}
+[{"stream_name":"stdout","time":5.627092819,"data":"[pip] fair-esm: rc=0\n"}
+,{"stream_name":"stdout","time":17.413479875,"data":"[v6v 15:22:02] code at ec95e45f720a\n"}
+,{"stream_name":"stdout","time":18.782344052,"data":"[v6v 15:22:04] release v6.1-r5-20261130 fetched with gh\n"}
+,{"stream_name":"stdout","time":18.783249966,"data":"[v6v 15:22:04] 9 checkpoints + scaler (1439 B)\n"}
+,{"stream_name":"stdout","time":27.551707817,"data":"[v6v 15:22:13] interpreters: /usr/bin/python3=ok\n"}
+,{"stream_name":"stdout","time":31.461406372,"data":"[v6v 15:22:16] FAILED: RuntimeError: inference self-test failed:\n"}
+,{"stream_name":"stdout","time":31.46144424,"data":"DualAMP v6 inference self-test\n"}
+,{"stream_name":"stdout","time":31.461450419,"data":"  torch 2.11.0+cu130 | numpy 2.1.3\n"}
+,{"stream_name":"stdout","time":31.461454565,"data":"\n"}
+,{"stream_name":"stdout","time":31.461458653,"data":"[1] biophysical features\n"}
+,{"stream_name":"stdout","time":31.461462895,"data":"  PASS  35 features  (35)\n"}
+,{"stream_name":"stdout","time":31.461467009,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":31.461471352,"data":"  File \"/tmp/v6v-7or0_w8v/rea/cloud-gpu/infer/v6/dualamp_v6/biophys.py\", line 182, in instability_index\n"}
+,{"stream_name":"stdout","time":31.461475398,"data":"    from Bio.SeqUtils.ProtParam import ProteinAnalysis\n"}
+,{"stream_name":"stdout","time":31.461480055,"data":"ModuleNotFoundError: No module named 'Bio'\n"}
+,{"stream_name":"stdout","time":31.461495801,"data":"\n"}
+,{"stream_name":"stdout","time":31.461499773,"data":"The above exception was the direct cause of the following exception:\n"}
+,{"stream_name":"stdout","time":31.461503552,"data":"\n"}
+,{"stream_name":"stdout","time":31.461507115,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":31.461510878,"data":"  File \"/tmp/v6v-7or0_w8v/rea/cloud-gpu/infer/v6/selftest.py\", line 213, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":31.461517875,"data":"    raise SystemExit(main())\n"}
+,{"stream_name":"stdout","time":31.461522279,"data":"                     ~~~~^^\n"}
+,{"stream_name":"stdout","time":31.461526625,"data":"  File \"/tmp/v6v-7or0_w8v/rea/cloud-gpu/infer/v6/selftest.py\", line 106, in main\n"}
+,{"stream_name":"stdout","time":31.46153121,"data":"    vec = biophys.compute_features([PINNED_SEQ])\n"}
+,{"stream_name":"stdout","time":31.461535449,"data":"  File \"/tmp/v6v-7or0_w8v/rea/cloud-gpu/infer/v6/dualamp_v6/biophys.py\", line 227, in compute_features\n"}
+,{"stream_name":"stdout","time":31.461540088,"data":"    values = feature_dict(seq)\n"}
+,{"stream_name":"stdout","time":31.461544533,"data":"  File \"/tmp/v6v-7or0_w8v/rea/cloud-gpu/infer/v6/dualamp_v6/biophys.py\", line 199, in feature_dict\n"}
+,{"stream_name":"stdout","time":31.461549238,"data":"    instab = instability_index(seq)\n"}
+,{"stream_name":"stdout","time":31.461553381,"data":"  File \"/tmp/v6v-7or0_w8v/rea/cloud-gpu/infer/v6/dualamp_v6/biophys.py\", line 184, in instability_index\n"}
+,{"stream_name":"stdout","time":31.461558186,"data":"    raise ImportError(\n"}
+,{"stream_name":"stdout","time":31.461562683,"data":"        \"biopython is required for the instability index: pip install biopython\"\n"}
+,{"stream_name":"stdout","time":31.461566841,"data":"    ) from exc\n"}
+,{"stream_name":"stdout","time":31.461570844,"data":"ImportError: biopython is required for the instability index: pip install biopython\n"}
+,{"stream_name":"stdout","time":31.461575286,"data":"\n"}
+,{"stream_name":"stdout","time":31.461804055,"data":"[v6v 15:22:16] report: /kaggle/working/v6v_report.json (FAILED)\n"}
+,{"stream_name":"stderr","time":33.872448664,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":33.872480604,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":34.156859082,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":34.15688384,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":34.961420713,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":35.993987104,"data":"[NbConvertApp] Writing 313038 bytes to __results__.html\n"}
 ]
