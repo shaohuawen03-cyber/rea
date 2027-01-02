@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2027-01-01T15:52:07Z",
+  "updated_at_utc": "2027-01-02T00:42:08Z",
   "jobs": [
     {
       "id": "probe-20261112",
@@ -25856,6 +25856,58 @@
       "created_at_utc": "2027-01-01T15:52:07Z",
       "note": "Full-pass shard 0.",
       "finished_at_utc": "2027-01-01T17:01:34Z"
+    },
+    {
+      "id": "v6v-s1-20261123",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "NvidiaTeslaT4",
+      "script_path": "cloud-gpu/jobs/v6_predict_three_vote.py",
+      "script_args": [],
+      "extra_pip": [
+        "fair-esm",
+        "biopython",
+        "joblib"
+      ],
+      "serve_minutes": 300.0,
+      "wait": true,
+      "timeout_sec": 21000,
+      "env": {
+        "V6V_SHARD_INDEX": "1",
+        "V6V_SHARD_SIZE": "4222000"
+      },
+      "dataset_sources": [
+        "wsh1hky/amp-three-vote"
+      ],
+      "status": "pending",
+      "created_at_utc": "2027-01-02T00:42:08Z",
+      "note": "Full-pass shard 1: records 4,222,000..8,444,000. Sized from shard 0's measured 0.956 ms/seq, i.e. about 1.1 h each - the projection, not the estimate the calibration bands gave."
+    },
+    {
+      "id": "v6v-s2-20261123",
+      "provider": "kaggle",
+      "mode": "run",
+      "accelerator": "NvidiaTeslaT4",
+      "script_path": "cloud-gpu/jobs/v6_predict_three_vote.py",
+      "script_args": [],
+      "extra_pip": [
+        "fair-esm",
+        "biopython",
+        "joblib"
+      ],
+      "serve_minutes": 300.0,
+      "wait": true,
+      "timeout_sec": 21000,
+      "env": {
+        "V6V_SHARD_INDEX": "2",
+        "V6V_SHARD_SIZE": "4222000"
+      },
+      "dataset_sources": [
+        "wsh1hky/amp-three-vote"
+      ],
+      "status": "pending",
+      "created_at_utc": "2027-01-02T00:42:08Z",
+      "note": "Full-pass shard 2: records 8,444,000..12,666,000. Sized from shard 0's measured 0.956 ms/seq, i.e. about 1.1 h each - the projection, not the estimate the calibration bands gave."
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"
