@@ -1,0 +1,41 @@
+{
+  "input_rows": 63027,
+  "gates": {
+    "ma_yue": "three models, all > 0.5 (applied upstream; the input set is that intersection)",
+    "this_model": {
+      "M1": 0.7835,
+      "M2": 0.9103,
+      "M3": 0.9224
+    }
+  },
+  "per_band": {
+    "1-9": {
+      "n": 14091,
+      "share": 0.2236
+    },
+    "10-12": {
+      "n": 9833,
+      "share": 0.156
+    },
+    "13-30": {
+      "n": 33906,
+      "share": 0.538
+    },
+    "31+": {
+      "n": 5197,
+      "share": 0.0825
+    }
+  },
+  "min_score": {
+    "max": 1.0,
+    "median": 0.8956,
+    "min": 0.7835
+  },
+  "top_per_band": {
+    "path": "cloud-gpu/results/v6v_four_model_consensus_top2000.csv",
+    "rows": 8000,
+    "per_band": 2000
+  },
+  "table": "cloud-gpu/results/v6v_four_model_consensus.csv.gz",
+  "framing": "consensus candidates, not validated peptides: the gates are correlated (three-way agreement is 141x the independent expectation), and no experimental activity was measured for any row here."
+}
