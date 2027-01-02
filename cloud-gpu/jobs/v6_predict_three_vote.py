@@ -244,14 +244,21 @@ def run_shard(py: str, infer_dir: Path, fasta: Path, rel: Path, scaler: Path,
     if p.returncode != 0:
         report["error"] = (p.stdout or "")[-3000:]
         raise RuntimeError(f"shard {index} failed:\n{(p.stdout or '')[-3000:]}")
-    wrote = 0
+    wrote, inventory, total = 0, [], 0
     for part in sorted(out_dir.glob("part-*.csv.gz")):
         dst = OUT / f"part-s{index:02d}-{part.name.split('-', 1)[-1]}"
         shutil.copy2(part, dst)
+        digest = hashlib.sha256(dst.read_bytes()).hexdigest()
+        inventory.append({"file": dst.name, "bytes": dst.stat().st_size,
+                          "sha256": digest})
+        total += dst.stat().st_size
         wrote += 1
+    if wrote == 0:
+        raise RuntimeError(f"shard {index} scored but produced no part files in {out_dir}")
     man = json.loads((out_dir / "run_manifest.json").read_text())
     shutil.copy2(out_dir / "run_manifest.json", OUT / f"run_manifest_s{index:02d}.json")
     report["shard"].update({"seconds": round(secs, 1), "parts": wrote,
+                            "parts_bytes": total, "part_files": inventory,
                             "totals": man["totals"],
                             "ms_per_sequence": round(secs * 1000 / max(limit, 1), 3)})
     report["status"] = "OK"

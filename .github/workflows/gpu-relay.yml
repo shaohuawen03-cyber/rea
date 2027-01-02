@@ -39,6 +39,10 @@ on:
         description: 'Force re-run completed jobs'
         type: boolean
         default: false
+      kernel_ref:
+        description: 'only_id=collect-kernel: the finished kernel to fetch, owner/slug'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -83,7 +87,11 @@ jobs:
           # A push that *only* touches cloud-gpu/secrets/* is an envelope top-up, not a
           # dispatch: replaying the queue there would re-run finished work. Any push that
           # also changes queue.json is a real dispatch and must run.
-          if [ "${{ inputs.only_id }}" = "fasta-ingest" ]; then
+          if [ "${{ inputs.only_id }}" = "collect-kernel" ]; then
+            # Fetching a finished kernel's files spends no GPU; replaying the queue here
+            # would start a second kernel while the first one's output is being recovered.
+            echo "run_queue=false" >> "$GITHUB_OUTPUT"
+          elif [ "${{ inputs.only_id }}" = "fasta-ingest" ]; then
             # The ingest job below has its own runner work; replaying the GPU queue
             # alongside it would spend a slot for nothing.
             echo "run_queue=false" >> "$GITHUB_OUTPUT"
@@ -267,6 +275,22 @@ jobs:
               sys.exit(1)
           PY
 
+      - name: Fetch a finished kernel's output (costs no GPU)
+        if: inputs.only_id == 'collect-kernel'
+        env:
+          KREF: ${{ inputs.kernel_ref }}
+        run: |
+          set -euo pipefail
+          if [ -z "$KREF" ]; then echo "kernel_ref is required"; exit 1; fi
+          jid="$(echo "$KREF" | tr '/' '-')"
+          dest="/tmp/private-gpu-runs/$jid"
+          mkdir -p "$dest"
+          # A finished kernel's files can be listed and downloaded for a while after the
+          # run, which is cheaper than re-scoring the shard to get them back.
+          kaggle kernels output "$KREF" -p "$dest" || echo "kaggle kernels output failed (output may be expired)"
+          echo "--- files:"
+          find "$dest" -type f -printf '%10s  %f\n' | sort -k2 | tail -40
+
       - name: Collect small results into cloud-gpu/results
         if: always()
         run: |
@@ -275,7 +299,14 @@ jobs:
           runs_root = "/tmp/private-gpu-runs"
           dest_root = "cloud-gpu/results"
           os.makedirs(dest_root, exist_ok=True)
-          max_bytes = 2 * 1024 * 1024
+          # 2 MB used to be the cap, and a 200,000-sequence .csv.gz is ~2.7 MB, so every
+          # shard part was dropped while its name stayed in run_manifest.json - the run
+          # looked complete and shipped one file out of twenty-two. Files over the cap are
+          # now listed by name and size instead of vanishing.
+          max_bytes = 8 * 1024 * 1024
+          max_total = 400 * 1024 * 1024
+          total = 0
+          skipped = []
           # Model weights are collected so they can be attached to a private delivery;
           # .gitignore keeps cloud-gpu/results/**/*.pt out of the commit. Zips and
           # per-sequence prediction tables never travel through here.
@@ -297,8 +328,20 @@ jobs:
                           shutil.copy2(full, os.path.join(dst, fn))
                           kept_weights.append(fn)
                           continue
-                      if os.path.getsize(full) <= max_bytes:
+                      size = os.path.getsize(full)
+                      if size <= max_bytes and total + size <= max_total:
                           shutil.copy2(full, os.path.join(dst, fn))
+                          total += size
+                      else:
+                          skipped.append((fn, size))
+          if skipped:
+              print(f"DROPPED {len(skipped)} file(s) - too large for the git publish "
+                    f"(cap {max_bytes} B each, {max_total} B total):")
+              for fn, size in skipped[:20]:
+                  print(f"  {size:>12,} B  {fn}")
+              if len(skipped) > 20:
+                  print(f"  ... and {len(skipped) - 20} more")
+          print(f"collected {total:,} B into {dest_root}")
           if kept_weights:
               print(f"collected {len(kept_weights)} weight file(s) for private delivery: {kept_weights[:3]}")
           # Queue snapshot with final statuses + dispatch log tail.
