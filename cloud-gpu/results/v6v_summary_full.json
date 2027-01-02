@@ -1,0 +1,151 @@
+{
+  "parts": 66,
+  "part_names": [
+    "part-s00-00000.csv.gz",
+    "part-s00-00001.csv.gz",
+    "part-s00-00002.csv.gz",
+    "part-s00-00003.csv.gz",
+    "part-s00-00004.csv.gz",
+    "part-s00-00005.csv.gz",
+    "part-s00-00006.csv.gz",
+    "part-s00-00007.csv.gz",
+    "part-s00-00008.csv.gz",
+    "part-s00-00009.csv.gz",
+    "part-s00-00010.csv.gz",
+    "part-s00-00011.csv.gz",
+    "part-s00-00012.csv.gz",
+    "part-s00-00013.csv.gz",
+    "part-s00-00014.csv.gz",
+    "part-s00-00015.csv.gz",
+    "part-s00-00016.csv.gz",
+    "part-s00-00017.csv.gz",
+    "part-s00-00018.csv.gz",
+    "part-s00-00019.csv.gz",
+    "part-s00-00020.csv.gz",
+    "part-s00-00021.csv.gz",
+    "part-s01-00000.csv.gz",
+    "part-s01-00001.csv.gz",
+    "part-s01-00002.csv.gz",
+    "part-s01-00003.csv.gz",
+    "part-s01-00004.csv.gz",
+    "part-s01-00005.csv.gz",
+    "part-s01-00006.csv.gz",
+    "part-s01-00007.csv.gz",
+    "part-s01-00008.csv.gz",
+    "part-s01-00009.csv.gz",
+    "part-s01-00010.csv.gz",
+    "part-s01-00011.csv.gz",
+    "part-s01-00012.csv.gz",
+    "part-s01-00013.csv.gz",
+    "part-s01-00014.csv.gz",
+    "part-s01-00015.csv.gz",
+    "part-s01-00016.csv.gz",
+    "part-s01-00017.csv.gz",
+    "part-s01-00018.csv.gz",
+    "part-s01-00019.csv.gz",
+    "part-s01-00020.csv.gz",
+    "part-s01-00021.csv.gz",
+    "part-s02-00000.csv.gz",
+    "part-s02-00001.csv.gz",
+    "part-s02-00002.csv.gz",
+    "part-s02-00003.csv.gz",
+    "part-s02-00004.csv.gz",
+    "part-s02-00005.csv.gz",
+    "part-s02-00006.csv.gz",
+    "part-s02-00007.csv.gz",
+    "part-s02-00008.csv.gz",
+    "part-s02-00009.csv.gz",
+    "part-s02-00010.csv.gz",
+    "part-s02-00011.csv.gz",
+    "part-s02-00012.csv.gz",
+    "part-s02-00013.csv.gz",
+    "part-s02-00014.csv.gz",
+    "part-s02-00015.csv.gz",
+    "part-s02-00016.csv.gz",
+    "part-s02-00017.csv.gz",
+    "part-s02-00018.csv.gz",
+    "part-s02-00019.csv.gz",
+    "part-s02-00020.csv.gz",
+    "part-s02-00021.csv.gz"
+  ],
+  "sequences": 12665622,
+  "lengths": {
+    "min": 5,
+    "max": 50,
+    "p01": 5.0,
+    "p05": 6.0,
+    "p25": 9.0,
+    "p50": 13.0,
+    "p75": 19.0,
+    "p95": 38.0,
+    "p99": 48.0,
+    "mean": 15.9264
+  },
+  "thresholds": {
+    "M1": 0.7835,
+    "M2": 0.9103,
+    "M3": 0.9224
+  },
+  "per_model": {
+    "M1": {
+      "ge_threshold": 446637,
+      "frac_ge_threshold": 0.035264,
+      "quantiles": {
+        "p01": 0.0657,
+        "p05": 0.2236,
+        "p25": 0.4915,
+        "p50": 0.5898,
+        "p75": 0.656,
+        "p95": 0.7612,
+        "p99": 0.8762,
+        "mean": 0.5577
+      }
+    },
+    "M2": {
+      "ge_threshold": 391964,
+      "frac_ge_threshold": 0.030947,
+      "quantiles": {
+        "p01": 0.0,
+        "p05": 0.0003,
+        "p25": 0.0607,
+        "p50": 0.3008,
+        "p75": 0.5572,
+        "p95": 0.862,
+        "p99": 0.9724,
+        "mean": 0.3385
+      }
+    },
+    "M3": {
+      "ge_threshold": 408386,
+      "frac_ge_threshold": 0.032244,
+      "quantiles": {
+        "p01": 0.0,
+        "p05": 0.0001,
+        "p25": 0.037,
+        "p50": 0.2692,
+        "p75": 0.5446,
+        "p95": 0.8769,
+        "p99": 0.9818,
+        "mean": 0.3229
+      }
+    }
+  },
+  "votes_ge_0.5": {
+    "0": 2981446,
+    "1": 5242192,
+    "2": 1805108,
+    "3": 2636876
+  },
+  "unanimous_frac": 0.208192,
+  "all_three_ge_threshold": 63027,
+  "all_three_ge_threshold_frac": 0.004976,
+  "strict_out": {
+    "path": "cloud-gpu/results/v6v_strict.csv.gz",
+    "rows": 63027
+  },
+  "keep_out": {
+    "path": "cloud-gpu/results/v6v_unanimous.csv.gz",
+    "min_votes": 3,
+    "rows": 2636876
+  }
+}

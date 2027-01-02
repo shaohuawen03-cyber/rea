@@ -68,6 +68,9 @@ def main() -> int:
                     help="optional CSV of sequences at or above --keep-votes")
     ap.add_argument("--keep-votes", type=int, default=3,
                     help="minimum votes_ge_0.5 to write into --keep-out (default 3 = unanimous)")
+    ap.add_argument("--strict-out", default="",
+                    help="optional CSV of sequences clearing all three checkpoint thresholds; "
+                         "a stricter set than three votes at 0.5, and the one to quote")
     ap.add_argument("--thresholds", default="",
                     help='JSON overrides, e.g. \'{"M1":0.78,"M2":0.91,"M3":0.92}\'')
     args = ap.parse_args()
@@ -86,9 +89,17 @@ def main() -> int:
     above = {m: 0 for m in thresholds}
     votes_hist: Counter[int] = Counter()
     lengths: list[int] = []
+    strict_n = 0
+    strict_fh = None
+    strict_writer = None
     keep_fh = None
     keep_writer = None
     kept = 0
+
+    if args.strict_out:
+        os.makedirs(os.path.dirname(os.path.abspath(args.strict_out)), exist_ok=True)
+        strict_fh = gzip.open(args.strict_out, "wt", newline="") \
+            if args.strict_out.endswith(".gz") else open(args.strict_out, "w", newline="")
 
     if args.keep_out:
         os.makedirs(os.path.dirname(os.path.abspath(args.keep_out)), exist_ok=True)
@@ -123,10 +134,21 @@ def main() -> int:
                     keep_writer.writerow([row["seq_id"], row["length"]]
                                          + [f"{vals[m]:.5f}" for m in thresholds] + [vote])
                     kept += 1
+                if all(vals[m] >= thresholds[m] for m in thresholds):
+                    strict_n += 1
+                    if strict_fh is not None:
+                        if strict_writer is None:
+                            strict_writer = csv.writer(strict_fh)
+                            strict_writer.writerow(["seq_id", "length"]
+                                                   + [f"{m}_mean" for m in thresholds])
+                        strict_writer.writerow([row["seq_id"], row["length"]]
+                                               + [f"{vals[m]:.5f}" for m in thresholds])
         print(f"  {os.path.basename(path)}: running total {n:,}", flush=True)
 
     if keep_fh is not None:
         keep_fh.close()
+    if strict_fh is not None:
+        strict_fh.close()
 
     summary = {
         "parts": len(files),
@@ -144,7 +166,11 @@ def main() -> int:
         },
         "votes_ge_0.5": {str(k): votes_hist.get(k, 0) for k in range(len(thresholds) + 1)},
         "unanimous_frac": round(votes_hist.get(len(thresholds), 0) / n, 6) if n else 0.0,
+        "all_three_ge_threshold": strict_n,
+        "all_three_ge_threshold_frac": round(strict_n / n, 6) if n else 0.0,
     }
+    if args.strict_out:
+        summary["strict_out"] = {"path": args.strict_out, "rows": strict_n}
     if args.keep_out:
         summary["keep_out"] = {"path": args.keep_out, "min_votes": args.keep_votes, "rows": kept}
 
@@ -158,6 +184,7 @@ def main() -> int:
         print(f"  {m}: {pm['ge_threshold']:,} >= {thresholds[m]} "
               f"({pm['frac_ge_threshold'] * 100:.2f}%)  median {pm['quantiles'].get('p50')}")
     print("  votes: " + "  ".join(f"{k}={v:,}" for k, v in summary["votes_ge_0.5"].items()))
+    print(f"  all three >= threshold: {strict_n:,} ({summary['all_three_ge_threshold_frac'] * 100:.2f}%)")
     if args.keep_out:
         print(f"  wrote {kept:,} unanimous rows to {args.keep_out}")
     print(f"  summary: {args.out}")
