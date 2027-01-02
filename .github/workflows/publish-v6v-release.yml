@@ -1,0 +1,62 @@
+name: publish-v6v-release
+
+# Creates a GitHub release with the v6 four-gate candidate files.
+# Sandboxes cannot reach uploads.github.com, so the attachments must be uploaded from
+# Actions, where the runner has contents:write. Manual dispatch only.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to create'
+        required: true
+        default: 'v6v-strict-63027'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+
+      - name: Checksums and asset list
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          cd cloud-gpu/results
+          sha256sum v6v_strict_63027.fasta v6v_four_model_consensus.csv.gz \
+            v6v_summary_full.json v6v_by_length.json v6v_four_model_consensus.json \
+            > sha256sums.txt
+          cat sha256sums.txt
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT" || true
+
+      - name: Create release and upload assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          TARGET: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          cd cloud-gpu/results
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "release $TAG already exists; refusing to overwrite"
+            exit 1
+          fi
+          gh release create "$TAG" \
+            --target "$TARGET" \
+            --title "v6v four-gate candidates (63,027)" \
+            --notes-file RELEASE_NOTES_v6v-strict-63027.md \
+            v6v_strict_63027.fasta \
+            v6v_four_model_consensus.csv.gz \
+            v6v_summary_full.json \
+            v6v_by_length.json \
+            v6v_four_model_consensus.json \
+            sha256sums.txt
+          gh release view "$TAG" --json assets --jq '.assets[] | "\(.size) \(.name)"'
