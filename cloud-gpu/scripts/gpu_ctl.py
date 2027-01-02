@@ -26,7 +26,23 @@ from typing import Any
 
 QUEUE_DEFAULT = "cloud-gpu/jobs/queue.json"
 RUNS_DIR_DEFAULT = "cloud-gpu/runs"
-MAX_GIT_FILE_BYTES = 2 * 1024 * 1024  # Keep git artifacts <= 2 MiB; big weights go to Drive
+# Keep git artifacts small by default; big weights go to Drive. A prediction shard is a
+# legitimate large artifact, so a job may raise the limit for its own output - the 2 MiB
+# default silently dropped 21 of 22 parts of a scoring run that wrote 200,000 rows per file.
+MAX_GIT_FILE_BYTES = 2 * 1024 * 1024
+MAX_OUTPUT_ENV = "GPU_RELAY_MAX_OUTPUT_BYTES"
+
+
+def output_limit_for(job: dict[str, Any]) -> int:
+    """Per-job ceiling for files copied out of the kernel, via env or `max_output_bytes`."""
+    raw = job.get("max_output_bytes")
+    if raw is None:
+        raw = (job.get("env") or {}).get(MAX_OUTPUT_ENV)
+    try:
+        value = int(raw) if raw is not None else MAX_GIT_FILE_BYTES
+    except (TypeError, ValueError):
+        return MAX_GIT_FILE_BYTES
+    return value if value > 0 else MAX_GIT_FILE_BYTES
 
 # Outputs that must never land in cloud-gpu/results: this repo is PUBLIC, and model
 # weights / lossless parts of them are private artefacts. They are handled by
@@ -747,7 +763,9 @@ def execute_kaggle_job(job: dict[str, Any], run_dir: str) -> dict[str, Any]:
         tmp_out = tempfile.mkdtemp(prefix="kag_out_")
         try:
             run_cmd(["kaggle", "kernels", "output", kernel_ref, "-p", tmp_out, "-o"], env=kaggle_env, timeout=900)
-            copied_files = _copy_small_outputs(tmp_out, run_dir, withheld)
+            limit = output_limit_for(job)
+            copied_files = _copy_small_outputs(tmp_out, run_dir, withheld, max_bytes=limit)
+            print(f"[output] kept {len(copied_files)} file(s) <= {limit:,} B", flush=True)
             if withheld:
                 print(f"[private] withheld {len(withheld)} private output(s) from git: "
                       f"{withheld[:3]}{'...' if len(withheld) > 3 else ''}", flush=True)
@@ -775,7 +793,8 @@ def execute_kaggle_job(job: dict[str, Any], run_dir: str) -> dict[str, Any]:
     return payload
 
 
-def _copy_small_outputs(src_root: str, dst_dir: str, skipped: list[str] | None = None) -> list[str]:
+def _copy_small_outputs(src_root: str, dst_dir: str, skipped: list[str] | None = None,
+                        max_bytes: int = MAX_GIT_FILE_BYTES) -> list[str]:
     copied: list[str] = []
     if skipped is None:
         skipped = []
@@ -794,7 +813,7 @@ def _copy_small_outputs(src_root: str, dst_dir: str, skipped: list[str] | None =
                 shutil.copy2(full, os.path.join(dst_dir, rel))
                 copied.append(rel)
                 continue
-            if os.path.getsize(full) <= MAX_GIT_FILE_BYTES:
+            if os.path.getsize(full) <= max_bytes:
                 rel = os.path.relpath(full, src_root).replace(os.sep, "_")
                 shutil.copy2(full, os.path.join(dst_dir, rel))
                 copied.append(rel)
