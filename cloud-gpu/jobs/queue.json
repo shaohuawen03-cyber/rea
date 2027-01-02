@@ -25879,9 +25879,10 @@
       "dataset_sources": [
         "wsh1hky/amp-three-vote"
       ],
-      "status": "pending",
+      "status": "completed",
       "created_at_utc": "2027-01-02T00:42:08Z",
-      "note": "Full-pass shard 1: records 4,222,000..8,444,000. Sized from shard 0's measured 0.956 ms/seq, i.e. about 1.1 h each - the projection, not the estimate the calibration bands gave."
+      "note": "Full-pass shard 1: records 4,222,000..8,444,000. Sized from shard 0's measured 0.956 ms/seq, i.e. about 1.1 h each - the projection, not the estimate the calibration bands gave.",
+      "finished_at_utc": "2027-01-02T02:09:10Z"
     },
     {
       "id": "v6v-s2-20261123",
@@ -25905,9 +25906,10 @@
       "dataset_sources": [
         "wsh1hky/amp-three-vote"
       ],
-      "status": "pending",
+      "status": "completed",
       "created_at_utc": "2027-01-02T00:42:08Z",
-      "note": "Full-pass shard 2: records 8,444,000..12,666,000. Sized from shard 0's measured 0.956 ms/seq, i.e. about 1.1 h each - the projection, not the estimate the calibration bands gave."
+      "note": "Full-pass shard 2: records 8,444,000..12,666,000. Sized from shard 0's measured 0.956 ms/seq, i.e. about 1.1 h each - the projection, not the estimate the calibration bands gave.",
+      "finished_at_utc": "2027-01-02T03:46:45Z"
     }
   ],
   "updated_at_ts_utc": "2026-12-02T03:14:04Z"

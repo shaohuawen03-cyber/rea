@@ -1,0 +1,6 @@
+=== Running job v6v-s1-20261123 (kaggle / run) ===
+[poll] wsh1hky/gpu-job-v6v-s1-20261123 state=RUNNING
+[poll] wsh1hky/gpu-job-v6v-s1-20261123 state=COMPLETE
+=== Running job v6v-s2-20261123 (kaggle / run) ===
+[poll] wsh1hky/gpu-job-v6v-s2-20261123 state=RUNNING
+[poll] wsh1hky/gpu-job-v6v-s2-20261123 state=COMPLETE

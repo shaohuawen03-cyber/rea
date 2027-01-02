@@ -1,0 +1,20 @@
+[{"stream_name":"stdout","time":5.767808197,"data":"[pip] fair-esm: rc=0\n"}
+,{"stream_name":"stdout","time":8.998515908,"data":"[pip] biopython: rc=0\n"}
+,{"stream_name":"stdout","time":10.601384904,"data":"[pip] joblib: rc=0\n"}
+,{"stream_name":"stdout","time":26.888849406,"data":"[v6v 02:34:37] code at 3e4352f83822\n"}
+,{"stream_name":"stdout","time":28.530426875,"data":"[v6v 02:34:38] release v6.1-r5-20261130 fetched with gh\n"}
+,{"stream_name":"stdout","time":28.531158618,"data":"[v6v 02:34:38] 9 checkpoints + scaler (1439 B)\n"}
+,{"stream_name":"stdout","time":42.860689126,"data":"[v6v 02:34:53] interpreters: /usr/bin/python3=ok\n"}
+,{"stream_name":"stdout","time":47.403546801,"data":"[v6v 02:34:57] dependencies: all present for /usr/bin/python3\n"}
+,{"stream_name":"stdout","time":49.847957879,"data":"[v6v 02:35:00] self-test: OK - package is internally consistent.\n"}
+,{"stream_name":"stdout","time":56.794568231,"data":"[v6v 02:35:06] input: three_vote.fasta, 480.4 MB, 12,665,622 records\n"}
+,{"stream_name":"stdout","time":56.794662813,"data":"[v6v 02:35:06] shard 2: records 8,444,000..12,665,622 of 12,665,622\n"}
+,{"stream_name":"stdout","time":4318.447451005,"data":"[v6v 03:46:08] shard 2 done: {'total': 4221622, 'kept': 4221622, 'non_standard': 0, 'too_short': 0, 'too_long': 0} in 1.18 h (22 part(s))\n"}
+,{"stream_name":"stdout","time":4318.447722887,"data":"[v6v 03:46:08] report: /kaggle/working/v6v_report.json (OK)\n"}
+,{"stream_name":"stderr","time":4320.813191092,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4320.813220195,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4321.192487179,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4321.192544688,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4322.080095314,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4323.231015105,"data":"[NbConvertApp] Writing 328130 bytes to __results__.html\n"}
+]
