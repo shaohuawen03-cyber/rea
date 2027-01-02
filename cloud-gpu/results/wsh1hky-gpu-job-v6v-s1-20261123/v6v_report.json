@@ -1,0 +1,184 @@
+{
+  "stage": "v6_predict_three_vote",
+  "status": "OK",
+  "release_tag": "v6.1-r5-20261130",
+  "started_utc": "2027-01-02T00:59:12Z",
+  "code_commit": "3e4352f83822b7359f0e08b14d4f486fad52fe66",
+  "weights": [
+    {
+      "file": "M1_seed1.pt",
+      "bytes": 496487
+    },
+    {
+      "file": "M1_seed2.pt",
+      "bytes": 496487
+    },
+    {
+      "file": "M1_seed3.pt",
+      "bytes": 496487
+    },
+    {
+      "file": "M2_seed1.pt",
+      "bytes": 1988851
+    },
+    {
+      "file": "M2_seed2.pt",
+      "bytes": 1988851
+    },
+    {
+      "file": "M2_seed3.pt",
+      "bytes": 1988851
+    },
+    {
+      "file": "M3_seed1.pt",
+      "bytes": 2033511
+    },
+    {
+      "file": "M3_seed2.pt",
+      "bytes": 2033511
+    },
+    {
+      "file": "M3_seed3.pt",
+      "bytes": 2033511
+    }
+  ],
+  "scaler_bytes": 1439,
+  "python": "/usr/bin/python3",
+  "selftest_tail": "OK - package is internally consistent.",
+  "esm_present": true,
+  "input": {
+    "path": "/kaggle/input/datasets/wsh1hky/amp-three-vote/three_vote.fasta",
+    "bytes": 480361087,
+    "records": 12665622
+  },
+  "shard": {
+    "index": 1,
+    "offset": 4222000,
+    "limit": 4222000,
+    "of": 12665622,
+    "seconds": 4130.0,
+    "parts": 22,
+    "parts_bytes": 169189082,
+    "part_files": [
+      {
+        "file": "part-s01-00000.csv.gz",
+        "bytes": 7154610,
+        "sha256": "4ea24d04f2e627f1ebad44dbaa719934a7c3c0e4c98bd7368209959f0bf4155c"
+      },
+      {
+        "file": "part-s01-00001.csv.gz",
+        "bytes": 8016696,
+        "sha256": "44a0c9dae61e7fda510f671946ce2a4461a213ea143ff6954878354643ad2298"
+      },
+      {
+        "file": "part-s01-00002.csv.gz",
+        "bytes": 8035657,
+        "sha256": "bcb3432a1b79a3d31b82de85e701c9e4b9ddec7cabd5451f051006c3827695b6"
+      },
+      {
+        "file": "part-s01-00003.csv.gz",
+        "bytes": 8025622,
+        "sha256": "ff8b208f47831db45c4bd12847f2fc9d2f94b0a66b4dcdbfc90b0820ff96ad16"
+      },
+      {
+        "file": "part-s01-00004.csv.gz",
+        "bytes": 7984702,
+        "sha256": "6d127ad86dd57d7efc193fc2a3e7494174a5a83ddb65b5597099c62854832bf7"
+      },
+      {
+        "file": "part-s01-00005.csv.gz",
+        "bytes": 8007762,
+        "sha256": "0fff4ff8c2c8a155aadba4f210207547603fd34d3a17ccf840204109a146fe66"
+      },
+      {
+        "file": "part-s01-00006.csv.gz",
+        "bytes": 8017638,
+        "sha256": "b80c7fc3a7cdf3877c807dd00292b9b2254754055a74acfa8463d0a38eeaa3c3"
+      },
+      {
+        "file": "part-s01-00007.csv.gz",
+        "bytes": 8014792,
+        "sha256": "18430b630f6f3564b9594fe3b2a5182d9ca9396c669c46690f352357ace5a816"
+      },
+      {
+        "file": "part-s01-00008.csv.gz",
+        "bytes": 8004603,
+        "sha256": "b8da882b08b5874693972905af9e6bb6e2f8d009054694a9f0d7dcccba00c067"
+      },
+      {
+        "file": "part-s01-00009.csv.gz",
+        "bytes": 7999915,
+        "sha256": "e8055aafb4d0bf41e8e748d10b77333b5f00065e0f182af1a868f9385843f1af"
+      },
+      {
+        "file": "part-s01-00010.csv.gz",
+        "bytes": 8012652,
+        "sha256": "3acbecee8544117569c753b3cd3faa6bbb82b56fc38062189ec4ac3dd66cae06"
+      },
+      {
+        "file": "part-s01-00011.csv.gz",
+        "bytes": 8002030,
+        "sha256": "867e4f999dbe5100447f9eca17bbc60290f0ceb848c7f137a362246519c542d6"
+      },
+      {
+        "file": "part-s01-00012.csv.gz",
+        "bytes": 8014116,
+        "sha256": "10c1aeb2a07a1477b74eb3612c8abd7160732f19e385d26f8f3bb3c1e83a1df8"
+      },
+      {
+        "file": "part-s01-00013.csv.gz",
+        "bytes": 8030102,
+        "sha256": "269caf18c42fd998a920ccad18358e26970d952e88d5c5cefa74860bc33d10f0"
+      },
+      {
+        "file": "part-s01-00014.csv.gz",
+        "bytes": 8014609,
+        "sha256": "0ff78a889f7f547b961db9376c091e4c50380fa42593b492b7ed531fb45b6eda"
+      },
+      {
+        "file": "part-s01-00015.csv.gz",
+        "bytes": 8026262,
+        "sha256": "eb6dcb6152b80bd9668405fdb41b9e0d6be802192efb1dbd8efb546730854ae4"
+      },
+      {
+        "file": "part-s01-00016.csv.gz",
+        "bytes": 7983997,
+        "sha256": "2dd7dfa36518ebd71634d169f4ca293c1fcbc11b5a95838859e4cb4f5ad0021e"
+      },
+      {
+        "file": "part-s01-00017.csv.gz",
+        "bytes": 8025986,
+        "sha256": "f02648216c9666585f0ab7f7c5dcdcca90b46cb1c7894bd68eacd7bf98612c71"
+      },
+      {
+        "file": "part-s01-00018.csv.gz",
+        "bytes": 8009117,
+        "sha256": "b939caae44db71cdcf7359c3f95390254af4f4f42dd545eff9e2d0e76fb01bf3"
+      },
+      {
+        "file": "part-s01-00019.csv.gz",
+        "bytes": 8029586,
+        "sha256": "e501d67f38e4e67eeb8eae514263d0238a7ad2b5c7ceaea0875d49b729891df4"
+      },
+      {
+        "file": "part-s01-00020.csv.gz",
+        "bytes": 8016362,
+        "sha256": "da497daf8887d06e425fdc277241a5e4e22bf04dc28e81fa561c7ab1d73c448b"
+      },
+      {
+        "file": "part-s01-00021.csv.gz",
+        "bytes": 1762266,
+        "sha256": "37b5496a4bdf2e7dbaa70352cac43fedf4d90a596377c33f56efdf8f06270662"
+      }
+    ],
+    "totals": {
+      "total": 4222000,
+      "kept": 4222000,
+      "non_standard": 0,
+      "too_short": 0,
+      "too_long": 0
+    },
+    "ms_per_sequence": 0.978
+  },
+  "elapsed_seconds": 4172.4
+}

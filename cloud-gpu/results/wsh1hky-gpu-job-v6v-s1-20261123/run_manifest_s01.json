@@ -1,0 +1,186 @@
+{
+  "fasta": "/kaggle/input/datasets/wsh1hky/amp-three-vote/three_vote.fasta",
+  "fasta_bytes": 480361087,
+  "offset": 4222000,
+  "limit": 4222000,
+  "weights": [
+    {
+      "file": "M1_seed1.pt",
+      "model": "M1",
+      "seed": 1,
+      "threshold": 0.776854,
+      "sha256": "f25d6e8ca5ffab7a51117f01edce26596233d5868b8be3945dba101223ab8741",
+      "n_parameters": 123393
+    },
+    {
+      "file": "M1_seed2.pt",
+      "model": "M1",
+      "seed": 2,
+      "threshold": 0.803844,
+      "sha256": "eb513a4035ceb9c4ad0d8c273b69610592a30114e13ddbfe6d81213a2fac5b96",
+      "n_parameters": 123393
+    },
+    {
+      "file": "M1_seed3.pt",
+      "model": "M1",
+      "seed": 3,
+      "threshold": 0.769796,
+      "sha256": "9a36b8dbae413e18b2ced5568ece7852582c0a729bbdae79cb0ffd621de4f844",
+      "n_parameters": 123393
+    },
+    {
+      "file": "M2_seed1.pt",
+      "model": "M2",
+      "seed": 1,
+      "threshold": 0.9316,
+      "sha256": "eb728d1b5fbf6ded7633599d2e487aa31d4d358df7f944d851605a03334a3755",
+      "n_parameters": 494401
+    },
+    {
+      "file": "M2_seed2.pt",
+      "model": "M2",
+      "seed": 2,
+      "threshold": 0.893991,
+      "sha256": "025dcec49397e279b45b846b0d97a31d2d0c9991d434b8f51778b7dc90f80a23",
+      "n_parameters": 494401
+    },
+    {
+      "file": "M2_seed3.pt",
+      "model": "M2",
+      "seed": 3,
+      "threshold": 0.905345,
+      "sha256": "4730a773e4c3f756bcaf17b66ac113ccad71a2093f4d73ec6363af9713331dfd",
+      "n_parameters": 494401
+    },
+    {
+      "file": "M3_seed1.pt",
+      "model": "M3",
+      "seed": 1,
+      "threshold": 0.855464,
+      "sha256": "80ca616b39c3eed846a6fab6ea548532242898cd145103e2e22475bbb41d9869",
+      "n_parameters": 505031
+    },
+    {
+      "file": "M3_seed2.pt",
+      "model": "M3",
+      "seed": 2,
+      "threshold": 0.959034,
+      "sha256": "014bee2a9b7da0af9afd8ec456959781bcc4da843de6e70a641e21db2f600aa5",
+      "n_parameters": 505031
+    },
+    {
+      "file": "M3_seed3.pt",
+      "model": "M3",
+      "seed": 3,
+      "threshold": 0.952796,
+      "sha256": "043afe5fe5e7d938490e45358600b81ebb0ddba0fb3b362e642444aabd3cea0c",
+      "n_parameters": 505031
+    }
+  ],
+  "scaler": "/tmp/v6v-iqxznayy/rel/biophys_scaler.joblib",
+  "scaler_sha256": "4f8cdf90acbc21bb65c46c95b7c6c57d0b0b688c66dc5119fd85f2d945220661",
+  "encoder": "fair-esm",
+  "device": "cuda",
+  "batch_size": 256,
+  "threshold_mode": "checkpoint",
+  "started_utc": "2027-01-02T01:00:00Z",
+  "shards": [
+    {
+      "file": "part-00000.csv.gz",
+      "n": 178000
+    },
+    {
+      "file": "part-00001.csv.gz",
+      "n": 200000
+    },
+    {
+      "file": "part-00002.csv.gz",
+      "n": 200000
+    },
+    {
+      "file": "part-00003.csv.gz",
+      "n": 200000
+    },
+    {
+      "file": "part-00004.csv.gz",
+      "n": 200000
+    },
+    {
+      "file": "part-00005.csv.gz",
+      "n": 200000
+    },
+    {
+      "file": "part-00006.csv.gz",
+      "n": 200000
+    },
+    {
+      "file": "part-00007.csv.gz",
+      "n": 200000
+    },
+    {
+      "file": "part-00008.csv.gz",
+      "n": 200000
+    },
+    {
+      "file": "part-00009.csv.gz",
+      "n": 200000
+    },
+    {
+      "file": "part-00010.csv.gz",
+      "n": 200000
+    },
+    {
+      "file": "part-00011.csv.gz",
+      "n": 200000
+    },
+    {
+      "file": "part-00012.csv.gz",
+      "n": 200000
+    },
+    {
+      "file": "part-00013.csv.gz",
+      "n": 200000
+    },
+    {
+      "file": "part-00014.csv.gz",
+      "n": 200000
+    },
+    {
+      "file": "part-00015.csv.gz",
+      "n": 200000
+    },
+    {
+      "file": "part-00016.csv.gz",
+      "n": 200000
+    },
+    {
+      "file": "part-00017.csv.gz",
+      "n": 200000
+    },
+    {
+      "file": "part-00018.csv.gz",
+      "n": 200000
+    },
+    {
+      "file": "part-00019.csv.gz",
+      "n": 200000
+    },
+    {
+      "file": "part-00020.csv.gz",
+      "n": 200000
+    },
+    {
+      "file": "part-00021.csv.gz",
+      "n": 44000
+    }
+  ],
+  "totals": {
+    "total": 4222000,
+    "kept": 4222000,
+    "non_standard": 0,
+    "too_short": 0,
+    "too_long": 0
+  },
+  "elapsed_seconds": 4121.1,
+  "finished_utc": "2027-01-02T02:08:41Z"
+}
